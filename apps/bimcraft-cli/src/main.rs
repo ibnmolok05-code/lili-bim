@@ -1,12 +1,14 @@
 //! `bimcraft-cli`: BIMCraft from the command line. Scripts, conversion, and an MCP server for
 //! agents, all through the same commands.
 
+mod family;
 mod mcp;
 mod pyaddins;
 mod revit;
 mod window;
 
 use std::io::Write;
+use std::path::Path;
 use std::process::ExitCode;
 
 use bimcraft_core::cad::DwgReader;
@@ -36,6 +38,13 @@ const USAGE: &str = "USAGE:
                                  the skill agents follow to write PyAddins, for Claude Code (~/.claude/skills) and Codex
                                  (~/.agents/skills), or under DIR; then how to give each the MCP server
   bimcraft-cli skill             the skill itself
+  bimcraft-cli --open FILE [--export OUT] [--project LILI] [--page N] [--export-preset P] [--lang L] [--theme T] [--quiet]
+      the Lili family's launch form: open FILE and, with --export, write OUT in the format its extension names (.ifc, .glb, .svg,
+      .png, .pdf, .bimc); --project records the output in a .lili project's outputs. --page, --export-preset, --lang, --theme and
+      --new-window are accepted and ignored: every sheet is exported and this build has no window. Exit codes are the family's:
+      0 ok, 2 bad arguments, 3 file missing, 4 unsupported, 6 export failed.
+  bimcraft-cli --handoff ENVELOPE.json
+      run a handoff the Lili Hub wrote, and leave the result where the envelope says
   bimcraft-cli --version         the release";
 
 fn print(out: &mut impl Write, v: &Value) -> Result<(), String> {
@@ -255,11 +264,34 @@ fn free_memory() -> Option<u64> {
     (free > 0).then_some(free)
 }
 
+/// The session the family's launch form drives: the same commands, opened and saved by path.
+struct SessionApp<'a> {
+    session: &'a mut Session,
+}
+
+impl family::App for SessionApp<'_> {
+    fn open(&mut self, path: &Path) -> Result<(), String> {
+        self.session.execute("open", &json!({ "path": path.to_string_lossy() })).map(|_| ())
+    }
+
+    fn save(&mut self, path: &Path) -> Result<(), String> {
+        self.session.execute("save", &json!({ "path": path.to_string_lossy() })).map(|_| ())
+    }
+}
+
 fn main() -> ExitCode {
     bimcraft_core::memory::install(meter());
     let args: Vec<String> = std::env::args().skip(1).collect();
     if let Some(code) = dwg_child(&args) {
         return code;
+    }
+    if family::is_family(&args) {
+        let mut session = Session::new();
+        session.dwg = dwg_reader();
+        dwg_writer(&mut session);
+        load_plugins(&mut session);
+        let mut app = SessionApp { session: &mut session };
+        return family::run(&mut app, &args, &mut std::io::stdout().lock());
     }
     if args.first().is_some_and(|a| a == "mcp") {
         let mut server = match mcp_args(&args[1..]).and_then(mcp_server) {

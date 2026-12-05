@@ -27,6 +27,8 @@ bimcraft-pyaddins = { workspace = true }
 bimcraft-rvt = { workspace = true, optional = true }
 bimcraft-dwg = { workspace = true, optional = true }
 serde_json = { workspace = true }
+# The family contract: the arguments every Lili app parses, its exit codes, the handoff envelope.
+lili-interop = { workspace = true }
 
 [dev-dependencies]
 tempfile = { workspace = true }
