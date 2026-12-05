@@ -635,7 +635,17 @@ impl Drawing {
 
     /// `text` centred on `(x, y)` px, capitals `height` px tall, turned `angle` radians clockwise
     /// on screen (y runs down).
-    pub(crate) fn text_turned(&mut self, text: &str, (x, y): (f32, f32), height: f32, angle: f32, color: Rgb) {
+    pub(crate) fn text_turned(&mut self, text: &str, at: (f32, f32), height: f32, angle: f32, color: Rgb) {
+        // The lettering font draws capitals on its own grid: Latin and Cyrillic. A line it has no
+        // letter for (Arabic, or any script it doesn't cover), or one that reads right to left, is
+        // ordered and shaped from the family's face chain and drawn as outlines instead, so a
+        // letter it hasn't got is lettered by a face that has it and a joined script is joined.
+        let letterable = text.chars().all(|ch| ch.is_whitespace() || font::has(ch));
+        if !letterable || crate::text::shape::has_rtl(text) {
+            self.text_shaped(text, at, height, angle, color);
+            return;
+        }
+        let (x, y) = at;
         // Only this lettering path substitutes '?' directly. Notes have their own font fallback.
         let mut shown: String = text.chars().take(40).collect();
         if shown.chars().count() < text.chars().count() {
@@ -659,6 +669,76 @@ impl Drawing {
         for pts in font::strokes(text, -w / 2.0, height / 2.0, height) {
             let pts = pts.into_iter().map(|(a, b)| (x + a * c - b * s, y + a * s + b * c)).collect();
             self.push(Prim::Line { pts, width: (height / 10.0).max(1.0), color, dash: None, closed: false });
+        }
+        self.part = part;
+    }
+
+    /// `text` lettered from the family's face chain and shaped: what [`Drawing::text_turned`] falls
+    /// back to for a line the lettering font can't draw. Capitals `height` px tall, centred on
+    /// `(x, y)`, turned `angle` radians clockwise on screen (y runs down).
+    fn text_shaped(&mut self, text: &str, (x, y): (f32, f32), height: f32, angle: f32, color: Rgb) {
+        let faces = crate::text::fallback_faces();
+        let mut owned: Vec<Vec<u8>> = Vec::new();
+        let mut indices: Vec<u32> = Vec::new();
+        for f in &faces {
+            owned.push(crate::text::face_bytes(f).unwrap_or_default());
+            indices.push(match &f.source {
+                crate::text::Source::File { index, .. } => *index,
+                _ => 0,
+            });
+        }
+        let refs: Vec<crate::text::shape::FaceRef> =
+            owned.iter().zip(&indices).map(|(data, index)| crate::text::shape::FaceRef { data: data.as_slice(), index: *index }).collect();
+        let placed = crate::text::shape::placed_line(text, &refs, f64::from(height), 1.0, &[]);
+        let w = placed.iter().fold(0.0_f64, |w, c| w.max(c.x + c.advance)) as f32;
+        let (s, c) = angle.sin_cos();
+        let mut shown: String = text.chars().take(40).collect();
+        if shown.chars().count() < text.chars().count() {
+            shown.push('…');
+        }
+        let part = std::mem::replace(&mut self.part, Part::Text);
+        for g in placed {
+            let dx = g.x as f32 - w / 2.0;
+            let shape = faces.get(g.face).map(|f| crate::text::shape_glyph(f, g.glyph));
+            match shape {
+                // No face in the chain has this letter: the question mark is the last resort.
+                None => {}
+                Some(shape) if shape.glyph.is_none() => {
+                    if self.notes.len() < 32 {
+                        let note = format!(
+                            "Drawing lettering has no glyph for «{}» (U+{:04X}) in «{shown}»; drawn as a question mark (?)",
+                            g.ch, g.ch as u32
+                        );
+                        if !self.notes.contains(&note) {
+                            self.notes.push(note);
+                        }
+                    }
+                    for pts in font::strokes("?", dx, height / 2.0, height) {
+                        let pts = pts.into_iter().map(|(a, b)| (x + a * c - b * s, y + a * s + b * c)).collect();
+                        self.push(Prim::Line { pts, width: (height / 10.0).max(1.0), color, dash: None, closed: false });
+                    }
+                }
+                // Every ring of the glyph in one fill, so its counters fill as holes and not as ink.
+                Some(shape) => {
+                    let rings: Vec<Vec<(f32, f32)>> = shape
+                        .fill
+                        .iter()
+                        .map(|ring| {
+                            ring.iter()
+                                .map(|&(a, b)| {
+                                    // The glyph's rings run y up from the baseline; the line's y runs down.
+                                    let (a, b) = (dx + a * height, height / 2.0 - b * height);
+                                    (x + a * c - b * s, y + a * s + b * c)
+                                })
+                                .collect()
+                        })
+                        .filter(|r: &Vec<(f32, f32)>| r.len() > 2)
+                        .collect();
+                    if !rings.is_empty() {
+                        self.push(Prim::Fill { rings, color });
+                    }
+                }
+            }
         }
         self.part = part;
     }

@@ -521,8 +521,18 @@ fn drawn(face: &Face, c: char) -> Option<Shape> {
     })
 }
 
+/// The faces the family letters a line in when the lettering font can't: IBM Plex Sans, IBM Plex
+/// Mono, then the system's wide-coverage families in the order [`system::FALLBACKS`] names them.
+/// Only a character none of them has is drawn as a question mark.
+pub fn fallback_faces() -> Vec<Face> {
+    let mut faces = vec![Face::bundled(Source::Sans, false, false), Face::bundled(Source::Mono, false, false)];
+    let index = system::index();
+    faces.extend(system::FALLBACKS.iter().filter_map(|name| index.family(name)).filter_map(|f| pick(f, false, false)));
+    faces
+}
+
 /// `face`'s font file, for a caller that has to hand bytes to the shaper.
-fn face_bytes(face: &Face) -> Option<Vec<u8>> {
+pub(crate) fn face_bytes(face: &Face) -> Option<Vec<u8>> {
     match &face.source {
         Source::Lettering => None,
         Source::Sans => Some(PLEX_SANS.to_vec()),
