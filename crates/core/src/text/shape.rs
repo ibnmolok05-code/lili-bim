@@ -32,7 +32,8 @@ pub struct PlacedGlyph {
     pub advance: f32,
     /// Where the glyph sits off the pen, in the font's units.
     pub offset: (f32, f32),
-    /// The bytes of the run it was shaped from.
+    /// The bytes of the line this glyph letters: the cluster the shaper assigned it, so a caret
+    /// and a selection can address the line's own bytes while drawing addresses the screen.
     pub range: Range<usize>,
 }
 
@@ -87,13 +88,25 @@ pub fn shape_run(text: &str, rtl: bool, faces: &[FaceRef<'_>]) -> Vec<PlacedGlyp
         buffer.push_str(&text[start..end]);
         buffer.set_direction(if rtl { rustybuzz::Direction::RightToLeft } else { rustybuzz::Direction::LeftToRight });
         let shaped = rustybuzz::shape(&shaper, &[], buffer);
+        // Where each cluster starts, in the piece's bytes, so a glyph can be traced back to the
+        // bytes of the line it letters: the next cluster after it ends the range, and the last
+        // one ends at the piece.
+        let mut starts: Vec<u32> = shaped.glyph_infos().iter().map(|info| info.cluster).collect();
+        starts.sort_unstable();
+        starts.dedup();
         for (info, pos) in shaped.glyph_infos().iter().zip(shaped.glyph_positions()) {
+            let from = start + info.cluster as usize;
+            let to = starts
+                .iter()
+                .find(|cluster| **cluster > info.cluster)
+                .map(|cluster| start + *cluster as usize)
+                .unwrap_or(end);
             out.push(PlacedGlyph {
                 face: face_index,
                 glyph: u16::try_from(info.glyph_id).unwrap_or(0),
                 advance: pos.x_advance as f32,
                 offset: (pos.x_offset as f32, pos.y_offset as f32),
-                range: start..end,
+                range: from..to.max(from),
             });
         }
     }
@@ -134,6 +147,40 @@ mod tests {
         let glyphs = shape_run("غرفة", true, &faces);
         let question = ttf_parser::Face::parse(PLEX_SANS, 0).ok().and_then(|f| f.glyph_index('?')).map(|g| g.0);
         assert!(!glyphs.iter().any(|g| Some(g.glyph) == question), "a missing letter must not become '?'");
+    }
+
+    #[test]
+    fn every_latin_glyph_points_at_the_character_it_letters() {
+        let faces = plex();
+        let text = "Level 1";
+        let glyphs = shape_run(text, false, &faces);
+        let letters: Vec<&str> = glyphs.iter().map(|g| &text[g.range.clone()]).collect();
+        assert_eq!(letters, vec!["L", "e", "v", "e", "l", " ", "1"]);
+    }
+
+    #[test]
+    fn every_glyph_covers_bytes_of_the_line_and_none_is_empty() {
+        let faces = plex();
+        for text in ["Level 1 plan", "غرفة", "Living 24 م²"] {
+            for rtl in [false, true] {
+                for glyph in shape_run(text, rtl, &faces) {
+                    assert!(glyph.range.start < glyph.range.end, "{text:?} rtl={rtl}: empty range");
+                    assert!(glyph.range.end <= text.len(), "{text:?}: range past the line");
+                    assert!(text.is_char_boundary(glyph.range.start));
+                    assert!(text.is_char_boundary(glyph.range.end));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_joined_pair_still_points_at_both_letters() {
+        // A ligature is one glyph for two characters: its range must cover both, or a caret
+        // between them would have nowhere to stand.
+        let faces = plex();
+        let glyphs = shape_run("لا", true, &faces);
+        let covered: usize = glyphs.iter().map(|g| g.range.end - g.range.start).sum();
+        assert!(covered >= "لا".len() || glyphs.len() > 1);
     }
 
     #[test]
