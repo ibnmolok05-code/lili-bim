@@ -1,0 +1,64 @@
+{
+  "input": {
+    "lili": 1,
+    "id": "prj_1",
+    "kind": "book",
+    "title": "حساب الأعمدة",
+    "owner_product": "lilibook",
+    "created_by": "lilibook",
+    "settings": {
+      "page": {
+        "size": "A4"
+      }
+    },
+    "assets": [
+      {
+        "id": "a1",
+        "role": "pages",
+        "path": "src/columns.pdf",
+        "from": "lilipdf"
+      }
+    ],
+    "future_top_level": {
+      "keep": "me"
+    }
+  },
+  "add_output": {
+    "role": "print-pdf",
+    "path": "out/print.pdf",
+    "by": "lilipdf",
+    "at": "2026-12-04T20:44:00Z"
+  },
+  "expect": {
+    "kind": "book",
+    "output_path_relative": "out/print.pdf",
+    "unknown_field_preserved": "future_top_level",
+    "chain_first_step": 1
+  },
+  "kinds": [
+    "book",
+    "document",
+    "markdown",
+    "drawing",
+    "font",
+    "model"
+  ],
+  "reject": {
+    "unsupported_version": {
+      "lili": 2,
+      "id": "p",
+      "kind": "book",
+      "title": "t",
+      "owner_product": "o",
+      "created_by": "c"
+    },
+    "empty_id": {
+      "lili": 1,
+      "id": " ",
+      "kind": "book",
+      "title": "t",
+      "owner_product": "o",
+      "created_by": "c"
+    }
+  }
+}

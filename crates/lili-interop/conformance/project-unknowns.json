@@ -1,0 +1,33 @@
+{
+  "note": "Unknown fields survive a round trip at every level: top-level, inside a known object (settings), and inside an element of a known array (fonts). A project that has none must not grow any. The Hub keeps its project styles through this guarantee, so it is a contract promise and not an implementation detail.",
+  "input": {
+    "lili": 1,
+    "id": "prj_unknowns",
+    "kind": "drawing",
+    "title": "t",
+    "owner_product": "lilitype",
+    "created_by": "lilitype",
+    "settings": {
+      "page": { "size": "A4" },
+      "styles": { "title": { "font": "Hassan", "axes": { "wght": 700 } } }
+    },
+    "fonts": [
+      { "family": "Hassan", "path": "hassan/Hassan[wght].ttf", "axes": {}, "future_key": 7 }
+    ],
+    "top_level_future": { "a": 1 }
+  },
+  "expect": {
+    "top_level": "top_level_future",
+    "nested_in_settings": "styles",
+    "nested_in_font": "future_key"
+  },
+  "minimal": {
+    "lili": 1,
+    "id": "prj_min",
+    "kind": "drawing",
+    "title": "t",
+    "owner_product": "lilitype",
+    "created_by": "lilitype"
+  },
+  "minimal_forbidden_keys": ["top_level_future", "future_key", "styles"]
+}

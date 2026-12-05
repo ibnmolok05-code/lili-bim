@@ -44,6 +44,8 @@ bimcraft-update = { path = "crates/update" }
 bimcraft-assistant = { path = "crates/assistant" }
 bimcraft-cowork = { path = "crates/cowork" }
 bimcraft-pyaddins = { path = "crates/pyaddins" }
+# The family contract: argv, exit codes, handoff, .lili project, fonts, license checks.
+lili-interop = { path = "crates/lili-interop" }
 # The Revit reader: Apache-2.0 only, so the command line and the desktop take it through an optional feature.
 bimcraft-rvt = { path = "crates/rvt" }
 # The DWG bridge: MIT OR Apache-2.0 itself, over acadrust (MPL-2.0, unmodified); the core never depends on it.

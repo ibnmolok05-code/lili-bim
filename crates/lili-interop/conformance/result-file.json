@@ -1,0 +1,48 @@
+{
+  "failure": {
+    "ok": false,
+    "code": "checksum_mismatch",
+    "intent": "ocr",
+    "from": "lili.apps.pdf",
+    "to": "lili.apps.hub",
+    "error": "the input changed after the Hub hashed it"
+  },
+  "codes": [
+    "checksum_mismatch",
+    "unsupported_input",
+    "corrupt_input",
+    "encrypted_input",
+    "unsupported_output",
+    "engine_error"
+  ],
+  "answered": [
+    {
+      "error": "hash-mismatch",
+      "code": "checksum_mismatch"
+    },
+    {
+      "error": "missing",
+      "code": "unsupported_input"
+    },
+    {
+      "error": "url",
+      "code": "unsupported_input"
+    },
+    {
+      "error": "io",
+      "code": "engine_error"
+    }
+  ],
+  "not_answered": [
+    {
+      "error": "json"
+    },
+    {
+      "error": "unsupported-version"
+    }
+  ],
+  "unknown_code": {
+    "ok": false,
+    "code": "some_future_code"
+  }
+}

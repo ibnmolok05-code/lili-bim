@@ -1,0 +1,91 @@
+[
+  {
+    "name": "handoff launch",
+    "args": [
+      "--handoff",
+      "C:\\\\Temp\\\\ho.json",
+      "--page=12",
+      "--export-preset",
+      "email",
+      "--lang",
+      "ar",
+      "--theme",
+      "dark",
+      "--quiet"
+    ],
+    "expect": {
+      "ok": true,
+      "handoff": "C:\\\\Temp\\\\ho.json",
+      "page": 12,
+      "export_preset": "email",
+      "lang": "ar",
+      "theme": "dark",
+      "quiet": true,
+      "new_window": false
+    }
+  },
+  {
+    "name": "open and export",
+    "args": [
+      "--open",
+      "in.docx",
+      "--export",
+      "out.pdf",
+      "--export-preset",
+      "print"
+    ],
+    "expect": {
+      "ok": true,
+      "open": "in.docx",
+      "export": "out.pdf",
+      "export_preset": "print"
+    }
+  },
+  {
+    "name": "unknown flag is an error",
+    "args": [
+      "--opne",
+      "x"
+    ],
+    "expect": {
+      "ok": false,
+      "error": "unknown-flag",
+      "flag": "opne"
+    }
+  },
+  {
+    "name": "page zero rejected",
+    "args": [
+      "--page",
+      "0"
+    ],
+    "expect": {
+      "ok": false,
+      "error": "bad-value",
+      "flag": "page"
+    }
+  },
+  {
+    "name": "missing value",
+    "args": [
+      "--open"
+    ],
+    "expect": {
+      "ok": false,
+      "error": "missing-value",
+      "flag": "open"
+    }
+  },
+  {
+    "name": "bad preset",
+    "args": [
+      "--export-preset",
+      "pdf"
+    ],
+    "expect": {
+      "ok": false,
+      "error": "bad-value",
+      "flag": "export-preset"
+    }
+  }
+]

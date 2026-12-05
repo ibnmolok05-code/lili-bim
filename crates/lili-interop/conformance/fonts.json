@@ -1,0 +1,93 @@
+{
+  "index": {
+    "version": 1,
+    "families": [
+      {
+        "family": "Hassan",
+        "path": "hassan/Hassan[wght].ttf",
+        "embedding": [
+          "print",
+          "app"
+        ],
+        "web": false,
+        "license": "commercial",
+        "key_id": "LIC-1",
+        "axes": {
+          "wght": [
+            300,
+            900
+          ]
+        }
+      },
+      {
+        "family": "Cairo",
+        "path": "cairo/Cairo.ttf",
+        "license": "OFL"
+      },
+      {
+        "family": "Locked",
+        "path": "locked/x.ttf",
+        "embedding": [],
+        "web": false,
+        "license": "commercial"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "print allowed",
+      "family": "Hassan",
+      "target": "print",
+      "allowed": true
+    },
+    {
+      "name": "web not granted",
+      "family": "Hassan",
+      "target": "web",
+      "allowed": false,
+      "error": "not-permitted"
+    },
+    {
+      "name": "ofl always allowed",
+      "family": "Cairo",
+      "target": "web",
+      "allowed": true
+    },
+    {
+      "name": "unknown font is allowed",
+      "family": "Nope",
+      "target": "print",
+      "allowed": true
+    },
+    {
+      "name": "nothing new to check",
+      "newly_embedded": [],
+      "preset": "web",
+      "allowed": true
+    },
+    {
+      "name": "new embed under web preset",
+      "newly_embedded": [
+        "Hassan"
+      ],
+      "preset": "web",
+      "allowed": false,
+      "error": "not-permitted"
+    },
+    {
+      "name": "restricted font still refused",
+      "family": "Locked",
+      "target": "print",
+      "allowed": false,
+      "error": "not-permitted"
+    },
+    {
+      "name": "embedded face wins over declared",
+      "declared": "Nope",
+      "embedded": "Locked",
+      "preset": "print",
+      "allowed": false,
+      "error": "not-permitted"
+    }
+  ]
+}

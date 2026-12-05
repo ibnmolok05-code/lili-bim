@@ -1,0 +1,206 @@
+{
+  "file": {
+    "path": "files/hello.pdf",
+    "sha256": "49d4dd0935c9dac01278287051395b306fedea83c6e5ba5204d6fd2664724018",
+    "size": 18
+  },
+  "cases": [
+    {
+      "name": "valid envelope",
+      "envelope": {
+        "handoff": 1,
+        "id": "ho_1",
+        "from": "lilidocument",
+        "to": "lilipdf",
+        "intent": "review",
+        "files": [
+          {
+            "role": "primary",
+            "path": "files/hello.pdf",
+            "mime": "application/pdf",
+            "sha256": "49d4dd0935c9dac01278287051395b306fedea83c6e5ba5204d6fd2664724018"
+          }
+        ],
+        "options": {
+          "page": 12
+        },
+        "return_to": "lilidocument",
+        "created_at": "2026-12-04T20:40:00Z"
+      },
+      "accept": true
+    },
+    {
+      "name": "url refused",
+      "envelope": {
+        "handoff": 1,
+        "id": "ho_2",
+        "from": "a",
+        "to": "b",
+        "intent": "open",
+        "files": [
+          {
+            "role": "primary",
+            "path": "https://evil.example/x.pdf"
+          }
+        ],
+        "options": {},
+        "created_at": ""
+      },
+      "accept": false,
+      "error": "url",
+      "exit": 3
+    },
+    {
+      "name": "missing file refused",
+      "envelope": {
+        "handoff": 1,
+        "id": "ho_3",
+        "from": "a",
+        "to": "b",
+        "intent": "open",
+        "files": [
+          {
+            "role": "primary",
+            "path": "files/nope.pdf"
+          }
+        ],
+        "options": {},
+        "created_at": ""
+      },
+      "accept": false,
+      "error": "missing",
+      "exit": 3
+    },
+    {
+      "name": "hash mismatch refused",
+      "envelope": {
+        "handoff": 1,
+        "id": "ho_4",
+        "from": "a",
+        "to": "b",
+        "intent": "open",
+        "files": [
+          {
+            "role": "primary",
+            "path": "files/hello.pdf",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "options": {},
+        "created_at": ""
+      },
+      "accept": false,
+      "error": "hash-mismatch",
+      "exit": 3
+    },
+    {
+      "name": "unknown version refused",
+      "envelope": {
+        "handoff": 2,
+        "id": "ho_5",
+        "from": "a",
+        "to": "b",
+        "intent": "open",
+        "files": [],
+        "options": {},
+        "created_at": ""
+      },
+      "accept": false,
+      "error": "unsupported-version",
+      "exit": 4,
+      "note": "A handoff version we cannot read is exit 4 (contract version not supported), not 3 (missing file), and no result file is written."
+    },
+    {
+      "name": "unknown intent falls back to open",
+      "envelope": {
+        "handoff": 1,
+        "id": "ho_6",
+        "from": "a",
+        "to": "b",
+        "intent": "something-new",
+        "files": [],
+        "options": {},
+        "created_at": ""
+      },
+      "accept": true,
+      "intent": "open"
+    },
+    {
+      "name": "output intent names its output",
+      "envelope": {
+        "handoff": 1,
+        "id": "ho_1",
+        "from": "lilidocument",
+        "to": "lilipdf",
+        "intent": "ocr",
+        "files": [
+          {
+            "role": "primary",
+            "path": "files/hello.pdf",
+            "mime": "application/pdf",
+            "sha256": "49d4dd0935c9dac01278287051395b306fedea83c6e5ba5204d6fd2664724018"
+          }
+        ],
+        "options": {
+          "page": 12
+        },
+        "return_to": "lilidocument",
+        "created_at": "2026-12-04T20:40:00Z",
+        "output": "/tmp/scan-ocr.pdf"
+      },
+      "accept": true
+    },
+    {
+      "name": "output intent without an output path",
+      "envelope": {
+        "handoff": 1,
+        "id": "ho_1",
+        "from": "lilidocument",
+        "to": "lilipdf",
+        "intent": "ocr",
+        "files": [
+          {
+            "role": "primary",
+            "path": "files/hello.pdf",
+            "mime": "application/pdf",
+            "sha256": "49d4dd0935c9dac01278287051395b306fedea83c6e5ba5204d6fd2664724018"
+          }
+        ],
+        "options": {
+          "page": 12
+        },
+        "return_to": "lilidocument",
+        "created_at": "2026-12-04T20:40:00Z"
+      },
+      "accept": false,
+      "error": "missing-output",
+      "exit": 2
+    },
+    {
+      "name": "export without an output path",
+      "envelope": {
+        "handoff": 1,
+        "id": "ho_1",
+        "from": "lilidocument",
+        "to": "lilipdf",
+        "intent": "export",
+        "files": [
+          {
+            "role": "primary",
+            "path": "files/hello.pdf",
+            "mime": "application/pdf",
+            "sha256": "49d4dd0935c9dac01278287051395b306fedea83c6e5ba5204d6fd2664724018"
+          }
+        ],
+        "options": {
+          "page": 12
+        },
+        "return_to": "lilidocument",
+        "created_at": "2026-12-04T20:40:00Z"
+      },
+      "accept": false,
+      "error": "missing-output",
+      "exit": 2
+    }
+  ]
+}

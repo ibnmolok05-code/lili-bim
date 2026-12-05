@@ -1,0 +1,18 @@
+[package]
+name = "lili-interop"
+version = "0.1.16"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Shared contract for the Lili app family: argv, handoff, project file, fonts, license checks"
+repository = "https://github.com/ibnmolok05-code/lili-interop"
+readme = "README.md"
+keywords = ["desktop", "interop", "licensing"]
+categories = ["development-tools"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ed25519-dalek = "2"
+base64 = "0.22"
+

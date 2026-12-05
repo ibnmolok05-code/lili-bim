@@ -1,0 +1,10 @@
+{
+  "ok": 0,
+  "bad-args": 2,
+  "file-missing": 3,
+  "unsupported": 4,
+  "license": 5,
+  "export-failed": 6,
+  "target-missing": 7,
+  "hub-missing": 8
+}

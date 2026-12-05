@@ -1,0 +1,33 @@
+name: CI
+
+# The crate is vendored by six apps by tag and by sha, so a tag that was never built proves nothing.
+# Every push to main and every v* tag runs the same two steps.
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: rust
+        uses: storytold/craft-common-actions/actions/rust-channel@main
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ steps.rust.outputs.toolchain }}
+          components: ${{ steps.rust.outputs.components }}
+      - uses: Swatinem/rust-cache@v2
+      - name: Tests, unit and conformance
+        run: cargo test --all-targets
+      - name: Build the crate
+        run: cargo build --release
