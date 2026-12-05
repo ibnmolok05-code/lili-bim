@@ -1,9 +1,10 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "apps/*"]
-# The family's bidi crate, copied here unchanged until lili-interop carries it (crates/ui-text).
-# A member, not excluded: its manifest inherits this workspace's version, edition and lints, and an
-# excluded package has no workspace root to inherit them from, so nothing resolved at all.
+# The vendored family contract is its own workspace (the release carries a [workspace] table), so it is
+# excluded here and reached as a path dependency. Both vendored crates record where they came from and
+# the digest they must hash to in their VENDORED.toml; build.cmd checks them before it builds.
+exclude = ["crates/lili-interop"]
 
 [workspace.package]
 version = "0.12.0"

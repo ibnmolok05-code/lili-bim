@@ -1,0 +1,13 @@
+[package]
+name = "lili-ui-text"
+version = "0.1.16"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Bidirectional text for UI widgets: display order, base direction and alignment (Arabic, Hebrew)"
+repository = "https://github.com/ibnmolok05-code/lili-interop"
+keywords = ["i18n", "bidi", "ui"]
+categories = ["internationalization"]
+
+[dependencies]
+unicode-bidi = "0.3"
+unicode-segmentation = "1"

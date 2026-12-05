@@ -1,0 +1,14 @@
+# Where this copy came from, and what it must hash to. Checked by tools/verify-tree.mjs, and by
+# build.cmd before it builds.
+source = "https://github.com/ibnmolok05-code/lili-interop"
+tag = "v0.1.16"
+contract = "1.4"
+tree_sha256 = "c39fecfd6d9e1d30ec8bc4b6b1eade7cc58ffa52a84d9f7f609477103eb93797"
+archive = "git archive v0.1.16"          # extracted whole, nothing added or removed
+edits = []                                # a vendored copy is the release, not a fork of it
+why = "the repository is private, so a build must not need credentials to fetch it"
+notes = """
+Its own [workspace] table is part of the release, so this crate is excluded from this app's
+workspace and reached as a path dependency. Do not run cargo inside it: Cargo.lock is covered by the
+digest, and a build rewrites the lock.
+"""

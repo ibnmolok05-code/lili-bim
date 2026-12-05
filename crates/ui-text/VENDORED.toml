@@ -1,0 +1,11 @@
+# Where this copy came from, and what it must hash to. Checked by tools/verify-tree.mjs, and by
+# build.cmd before it builds.
+source = "lili-interop v0.1.16, crates/lili-ui-text"
+tree_sha256 = "d1077cd1d4db455ddc26e8d66319c4d0ae97c6d6caa59661b04188f3921bf586"
+edits = []                                # copied file for file from the release archive
+why = "the family's bidi pass, until lili-interop exposes it as a module of its own"
+notes = """
+The copy of this crate that carries a version is the one inside lili-interop; this is that copy,
+file for file. It is a workspace member here: its manifest states its own version and edition, so it
+inherits nothing, and being a member keeps the dependency graph one graph.
+"""

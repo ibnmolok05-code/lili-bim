@@ -19,6 +19,20 @@
 //! right-to-left text) and, for a painter that draws glyphs strictly left to right with no
 //! shaper at all, [`screen_order`] instead of [`visual`].
 //!
+//! # The other way to get it wrong: do not re-segment the display string
+//!
+//! Display order has no logical anchoring left in it. Taking [`visual`]'s output and splitting it
+//! into runs again re-reverses a bare Arabic-letter-plus-neutral paragraph, because the splitter
+//! reads already-moved text as if it were reading order. The rule is UAX #9's, not any one
+//! renderer's: take run boundaries and display order from the bidi pass on the **logical**
+//! string, hand each right-to-left run to the shaper in reading order and let the shaper reverse
+//! it, and never re-segment the display string to find runs. Judge a result by comparing the
+//! placed order with the UAX #9 display order, each right-to-left run put back in reading order
+//! for the comparison.
+//!
+//! The crate's own tests use `python-bidi`, the Python reference implementation, as that
+//! oracle: `tests/oracle/gen.py` bakes its answers into `tests/oracle/oracle_data.rs`.
+//!
 //! # Off by default
 //!
 //! A paragraph with no right-to-left characters comes back byte-identical and left-aligned, so
@@ -32,7 +46,8 @@
 //! of the whole string.
 
 use std::borrow::Cow;
-use unicode_bidi::{BidiInfo, Level, ParagraphBidiInfo};
+use std::ops::Range;
+use unicode_bidi::ParagraphBidiInfo;
 use unicode_segmentation::UnicodeSegmentation;
 
 /// Which way a paragraph runs.
@@ -113,9 +128,28 @@ pub fn visual(text: &str) -> Cow<'_, str> {
     // order; everything between them stays where the algorithm placed it.
     let mut output = String::with_capacity(on_screen.len());
     // Whole clusters, so a combining mark travels with the letter it belongs to.
+    let clusters: Vec<&str> = on_screen.graphemes(true).collect();
+    // A space between two right-to-left words resolves to the right-to-left level in UAX #9, so it
+    // stays inside the run: reversing the words separately would leave the run split where the
+    // shaper expects it whole.
+    let rtl: Vec<bool> = clusters
+        .iter()
+        .enumerate()
+        .map(|(index, cluster)| {
+            if has_rtl(cluster) {
+                return true;
+            }
+            if !cluster.chars().all(char::is_whitespace) {
+                return false;
+            }
+            let before = clusters[..index].iter().rev().find(|c| !c.chars().all(char::is_whitespace));
+            let after = clusters[index + 1..].iter().find(|c| !c.chars().all(char::is_whitespace));
+            matches!((before, after), (Some(b), Some(a)) if has_rtl(b) && has_rtl(a))
+        })
+        .collect();
     let mut letters: Vec<&str> = Vec::new();
-    for cluster in on_screen.graphemes(true) {
-        if has_rtl(cluster) {
+    for (cluster, in_run) in clusters.iter().zip(&rtl) {
+        if *in_run {
             letters.push(cluster);
         } else {
             output.extend(letters.drain(..).rev());
@@ -164,6 +198,152 @@ pub fn visual_template(text: &str) -> Cow<'_, str> {
     }
     marked.push_str(rest);
     Cow::Owned(visual(&marked).into_owned())
+}
+
+/// One run of a line after the bidi pass: the bytes it covers in the logical string, the level
+/// UAX #9 resolved for it (odd means right to left), and the bytes it occupies in display order.
+///
+/// A layout needs both halves: the caret, the selection and per-character formatting address the
+/// logical string's own bytes, while drawing addresses [`screen_order`]. These runs are the bridge,
+/// and using them is how an app avoids re-segmenting the display string.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Run {
+    /// Byte range in the logical string.
+    pub logical: Range<usize>,
+    /// Resolved embedding level; odd levels are right to left.
+    pub level: u8,
+    /// Byte range in [`screen_order`]'s output, in display order.
+    pub display: Range<usize>,
+}
+
+/// The bidi runs of `text`, in display order, with the mapping a layout needs between the
+/// logical bytes it edits and the display bytes it draws.
+pub fn runs(text: &str) -> Vec<Run> {
+    let mut out = Vec::new();
+    let mut display_len = 0usize;
+    let mut offset = 0usize;
+    for (index, line) in text.split('\n').enumerate() {
+        if index > 0 {
+            display_len += 1;
+        }
+        if !line.is_empty() {
+            let info = ParagraphBidiInfo::new(line, None);
+            let (levels, visual) = info.visual_runs(0..line.len());
+            for run in visual {
+                let Some(slice) = line.get(run.clone()) else { continue };
+                let level = levels.get(run.start).map_or(0, |level| level.number());
+                let start = display_len;
+                let width: usize = if level % 2 == 1 {
+                    slice.graphemes(true).filter(|g| !g.chars().all(is_control)).map(|g| mirrored(g).len()).sum()
+                } else {
+                    slice.chars().filter(|c| !is_control(*c)).map(char::len_utf8).sum()
+                };
+                display_len += width;
+                out.push(Run {
+                    logical: (offset + run.start)..(offset + run.end),
+                    level,
+                    display: start..display_len,
+                });
+            }
+        }
+        offset += line.len() + 1;
+    }
+    out
+}
+
+/// Every drawn cluster of `text`: its byte range in the logical string, its byte range in
+/// [`screen_order`]'s output, and whether it belongs to a right-to-left run.
+fn clusters(text: &str) -> Vec<(Range<usize>, Range<usize>, bool)> {
+    let mut out = Vec::new();
+    let mut display_len = 0usize;
+    let mut offset = 0usize;
+    for (index, line) in text.split('\n').enumerate() {
+        if index > 0 {
+            display_len += 1;
+        }
+        if !line.is_empty() {
+            let info = ParagraphBidiInfo::new(line, None);
+            let (levels, visual) = info.visual_runs(0..line.len());
+            for run in visual {
+                let Some(slice) = line.get(run.clone()) else { continue };
+                let rtl = levels.get(run.start).is_some_and(|level| level.is_rtl());
+                let mut cursor = run.start;
+                let mut pieces: Vec<(Range<usize>, &str)> = Vec::new();
+                for grapheme in slice.graphemes(true) {
+                    let len = grapheme.len();
+                    pieces.push((cursor..(cursor + len), grapheme));
+                    cursor += len;
+                }
+                if rtl {
+                    pieces.reverse();
+                }
+                for (logical, grapheme) in pieces {
+                    if grapheme.chars().all(is_control) {
+                        continue;
+                    }
+                    let drawn = if rtl { mirrored(grapheme) } else { grapheme };
+                    let len = drawn.len();
+                    out.push((
+                        (offset + logical.start)..(offset + logical.end),
+                        display_len..(display_len + len),
+                        rtl,
+                    ));
+                    display_len += len;
+                }
+            }
+        }
+        offset += line.len() + 1;
+    }
+    out
+}
+
+/// Where a caret sitting at `logical` byte offset in `text` sits in [`screen_order`]'s output.
+pub fn display_byte(text: &str, logical: usize) -> usize {
+    let all = clusters(text);
+    for (logical_range, display_range, rtl) in &all {
+        if logical_range.start == logical {
+            return if *rtl { display_range.end } else { display_range.start };
+        }
+    }
+    for (logical_range, display_range, rtl) in &all {
+        if logical_range.end == logical {
+            return if *rtl { display_range.start } else { display_range.end };
+        }
+    }
+    match all.last() {
+        Some((_, display_range, _)) => display_range.end,
+        None => 0,
+    }
+}
+
+/// The logical byte offset a caret at `display` byte offset in [`screen_order`]'s output maps back
+/// to.
+///
+/// One display position can serve two logical offsets: at the boundary between a right-to-left run
+/// and a left-to-right one, the caret sits in the same place whether you think of it as the end of
+/// the first run or the start of the second. [`display_byte`] sends both offsets to that one
+/// position, and this function answers with the offset a caret drawn there sits before (trailing
+/// affinity), which is the second of the two. An editor that needs the other one keeps the
+/// affinity it already has from where the caret came from.
+pub fn logical_byte(text: &str, display: usize) -> usize {
+    let all = clusters(text);
+    // A cluster that starts at this display position first, so the caret reads as sitting before
+    // the character that begins there.
+    for (logical_range, display_range, rtl) in &all {
+        if display_range.start == display {
+            return if *rtl { logical_range.end } else { logical_range.start };
+        }
+    }
+    for (logical_range, display_range, rtl) in &all {
+        if display_range.end == display {
+            return if *rtl { logical_range.start } else { logical_range.end };
+        }
+    }
+    if display == 0 {
+        0
+    } else {
+        text.len()
+    }
 }
 
 /// One line in display order.
@@ -227,13 +407,13 @@ mod tests {
         }
     }
 
-    /// One Hebrew word is one run the shaper reverses itself; the words of a sentence swap
-    /// places, so the first word ends up on the right.
+    /// A right-to-left sentence is one run, spaces included, so the shaper reverses it whole and
+    /// `visual` leaves its letters in reading order. The words only swap places on screen.
     #[test]
-    fn words_swap_places_and_letters_stay_in_reading_order() {
+    fn a_right_to_left_sentence_is_one_run() {
         assert_eq!(visual("שלום"), "שלום");
         assert_eq!(screen_order("שלום"), "םולש");
-        assert_eq!(visual("שמור בשם"), "בשם שמור");
+        assert_eq!(visual("שמור בשם"), "שמור בשם");
         assert_eq!(screen_order("שמור בשם"), "םשב רומש");
     }
 
@@ -254,15 +434,16 @@ mod tests {
 
     #[test]
     fn each_line_is_its_own_paragraph() {
-        assert_eq!(visual("שלום עולם\nworld"), "עולם שלום\nworld");
-        assert_eq!(visual("\nשלום עולם\n\nworld\n"), "\nעולם שלום\n\nworld\n");
+        assert_eq!(visual("שלום עולם\nworld"), "שלום עולם\nworld");
+        assert_eq!(visual("\nשלום עולם\n\nworld\n"), "\nשלום עולם\n\nworld\n");
+        assert_eq!(screen_order("שלום עולם\nworld"), "םלוע םולש\nworld");
         assert_eq!(visual_template("שלום\n\n{count}"), "שלום\n\n{count}");
         assert_eq!(screen_order("\n\n"), "\n\n");
     }
 
     #[test]
     fn placeholders_stay_whole_where_they_stand() {
-        assert_eq!(visual_template("לשמור את השינויים ב־{name}?"), "?{name}ב־ השינויים את לשמור");
+        assert_eq!(visual_template("לשמור את השינויים ב־{name}?"), "?{name}לשמור את השינויים ב־");
         assert_eq!(visual_template("{count} נבחרו"), "נבחרו {count}");
         assert_eq!(visual_template("Save {name}?"), "Save {name}?");
         assert_eq!(screen_order("{count} נבחרו"), "{count} ורחבנ");
@@ -274,11 +455,67 @@ mod tests {
         let p = paragraph("غرفة المعيشة كبيرة ومريحة", BaseDir::Auto);
         assert_eq!(p.base, BaseDir::Rtl);
         assert_eq!(p.align, Align::Right);
-        // Display order, letters in reading order: the first word's letters stay as written and
-        // the words come out with the last one first (leftmost).
-        assert!(p.text.starts_with("ومريحة"), "leftmost word is the last one: {:?}", p.text);
-        assert!(p.text.ends_with("غرفة"), "rightmost word is the first one: {:?}", p.text);
+        // One run in reading order, which for a whole right-to-left sentence is the logical text
+        // itself; the shaper reverses it, and only then does the last word sit leftmost.
+        assert_eq!(p.text, "غرفة المعيشة كبيرة ومريحة");
+        let on_screen = screen_order(&p.text);
+        assert_eq!(on_screen, p.text.chars().rev().collect::<String>());
+        assert!(on_screen.starts_with("ةحيرمو"), "leftmost word is the last one: {:?}", on_screen);
+        assert!(on_screen.ends_with("ةفرغ"), "rightmost word is the first one: {:?}", on_screen);
         assert_eq!(p.text.graphemes(true).count(), "غرفة المعيشة كبيرة ومريحة".graphemes(true).count());
+    }
+
+    #[test]
+    fn runs_bridge_logical_bytes_and_display_bytes() {
+        let text = "Hello مرحبا world";
+        let found = runs(text);
+        assert_eq!(found.len(), 3, "{found:?}");
+        assert_eq!(found[0].logical, 0..6);
+        assert_eq!(found[0].level % 2, 0);
+        assert_eq!(found[1].logical, 6..16);
+        assert_eq!(found[1].level % 2, 1);
+        assert_eq!(found[2].logical, 16..22);
+        // The display ranges tile the display string, in order, and nothing else.
+        let on_screen = screen_order(text);
+        let mut cursor = 0;
+        for run in &found {
+            assert_eq!(run.display.start, cursor);
+            assert!(on_screen.get(run.display.clone()).is_some(), "{run:?}");
+            cursor = run.display.end;
+        }
+        assert_eq!(cursor, on_screen.len());
+        // Two lines: the second line's runs still address the whole logical string.
+        let two = runs("abc\nمرحبا");
+        assert_eq!(two.len(), 2);
+        assert_eq!(two[1].logical, 4..14);
+    }
+
+    #[test]
+    fn caret_positions_round_trip_through_display_order() {
+        for text in ["Hello مرحبا world", "مرحبا", "abc 123 مرحبا xyz", "مرحبا abc 123"] {
+            let all_runs = runs(text);
+            let mut run_edges: Vec<usize> = Vec::new();
+            for run in &all_runs {
+                run_edges.push(run.logical.start);
+                run_edges.push(run.logical.end);
+            }
+            let mut boundaries: Vec<usize> = vec![0];
+            boundaries.extend(text.char_indices().map(|(index, c)| index + c.len_utf8()));
+            for logical in boundaries {
+                let display = display_byte(text, logical);
+                let back = logical_byte(text, display);
+                if run_edges.contains(&logical) {
+                    // A run boundary is where one display position serves two logical offsets,
+                    // so only the edge itself has to come back, not the same side of it.
+                    assert!(
+                        run_edges.contains(&back),
+                        "{text:?}: run edge {logical} -> display {display} -> logical {back} (not a run edge)"
+                    );
+                } else {
+                    assert_eq!(back, logical, "{text:?}: logical {logical} -> display {display} -> logical {back}");
+                }
+            }
+        }
     }
 
     #[test]

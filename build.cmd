@@ -42,6 +42,42 @@ if %RUST_MAJOR% EQU 1 if %RUST_MINOR% LSS 95 (
   exit /b 1
 )
 
+rem ---- the vendored crates ------------------------------------------------
+rem A vendored copy has to be the release it claims to be. Its digest covers
+rem Cargo.lock, so running cargo inside one rewrites the lock and the copy
+rem silently stops matching; the check below is what notices. It needs no git
+rem and no checkout: tools\verify-tree.mjs reads the files and hashes them.
+if /i "%~1"=="/novendorcheck" (
+  echo NOTE: the vendored-crate check is skipped because /novendorcheck was given.
+  goto vendorschecked
+)
+where node >nul 2>nul
+if errorlevel 1 (
+  echo NOTE: node is not on PATH, so the vendored-crate check is skipped.
+  echo       Install Node LTS and run this again to have it verified.
+  goto vendorschecked
+)
+for %%c in ("crates\lili-interop" "crates\ui-text") do (
+  set "WANT="
+  for /f "tokens=2 delims==" %%h in ('findstr /b /c:"tree_sha256" "%%~c\VENDORED.toml"') do set "WANT=%%h"
+  set "WANT=!WANT: =!"
+  set "WANT=!WANT:"=!"
+  if "!WANT!"=="" (
+    echo ERROR: %%~c has no tree_sha256 in its VENDORED.toml, so it cannot be checked.
+    exit /b 1
+  )
+  node tools\verify-tree.mjs "%%~c" "!WANT!" >nul 2>nul
+  if errorlevel 1 (
+    echo ERROR: %%~c is not the vendored copy it claims to be.
+    echo   node tools\verify-tree.mjs "%%~c" "!WANT!"
+    echo   names the files that differ. Restore the copy; do not edit the digest to match.
+    exit /b 1
+  )
+  echo vendored %%~c: OK
+)
+:vendorschecked
+echo.
+
 rem ---- the machine ---------------------------------------------------------
 rem bimcraft-core is a single large crate: rustc wants roughly 2.5 GB to compile it
 rem at the release optimisation level. Below that, take the low-memory path first
