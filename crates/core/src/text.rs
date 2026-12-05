@@ -700,7 +700,7 @@ pub fn layout(t: &TextType, text: &str, styles: &[Style]) -> Layout {
     let mut byte_start = 0;
     for (i, line) in text.split('\n').enumerate() {
         let top = i as f64 * LINE_PITCH * size;
-        let mut x = 0.0;
+        let mut x: f64 = 0.0;
         let mut chars = Vec::new();
         let line_start = index;
         if shape::has_rtl(line) {
