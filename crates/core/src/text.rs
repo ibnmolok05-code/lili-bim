@@ -521,6 +521,76 @@ fn drawn(face: &Face, c: char) -> Option<Shape> {
     })
 }
 
+/// `face`'s font file, for a caller that has to hand bytes to the shaper.
+fn face_bytes(face: &Face) -> Option<Vec<u8>> {
+    match &face.source {
+        Source::Lettering => None,
+        Source::Sans => Some(PLEX_SANS.to_vec()),
+        Source::Mono => Some(PLEX_MONO.to_vec()),
+        Source::File { path, .. } => system::load(path).map(|f| f.as_slice().to_vec()),
+    }
+}
+
+/// Glyph `id` of `face`, drawn: what the shaper placed, rather than the glyph of a character.
+pub fn shape_glyph(face: &Face, id: u16) -> Arc<Shape> {
+    type Kept = Mutex<HashMap<(Face, u16), Arc<Shape>>>;
+    static KEPT: OnceLock<Kept> = OnceLock::new();
+    let kept = KEPT.get_or_init(Default::default);
+    let key = (face.clone(), id);
+    if let Some(s) = kept.lock().ok().and_then(|m| m.get(&key).cloned()) {
+        return s;
+    }
+    let s = Arc::new(made_glyph(face, id));
+    if let Ok(mut m) = kept.lock() {
+        if m.len() > 20_000 {
+            m.clear();
+        }
+        m.insert(key, s.clone());
+    }
+    s
+}
+
+fn made_glyph(face: &Face, id: u16) -> Shape {
+    let file;
+    let (data, index): (&[u8], u32) = match &face.source {
+        // Lettering has no glyph ids: a shaped line in it is lettered per character instead.
+        Source::Lettering => return lettered(face.heavy, '?'),
+        Source::Sans => (PLEX_SANS, 0),
+        Source::Mono => (PLEX_MONO, 0),
+        Source::File { path, index, .. } => {
+            file = match system::load(path) {
+                Some(f) => f,
+                None => return lettered(face.heavy, '?'),
+            };
+            (file.as_slice(), *index)
+        }
+    };
+    let mut parsed = match ttf_parser::Face::parse(data, index) {
+        Ok(p) => p,
+        Err(_) => return lettered(face.heavy, '?'),
+    };
+    if let Some(w) = face.weight {
+        parsed.set_variation(ttf_parser::Tag::from_bytes(b"wght"), f32::from(w));
+    }
+    let glyph = ttf_parser::GlyphId(id);
+    let em = f32::from(parsed.units_per_em().max(16));
+    let h = || parsed.glyph_index('H').and_then(|g| parsed.glyph_bounding_box(g)).map(|b| b.y_max);
+    let cap = f32::from(parsed.capital_height().filter(|&h| h > 0).or_else(h).unwrap_or(0)).max(em * 0.5);
+    let advance = f32::from(parsed.glyph_hor_advance(glyph).unwrap_or(0)) / cap;
+    let mut out = Outline { k: 1.0 / cap, rings: Vec::new(), at: (0.0, 0.0) };
+    parsed.outline_glyph(glyph, &mut out);
+    let fill: Vec<Vec<(f32, f32)>> = out.rings.into_iter().filter(|r| r.len() > 2 && r.len() < 20_000).take(1000).collect();
+    let strokes = if face.heavy { fill.iter().map(|r| r.iter().chain(r.first()).copied().collect()).collect() } else { Vec::new() };
+    let stroke = if face.heavy { 0.07 } else { 0.0 };
+    Shape {
+        glyph: Some(Glyph { face: face.clone(), id, cap_to_em: em / cap }),
+        fill,
+        strokes,
+        stroke,
+        advance: advance + stroke,
+    }
+}
+
 /// `c` in our lettering, its capital 1 high.
 fn lettered(bold: bool, c: char) -> Shape {
     let s: String = c.to_string();
@@ -622,17 +692,62 @@ pub fn layout(t: &TextType, text: &str, styles: &[Style]) -> Layout {
         let top = i as f64 * LINE_PITCH * size;
         let mut x = 0.0;
         let mut chars = Vec::new();
-        for (byte, ch) in line.char_indices() {
-            let style = styles.get(index).copied().unwrap_or_default();
-            let face = resolve(&font, style.bold, style.italic);
-            let shape = shape(&face, ch);
-            let advance = f64::from(shape.advance) * size * wf;
-            let text_range = byte_start + byte..byte_start + byte + ch.len_utf8();
-            chars.push(Placed { index, text_range, shape, slant: face.slant, ch, x, advance, style });
-            x += advance;
-            index += 1;
+        let line_start = index;
+        if shape::has_rtl(line) {
+            // A line with right-to-left characters is ordered and shaped as a whole, then each
+            // glyph is drawn: the shaper's glyph, not the character's own.
+            let first = styles.get(index).copied().unwrap_or_default();
+            let face = resolve(&font, first.bold, first.italic);
+            let chain = [
+                face.clone(),
+                Face::bundled(Source::Sans, first.bold, first.italic),
+                Face::bundled(Source::Mono, first.bold, first.italic),
+            ];
+            let mut owned: Vec<Vec<u8>> = Vec::new();
+            let mut indices: Vec<u32> = Vec::new();
+            for f in &chain {
+                owned.push(face_bytes(f).unwrap_or_default());
+                indices.push(match &f.source {
+                    Source::File { index, .. } => *index,
+                    _ => 0,
+                });
+            }
+            let refs: Vec<shape::FaceRef> =
+                owned.iter().zip(&indices).map(|(data, index)| shape::FaceRef { data: data.as_slice(), index: *index }).collect();
+            let bold: Vec<bool> =
+                line.chars().enumerate().map(|(n, _)| styles.get(index + n).is_some_and(|s| s.bold)).collect();
+            for c in shape::placed_line(line, &refs, size, wf, &bold) {
+                let drawn_in = chain.get(c.face).unwrap_or(&face);
+                let style = styles.get(index + c.index).copied().unwrap_or_default();
+                let text_range = byte_start + c.range.start..byte_start + c.range.end;
+                let shape = shape_glyph(drawn_in, c.glyph);
+                chars.push(Placed {
+                    index: index + c.index,
+                    text_range,
+                    shape,
+                    slant: drawn_in.slant,
+                    ch: c.ch,
+                    x: c.x,
+                    advance: c.advance,
+                    style,
+                });
+                x = x.max(c.x + c.advance);
+            }
+            index += line.chars().count();
+            lines.push(Line { start: line_start, end: index, top, baseline: top + size, width: x, chars });
+        } else {
+            for (byte, ch) in line.char_indices() {
+                let style = styles.get(index).copied().unwrap_or_default();
+                let face = resolve(&font, style.bold, style.italic);
+                let shape = shape(&face, ch);
+                let advance = f64::from(shape.advance) * size * wf;
+                let text_range = byte_start + byte..byte_start + byte + ch.len_utf8();
+                chars.push(Placed { index, text_range, shape, slant: face.slant, ch, x, advance, style });
+                x += advance;
+                index += 1;
+            }
+            lines.push(Line { start: index - chars.len(), end: index, top, baseline: top + size, width: x, chars });
         }
-        lines.push(Line { start: index - chars.len(), end: index, top, baseline: top + size, width: x, chars });
         index += 1;
         byte_start += line.len() + 1;
     }
