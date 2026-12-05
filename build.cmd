@@ -50,8 +50,8 @@ rem and no checkout: tools\verify-tree.mjs reads the files and hashes them.
 if /i "%~1"=="/novendorcheck" (
   echo.
   echo WARNING: the vendored-crate check is SKIPPED because /novendorcheck was given.
-  echo          Nothing has verified that crates\lili-interop and crates\ui-text are the releases
-  echo          they claim to be. Run this script without that argument to check them.
+  echo          Nothing has verified that crates\lili-interop is the release it claims to be.
+  echo          Run this script without that argument to check it.
   echo.
   goto vendorschecked
 )
@@ -59,13 +59,13 @@ where node >nul 2>nul
 if errorlevel 1 (
   echo.
   echo WARNING: the vendored-crate check is SKIPPED: node is not on PATH.
-  echo          Nothing has verified that crates\lili-interop and crates\ui-text are the releases
-  echo          they claim to be. Install Node LTS and run this again to have them checked.
+  echo          Nothing has verified that crates\lili-interop is the release it claims to be.
+  echo          Install Node LTS and run this again to have it checked.
   echo          The build below is unaffected; only the check is missing.
   echo.
   goto vendorschecked
 )
-for %%c in ("crates\lili-interop" "crates\ui-text") do (
+for %%c in ("crates\lili-interop") do (
   set "WANT="
   for /f "tokens=2 delims==" %%h in ('findstr /b /c:"tree_sha256" "%%~c\VENDORED.toml"') do set "WANT=%%h"
   set "WANT=!WANT: =!"

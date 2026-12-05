@@ -32,4 +32,6 @@ anything anyone builds, and its own `VENDORED` note says where it came from, whi
 edit made to it. A vendored crate carries its own manifest: its own workspace table, its own
 edition, its own dependencies, its own tests. Copying the files is not the same as fitting them in.
 
-`crates/ui-text` and `crates/lili-interop` are the two here today.
+`crates/lili-interop` is the one here today. A vendored copy with no consumer is not kept: it
+drifts from the family version while its digest keeps confirming the stale copy is the stale
+copy. Vendor it when something uses it, at the version current then, with a fresh digest.
