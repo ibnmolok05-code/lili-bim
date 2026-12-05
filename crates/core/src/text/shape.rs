@@ -113,6 +113,12 @@ pub fn shape_run(text: &str, rtl: bool, faces: &[FaceRef<'_>]) -> Vec<PlacedGlyp
     out
 }
 
+/// Whether `text` holds any right-to-left character: the branch between the per-character path
+/// and the shaped one.
+pub fn has_rtl(text: &str) -> bool {
+    lili_ui_text::has_rtl(text)
+}
+
 /// A glyph of a laid-out line: where it sits along the line and which bytes it letters.
 #[derive(Clone, Debug, PartialEq)]
 pub struct LineGlyph {
@@ -120,6 +126,8 @@ pub struct LineGlyph {
     pub glyph: u16,
     /// Its left end, in the font's units over the font's capital height.
     pub x: f32,
+    /// How far the pen moves after it, in the same units.
+    pub advance: f32,
     pub range: Range<usize>,
 }
 
@@ -141,10 +149,50 @@ pub fn shape_line(line: &str, faces: &[FaceRef<'_>]) -> Vec<LineGlyph> {
                 face: glyph.face,
                 glyph: glyph.glyph,
                 x: pen + glyph.offset.0 / cap,
+                advance: glyph.advance / cap,
                 range: (base + glyph.range.start)..(base + glyph.range.end),
             });
             pen += glyph.advance / cap;
         }
+    }
+    out
+}
+
+/// A character of a laid-out line, as the caller places it: which glyph draws it, the character
+/// it letters, its place along the line in the caller's units, and its style.
+#[derive(Clone, Debug, PartialEq)]
+pub struct LineChar {
+    pub face: usize,
+    pub glyph: u16,
+    pub ch: char,
+    /// The character's index in the line, counting characters (what an editor's caret counts).
+    pub index: usize,
+    pub x: f64,
+    pub advance: f64,
+    pub range: Range<usize>,
+    pub bold: bool,
+}
+
+/// `line` laid out for a caller that draws glyphs: every glyph placed, sized by `size` and
+/// `width_factor`, each carrying the character it letters and that character's style.
+///
+/// This is the branch a layout takes for a line with right-to-left characters; a line without
+/// them keeps the per-character path, which is what [`shape_line`] reproduces for Latin text.
+pub fn placed_line(line: &str, faces: &[FaceRef<'_>], size: f64, width_factor: f64, bold: &[bool]) -> Vec<LineChar> {
+    let mut out = Vec::new();
+    for glyph in shape_line(line, faces) {
+        let Some(ch) = line.get(glyph.range.clone()).and_then(|s| s.chars().next()) else { continue };
+        let index = line.get(..glyph.range.start).map(|s| s.chars().count()).unwrap_or(0);
+        out.push(LineChar {
+            face: glyph.face,
+            glyph: glyph.glyph,
+            ch,
+            index,
+            x: f64::from(glyph.x) * size * width_factor,
+            advance: f64::from(glyph.advance) * size * width_factor,
+            range: glyph.range,
+            bold: bold.get(index).copied().unwrap_or(false),
+        });
     }
     out
 }
@@ -250,6 +298,28 @@ mod tests {
         }
         let first = shape_line(line, &faces).into_iter().next();
         assert_eq!(first.map(|g| g.range), Some(0..1), "the L comes first and letters byte 0");
+    }
+
+    #[test]
+    fn a_placed_line_sizes_and_indexes_its_characters() {
+        let faces = plex();
+        let line = "Level 1";
+        let placed = placed_line(line, &faces, 2.5, 1.0, &[false; 16]);
+        assert_eq!(placed.len(), line.chars().count());
+        for (n, c) in placed.iter().enumerate() {
+            assert_eq!(c.index, n, "character index follows the line");
+            assert!(c.x >= 0.0);
+            assert!(c.advance >= 0.0);
+            assert_eq!(line[c.range.clone()].chars().next(), Some(c.ch));
+        }
+    }
+
+    #[test]
+    fn a_right_to_left_line_is_recognised() {
+        assert!(has_rtl("غرفة"));
+        assert!(has_rtl("Living 24 م²"));
+        assert!(!has_rtl("Level 1 plan"));
+        assert!(!has_rtl(""));
     }
 
     #[test]
