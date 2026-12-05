@@ -1,0 +1,13 @@
+[package]
+name = "lili-ui-text"
+description = "Bidi text for UI widgets: paragraph base direction, visual order and alignment, cluster-safe"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+unicode-bidi = "0.3"
+unicode-segmentation = "1"

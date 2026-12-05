@@ -1,6 +1,10 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "apps/*"]
+# The family's bidi crate, copied here unchanged until lili-interop carries it (crates/ui-text).
+# Not a member: its own tests use unwrap, which this workspace denies, and a vendored copy is
+# kept byte-identical to the source it came from rather than edited to fit.
+exclude = ["crates/ui-text"]
 
 [workspace.package]
 version = "0.12.0"

@@ -11,6 +11,11 @@ workspace = true
 
 [dependencies]
 bimcraft-i18n = { workspace = true }
+# Shaping the runs of a note's line (text/shape.rs): joining and ordering Arabic, so the
+# shaper's output is drawn rather than one glyph per character.
+rustybuzz = "0.20"
+# The family's bidi pass, vendored from lili-3d/crates/ui-text until lili-interop carries it.
+lili-ui-text = { path = "../ui-text" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 tiny-skia = { workspace = true }
