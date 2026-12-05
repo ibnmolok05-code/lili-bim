@@ -2,8 +2,11 @@
 //! ordered by the shaper, and a character no face in the chain has falls through to the next one
 //! instead of becoming "?".
 //!
-//! The bidi pass itself is the family's (`lili-ui-text`), not ours; see the note on [`runs`] for
-//! what this module still needs from it before a layout can use shaped glyphs.
+//! Direction is this crate's own: [`has_rtl`] and [`base_is_rtl`] are the engine's reading of
+//! Unicode's rule P2/P3, and the engine keeps them because the engine owns its glyph layout and the
+//! geometry that depends on it. The family's `lili-ui-text` is for UI strings - layer names, command
+//! lines, palettes - and this crate does not depend on it. `docs/text-and-arabic.md` says why, and
+//! what this module deliberately does not do.
 
 use std::ops::Range;
 
@@ -51,8 +54,7 @@ pub fn runs(line: &str) -> Vec<Run> {
     if line.is_empty() {
         return Vec::new();
     }
-    let paragraph = lili_ui_text::paragraph(line, lili_ui_text::BaseDir::Auto);
-    let rtl = paragraph.align == lili_ui_text::Align::Right;
+    let rtl = base_is_rtl(line);
     vec![Run { range: 0..line.len(), rtl }]
 }
 
@@ -116,7 +118,54 @@ pub fn shape_run(text: &str, rtl: bool, faces: &[FaceRef<'_>]) -> Vec<PlacedGlyp
 /// Whether `text` holds any right-to-left character: the branch between the per-character path
 /// and the shaped one.
 pub fn has_rtl(text: &str) -> bool {
-    lili_ui_text::has_rtl(text)
+    text.chars().any(|c| strong(c) == Some(true))
+}
+
+/// Whether `line` reads right to left: Unicode's rule P2 and P3 - the first strong character decides,
+/// and a line with none reads left to right.
+pub fn base_is_rtl(line: &str) -> bool {
+    line.chars().find_map(strong).unwrap_or(false)
+}
+
+/// Which way `c` reads, when it says: `Some(true)` right to left, `Some(false)` left to right, and
+/// `None` for a character that takes its direction from its neighbours - a digit, a space, or
+/// punctuation, including the punctuation inside the right-to-left blocks (`،` `؟` are not strong).
+///
+/// The explicit marks decide too. Embeddings, overrides and isolates (U+202A to U+202E, U+2066 to
+/// U+2069) are not resolved here: nothing in this program's lettering uses them, and reading them as
+/// neutral is the honest form of "we do not do that".
+fn strong(c: char) -> Option<bool> {
+    match c {
+        '\u{200F}' | '\u{061C}' => return Some(true), // RLM, ALM
+        '\u{200E}' => return Some(false),             // LRM
+        _ => {}
+    }
+    if !c.is_alphabetic() {
+        return None;
+    }
+    Some(is_rtl_script(u32::from(c)))
+}
+
+/// Whether the script of `cp` reads right to left.
+fn is_rtl_script(cp: u32) -> bool {
+    matches!(
+        cp,
+        0x0590..=0x05FF     // Hebrew
+        | 0x0600..=0x06FF   // Arabic
+        | 0x0700..=0x074F   // Syriac
+        | 0x0750..=0x077F   // Arabic Supplement
+        | 0x0780..=0x07BF   // Thaana
+        | 0x07C0..=0x07FF   // NKo
+        | 0x0800..=0x083F   // Samaritan
+        | 0x0840..=0x085F   // Mandaic
+        | 0x0860..=0x08FF   // Syriac Supplement, Arabic Extended-B and -A
+        | 0xFB1D..=0xFB4F   // Hebrew presentation forms
+        | 0xFB50..=0xFDFF   // Arabic presentation forms A
+        | 0xFE70..=0xFEFF   // Arabic presentation forms B
+        | 0x10D00..=0x10D3F // Hanifi Rohingya
+        | 0x1E800..=0x1E95F // Mende Kikakui, Adlam
+        | 0x1EE00..=0x1EEFF // Arabic mathematical alphabetic symbols
+    )
 }
 
 /// A glyph of a laid-out line: where it sits along the line and which bytes it letters.
@@ -312,6 +361,32 @@ mod tests {
             assert!(c.advance >= 0.0);
             assert_eq!(line[c.range.clone()].chars().next(), Some(c.ch));
         }
+    }
+
+    #[test]
+    fn the_base_direction_is_the_first_strong_character() {
+        assert!(base_is_rtl("غرفة المعيشة"));
+        assert!(base_is_rtl("שלום"));
+        assert!(!base_is_rtl("Level 1 plan"));
+        assert!(!base_is_rtl(""));
+        // Digits and spaces are neutral: the first letter decides, not the first character.
+        assert!(base_is_rtl("12 غرفة"));
+        assert!(!base_is_rtl("1 door و غرفة"));
+    }
+
+    #[test]
+    fn the_punctuation_of_a_right_to_left_script_does_not_decide_direction() {
+        // Arabic comma and question mark are punctuation, not letters: a line of them alone reads
+        // left to right, as Unicode says.
+        assert!(!base_is_rtl("، ؟"));
+        assert!(!base_is_rtl("؟ 123"));
+        assert!(base_is_rtl("، غرفة"));
+    }
+
+    #[test]
+    fn the_explicit_marks_decide() {
+        assert!(base_is_rtl("\u{200F}123"));
+        assert!(!base_is_rtl("\u{200E}غرفة"));
     }
 
     #[test]

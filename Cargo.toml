@@ -1,10 +1,15 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "apps/*"]
-# The vendored family contract is its own workspace (the release carries a [workspace] table), so it is
-# excluded here and reached as a path dependency. Both vendored crates record where they came from and
-# the digest they must hash to in their VENDORED.toml; build.cmd checks them before it builds.
-exclude = ["crates/lili-interop"]
+# Both vendored crates record where they came from and the digest they must hash to in their
+# VENDORED.toml; build.cmd checks them before it builds.
+#   crates/lili-interop  its release carries a [workspace] table of its own, so it is excluded and
+#                        reached as a path dependency by the command line.
+#   crates/ui-text       the family's UI-layer bidi, with no consumer here yet: the engine owns its
+#                        own glyph layout and direction (see docs/text-and-arabic.md). Excluded so
+#                        that `cargo build` does not build a crate nothing uses; it becomes a
+#                        dependency again the day a UI surface needs it.
+exclude = ["crates/lili-interop", "crates/ui-text"]
 
 [workspace.package]
 version = "0.12.0"
