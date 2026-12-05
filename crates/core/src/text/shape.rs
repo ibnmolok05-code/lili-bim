@@ -113,6 +113,51 @@ pub fn shape_run(text: &str, rtl: bool, faces: &[FaceRef<'_>]) -> Vec<PlacedGlyp
     out
 }
 
+/// A glyph of a laid-out line: where it sits along the line and which bytes it letters.
+#[derive(Clone, Debug, PartialEq)]
+pub struct LineGlyph {
+    pub face: usize,
+    pub glyph: u16,
+    /// Its left end, in the font's units over the font's capital height.
+    pub x: f32,
+    pub range: Range<usize>,
+}
+
+/// `line` ordered by the family pass and shaped, its glyphs placed left to right along the line.
+///
+/// Offsets are in the font's units over the font's capital height, as [`crate::text::Shape`]
+/// measures them, so the caller scales by its own text size. A line with no right-to-left
+/// characters comes back as one left-to-right run, which is what the per-character path already
+/// produces; the caller decides whether to use it.
+pub fn shape_line(line: &str, faces: &[FaceRef<'_>]) -> Vec<LineGlyph> {
+    let mut out = Vec::new();
+    let mut pen = 0.0f32;
+    for run in runs(line) {
+        let Some(text) = line.get(run.range.clone()) else { continue };
+        let base = run.range.start;
+        for glyph in shape_run(text, run.rtl, faces) {
+            let cap = cap_height(faces, glyph.face);
+            out.push(LineGlyph {
+                face: glyph.face,
+                glyph: glyph.glyph,
+                x: pen + glyph.offset.0 / cap,
+                range: (base + glyph.range.start)..(base + glyph.range.end),
+            });
+            pen += glyph.advance / cap;
+        }
+    }
+    out
+}
+
+/// The face's capital height in its own units, which [`crate::text::Shape`] divides by.
+fn cap_height(faces: &[FaceRef<'_>], index: usize) -> f32 {
+    let Some(face) = faces.get(index) else { return 1.0 };
+    let Ok(parsed) = ttf_parser::Face::parse(face.data, face.index) else { return 1.0 };
+    let em = f32::from(parsed.units_per_em().max(16));
+    let h = || parsed.glyph_index('H').and_then(|g| parsed.glyph_bounding_box(g)).map(|b| b.y_max);
+    f32::from(parsed.capital_height().filter(|&h| h > 0).or_else(h).unwrap_or(0)).max(em * 0.5)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -181,6 +226,30 @@ mod tests {
         let glyphs = shape_run("لا", true, &faces);
         let covered: usize = glyphs.iter().map(|g| g.range.end - g.range.start).sum();
         assert!(covered >= "لا".len() || glyphs.len() > 1);
+    }
+
+    #[test]
+    fn a_shaped_line_places_its_glyphs_left_to_right() {
+        let faces = plex();
+        let glyphs = shape_line("Living 24", &faces);
+        assert_eq!(glyphs.len(), "Living 24".chars().count());
+        let mut last = f32::NEG_INFINITY;
+        for glyph in &glyphs {
+            assert!(glyph.x >= last);
+            last = glyph.x;
+        }
+    }
+
+    #[test]
+    fn a_shaped_line_points_every_glyph_at_its_own_bytes() {
+        let faces = plex();
+        let line = "Living 24 م²";
+        for glyph in shape_line(line, &faces) {
+            assert!(glyph.range.start < glyph.range.end);
+            assert!(glyph.range.end <= line.len());
+        }
+        let first = shape_line(line, &faces).into_iter().next();
+        assert_eq!(first.map(|g| g.range), Some(0..1), "the L comes first and letters byte 0");
     }
 
     #[test]
