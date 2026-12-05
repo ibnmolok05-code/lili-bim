@@ -40,6 +40,10 @@ Arabic Presentation Forms blocks when the face cannot do it itself. No library s
 layout problem. The fix is the fallback chain (a face further down that has it), and the question
 mark only when the whole chain does not.
 
+**Who can fix which.** Boxes are usually the user's own font selection: the face they chose has no
+Arabic, and choosing one that does fixes it, so that is theirs. Isolated letters are ours: the engine
+has to synthesize the presentation forms. Wrong order is our bug outright.
+
 The distinction matters because the three send you to three different files. Screenshots of a room
 tag that reads "؟؟؟" and one that reads "م ح م د" look similar in a bug report and are not the same
 defect.
