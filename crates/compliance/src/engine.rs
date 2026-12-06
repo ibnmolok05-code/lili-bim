@@ -182,6 +182,29 @@ impl ViolationCode {
     }
 }
 
+/// One rule's line in a breakdown of a check: what it checked, what failed, what it could not check, and whether it
+/// ran at all. This is the table a panel shows and the chat quotes, built from one result so the two cannot disagree.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct RuleBreakdown {
+    pub rule_id: String,
+    pub code_key: String,
+    pub checked: usize,
+    pub failed: usize,
+    pub not_checkable: usize,
+    pub warnings: usize,
+    pub infos: usize,
+    /// The condition that put the rule out of scope. Empty when the rule ran.
+    pub out_of_scope: String,
+    pub note: Option<String>,
+}
+
+impl RuleBreakdown {
+    /// True when this rule neither failed nor was left unchecked: the only shape that may be read as a pass.
+    pub fn is_pass(&self) -> bool {
+        self.failed == 0 && self.not_checkable == 0 && self.out_of_scope.is_empty()
+    }
+}
+
 /// One result of one rule on one element (or on the model, when it is not tied to an element).
 #[derive(Clone, Debug, PartialEq)]
 pub struct Violation {
@@ -197,7 +220,11 @@ pub struct Violation {
 
 impl Violation {
     pub fn qualified_rule_id(&self) -> String {
-        if self.code_key.is_empty() { self.rule_id.clone() } else { format!("{}:{}/{}", self.code_key.len(), self.code_key, self.rule_id) }
+        if self.code_key.is_empty() {
+            self.rule_id.clone()
+        } else {
+            format!("{}:{}/{}", self.code_key.len(), self.code_key, self.rule_id)
+        }
     }
 }
 
@@ -261,9 +288,74 @@ impl CheckResult {
         self.out_of_scope.len()
     }
 
+    /// Every approved rule the last check ran, one line each, in qualified-id order. A rule that was out of scope is
+    /// in here too, with its condition and zero counts, so a breakdown can never lose a rule.
+    pub fn per_rule(&self) -> Vec<RuleBreakdown> {
+        let mut out: Vec<RuleBreakdown> = Vec::new();
+        for s in &self.summaries {
+            let mut line = RuleBreakdown {
+                rule_id: s.rule_id.clone(),
+                code_key: s.code_key.clone(),
+                checked: s.checked,
+                failed: s.failed,
+                not_checkable: s.not_checkable,
+                note: s.note.clone(),
+                ..RuleBreakdown::default()
+            };
+            for v in self.violations.iter().filter(|v| v.rule_id == s.rule_id && v.code_key == s.code_key) {
+                match v.severity {
+                    Severity::Warning => line.warnings += 1,
+                    Severity::Info => line.infos += 1,
+                    _ => {}
+                }
+            }
+            if let Some(o) = self.out_of_scope.iter().find(|o| o.rule_id == s.rule_id && o.code_key == s.code_key) {
+                line.out_of_scope = o.condition.clone();
+            }
+            out.push(line);
+        }
+        out.sort_by(|a, b| {
+            let qa = if a.code_key.is_empty() { a.rule_id.clone() } else { format!("{}:{}/{}", a.code_key.len(), a.code_key, a.rule_id) };
+            let qb = if b.code_key.is_empty() { b.rule_id.clone() } else { format!("{}:{}/{}", b.code_key.len(), b.code_key, b.rule_id) };
+            qa.cmp(&qb)
+        });
+        out
+    }
+
     /// True only when nothing failed and nothing was left unchecked.
     pub fn is_clean(&self) -> bool {
         !self.violations.iter().any(|v| v.severity == Severity::Error || v.severity == Severity::NotCheckable)
+    }
+}
+
+/// What the program read from the model. A summary answer names what is there and what is missing, so "0 doors" is
+/// never mistaken for "no doors in the building".
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ModelSummary {
+    pub rooms: usize,
+    pub doors: usize,
+    pub stairs: usize,
+    pub equipment: usize,
+    pub obstacles: usize,
+    /// Rooms the model holds but the program could not measure.
+    pub skipped_rooms: u32,
+    /// The height above ground, when the model holds it. `None` makes a rule that depends on it not checkable.
+    pub height_m: Option<f64>,
+    pub storeys: Option<u32>,
+}
+
+impl Building {
+    pub fn summary(&self) -> ModelSummary {
+        ModelSummary {
+            rooms: self.spaces.len(),
+            doors: self.doors.len(),
+            stairs: self.stairs.len(),
+            equipment: self.equipment.len(),
+            obstacles: self.obstacles.len(),
+            skipped_rooms: self.skipped_rooms,
+            height_m: self.height_m,
+            storeys: self.storeys,
+        }
     }
 }
 
@@ -734,7 +826,7 @@ fn finish(res: &mut CheckResult, summary: RuleSummary, violations: Vec<Violation
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::rule::{Rule, types};
+    use crate::rule::{types, Rule};
 
     fn families() -> Vec<&'static dyn RuleFamily> {
         static ARCH: ArchFamily = ArchFamily { exit_words: Vec::new() };
@@ -1003,5 +1095,39 @@ mod tests {
         let missing = types_without_family(&families());
         assert!(missing.is_empty(), "the architectural family answers for every measured type: {missing:?}");
         assert!(types_without_family(&[]).contains(&types::MIN_ROOM_AREA));
+    }
+
+    #[test]
+    fn a_breakdown_has_one_line_per_rule_and_only_a_rule_that_ran_clean_is_a_pass() {
+        let mut r = CheckResult::default();
+        r.summaries.push(RuleSummary { rule_id: "1".into(), code_key: "A".into(), checked: 3, ..Default::default() });
+        r.summaries.push(RuleSummary { rule_id: "2".into(), code_key: "A".into(), checked: 2, failed: 1, ..Default::default() });
+        r.summaries.push(RuleSummary {
+            rule_id: "HI".into(),
+            code_key: "A".into(),
+            note: Some("out of scope".into()),
+            ..Default::default()
+        });
+        r.violations.push(Violation {
+            element_id: "d1".into(),
+            element_name: "D1".into(),
+            rule_id: "2".into(),
+            code_key: "A".into(),
+            severity: Severity::Error,
+            code: ViolationCode::DoorWidthBelow,
+            actual: Some(700.0),
+            required: Some(850.0),
+        });
+        r.out_of_scope.push(OutOfScope { rule_id: "HI".into(), code_key: "A".into(), condition: "height_m > 22.86".into() });
+
+        let lines = r.per_rule();
+        assert_eq!(lines.len(), 3, "one line per rule the check ran");
+        assert!(lines.iter().find(|l| l.rule_id == "1").expect("rule 1").is_pass());
+        let two = lines.iter().find(|l| l.rule_id == "2").expect("rule 2");
+        assert!(!two.is_pass(), "a rule with a failure is not a pass");
+        assert_eq!(two.failed, 1);
+        let hi = lines.iter().find(|l| l.rule_id == "HI").expect("the out-of-scope rule is in the breakdown");
+        assert!(!hi.is_pass(), "a rule that did not run is not a pass");
+        assert_eq!(hi.out_of_scope, "height_m > 22.86");
     }
 }

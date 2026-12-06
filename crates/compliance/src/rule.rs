@@ -218,6 +218,12 @@ impl Rule {
         self.approval_hash = Some(self.content_hash());
     }
 
+    /// Whether this rule's condition on the building can be read at all, and if not, why. A condition nobody can read
+    /// must be refused where the rule is written or approved, not only when a check runs.
+    pub fn condition_problem(&self) -> Option<String> {
+        crate::scope::Condition::parse(&self.applies_when).err()
+    }
+
     /// Withdraw an approval without rejecting the rule.
     pub fn unapprove(&mut self) {
         self.status = Status::Pending;
@@ -226,7 +232,11 @@ impl Rule {
 
     /// Unique across code sets: the same clause number in two codes never collides.
     pub fn qualified_id(&self) -> String {
-        if self.code_key.is_empty() { self.id.clone() } else { format!("{}:{}/{}", self.code_key.len(), self.code_key, self.id) }
+        if self.code_key.is_empty() {
+            self.id.clone()
+        } else {
+            format!("{}:{}/{}", self.code_key.len(), self.code_key, self.id)
+        }
     }
 
     /// The unit the threshold is kept in: the document's if it wrote one, else the type's.
@@ -321,6 +331,9 @@ pub fn validate(rules: &[Rule]) -> Vec<String> {
         }
         if let Err(p) = r.effective_threshold() {
             problems.push(format!("rule {}: {}", r.id, p.english()));
+        }
+        if let Some(p) = r.condition_problem() {
+            problems.push(format!("rule {}: its condition cannot be read ({p}), so it would never check", r.id));
         }
         if r.type_key != types::MANUAL {
             let t = r.threshold;
@@ -503,6 +516,25 @@ mod tests {
         assert_ne!(a.qualified_id(), b.qualified_id());
         a.code_key.clear();
         assert_eq!(a.qualified_id(), "3.2.1");
+    }
+
+    #[test]
+    fn an_unreadable_condition_is_refused_before_a_check_runs() {
+        let mut r = door_rule();
+        r.applies_when = "width > 3".into();
+        assert!(r.condition_problem().is_some(), "a condition this crate cannot read is a problem at the rule");
+        r.approve();
+        let problems = validate(&[r.clone()]);
+        assert!(problems.iter().any(|p| p.contains("condition cannot be read")), "{problems:?}");
+        assert!(problems.iter().any(|p| p.contains("would never check")), "the reason says what it costs the user: {problems:?}");
+
+        // A condition it can read, and no condition at all, are both fine.
+        r.applies_when = "height_m > 22.86".into();
+        r.approve();
+        assert!(validate(&[r.clone()]).is_empty());
+        r.applies_when = String::new();
+        r.approve();
+        assert!(validate(&[r]).is_empty());
     }
 
     #[test]

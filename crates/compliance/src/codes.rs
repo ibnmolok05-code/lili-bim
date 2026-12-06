@@ -57,9 +57,10 @@ pub struct RuleSet {
     pub status: SetStatus,
     #[serde(default)]
     pub rules: Vec<Rule>,
-    /// The hash this approval was given for. Never read from a file.
+    /// The hash this approval was given for. Never read from a file, and never written to one: setting it by hand is
+    /// the same as approving, which only a person's action does.
     #[serde(skip)]
-    approval_hash: Option<String>,
+    pub approval_hash: Option<String>,
 }
 
 /// "Code · Edition", with the separator removed from both parts so two different pairs never give the same key.
@@ -71,7 +72,11 @@ impl RuleSet {
     pub fn key(&self) -> String {
         let c = clean(&self.code);
         let e = clean(&self.edition);
-        if e.is_empty() { c } else { format!("{c} \u{00b7} {e}") }
+        if e.is_empty() {
+            c
+        } else {
+            format!("{c} \u{00b7} {e}")
+        }
     }
 
     /// A hash of the metadata that decides what this set is, and of every rule's content. Two sets whose rules
@@ -242,7 +247,7 @@ pub struct ProjectProfile {
     #[serde(rename = "approvedBy", default)]
     pub approved_by: String,
     #[serde(skip)]
-    approval_hash: Option<String>,
+    pub approval_hash: Option<String>,
 }
 
 /// What makes a profile unsafe to run. Empty list: it can run.

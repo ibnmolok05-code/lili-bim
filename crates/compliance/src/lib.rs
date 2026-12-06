@@ -15,6 +15,8 @@
 //!   itself is listed as advice.
 //! - [`confirm`]: what will be applied is what was previewed. A plan carries a token over its own commands and over
 //!   the model and rules it was planned from; the app hands the token back and the crate says whether to go ahead.
+//! - [`delta`]: what changed between two checks, finding by finding, including a rule that left or entered the scope.
+//!   The same comparison is the plan preview's side effects.
 //! - [`chat`]: a closed list of intents an assistant may ask for, a strict parser with no closest match, and a host
 //!   interface with no write method at all.
 //! - [`scope`]: whether a rule applies to this building at all. A rule can carry a condition (`height_m > 22.86`),
@@ -39,6 +41,7 @@
 pub mod chat;
 pub mod codes;
 pub mod confirm;
+pub mod delta;
 pub mod engine;
 pub mod fixes;
 pub mod rule;

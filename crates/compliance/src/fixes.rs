@@ -11,7 +11,7 @@
 //! and the rules it was made from, and [`crate::confirm`] is what the app asks before it applies anything, so the plan
 //! applied is the plan that was shown.
 
-use crate::engine::{self, Building, Equipment, RuleFamily, Severity, Violation};
+use crate::engine::{self, Building, CheckResult, Equipment, RuleFamily, Severity, Violation};
 use crate::rule::{self, Rule};
 
 /// What a command does. `Modify` is a change the planner has simulated and verified; `Advise` is a change only a person
@@ -54,6 +54,25 @@ pub mod kinds {
     pub const MOVE_EQUIPMENT: &str = "move_equipment";
 }
 
+/// One alternative the planner actually evaluated, so the preview can show the runner-ups with their numbers instead of
+/// only the one that was kept. Bunyan ranked alternatives by an objective score as well; this crate has no objectives, so
+/// the ranking is fewest rule errors first, then the smallest change.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PlanOption {
+    pub element_id: String,
+    pub element_name: String,
+    pub rule_id: String,
+    pub property: String,
+    pub unit: String,
+    /// How the alternative reads, e.g. "door width 850".
+    pub label: String,
+    /// The value the alternative would set.
+    pub value: f64,
+    /// Rule errors left after that alternative.
+    pub errors: usize,
+    pub chosen: bool,
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct FixPlan {
     pub commands: Vec<FixCommand>,
@@ -70,6 +89,11 @@ pub struct FixPlan {
     pub model_fingerprint: String,
     /// A fingerprint of the approved rules it was made under.
     pub rules_fingerprint: String,
+    /// The result before and after the simulated plan, so a preview can show what else the plan touched.
+    pub before: CheckResult,
+    pub after_result: CheckResult,
+    /// The alternatives the planner evaluated for each element, ranked, with the kept one marked.
+    pub options: Vec<PlanOption>,
 }
 
 impl FixPlan {
@@ -84,6 +108,25 @@ impl FixPlan {
 
     pub fn advises(&self) -> usize {
         self.commands.iter().filter(|c| c.op == Op::Advise).count()
+    }
+}
+
+impl FixPlan {
+    /// What the plan changed that its own commands do not claim: a finding on another element or another rule that
+    /// appeared or went away, or a rule that moved in or out of scope. A command is expected to clear its own finding;
+    /// anything else is a side effect the preview has to show before a person confirms.
+    pub fn side_effects(&self) -> Vec<crate::delta::DeltaEntry> {
+        let delta = crate::delta::between(&self.before, &self.after_result);
+        delta
+            .entries
+            .into_iter()
+            .filter(|e| {
+                e.element_id.is_empty()
+                    || !self.commands.iter().any(|c| {
+                        c.element_id == e.element_id && c.rule_id.split(',').any(|r| r.trim() == e.rule_id)
+                    })
+            })
+            .collect()
     }
 }
 
@@ -139,6 +182,8 @@ pub fn plan(b: &Building, rules: &[Rule], families: &[&dyn RuleFamily]) -> FixPl
     let after = engine::run(&out.after, &approved, families);
     out.errors_after = after.error_count();
     out.not_checkable_after = after.not_checkable_count();
+    out.before = before;
+    out.after_result = after;
     out
 }
 
@@ -165,7 +210,9 @@ struct Alternative {
     cost: f64,
 }
 
-fn best(alternatives: Vec<Alternative>, rules: &[Rule], families: &[&dyn RuleFamily]) -> Option<Alternative> {
+/// Every alternative, simulated and ranked: fewest rule errors first, then the smallest change. The ranking is kept so
+/// the preview can show what else was tried and why the first one won.
+fn rank(alternatives: Vec<Alternative>, rules: &[Rule], families: &[&dyn RuleFamily]) -> Vec<(usize, f64, Alternative)> {
     let mut scored: Vec<(usize, f64, Alternative)> = Vec::new();
     for mut a in alternatives {
         a.errors = engine::run(&a.building, rules, families).error_count();
@@ -174,7 +221,24 @@ fn best(alternatives: Vec<Alternative>, rules: &[Rule], families: &[&dyn RuleFam
         scored.push((errors, cost, a));
     }
     scored.sort_by(|x, y| x.0.cmp(&y.0).then_with(|| x.1.partial_cmp(&y.1).unwrap_or(std::cmp::Ordering::Equal)));
-    scored.into_iter().next().map(|(_, _, a)| a)
+    scored
+}
+
+/// Record the first few ranked alternatives, with the kept one marked. Nothing is applied here.
+fn record_options(out: &mut FixPlan, ranked: &[(usize, f64, Alternative)], rule_id: &str, element_id: &str, element_name: &str, unit: &str) {
+    for (i, (errors, _cost, a)) in ranked.iter().take(3).enumerate() {
+        out.options.push(PlanOption {
+            element_id: element_id.to_string(),
+            element_name: element_name.to_string(),
+            rule_id: rule_id.to_string(),
+            property: a.command.property.clone(),
+            unit: unit.to_string(),
+            label: format!("{} {}", a.command.property, a.command.after),
+            value: a.command.after,
+            errors: *errors,
+            chosen: i == 0,
+        });
+    }
 }
 
 fn door_fix(out: &mut FixPlan, r: &Rule, v: &Violation, rules: &[Rule], families: &[&dyn RuleFamily]) {
@@ -217,8 +281,14 @@ fn door_fix(out: &mut FixPlan, r: &Rule, v: &Violation, rules: &[Rule], families
             cost: width - current,
         });
     }
-    let chosen = match best(alternatives, rules, families) {
-        Some(a) => a,
+    let ranked = rank(alternatives, rules, families);
+    if ranked.is_empty() {
+        out.no_fix.push(v.clone());
+        return;
+    }
+    record_options(out, &ranked, &r.id, &door.id, &door.name, "mm");
+    let chosen = match ranked.into_iter().next() {
+        Some((_, _, a)) => a,
         None => {
             out.no_fix.push(v.clone());
             return;
@@ -304,13 +374,21 @@ fn clearance_fix(out: &mut FixPlan, r: &Rule, v: &Violation, rules: &[Rule], fam
             break;
         }
     }
-    match best(alternatives, rules, families) {
-        Some(chosen) => {
-            out.commands.push(chosen.command);
-            out.after = chosen.building;
-        }
-        None => out.no_fix.push(v.clone()),
+    let ranked = rank(alternatives, rules, families);
+    if ranked.is_empty() {
+        out.no_fix.push(v.clone());
+        return;
     }
+    record_options(out, &ranked, &r.id, &e.id, &e.name, "mm");
+    let chosen = match ranked.into_iter().next() {
+        Some((_, _, a)) => a,
+        None => {
+            out.no_fix.push(v.clone());
+            return;
+        }
+    };
+    out.commands.push(chosen.command);
+    out.after = chosen.building;
 }
 
 /// Whether a moved piece of equipment now stands inside another obstacle at its height.
@@ -539,5 +617,70 @@ mod tests {
         let p = plan(&b, &rules, &with_arch);
         assert_eq!(p.errors_before, 1);
         assert_eq!(p.errors_after, 0);
+    }
+
+    #[test]
+    fn the_planner_records_what_it_tried_and_marks_the_one_it_kept() {
+        let b = building();
+        let rules = vec![rule("1", types::MIN_DOOR_WIDTH, 850.0)];
+        let fams = families();
+        let p = plan(&b, &rules, &fams);
+        assert_eq!(p.modifies(), 1);
+        assert!(!p.options.is_empty(), "the alternatives the planner evaluated are kept, not only the winner");
+        let chosen: Vec<&PlanOption> = p.options.iter().filter(|o| o.chosen).collect();
+        assert_eq!(chosen.len(), 1, "exactly one alternative is the kept one");
+        assert_eq!(chosen[0].errors, 0, "the kept alternative leaves no rule error");
+        assert_eq!(chosen[0].value, p.commands[0].after, "the kept alternative is the command that was made");
+        assert!(p.options.iter().all(|o| o.errors >= chosen[0].errors), "no runner-up is better than the kept one");
+    }
+
+    #[test]
+    fn the_plan_carries_the_result_before_and_after() {
+        let b = building();
+        let rules = vec![rule("1", types::MIN_DOOR_WIDTH, 850.0)];
+        let fams = families();
+        let p = plan(&b, &rules, &fams);
+        assert_eq!(p.before.error_count(), 1);
+        assert_eq!(p.after_result.error_count(), 0);
+        assert_eq!(p.before.error_count(), p.errors_before, "the result and the count say the same thing");
+        assert!(p.side_effects().is_empty(), "a plan that only widens its own door changes nothing else: {:?}", p.side_effects());
+    }
+
+    #[test]
+    fn a_side_effect_is_a_change_the_commands_do_not_claim() {
+        let error = |element: &str, width: f64| Violation {
+            element_id: element.into(),
+            element_name: format!("door {element}"),
+            rule_id: "1".into(),
+            code_key: String::new(),
+            severity: Severity::Error,
+            code: crate::engine::ViolationCode::DoorWidthBelow,
+            actual: Some(width),
+            required: Some(850.0),
+        };
+        let before = CheckResult { violations: vec![error("d1", 780.0), error("d2", 700.0)], ..CheckResult::default() };
+        let after = CheckResult { violations: vec![error("d2", 700.0)], ..CheckResult::default() };
+
+        let p = FixPlan {
+            commands: vec![FixCommand {
+                op: Op::Modify,
+                kind: kinds::DOOR_WIDTH,
+                element_id: "d1".into(),
+                element_name: "door d1".into(),
+                rule_id: "1".into(),
+                property: "door width".into(),
+                unit: "mm".into(),
+                before: Some(780.0),
+                after: 850.0,
+                values: vec![("width", 850.0)],
+            }],
+            before,
+            after_result: after,
+            ..FixPlan::default()
+        };
+        let effects = p.side_effects();
+        assert_eq!(effects.len(), 1, "only the element the command does not claim: {effects:?}");
+        assert_eq!(effects[0].element_id, "d2");
+        assert_eq!(effects[0].kind, crate::delta::DeltaKind::Still);
     }
 }
