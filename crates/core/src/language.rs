@@ -1,6 +1,6 @@
 //! A project's language: the words its drawings print (a stair's UP, a title block's SCALE, a
 //! schedule's headings) and the names commands give what they make (levels, views, sheets, rooms).
-//! English, Brazilian Portuguese, Spanish, Swedish, Czech, French, German, Dutch, Italian, Polish or Vietnamese. Names
+//! English, Brazilian Portuguese, Spanish, Swedish, Czech, French, German, Dutch, Italian, Polish, Vietnamese or Arabic. Names
 //! already given stay as they are; the core's messages, which agents read, stay English.
 
 use serde::{Deserialize, Serialize};
@@ -32,10 +32,12 @@ pub enum Language {
     Polish,
     #[serde(rename = "vi")]
     Vietnamese,
+    #[serde(rename = "ar")]
+    Arabic,
 }
 
 impl Language {
-    pub const ALL: [Language; 11] = [
+    pub const ALL: [Language; 12] = [
         Language::English,
         Language::Portuguese,
         Language::Spanish,
@@ -47,11 +49,12 @@ impl Language {
         Language::Italian,
         Language::Polish,
         Language::Vietnamese,
+        Language::Arabic,
     ];
 
     /// Its code in commands and files: en, pt, es, sv, cs, fr, de, nl, it, pl, vi.
     pub fn code(self) -> &'static str {
-        self.of(["en", "pt", "es", "sv", "cs", "fr", "de", "nl", "it", "pl", "vi"])
+        self.of(["en", "pt", "es", "sv", "cs", "fr", "de", "nl", "it", "pl", "vi", "ar"])
     }
 
     /// Its name, in itself.
@@ -68,11 +71,12 @@ impl Language {
             "Italiano",
             "Polski",
             "Tiếng Việt",
+            "العربية",
         ])
     }
 
     /// Of one thing in each language, English first, this language's.
-    pub fn of<T>(self, [english, portuguese, spanish, swedish, czech, french, german, dutch, italian, polish, vietnamese]: [T; 11]) -> T {
+    pub fn of<T>(self, [english, portuguese, spanish, swedish, czech, french, german, dutch, italian, polish, vietnamese, arabic]: [T; 12]) -> T {
         match self {
             Language::English => english,
             Language::Portuguese => portuguese,
@@ -85,6 +89,7 @@ impl Language {
             Language::Italian => italian,
             Language::Polish => polish,
             Language::Vietnamese => vietnamese,
+            Language::Arabic => arabic,
         }
     }
 
@@ -103,6 +108,7 @@ impl Language {
             "it" | "italian" | "italiano" => Language::Italian,
             "pl" | "polish" | "polski" => Language::Polish,
             "vi" | "vietnamese" | "tiếng việt" | "tieng viet" => Language::Vietnamese,
+            "ar" | "arabic" | "العربية" | "عربي" => Language::Arabic,
             _ => return None,
         })
     }
