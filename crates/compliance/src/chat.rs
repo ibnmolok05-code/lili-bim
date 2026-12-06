@@ -75,7 +75,13 @@ impl NameMap {
     }
 }
 
-fn fill<I: Iterator<Item = String>>(originals: I, map: &mut Vec<(String, String)>, bad: &mut Vec<String>, conflicts: &mut Vec<String>, what: &str) {
+fn fill<I: Iterator<Item = String>>(
+    originals: I,
+    map: &mut Vec<(String, String)>,
+    bad: &mut Vec<String>,
+    conflicts: &mut Vec<String>,
+    what: &str,
+) {
     let mut seen: Vec<String> = Vec::new();
     for original in originals {
         if seen.contains(&original) {
@@ -173,7 +179,10 @@ pub fn parse(json: &str, ctx: &ChatContext) -> Result<Request, String> {
         match names.rule(&q.rule_id) {
             Some(original) => q.rule_id = original.to_string(),
             None if names.conflicted_rules.contains(&q.rule_id) => {
-                return Err(format!("the rule '{}' is ambiguous after cleaning, and this program will not guess which one", truncate(&q.rule_id)));
+                return Err(format!(
+                    "the rule '{}' is ambiguous after cleaning, and this program will not guess which one",
+                    truncate(&q.rule_id)
+                ));
             }
             None => return Err(format!("the rule '{}' is not one of the approved rules", truncate(&q.rule_id))),
         }
@@ -185,7 +194,10 @@ pub fn parse(json: &str, ctx: &ChatContext) -> Result<Request, String> {
         match names.category(&q.category) {
             Some(original) => q.category = original.to_string(),
             None if names.conflicted_categories.contains(&q.category) => {
-                return Err(format!("the category '{}' is ambiguous after cleaning, and this program will not guess which one", truncate(&q.category)));
+                return Err(format!(
+                    "the category '{}' is ambiguous after cleaning, and this program will not guess which one",
+                    truncate(&q.category)
+                ));
             }
             None => return Err(format!("the category '{}' is not in the model", truncate(&q.category))),
         }
@@ -240,6 +252,15 @@ pub fn summarize(r: &CheckResult) -> String {
     );
     if r.warning_count() > 0 {
         s.push_str(&format!(" There are also {} warning(s).", r.warning_count()));
+    }
+    if !r.out_of_scope.is_empty() {
+        let ids: Vec<&str> = r.out_of_scope.iter().take(4).map(|o| o.rule_id.as_str()).collect();
+        s.push_str(&format!(
+            " {} rule(s) are out of scope for this building (their condition is not met) and are not counted in the result: {}{}.",
+            r.out_of_scope.len(),
+            ids.join(", "),
+            if r.out_of_scope.len() > 4 { ", ..." } else { "" }
+        ));
     }
     if r.error_count() > 0 || r.not_checkable_count() > 0 {
         s.push_str(" The check is not clean.");
@@ -358,11 +379,7 @@ pub fn execute(q: &Request, host: &mut dyn Host) -> Outcome {
                 .filter(|v| v.rule_id == q.rule_id && (q.element_id.is_empty() || v.element_id == q.element_id))
                 .collect();
             if hits.is_empty() {
-                out.text = format!(
-                    "{}the rule was checked and there is no result for {} in the last check.",
-                    when(host),
-                    q.rule_id
-                );
+                out.text = format!("{}the rule was checked and there is no result for {} in the last check.", when(host), q.rule_id);
                 return out;
             }
             let mut text = line(hits[0]);
@@ -392,7 +409,7 @@ pub fn execute(q: &Request, host: &mut dyn Host) -> Outcome {
 mod tests {
     use super::*;
     use crate::engine::{Building, CheckResult, RuleFamily, Severity, Violation, ViolationCode};
-    use crate::rule::{types, Rule};
+    use crate::rule::{Rule, types};
 
     struct FakeHost {
         ctx: ChatContext,
@@ -403,7 +420,14 @@ mod tests {
 
     impl FakeHost {
         fn new() -> FakeHost {
-            let mut r = Rule { id: "3.2.1".into(), type_key: types::MIN_DOOR_WIDTH.into(), threshold: 850.0, clause_ref: "3.2.1".into(), clause: "Doors shall be at least 850 mm wide.".into(), ..Rule::default() };
+            let mut r = Rule {
+                id: "3.2.1".into(),
+                type_key: types::MIN_DOOR_WIDTH.into(),
+                threshold: 850.0,
+                clause_ref: "3.2.1".into(),
+                clause: "Doors shall be at least 850 mm wide.".into(),
+                ..Rule::default()
+            };
             r.approve();
             FakeHost {
                 ctx: ChatContext { approved_rules: vec![r], categories: vec!["Doors".into(), "Rooms".into()] },
@@ -421,7 +445,13 @@ mod tests {
         fn run_check(&mut self) -> Option<CheckResult> {
             self.ran += 1;
             let mut res = CheckResult::default();
-            res.summaries.push(crate::engine::RuleSummary { rule_id: "3.2.1".into(), checked: 3, failed: 1, not_checkable: 0, ..Default::default() });
+            res.summaries.push(crate::engine::RuleSummary {
+                rule_id: "3.2.1".into(),
+                checked: 3,
+                failed: 1,
+                not_checkable: 0,
+                ..Default::default()
+            });
             res.violations.push(Violation {
                 element_id: "d7".into(),
                 element_name: "Door 780".into(),
@@ -572,5 +602,20 @@ mod tests {
         assert!(!Outcome::default().changed_model());
         let _ = Building::default();
         fn _no_family_needed(_f: &dyn RuleFamily) {}
+    }
+
+    #[test]
+    fn the_summary_names_a_rule_that_left_the_scope_instead_of_letting_it_vanish() {
+        let mut res = crate::engine::CheckResult::default();
+        res.out_of_scope.push(crate::engine::OutOfScope {
+            rule_id: "HI-01".into(),
+            code_key: "ECP 203 2025".into(),
+            condition: "height_m > 22.86".into(),
+        });
+        let text = summarize(&res);
+        assert!(text.contains("out of scope"), "{text}");
+        assert!(text.contains("HI-01"), "{text}");
+        assert!(text.contains("not counted"), "{text}");
+        assert!(!text.contains("clean"), "a rule out of scope must not be described as a clean result: {text}");
     }
 }

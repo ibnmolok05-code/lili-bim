@@ -91,13 +91,7 @@ pub const ALL_TYPES: &[RuleTypeInfo] = &[
         is_max: false,
         filter_help: "words from the equipment's name (empty = every piece)",
     },
-    RuleTypeInfo {
-        key: types::MANUAL,
-        label: "Text only (manual review)",
-        unit: "",
-        is_max: false,
-        filter_help: "",
-    },
+    RuleTypeInfo { key: types::MANUAL, label: "Text only (manual review)", unit: "", is_max: false, filter_help: "" },
 ];
 
 /// What a rule type says about itself, if it is one this crate knows.
@@ -143,6 +137,11 @@ pub struct Rule {
     /// The unit the document wrote the threshold in. Empty: the type's own.
     #[serde(default)]
     pub unit: String,
+    /// An optional condition on the building itself, e.g. `height_m > 22.86`: the rule applies only where it holds.
+    /// Empty: the rule always applies. Read by [`crate::scope`], never by the assistant, and part of the content hash,
+    /// so editing it after approval drops the approval.
+    #[serde(rename = "appliesWhen", default)]
+    pub applies_when: String,
     /// The code set it belongs to, e.g. "ECP 203 2025". Empty for an old file or a manual rule.
     #[serde(rename = "codeKey", default)]
     pub code_key: String,
@@ -167,6 +166,7 @@ impl Default for Rule {
             filter: String::new(),
             unit: String::new(),
             code_key: String::new(),
+            applies_when: String::new(),
             source: "manual".to_string(),
             status: Status::Pending,
             approval_hash: None,
@@ -189,6 +189,7 @@ impl Rule {
             self.clause_ref.clone(),
             self.clause.clone(),
             self.statement.clone(),
+            self.applies_when.clone(),
         ];
         for p in &mut parts {
             *p = p.split_whitespace().collect::<Vec<_>>().join(" ");
@@ -225,11 +226,7 @@ impl Rule {
 
     /// Unique across code sets: the same clause number in two codes never collides.
     pub fn qualified_id(&self) -> String {
-        if self.code_key.is_empty() {
-            self.id.clone()
-        } else {
-            format!("{}:{}/{}", self.code_key.len(), self.code_key, self.id)
-        }
+        if self.code_key.is_empty() { self.id.clone() } else { format!("{}:{}/{}", self.code_key.len(), self.code_key, self.id) }
     }
 
     /// The unit the threshold is kept in: the document's if it wrote one, else the type's.
@@ -255,6 +252,7 @@ impl Rule {
         if self.source.is_empty() {
             self.source = "file".to_string();
         }
+        self.applies_when = self.applies_when.trim().to_string();
         // A file never approves anything: the person approves after reading it here.
         self.status = if self.status == Status::Rejected { Status::Rejected } else { Status::Pending };
         self.approval_hash = None;
@@ -505,5 +503,15 @@ mod tests {
         assert_ne!(a.qualified_id(), b.qualified_id());
         a.code_key.clear();
         assert_eq!(a.qualified_id(), "3.2.1");
+    }
+
+    #[test]
+    fn editing_the_condition_after_approval_drops_the_approval() {
+        let mut r = Rule { id: "HI-01".into(), type_key: types::MIN_DOOR_WIDTH.into(), threshold: 900.0, ..Rule::default() };
+        r.approve();
+        assert!(r.is_approved());
+        r.applies_when = "height_m > 22.86".into();
+        assert!(!r.is_approved(), "the condition decides what the rule does, so it is part of the approval");
+        assert_eq!(r.status(), Status::Pending);
     }
 }

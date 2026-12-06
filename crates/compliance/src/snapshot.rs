@@ -17,6 +17,11 @@ use serde::Deserialize;
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(default)]
 pub struct Snapshot {
+    /// The building's height above ground in metres, read from the model by the app. Left out: a rule that depends on
+    /// it is not checkable, never silently out of scope.
+    pub height_m: Option<f64>,
+    /// The number of storeys above ground, read from the model.
+    pub storeys: Option<u32>,
     pub rooms: Vec<RoomSnapshot>,
     pub doors: Vec<DoorSnapshot>,
     pub stairs: Vec<StairSnapshot>,
@@ -134,23 +139,12 @@ impl Snapshot {
             doors: self
                 .doors
                 .iter()
-                .map(|d| Door {
-                    id: d.id.clone(),
-                    name: d.name.clone(),
-                    level: d.level.clone(),
-                    width_mm: d.width_mm,
-                    at: d.at.map(point),
-                })
+                .map(|d| Door { id: d.id.clone(), name: d.name.clone(), level: d.level.clone(), width_mm: d.width_mm, at: d.at.map(point) })
                 .collect(),
             stairs: self
                 .stairs
                 .iter()
-                .map(|s| Stair {
-                    id: s.id.clone(),
-                    name: s.name.clone(),
-                    riser_mm: s.riser_mm,
-                    tread_mm: s.tread_mm,
-                })
+                .map(|s| Stair { id: s.id.clone(), name: s.name.clone(), riser_mm: s.riser_mm, tread_mm: s.tread_mm })
                 .collect(),
             equipment: self
                 .equipment
@@ -178,6 +172,8 @@ impl Snapshot {
                 })
                 .collect(),
             skipped_rooms,
+            height_m: self.height_m,
+            storeys: self.storeys,
         }
     }
 }
@@ -186,7 +182,7 @@ impl Snapshot {
 mod tests {
     use super::*;
     use crate::engine::{self, ArchFamily, RuleFamily, Severity, ViolationCode};
-    use crate::rule::{types, Rule};
+    use crate::rule::{Rule, types};
 
     /// Derived from `samples/arabic-rooms.bimc`, a real model in this repository: its four rooms, their names, their
     /// level and their point, and nothing the file does not hold. Not captured from the running app, and not edited.
@@ -276,5 +272,39 @@ mod tests {
         assert!(Snapshot::from_json("{not json").is_err());
         let empty = Snapshot::from_json("{}").expect("an empty object is an empty snapshot");
         assert_eq!(empty.into_building().spaces.len(), 0);
+    }
+
+    #[test]
+    fn a_height_condition_runs_only_when_the_snapshot_carries_the_height() {
+        // The app reads the height from the model and puts it in the snapshot. Left out, a rule that depends on it is
+        // not checkable; a height computed here instead would be a number nobody measured.
+        let without = r#"{
+          "doors": [{"id": "d1", "name": "Door 800", "level": "L1", "width_mm": 800.0, "at": [0,0]}]
+        }"#;
+        let with = r#"{
+          "height_m": 30.0, "storeys": 8,
+          "doors": [{"id": "d1", "name": "Door 800", "level": "L1", "width_mm": 800.0, "at": [0,0]}]
+        }"#;
+        let mut r = Rule {
+            id: "HI-01".into(),
+            type_key: types::MIN_DOOR_WIDTH.into(),
+            threshold: 900.0,
+            applies_when: "height_m > 22.86".into(),
+            ..Rule::default()
+        };
+        r.approve();
+
+        let missing = Snapshot::from_json(without).expect("reads").into_building();
+        assert!(missing.height_m.is_none());
+        let res = engine::run(&missing, std::slice::from_ref(&r), &families());
+        assert_eq!(res.error_count(), 0);
+        assert_eq!(res.not_checkable_count(), 1, "no height in the snapshot: not checkable, not out of scope");
+        assert!(res.out_of_scope.is_empty());
+
+        let carried = Snapshot::from_json(with).expect("reads").into_building();
+        assert_eq!(carried.height_m, Some(30.0));
+        let res = engine::run(&carried, std::slice::from_ref(&r), &families());
+        assert_eq!(res.error_count(), 1, "the rule applies at 30 m: {:?}", res.violations);
+        assert!(res.out_of_scope.is_empty());
     }
 }

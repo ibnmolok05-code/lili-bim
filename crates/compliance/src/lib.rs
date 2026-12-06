@@ -15,6 +15,9 @@
 //!   itself is listed as advice.
 //! - [`chat`]: a closed list of intents an assistant may ask for, a strict parser with no closest match, and a host
 //!   interface with no write method at all.
+//! - [`scope`]: whether a rule applies to this building at all. A rule can carry a condition (`height_m > 22.86`),
+//!   read by fixed code against numbers the model holds. A rule that leaves the scope is listed with its condition and
+//!   counted in nothing; a quantity nobody read makes it not checkable. Neither is ever a pass.
 //! - [`snapshot`]: a model as plain data, and the one function that turns it into what the check reads. Filling a
 //!   snapshot from the app's own types is a thin layer in the app; the mapping is here and is tested.
 //!
@@ -31,4 +34,5 @@ pub mod chat;
 pub mod engine;
 pub mod fixes;
 pub mod rule;
+pub mod scope;
 pub mod snapshot;

@@ -86,6 +86,11 @@ pub struct Building {
     pub obstacles: Vec<Obstacle>,
     /// Rooms the model could not measure (unplaced, no boundary): said out loud, never hidden.
     pub skipped_rooms: u32,
+    /// The building's height above ground in metres, read from the model. `None` when nobody read it, which makes a
+    /// rule that depends on it not checkable rather than silently out of scope.
+    pub height_m: Option<f64>,
+    /// The number of storeys above ground, read from the model.
+    pub storeys: Option<u32>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -125,7 +130,10 @@ pub enum ViolationCode {
     NoExitOnLevel(String),
     EgressTooFar,
     FacingUnknown,
-    ClearanceBlocked { obstacle: String, obstacle_id: String },
+    ClearanceBlocked {
+        obstacle: String,
+        obstacle_id: String,
+    },
     UnmeasurableRooms(u32),
     UnitUnconvertible(String),
     ThresholdInvalid,
@@ -133,6 +141,10 @@ pub enum ViolationCode {
     NoMatchingElements,
     FamilyError(String),
     ManualRule,
+    /// The rule's condition on the building cannot be read, so the rule could not run.
+    ConditionNotReadable(String),
+    /// The rule's condition names a quantity the building does not carry, so the rule could not run.
+    ScopeValueUnknown(String),
 }
 
 impl ViolationCode {
@@ -159,11 +171,13 @@ impl ViolationCode {
             ViolationCode::UnitUnconvertible(u) => format!("the rule's unit cannot be read: {u}"),
             ViolationCode::ThresholdInvalid => "the threshold is not a number above zero".into(),
             ViolationCode::NoFamilyForType(t) => format!("no check is registered for the rule type {t}"),
-            ViolationCode::NoMatchingElements => {
-                "nothing matched the rule's filter, so nothing was checked (this is not a pass)".into()
-            }
+            ViolationCode::NoMatchingElements => "nothing matched the rule's filter, so nothing was checked (this is not a pass)".into(),
             ViolationCode::FamilyError(e) => format!("the check could not run: {e}"),
             ViolationCode::ManualRule => "a text rule: it needs a person to review it".into(),
+            ViolationCode::ConditionNotReadable(reason) => format!("the rule's condition cannot be read: {reason}"),
+            ViolationCode::ScopeValueUnknown(q) => {
+                format!("the rule depends on {q}, which the model does not carry, so it was not checked")
+            }
         }
     }
 }
@@ -183,11 +197,7 @@ pub struct Violation {
 
 impl Violation {
     pub fn qualified_rule_id(&self) -> String {
-        if self.code_key.is_empty() {
-            self.rule_id.clone()
-        } else {
-            format!("{}:{}/{}", self.code_key.len(), self.code_key, self.rule_id)
-        }
+        if self.code_key.is_empty() { self.rule_id.clone() } else { format!("{}:{}/{}", self.code_key.len(), self.code_key, self.rule_id) }
     }
 }
 
@@ -212,10 +222,21 @@ pub struct RuleSummary {
     pub note: Option<String>,
 }
 
+/// A rule that did not apply to this building, kept so the answer can name it. It is not a pass and not a failure.
+#[derive(Clone, Debug, PartialEq)]
+pub struct OutOfScope {
+    pub rule_id: String,
+    pub code_key: String,
+    /// The condition as it reads, e.g. `height_m > 22.86`.
+    pub condition: String,
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct CheckResult {
     pub violations: Vec<Violation>,
     pub summaries: Vec<RuleSummary>,
+    /// Rules whose condition the building does not meet. Counted in nothing: see [`CheckResult::out_of_scope_count`].
+    pub out_of_scope: Vec<OutOfScope>,
 }
 
 impl CheckResult {
@@ -233,6 +254,11 @@ impl CheckResult {
 
     pub fn checked_total(&self) -> usize {
         self.summaries.iter().map(|s| s.checked).sum()
+    }
+
+    /// How many rules were left out because the building does not meet their condition.
+    pub fn out_of_scope_count(&self) -> usize {
+        self.out_of_scope.len()
     }
 
     /// True only when nothing failed and nothing was left unchecked.
@@ -302,10 +328,7 @@ pub fn matches(name: &str, filter: &str, default: &str) -> bool {
         return true;
     }
     let hay = name.to_lowercase();
-    f.split([',', ';', '|', '،'])
-        .map(str::trim)
-        .filter(|w| !w.is_empty())
-        .any(|w| hay.contains(&w.to_lowercase()))
+    f.split([',', ';', '|', '،']).map(str::trim).filter(|w| !w.is_empty()).any(|w| hay.contains(&w.to_lowercase()))
 }
 
 fn push(out: &mut Vec<Violation>, r: &Rule, id: &str, name: &str, sev: Severity, code: ViolationCode, actual: Option<f64>) {
@@ -419,11 +442,8 @@ fn egress(b: &Building, r: &Rule, s: &mut RuleSummary, out: &mut Vec<Violation>,
         if sp.area_m2 <= 0.0 {
             continue;
         }
-        let on_level: Vec<&&Door> = exits
-            .iter()
-            .filter(|d| d.level == sp.level || d.level.is_empty() || sp.level.is_empty())
-            .filter(|d| d.at.is_some())
-            .collect();
+        let on_level: Vec<&&Door> =
+            exits.iter().filter(|d| d.level == sp.level || d.level.is_empty() || sp.level.is_empty()).filter(|d| d.at.is_some()).collect();
         if on_level.is_empty() {
             if !no_exit_levels.contains(&sp.level) {
                 no_exit_levels.push(sp.level.clone());
@@ -439,10 +459,7 @@ fn egress(b: &Building, r: &Rule, s: &mut RuleSummary, out: &mut Vec<Violation>,
         // is shorter than the real path, so a pass here is not a promise about the walk.
         let mut worst: f64 = 0.0;
         for p in &points {
-            let nearest = on_level
-                .iter()
-                .map(|d| dist(*p, d.at.unwrap_or_default()))
-                .fold(f64::INFINITY, f64::min);
+            let nearest = on_level.iter().map(|d| dist(*p, d.at.unwrap_or_default())).fold(f64::INFINITY, f64::min);
             if nearest.is_finite() && nearest > worst {
                 worst = nearest;
             }
@@ -452,7 +469,8 @@ fn egress(b: &Building, r: &Rule, s: &mut RuleSummary, out: &mut Vec<Violation>,
             push(out, r, &sp.id, &sp.name, Severity::Error, ViolationCode::EgressTooFar, Some(metres));
         }
     }
-    s.note = Some("a straight line from the farthest point of the room to the nearest exit door, which is shorter than the real path".into());
+    s.note =
+        Some("a straight line from the farthest point of the room to the nearest exit door, which is shorter than the real path".into());
 }
 
 fn clearance(b: &Building, r: &Rule, s: &mut RuleSummary, out: &mut Vec<Violation>) {
@@ -474,9 +492,10 @@ fn clearance(b: &Building, r: &Rule, s: &mut RuleSummary, out: &mut Vec<Violatio
             continue;
         }
         s.checked += 1;
-        if let Some(blocker) = front_blockers(b, e, facing, r.threshold).into_iter().min_by(|a, c| {
-            a.distance.partial_cmp(&c.distance).unwrap_or(std::cmp::Ordering::Equal).then_with(|| a.id.cmp(&c.id))
-        }) {
+        if let Some(blocker) = front_blockers(b, e, facing, r.threshold)
+            .into_iter()
+            .min_by(|a, c| a.distance.partial_cmp(&c.distance).unwrap_or(std::cmp::Ordering::Equal).then_with(|| a.id.cmp(&c.id)))
+        {
             let code = ViolationCode::ClearanceBlocked { obstacle: blocker.name, obstacle_id: blocker.id };
             push(out, r, &e.id, &e.name, Severity::Error, code, Some(blocker.distance));
         }
@@ -531,8 +550,7 @@ pub fn front_blockers(b: &Building, e: &Equipment, facing: P2, clearance_mm: f64
                 }
             }
         } else if o.footprint.len() >= 3 {
-            let (mut oamin, mut oamax, mut obmin, mut obmax) =
-                (f64::INFINITY, f64::NEG_INFINITY, f64::INFINITY, f64::NEG_INFINITY);
+            let (mut oamin, mut oamax, mut obmin, mut obmax) = (f64::INFINITY, f64::NEG_INFINITY, f64::INFINITY, f64::NEG_INFINITY);
             for p in &o.footprint {
                 let (a, bb) = to_local(origin, f, *p);
                 oamin = oamin.min(a);
@@ -622,6 +640,37 @@ pub fn run(b: &Building, rules: &[Rule], families: &[&dyn RuleFamily]) -> CheckR
     for r in approved {
         let mut summary = RuleSummary { rule_id: r.id.clone(), code_key: r.code_key.clone(), ..RuleSummary::default() };
         let mut violations: Vec<Violation> = Vec::new();
+
+        // The rule's own condition on the building comes before anything else: a rule written for a high-rise must not
+        // run on a bungalow, and a rule that leaves the scope is named rather than dropped.
+        match crate::scope::evaluate(&r.applies_when, b) {
+            crate::scope::Scope::Applies => {}
+            crate::scope::Scope::OutOfScope { condition } => {
+                summary.note = Some(format!("out of scope: {condition}"));
+                res.out_of_scope.push(OutOfScope { rule_id: r.id.clone(), code_key: r.code_key.clone(), condition });
+                finish(&mut res, summary, violations);
+                continue;
+            }
+            crate::scope::Scope::Unknown { quantity } => {
+                push(&mut violations, r, "", "", Severity::NotCheckable, ViolationCode::ScopeValueUnknown(quantity), None);
+                if let Some(v) = violations.last_mut() {
+                    v.required = None;
+                }
+                summary.not_checkable = 1;
+                finish(&mut res, summary, violations);
+                continue;
+            }
+            crate::scope::Scope::NotReadable { reason } => {
+                push(&mut violations, r, "", "", Severity::NotCheckable, ViolationCode::ConditionNotReadable(reason), None);
+                if let Some(v) = violations.last_mut() {
+                    v.required = None;
+                }
+                summary.not_checkable = 1;
+                finish(&mut res, summary, violations);
+                continue;
+            }
+        }
+
         let threshold = match r.effective_threshold() {
             Err(p) => {
                 push(&mut violations, r, "", "", Severity::NotCheckable, ViolationCode::UnitUnconvertible(p.english()), None);
@@ -685,7 +734,7 @@ fn finish(res: &mut CheckResult, summary: RuleSummary, violations: Vec<Violation
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::rule::{types, Rule};
+    use crate::rule::{Rule, types};
 
     fn families() -> Vec<&'static dyn RuleFamily> {
         static ARCH: ArchFamily = ArchFamily { exit_words: Vec::new() };
@@ -728,8 +777,20 @@ mod tests {
                 },
             ],
             doors: vec![
-                Door { id: "d1".into(), name: "Door 900".into(), level: "Level 1".into(), width_mm: Some(900.0), at: Some(P2::new(4000.0, 2000.0)) },
-                Door { id: "d2".into(), name: "Exit 1200".into(), level: "Level 1".into(), width_mm: Some(1200.0), at: Some(P2::new(0.0, 0.0)) },
+                Door {
+                    id: "d1".into(),
+                    name: "Door 900".into(),
+                    level: "Level 1".into(),
+                    width_mm: Some(900.0),
+                    at: Some(P2::new(4000.0, 2000.0)),
+                },
+                Door {
+                    id: "d2".into(),
+                    name: "Exit 1200".into(),
+                    level: "Level 1".into(),
+                    width_mm: Some(1200.0),
+                    at: Some(P2::new(0.0, 0.0)),
+                },
                 Door { id: "d3".into(), name: "Door 700".into(), level: "Level 1".into(), width_mm: None, at: None },
             ],
             stairs: vec![Stair { id: "s1".into(), name: "Stair A".into(), riser_mm: Some(180.0), tread_mm: Some(280.0) }],
@@ -751,6 +812,10 @@ mod tests {
                 z_max: 3000.0,
             }],
             skipped_rooms: 0,
+            // Read from the model in the app, never recomputed here. The test building carries both, so a rule that
+            // depends on them runs; a snapshot that leaves them out makes such a rule not checkable.
+            height_m: Some(30.0),
+            storeys: Some(8),
         }
     }
 
