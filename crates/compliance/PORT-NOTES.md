@@ -12,9 +12,9 @@ dependency named, and every place where the Rust behaves differently from Bunyan
   100 mm turns 3100 into 3000, the same trap the room height already has.
 - Do not show `chat::summarize()` raw. Render the sentence in MSA from `ViolationCode` and from
   `CheckResult::out_of_scope`, which carries the rule id, the code key and the condition as it reads.
-- Refuse an unreadable condition where a rule is written or saved, not only when a check runs. The crate refuses it
-  at check time (not checkable, with the reason), which is too late to be useful to whoever typed it. This needs the
-  rule-facing intents, which is B3: see Parked.
+- Call `rule::validate` before a rule is approved, and refuse the approval on what it returns. B3 put the unreadable
+  condition into it, so the refusal now happens where a rule is approved instead of only at check time; the app has to
+  make that call, because the crate cannot approve anything on its own.
 
 ### B3, the last slices
 
