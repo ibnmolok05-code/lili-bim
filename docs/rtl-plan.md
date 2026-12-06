@@ -6,10 +6,14 @@ mirrored yet.
 
 ## The shape of the work
 
-egui has no document-level direction: every row is built with an explicit
-`Layout::left_to_right` (118 files under `crates/ui-egui/src`). Mirroring means a
-direction decided once per frame and read wherever a row is built, not a flag on a
-widget.
+egui has no document-level direction. Measured on this tree: `ui.horizontal(` appears
+408 times, `ui.horizontal_top(` 20, `ui.horizontal_wrapped(` 32, and an explicit
+`Layout::left_to_right` only 15 times. So the rows that carry text are `ui.horizontal`
+calls, and that is the surface to change: 460 call sites, not 118 files of layout code.
+
+`ui.horizontal` is `with_layout(Layout::left_to_right(Align::Center))` plus the row's
+height bookkeeping. A wrapper on the same pattern, reading the direction from
+`lang::is_rtl()`, keeps that bookkeeping and adds nothing else.
 
 1. `Lang::is_rtl()` and `Language::is_rtl()` exist and answer for Arabic alone.
 2. One helper, `lang::row()` (and `lang::row_min()`), returns
