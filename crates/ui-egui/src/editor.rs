@@ -1164,7 +1164,7 @@ fn symbol_properties(ed: &mut FamilyEditor, ui: &mut Ui, i: usize) {
     document::group(ui, msg!("Constraints"), |ui| {
         if y.part == Part::Line {
             ui.label(t("Points"));
-            let r = ui.add(TextEdit::multiline(&mut y.line).desired_rows(3).desired_width(w).id_salt(("fe-symbol-line", i)));
+            let r = ui.add(crate::lang::area(&mut y.line).desired_rows(3).desired_width(w).id_salt(("fe-symbol-line", i)));
             r.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, true, format!("{} {n}", t("Symbol Points"))));
             ui.end_row();
             return;

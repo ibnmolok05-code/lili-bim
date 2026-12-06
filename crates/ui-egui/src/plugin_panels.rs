@@ -401,7 +401,7 @@ fn draw_widget(ui: &mut Ui, widget: &Widget, state: &mut PluginPanelState, info:
             } else {
                 let PanelValue::Text(text) = value else { return };
                 let named = caption(ui, label, *unit, info);
-                let edit = if *multiline { TextEdit::multiline(text).desired_rows(3) } else { crate::lang::field(text) };
+                let edit = if *multiline { crate::lang::area(text).desired_rows(3) } else { crate::lang::field(text) };
                 ui.add(edit.desired_width(ui.available_width())).labelled_by(named);
             }
         }

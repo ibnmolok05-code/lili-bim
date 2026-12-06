@@ -121,7 +121,7 @@ impl BimApp {
             crate::popup::body(ui, |ui| {
                 ui.add_space(6.0);
                 let label = ui.label(t("IDs, GUIDs or IFC GlobalIds, as many as you like:"));
-                let edit = ui.add(TextEdit::multiline(&mut d.text).desired_rows(4).desired_width(f32::INFINITY).hint_text("100005, 3f2a…"));
+                let edit = ui.add(crate::lang::area(&mut d.text).desired_rows(4).desired_width(f32::INFINITY).hint_text("100005, 3f2a…"));
                 if std::mem::take(&mut d.focus) {
                     edit.request_focus();
                 }

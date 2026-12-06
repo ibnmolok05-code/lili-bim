@@ -585,7 +585,7 @@ impl BimApp {
             }
             // The keys are said in the empty box, where a narrow palette has room for them.
             let hint = format!("{}\n{}", t("Ask the assistant to look at or change the project"), t("Enter sends · Shift+Enter new line"));
-            let edit = TextEdit::multiline(&mut self.assistant.input)
+            let edit = crate::lang::area(&mut self.assistant.input)
                 .id(id)
                 .frame(Frame::NONE)
                 .desired_width(f32::INFINITY)

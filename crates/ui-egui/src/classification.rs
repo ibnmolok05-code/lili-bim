@@ -702,7 +702,7 @@ impl BimApp {
             });
             ui.add_space(6.0);
             ui.label(t("Or paste an answer:"));
-            ui.add(TextEdit::multiline(&mut d.paste).desired_rows(3).desired_width(f32::INFINITY).hint_text("{\"rows\": [...]}"));
+            ui.add(crate::lang::area(&mut d.paste).desired_rows(3).desired_width(f32::INFINITY).hint_text("{\"rows\": [...]}"));
             if ui.add_enabled(!d.paste.trim().is_empty(), Button::new(t("Read Answer"))).clicked() {
                 let text = std::mem::take(&mut d.paste);
                 match cls::json_in(&text) {

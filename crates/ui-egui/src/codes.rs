@@ -521,7 +521,7 @@ fn rule_field(ui: &mut Ui, units: Units, key: &str, unit: &str, label: &str, v: 
         }
         Value::String(s) => {
             let r = if s.chars().count() > 40 {
-                ui.add(egui::TextEdit::multiline(s).desired_width(420.0).desired_rows(2))
+                ui.add(crate::lang::area(s).desired_width(420.0).desired_rows(2))
             } else {
                 ui.add(egui::crate::lang::field(s).desired_width(260.0))
             };

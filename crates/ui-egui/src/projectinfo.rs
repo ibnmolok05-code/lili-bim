@@ -118,7 +118,7 @@ impl BimApp {
                     ui.end_row();
                     for (key, label, v) in &mut d.fields {
                         let l = ui.label(t(label));
-                        let edit = if *key == "address" { TextEdit::multiline(v).desired_rows(3) } else { crate::lang::field(v) };
+                        let edit = if *key == "address" { crate::lang::area(v).desired_rows(3) } else { crate::lang::field(v) };
                         ui.add(edit.desired_width(320.0)).labelled_by(l.id);
                         ui.end_row();
                     }

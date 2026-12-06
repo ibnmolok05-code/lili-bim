@@ -158,6 +158,17 @@ impl From<Language> for Lang {
     }
 }
 
+/// A field for a longer text, over several lines: `TextEdit::multiline`, with its lines
+/// starting at the right when the interface runs right to left.
+pub fn area<'t>(text: &'t mut dyn egui::TextBuffer) -> egui::TextEdit<'t> {
+    let edit = egui::TextEdit::multiline(text);
+    if get().is_rtl() {
+        edit.horizontal_align(egui::Align::RIGHT)
+    } else {
+        edit
+    }
+}
+
 /// A one-line field for typing into: `TextEdit::singleline`, with its text starting at the
 /// right when the interface runs right to left.
 pub fn field<'t>(text: &'t mut dyn egui::TextBuffer) -> egui::TextEdit<'t> {

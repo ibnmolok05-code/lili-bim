@@ -285,7 +285,7 @@ fn width_of(texts: impl Iterator<Item = usize>) -> f32 {
 fn text_field(ui: &mut Ui, s: &mut String) -> bool {
     let long = s.chars().count() > 60 || s.contains('\n');
     if long {
-        ui.add(egui::TextEdit::multiline(s).desired_width(ui.available_width().max(200.0)).desired_rows(2)).changed()
+        ui.add(crate::lang::area(s).desired_width(ui.available_width().max(200.0)).desired_rows(2)).changed()
     } else {
         let w = width_of(std::iter::once(s.chars().count())).max(160.0);
         ui.add(egui::crate::lang::field(s).desired_width(w)).changed()
@@ -425,7 +425,7 @@ fn table_tools(ui: &mut Ui, rows: &mut Vec<Value>, pasted: &mut String) {
     if rows.iter().all(|r| r.as_array().is_some_and(|a| a.iter().all(scalar)) || r.as_object().is_some_and(|o| o.values().all(scalar))) {
         let mut take = false;
         ui.row(|ui| {
-            ui.add(egui::TextEdit::multiline(pasted).desired_rows(1).desired_width(360.0).hint_text(t("Paste rows here")));
+            ui.add(crate::lang::area(pasted).desired_rows(1).desired_width(360.0).hint_text(t("Paste rows here")));
             take = ui.add_enabled(!pasted.trim().is_empty(), egui::Button::new(t("Use Pasted Rows"))).clicked();
         });
         if take && let Some(Value::Array(new)) = from_tsv(pasted, &Value::Array(rows.clone())) {
@@ -554,7 +554,7 @@ fn object_table(ui: &mut Ui, id: &str, rows: &mut Vec<Value>, hints: &Hints, pas
                     // A column inside a value this row gives whole is not one it can be typed in.
                     let open = !spread && reachable_at(row, c);
                     let edit = if c.as_slice() == ["source"] || *w >= 300.0 {
-                        egui::TextEdit::multiline(&mut text).desired_width(*w).desired_rows(1).hint_text("—")
+                        crate::lang::area(&mut text).desired_width(*w).desired_rows(1).hint_text("—")
                     } else {
                         egui::crate::lang::field(&mut text).desired_width(*w).hint_text("—")
                     };

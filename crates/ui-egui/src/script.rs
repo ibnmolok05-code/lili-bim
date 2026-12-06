@@ -75,7 +75,7 @@ impl BimApp {
                     .max_height(280.0)
                     .show(ui, |ui| {
                         ui.add(
-                            TextEdit::multiline(&mut d.text)
+                            crate::lang::area(&mut d.text)
                                 .code_editor()
                                 .desired_rows(10)
                                 .desired_width(f32::INFINITY)

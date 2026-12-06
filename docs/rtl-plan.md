@@ -59,7 +59,7 @@ with Arabic on and English on, to keep English unchanged.
   a panel the user dragged to the left over to the right.
 - Text typed into a one-line field: `lang::field` is `TextEdit::singleline` with
   `horizontal_align(RIGHT)` when the language is right to left, and all 203 call sites go
-  through it. `TextEdit::multiline` (12 sites) still starts at the left.
+  through it, and `lang::area` is the same for `TextEdit::multiline` (10 files).
 - Bidi reordering inside one line of mixed Arabic and Latin is a deeper limit of the
   widget, not something a flag fixes.
 - Nothing has been run: this tree cannot be compiled on the machine it was written on
