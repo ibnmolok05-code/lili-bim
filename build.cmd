@@ -18,8 +18,25 @@ echo.
 rem ---- the toolchain -------------------------------------------------------
 where cargo >nul 2>nul
 if errorlevel 1 (
-  echo ERROR: cargo is not on PATH.
-  echo Install Rust from https://rustup.rs, then open a new terminal and run this again.
+  echo cargo is not on PATH: installing Rust with rustup, once, from https://win.rustup.rs
+  echo This needs a network connection and takes a few minutes.
+  if not exist "%TEMP%\rustup-init.exe" (
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-WebRequest -UseBasicParsing -Uri https://win.rustup.rs/x86_64 -OutFile '%TEMP%\rustup-init.exe'"
+  )
+  if not exist "%TEMP%\rustup-init.exe" (
+    echo ERROR: rustup-init.exe could not be downloaded. Get it from https://rustup.rs and run it, then start this again.
+    exit /b 1
+  )
+  "%TEMP%\rustup-init.exe" -y --default-toolchain stable --profile minimal
+  if errorlevel 1 (
+    echo ERROR: rustup could not install Rust. Run %TEMP%\rustup-init.exe by hand and read its message.
+    exit /b 1
+  )
+  set "PATH=%USERPROFILE%\.cargo\bin;%PATH%"
+)
+where cargo >nul 2>nul
+if errorlevel 1 (
+  echo ERROR: cargo is still not on PATH after the install. Open a new terminal and run this again.
   exit /b 1
 )
 for /f "delims=" %%v in ('cargo --version 2^>nul') do set "CARGO_VERSION=%%v"
@@ -140,10 +157,21 @@ if errorlevel 1 (
 )
 
 :built
+rem The two executables go beside this script too, so the package that holds it
+rem carries a runnable copy next to the source.
+if not exist "dist" mkdir "dist"
+copy /y "target\release\bimcraft.exe" "dist\bimcraft.exe" >nul
+if errorlevel 1 (
+  echo ERROR: target\release\bimcraft.exe was not built, so there is nothing to copy.
+  exit /b 1
+)
+copy /y "target\release\bimcraft-cli.exe" "dist\bimcraft-cli.exe" >nul
 echo.
 echo Built:
 echo   target\release\bimcraft.exe       the desktop app
 echo   target\release\bimcraft-cli.exe   the command line
+echo   dist\bimcraft.exe                  a copy beside this script
+echo   dist\bimcraft-cli.exe              a copy beside this script
 echo.
 echo Try the sample house:
 echo   target\release\bimcraft.exe --sample
