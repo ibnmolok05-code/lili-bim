@@ -1,0 +1,16 @@
+[package]
+name = "bimcraft-compliance"
+description = "Rules taken from a code document, reviewed and approved; a deterministic check that says what it could not check; a fix plan shown before it is applied; a chat that can only ask for reads"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+# The approval is bound to a hash of the rule's own content, as Bunyan's is: SHA-256, the family's one hash.
+sha2 = "0.10"

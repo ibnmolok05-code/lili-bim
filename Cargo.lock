@@ -529,6 +529,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "bimcraft-compliance"
+version = "0.12.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
 name = "bimcraft-core"
 version = "0.12.0"
 dependencies = [
