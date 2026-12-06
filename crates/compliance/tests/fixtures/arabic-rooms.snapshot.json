@@ -1,0 +1,56 @@
+{
+  "rooms": [
+    {
+      "id": "ada1a007-9c77-4a0e-8f6a-9c5c5b4024fd",
+      "name": "غرفة المعيشة",
+      "level": "Level 1",
+      "point": [
+        2500.0,
+        2500.0
+      ],
+      "area_m2": null,
+      "height_mm": null,
+      "boundary": []
+    },
+    {
+      "id": "18d758eb-bb5d-4b23-8ac8-cad1b174a5ab",
+      "name": "غرفة النوم",
+      "level": "Level 1",
+      "point": [
+        2500.0,
+        6500.0
+      ],
+      "area_m2": null,
+      "height_mm": null,
+      "boundary": []
+    },
+    {
+      "id": "4df1f930-de99-4cb7-b4a3-1bb991e1f306",
+      "name": "المطبخ",
+      "level": "Level 1",
+      "point": [
+        7500.0,
+        2500.0
+      ],
+      "area_m2": null,
+      "height_mm": null,
+      "boundary": []
+    },
+    {
+      "id": "c5dbdadb-abec-4988-810d-c27611f4c689",
+      "name": "الحمام",
+      "level": "Level 1",
+      "point": [
+        7500.0,
+        6500.0
+      ],
+      "area_m2": null,
+      "height_mm": null,
+      "boundary": []
+    }
+  ],
+  "doors": [],
+  "stairs": [],
+  "equipment": [],
+  "obstacles": []
+}

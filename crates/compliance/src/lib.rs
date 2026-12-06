@@ -15,6 +15,8 @@
 //!   itself is listed as advice.
 //! - [`chat`]: a closed list of intents an assistant may ask for, a strict parser with no closest match, and a host
 //!   interface with no write method at all.
+//! - [`snapshot`]: a model as plain data, and the one function that turns it into what the check reads. Filling a
+//!   snapshot from the app's own types is a thin layer in the app; the mapping is here and is tested.
 //!
 //! The crate holds no UI, no network and no host: it is plain data and pure code, so it compiles and its tests run
 //! without the desktop. Its messages are structured ([`engine::ViolationCode`]) rather than sentences, so the window
@@ -29,3 +31,4 @@ pub mod chat;
 pub mod engine;
 pub mod fixes;
 pub mod rule;
+pub mod snapshot;
