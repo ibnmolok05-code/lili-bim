@@ -335,6 +335,29 @@ mod tests {
         assert!(generated.contains(&format!("{MIXED:?}")), "a project catalog is in display order, which would reverse it twice");
     }
 
+    /// Which end the first logical word lands on, said as a string and not as a picture: the display string is what
+    /// a widget draws left to right, so the first word read in Arabic has to be the last one in it, at the right end.
+    #[test]
+    fn the_first_arabic_word_of_a_mixed_line_is_drawn_at_the_right() {
+        // "a new Lili BIM project": the words in reading order are مشروع (project), Lili BIM, جديد (new).
+        const LOGICAL: &str = "\u{645}\u{634}\u{631}\u{648}\u{639} Lili BIM \u{62c}\u{62f}\u{64a}\u{62f}";
+        const FIRST: &str = "\u{645}\u{634}\u{631}\u{648}\u{639}";
+        const LAST: &str = "\u{62c}\u{62f}\u{64a}\u{62f}";
+        let shown = lili_ui_text::visual(LOGICAL);
+
+        assert!(shown.ends_with(FIRST), "the first word read is not at the right end of what is drawn: {shown:?}");
+        assert!(shown.starts_with(LAST), "the last word read is not at the left end of what is drawn: {shown:?}");
+        assert_eq!(shown, "\u{62c}\u{62f}\u{64a}\u{62f} Lili BIM \u{645}\u{634}\u{631}\u{648}\u{639}");
+
+        // And the same line as the interface catalog compiles it, which is the string a label is handed.
+        let dir = tempfile::tempdir().unwrap();
+        fs::write(dir.path().join("ar.po"), format!("msgid \"New project\"\nmsgstr \"{LOGICAL}\"\n")).unwrap();
+        let ui = dir.path().join("ui.rs");
+        compile("ui", dir.path(), &ui).unwrap();
+        let generated = fs::read_to_string(&ui).unwrap();
+        assert!(generated.contains(&format!("{shown:?}")), "the compiled catalog does not hold the display string");
+    }
+
     #[test]
     fn po_files_support_context_unicode_multiline_comments_and_fuzzy_entries() {
         let entries = parse(concat!(
