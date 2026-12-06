@@ -44,12 +44,22 @@ with Arabic on and English on, to keep English unchanged.
   `horizontal_wrapped` is left in `crates/ui-egui/src` (86 files changed, 85 of them with
   `use crate::lang::Rows;` added).
 
+- The hand-positioned text on the view control bar's menu buttons (`footer.rs`): the name
+  starts at the right edge and the menu's mark at the left when the language is right to
+  left. Measured on this tree, hand-painted text is rare: 19 `galley` calls, and most of
+  them are on the canvas, where the model's own geometry is drawn and nothing is mirrored.
+
 ## Not done
 
 - Text alignment inside a mirrored row: a label still sits at the start of the row, which is
   now the right; a number beside it keeps its own order. That needs the same flag at the
   widget level.
-- Panels laid out in absolute rectangles (`dock.rs`, `footer.rs`, the ribbon) are not
-  mirrored: their x positions still run left to right.
+- Docking is not mirrored, on purpose: `dock.rs` places sheets and floating views where the
+  pointer put them, and that is the user's own geometry, not text. Mirroring it would move
+  a panel the user dragged to the left over to the right.
+- Text typed into a field (`TextEdit`) still starts at the left of the field. egui has no
+  per-field direction: each one that carries a sentence needs `horizontal_align` set from
+  the same flag, and the bidi reordering of mixed Arabic and Latin in one line is a deeper
+  limit of the widget.
 - Nothing has been run: this tree cannot be compiled on the machine it was written on
   (bimcraft-core dies for want of memory).
