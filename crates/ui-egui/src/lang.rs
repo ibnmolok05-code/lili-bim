@@ -56,10 +56,11 @@ pub enum Lang {
     Vietnamese,
     Chinese,
     TraditionalChinese,
+    Arabic,
 }
 
 impl Lang {
-    pub const ALL: [Lang; 12] = [
+    pub const ALL: [Lang; 13] = [
         Lang::English,
         Lang::Portuguese,
         Lang::Spanish,
@@ -72,6 +73,7 @@ impl Lang {
         Lang::Vietnamese,
         Lang::Chinese,
         Lang::TraditionalChinese,
+        Lang::Arabic,
     ];
 
     /// Whether it is drawn in hanzi, which the window's own fonts have none of.
@@ -92,6 +94,7 @@ impl Lang {
             Lang::Dutch => Language::Dutch,
             Lang::Italian => Language::Italian,
             Lang::Vietnamese => Language::Vietnamese,
+            Lang::Arabic => Language::Arabic,
         }
     }
 
@@ -144,6 +147,7 @@ impl From<Language> for Lang {
             Language::Dutch => Lang::Dutch,
             Language::Italian => Lang::Italian,
             Language::Vietnamese => Lang::Vietnamese,
+            Language::Arabic => Lang::Arabic,
         }
     }
 }
