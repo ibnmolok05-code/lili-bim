@@ -24,7 +24,7 @@ fn views(script: &str) -> Vec<(String, Harness<'static, BimApp>)> {
             shortcut(&mut h, "3D");
             assert_eq!(h.state().sheet, Sheet::View3D);
             assert_eq!(h.state().orbit.on_card, card, "{:?}", h.state().card.note);
-            let name = format!("{} on the {}", if rev { "Rev" } else { "BIMCraft" }, if card { "card" } else { "processor" });
+            let name = format!("{} on the {}", if rev { "Rev" } else { "Lili BIM" }, if card { "card" } else { "processor" });
             out.push((name, h));
         }
     }

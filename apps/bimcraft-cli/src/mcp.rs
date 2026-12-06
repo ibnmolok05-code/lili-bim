@@ -306,7 +306,7 @@ impl Server {
                 Ok(json!({
                     "protocolVersion": version,
                     "capabilities": {"tools": {"listChanged": false}},
-                    "serverInfo": {"name": "bimcraft", "title": "BIMCraft", "version": env!("CARGO_PKG_VERSION")},
+                    "serverInfo": {"name": "bimcraft", "title": "Lili BIM", "version": env!("CARGO_PKG_VERSION")},
                     "instructions": instructions,
                 }))
             }

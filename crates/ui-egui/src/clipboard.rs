@@ -255,7 +255,7 @@ impl BimApp {
         // folds (Ctrl+C, Ctrl+X, Ctrl+V and the right-click menu do as it does).
         crate::ribbon::yielding(ui, msg!("Clipboard"), |ui| {
             let some = !self.selection.is_empty();
-            let tip = msg!("Copy to Clipboard (Ctrl+C): the selection, to paste in any view, or in another BIMCraft");
+            let tip = msg!("Copy to Clipboard (Ctrl+C): the selection, to paste in any view, or in another Lili BIM");
             let asked = panel(ui, self.tool == Tool::Paste, tip, |c| {
                 let fits = match c {
                     Command::Paste(mode) => self.paste_fits(mode),

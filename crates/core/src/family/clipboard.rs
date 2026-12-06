@@ -88,7 +88,7 @@ pub fn source(text: &str) -> Result<Source, String> {
         return Err("the clipboard holds no family's elements".into());
     }
     if raw.version > VERSION {
-        return Err(format!("the clipboard was written by a newer BIMCraft (clipboard version {}); update to paste it", raw.version));
+        return Err(format!("the clipboard was written by a newer Lili BIM (clipboard version {}); update to paste it", raw.version));
     }
     Ok(raw.source)
 }

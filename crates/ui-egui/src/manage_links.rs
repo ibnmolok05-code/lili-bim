@@ -14,7 +14,7 @@ use crate::lang::Rows;
 
 /// The tabs: the kind `links` names each, and what the dialog calls it.
 pub(crate) const TABS: [(&str, &str); 7] = [
-    ("projects", msg!("BIMCraft")),
+    ("projects", msg!("Lili BIM")),
     ("ifc", "IFC"),
     ("cad", msg!("CAD Formats")),
     ("pdf", msg!("PDFs")),

@@ -222,7 +222,7 @@ fn main() -> ExitCode {
     // keeps its own.
     app.own_title_bar = !cfg!(target_os = "macos");
     let mut viewport = eframe::egui::ViewportBuilder::default()
-        .with_title("BIMCraft")
+        .with_title("Lili BIM")
         .with_decorations(!app.own_title_bar || app.system_title_bar)
         .with_app_id(APP_ID)
         .with_inner_size(window.size.unwrap_or([1440.0, 900.0]))
@@ -322,7 +322,7 @@ fn main() -> ExitCode {
         app.space_mouse = bimcraft_ui_egui::spacemouse::SpaceMouse::start(move || ctx.request_repaint());
         Ok(Box::new(app))
     };
-    let run = eframe::run_native("BIMCraft", options, Box::new(start));
+    let run = eframe::run_native("Lili BIM", options, Box::new(start));
     // The warnings held back are counted in the log.
     log::logger().flush();
     match run {

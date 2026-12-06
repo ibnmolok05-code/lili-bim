@@ -170,7 +170,7 @@ fn a_dimension_without_what_it_measures_and_what_cant_be_copied_are_left_out_say
     let e = err(&mut s, "paste", json!({"mode": "same_place"}));
     assert!(e.contains("empty"), "{e}");
     let e = err(&mut s, "paste", json!({"clipboard": "{\"bimcraft\": \"clipboard\"}", "mode": "same_place"}));
-    assert!(e.contains("no BIMCraft"), "{e}");
+    assert!(e.contains("no Lili BIM"), "{e}");
     let e = err(
         &mut s,
         "paste",

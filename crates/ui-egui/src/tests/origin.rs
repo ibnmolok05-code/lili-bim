@@ -64,7 +64,7 @@ fn in_corner(h: &Harness<BimApp>, name: &str) -> bool {
 type Build = fn(&str) -> Harness<'static, BimApp>;
 
 fn both_profiles() -> [(&'static str, Build); 2] {
-    [("Rev", app), ("BIMCraft", bimcraft)]
+    [("Rev", app), ("Lili BIM", bimcraft)]
 }
 
 #[test]

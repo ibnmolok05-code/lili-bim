@@ -445,7 +445,7 @@ fn decode(bytes: &[u8]) -> Result<Level, String> {
         let size = bytes.get(16..24).ok_or("it's cut short")?;
         let word = |i: usize| u64::from(u32::from_be_bytes([size[i], size[i + 1], size[i + 2], size[i + 3]]));
         too_big(word(0), word(4))?;
-        let pixmap = tiny_skia::Pixmap::decode_png(bytes).map_err(|e| format!("it isn't a PNG BIMCraft can read: {e}"))?;
+        let pixmap = tiny_skia::Pixmap::decode_png(bytes).map_err(|e| format!("it isn't a PNG Lili BIM can read: {e}"))?;
         // Over white where it lets it through: its pixels are premultiplied.
         let rgb = pixmap
             .data()
@@ -461,12 +461,12 @@ fn decode(bytes: &[u8]) -> Result<Level, String> {
     } else if bytes.starts_with(&[0xFF, 0xD8, 0xFF]) {
         let options = DecoderOptions::default().set_max_width(8192).set_max_height(8192);
         let mut decoder = JpegDecoder::new_with_options(ZCursor::new(bytes), options);
-        decoder.decode_headers().map_err(|e| format!("it isn't a JPEG BIMCraft can read: {e:?}"))?;
+        decoder.decode_headers().map_err(|e| format!("it isn't a JPEG Lili BIM can read: {e:?}"))?;
         let (w, h) = decoder.dimensions().ok_or("it has no size")?;
         too_big(w as u64, h as u64)?;
-        let rgb = decoder.decode().map_err(|e| format!("it isn't a JPEG BIMCraft can read: {e:?}"))?;
+        let rgb = decoder.decode().map_err(|e| format!("it isn't a JPEG Lili BIM can read: {e:?}"))?;
         if rgb.len() != w * h * 3 {
-            return Err("it isn't a JPEG of colour BIMCraft can read".into());
+            return Err("it isn't a JPEG of colour Lili BIM can read".into());
         }
         Ok(Level { w, h, rgb })
     } else {

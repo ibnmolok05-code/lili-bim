@@ -39,7 +39,7 @@ use serde_json::json;
 mod shapes;
 
 /// What a product whose body builds nothing is left out with; where the reader knows why, the note says that too.
-const NO_BODY: &str = "it has no body BIMCraft can read";
+const NO_BODY: &str = "it has no body Lili BIM can read";
 
 /// The most project parameter values an import reads: a set related to many elements hands each
 /// all its values.
@@ -1617,7 +1617,7 @@ fn units(f: &File) -> Result<(f64, f64), String> {
         }
     }
     if !(1e-6..=1e9).contains(&mm) || !(rad.is_finite() && rad > 0.0) {
-        return Err("its length or angle unit isn't one BIMCraft can use".into());
+        return Err("its length or angle unit isn't one Lili BIM can use".into());
     }
     Ok((mm, rad))
 }
@@ -2428,7 +2428,7 @@ pub(crate) fn from_step(file: File, name: &str, seed: u64, budget: &Budget) -> R
             continue;
         };
         if a.dist(b) <= TOL || c1 - c0 <= 0.0 || u.length() < 0.5 {
-            leave(&mut skipped, &mut seen, id, "it has no length or thickness BIMCraft can read");
+            leave(&mut skipped, &mut seen, id, "it has no length or thickness Lili BIM can read");
             continue;
         }
         // A location choice only describes the authored axis in its original direction. A reversed layer usage, or
@@ -3076,7 +3076,7 @@ pub(crate) fn from_step(file: File, name: &str, seed: u64, budget: &Budget) -> R
         let profile = steel.map(|(p, ..)| p).filter(|_| structural && !footing);
         let round = profile.as_ref().map_or(round, |p| p.shape == crate::profiles::Shape::Chs);
         if w <= 0.0 || d <= 0.0 {
-            leave(&mut skipped, &mut seen, id, "it has no section BIMCraft can read");
+            leave(&mut skipped, &mut seen, id, "it has no section Lili BIM can read");
             continue;
         }
         let base = label(id)
@@ -3169,7 +3169,7 @@ pub(crate) fn from_step(file: File, name: &str, seed: u64, budget: &Budget) -> R
             continue;
         }
         let Some(found) = found else {
-            leave(&mut skipped, &mut seen, id, "it has no body BIMCraft can read, or it stands (a column) or lies flat");
+            leave(&mut skipped, &mut seen, id, "it has no body Lili BIM can read, or it stands (a column) or lies flat");
             continue;
         };
         if let Some(Err(why)) = ruled {
@@ -3727,7 +3727,7 @@ pub(crate) fn from_step(file: File, name: &str, seed: u64, budget: &Budget) -> R
             seen.insert(step);
             let at = who(step);
             if !sets.has(step) {
-                skipped.push(format!("{at}: it has no {} set, so BIMCraft cannot tell which board it is on", crate::ifc::CIRCUIT_SET));
+                skipped.push(format!("{at}: it has no {} set, so Lili BIM cannot tell which board it is on", crate::ifc::CIRCUIT_SET));
                 continue;
             }
             let said = |name: &str| sets.said(step, name).filter(|p| p.name == "IFCPROPERTYSINGLEVALUE").and_then(|p| p.args.get(2));
@@ -4019,7 +4019,7 @@ pub(crate) fn from_step(file: File, name: &str, seed: u64, budget: &Budget) -> R
         let Some(x) = e(id) else { continue };
         seen.insert(id);
         let Some(axis) = r.axis(x).filter(|a| a.len() >= 2).or_else(|| straight(&r, x)) else {
-            leave(&mut skipped, &mut seen, id, "it has no axis for BIMCraft to follow, and it isn't straight");
+            leave(&mut skipped, &mut seen, id, "it has no axis for Lili BIM to follow, and it isn't straight");
             continue;
         };
         let first = axis.first().copied().unwrap_or_default();
@@ -4179,7 +4179,7 @@ pub(crate) fn from_step(file: File, name: &str, seed: u64, budget: &Budget) -> R
                 .and_then(|h| e(*h))
                 .is_some_and(|h| h.name == "IFCROOF" || (SLABS.contains(&h.name.as_str()) && enumeration(h.args.get(8)) == Some("ROOF")));
             let why = match (roof, opening.is_some()) {
-                (true, _) => "it is in a roof; BIMCraft sets doors and windows only in walls",
+                (true, _) => "it is in a roof; Lili BIM sets doors and windows only in walls",
                 (false, true) => "its wall was left out",
                 (false, false) => "it isn't in a wall",
             };
@@ -4274,7 +4274,7 @@ pub(crate) fn from_step(file: File, name: &str, seed: u64, budget: &Budget) -> R
         let footprint =
             floor.and_then(|z0| outline(&faces, Plane::flat(z0), false)).and_then(|g| inside(&g.outer)).map(|p| r.flat([p.0, p.1, 0.0]));
         let Some(point) = footprint.or_else(|| faces.is_empty().then(|| r.flat(r.frame(s).o))) else {
-            leave(&mut skipped, &mut seen, id, "its footprint isn't one BIMCraft can read");
+            leave(&mut skipped, &mut seen, id, "its footprint isn't one Lili BIM can read");
             continue;
         };
         let (long, short) = (text(s.args.get(7)), text(s.args.get(2)));
@@ -4594,7 +4594,7 @@ pub(crate) fn from_step(file: File, name: &str, seed: u64, budget: &Budget) -> R
                     continue;
                 }
                 if values >= MAX_VALUES {
-                    skipped.push(format!("project parameter values past the {MAX_VALUES} BIMCraft reads"));
+                    skipped.push(format!("project parameter values past the {MAX_VALUES} Lili BIM reads"));
                     return false;
                 }
                 values += 1;
@@ -4988,12 +4988,12 @@ pub(crate) fn from_step(file: File, name: &str, seed: u64, budget: &Budget) -> R
     }
     skipped.extend(left.into_iter().map(|((name, why, because), n)| {
         let why = match (why, n == 1) {
-            (0, true) => "its parts came in; BIMCraft has no element for the whole",
-            (0, false) => "their parts came in; BIMCraft has no element for the wholes",
+            (0, true) => "its parts came in; Lili BIM has no element for the whole",
+            (0, false) => "their parts came in; Lili BIM has no element for the wholes",
             (1, true) => NO_BODY,
-            (1, false) => "they have no body BIMCraft can read",
-            (_, true) => "BIMCraft has no element for it",
-            (_, false) => "BIMCraft has no element for them",
+            (1, false) => "they have no body Lili BIM can read",
+            (_, true) => "Lili BIM has no element for it",
+            (_, false) => "Lili BIM has no element for them",
         };
         match because {
             Some(because) => format!("{n} {name}: {why}: {because}"),
@@ -5141,7 +5141,7 @@ fn roof_from(r: &Reader, faces: &[Vec<P3>], cut: &[Vec<P2>]) -> Result<RoofRead,
     let u = along.g.unit();
     let u = if u.0 > 1e-9 || (u.0.abs() <= 1e-9 && u.1 > 0.0) { u } else { u * -1.0 };
     if up.iter().any(|(_, p)| p.g.cross(u).abs() > 1e-4) {
-        return Err("its slopes don't make a roof BIMCraft draws: one slope all round, or one profile swept across".into());
+        return Err("its slopes don't make a roof Lili BIM draws: one slope all round, or one profile swept across".into());
     }
     let unders: Vec<(f64, f64, Plane)> = up
         .iter()
@@ -5255,7 +5255,7 @@ fn straight(r: &Reader, x: &Entity) -> Option<Vec<P3>> {
 
 /// A ramp's flight, from its sloping top: up its slope, across it, and how steep.
 fn ramp_from(r: &Reader, faces: &[Vec<P3>]) -> Result<RampRun, String> {
-    let (top, geom::Region { outer: ring, .. }, _) = top_of(faces).ok_or("its top isn't one flat face BIMCraft can read")?;
+    let (top, geom::Region { outer: ring, .. }, _) = top_of(faces).ok_or("its top isn't one flat face Lili BIM can read")?;
     let tan = top.g.length();
     if tan < 1e-6 {
         return Err("its top is level".into());
@@ -5287,7 +5287,7 @@ fn stair_from(r: &Reader, s: &Entity, faces: &[Vec<P3>]) -> Result<Flight, Strin
     let counted = real(s.args.get(8)).filter(|_| s.name == "IFCSTAIRFLIGHT").filter(|n| (2.0..=200.0).contains(n)).map(|n| n as u32);
     let risers = counted.unwrap_or(u32::try_from(treads.len()).unwrap_or(0) + 1);
     if risers < 2 {
-        return Err("BIMCraft can't find its treads".into());
+        return Err("Lili BIM can't find its treads".into());
     }
     let each = r.len(s.args.get(10)).filter(|_| counted.is_some()).filter(|h| *h > 0.0).unwrap_or((z1 - z0) / f64::from(risers - 1));
     // It climbs along whichever of its own axes its treads spread out along.
@@ -5496,7 +5496,7 @@ ENDSEC;END-ISO-10303-21;",
         let past = ifc(cable(MAX_POINTS + 2).as_bytes(), "x").unwrap();
         assert!(only(&past.model, "wire").is_empty());
         assert_eq!(past.skipped.len(), 1);
-        assert!(past.skipped[0].contains("no body BIMCraft can read"), "{:?}", past.skipped);
+        assert!(past.skipped[0].contains("no body Lili BIM can read"), "{:?}", past.skipped);
     }
 
     #[test]
@@ -5628,7 +5628,7 @@ ENDSEC;END-ISO-10303-21;",
         assert!(only(&i.model, "window").is_empty(), "the skylight is not set");
         let reasons: Vec<&String> = i.skipped.iter().filter(|s| s.contains("roof")).collect();
         assert_eq!(reasons.len(), 1, "{:?}", i.skipped);
-        assert!(reasons[0].contains("it is in a roof; BIMCraft sets doors and windows only in walls"), "{reasons:?}");
+        assert!(reasons[0].contains("it is in a roof; Lili BIM sets doors and windows only in walls"), "{reasons:?}");
     }
 
     #[test]

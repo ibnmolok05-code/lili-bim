@@ -267,7 +267,7 @@ fn an_ifc_window_whose_sill_is_over_its_walls_top_is_left_out_naming_the_files_w
     let i = crate::import::ifc(file.as_bytes(), "x").unwrap();
     assert!(i.model.elements.values().all(|e| !matches!(e, Element::Window(_))), "{:?}", i.skipped);
     let note = i.skipped.iter().find(|n| n.starts_with("IFCWINDOW")).unwrap();
-    assert!(note.contains("its wall IFCWALL #"), "names the file's wall, not BIMCraft's id for it: {note}");
+    assert!(note.contains("its wall IFCWALL #"), "names the file's wall, not Lili BIM's id for it: {note}");
     assert!(note.contains("sill 30") && note.contains("20 mm"), "says the sill and the wall's height: {note}");
     assert!(note.contains("nothing of it is in the wall") && !note.contains("Revit"), "says why, which isn't Revit's leave: {note}");
 }

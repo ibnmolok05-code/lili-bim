@@ -915,7 +915,7 @@ pub(crate) fn export(s: &mut Session, p: &Value) -> R {
     };
     let lower = path.to_lowercase();
     let bytes = if lower.ends_with(".txt") {
-        return Err(bad(c, "BIMCraft reads Revit's shared parameter files and doesn't write them; export .xlsx, .csv or .bimparams"));
+        return Err(bad(c, "Lili BIM reads Revit's shared parameter files and doesn't write them; export .xlsx, .csv or .bimparams"));
     } else if lower.ends_with(".xlsx") {
         table::to_xlsx(&defs)
     } else if lower.ends_with(".csv") {

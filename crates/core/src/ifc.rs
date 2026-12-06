@@ -2491,7 +2491,7 @@ pub(crate) fn export_with(m: &Model, reference_rooms: bool, at: Origin, schema: 
                     o.remove("top_level");
                 }
                 let mut props = vec![
-                    w.text_property("Definition", Some("The stair as BIMCraft holds it, as JSON"), &own.to_string()),
+                    w.text_property("Definition", Some("The stair as Lili BIM holds it, as JSON"), &own.to_string()),
                     w.typed_property("Level Elevation", "IFCLENGTHMEASURE", &real(base)),
                 ];
                 if let Some(top) = st.top_level {
@@ -2500,7 +2500,7 @@ pub(crate) fn export_with(m: &Model, reference_rooms: bool, at: Origin, schema: 
                 if let Some(t) = kind {
                     props.push(w.text_property(
                         "Type",
-                        Some("Its stair type as BIMCraft holds it, as JSON"),
+                        Some("Its stair type as Lili BIM holds it, as JSON"),
                         &serde_json::to_string(t).unwrap_or_default(),
                     ));
                 }
@@ -3209,7 +3209,7 @@ pub(crate) fn export_with(m: &Model, reference_rooms: bool, at: Origin, schema: 
         }
     }
 
-    let app = s(&format!("BIMCraft {}", env!("CARGO_PKG_VERSION")));
+    let app = s(&format!("Lili BIM {}", env!("CARGO_PKG_VERSION")));
     format!(
         "ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('ViewDefinition [{}]'),'2;1');\n\
          FILE_NAME({},'{}',(''),(''),{app},{app},'');\nFILE_SCHEMA(('{}'));\nENDSEC;\nDATA;\n{}ENDSEC;\nEND-ISO-10303-21;\n",

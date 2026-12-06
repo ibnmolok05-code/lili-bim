@@ -223,8 +223,8 @@ impl File {
         let document = json!({
             "asset": {
                 "version": "2.0",
-                "generator": concat!("BIMCraft ", env!("CARGO_PKG_VERSION")),
-                "extras": {"units": "metres", "up": "+Y, BIMCraft's +Z", "source": "the default 3D view"},
+                "generator": concat!("Lili BIM ", env!("CARGO_PKG_VERSION")),
+                "extras": {"units": "metres", "up": "+Y, Lili BIM's +Z", "source": "the default 3D view"},
             },
             "scene": 0,
             "scenes": [{"nodes": (0..self.nodes.len()).collect::<Vec<_>>()}],

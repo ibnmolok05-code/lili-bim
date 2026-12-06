@@ -288,7 +288,7 @@ pub(crate) fn import(cx: &mut Import, f: &Facts, g: &Gathered) {
             let curtain = read_type.is_none() && tid != 0 && hosts.contains(&r.id);
             if curtain && arc != 0.0 {
                 return Err(who(&format!(
-                    "{}, and it is curved, which a BIMCraft curtain wall cannot be: its panels and mullions come in on their own",
+                    "{}, and it is curved, which a Lili BIM curtain wall cannot be: its panels and mullions come in on their own",
                     no_layers(f, g, tid)
                 )));
             }

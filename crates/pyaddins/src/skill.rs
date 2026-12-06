@@ -22,7 +22,7 @@ pub fn home() -> Option<PathBuf> {
 /// The line the installer writes after the skill: with the skill's `name`, it is how a later install knows the file is its
 /// own to replace.
 pub const MARKER: &str =
-    "<!-- Installed by BIMCraft (bimcraft-cli skill install, or PyAddins > Python): installing it again replaces this file. -->";
+    "<!-- Installed by Lili BIM (bimcraft-cli skill install, or PyAddins > Python): installing it again replaces this file. -->";
 
 /// The skill as the installer writes it: [`SKILL`], then the [`MARKER`].
 pub fn written() -> String {
@@ -55,7 +55,7 @@ pub fn install(home: &Path) -> Result<Vec<(&'static str, PathBuf)>, String> {
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
             Ok(_) => {
                 return Err(format!(
-                    "{} is not BIMCraft's skill, so it was left as it is: move it away to install BIMCraft's",
+                    "{} is not Lili BIM's skill, so it was left as it is: move it away to install Lili BIM's",
                     file.display()
                 ));
             }
@@ -126,7 +126,7 @@ mod tests {
             std::fs::write(&written[0].1, &old).unwrap();
             std::fs::write(&written[1].1, theirs).unwrap();
             let e = install(home.path()).unwrap_err();
-            assert!(e.starts_with(&format!("{} is not BIMCraft's skill", written[1].1.display())), "{e}");
+            assert!(e.starts_with(&format!("{} is not Lili BIM's skill", written[1].1.display())), "{e}");
             assert_eq!(std::fs::read_to_string(&written[1].1).unwrap(), theirs, "theirs is as it was");
             assert_eq!(std::fs::read_to_string(&written[0].1).unwrap(), old, "and nothing was written for the other agent");
             assert!(!installed(home.path()));

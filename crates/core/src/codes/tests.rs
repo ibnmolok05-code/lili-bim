@@ -1373,7 +1373,7 @@ fn a_stair_type_in_an_ifc_that_breaks_a_rule_stays_out_and_its_stair_comes_in_of
     run(&mut s, "stair", json!({"start": [0, 0], "angle": 0, "type": "Ours"}));
     let file = crate::ifc::export(&s.model);
     // The type as a hand or another program left it: a waist no stair has.
-    let marker = "'Its stair type as BIMCraft holds it, as JSON',IFCTEXT('";
+    let marker = "'Its stair type as Lili BIM holds it, as JSON',IFCTEXT('";
     let at = file.find(marker).unwrap() + marker.len();
     let end = at + file[at..].find("')").unwrap();
     let file = format!("{}{}{}", &file[..at], r#"{"waist":1e300}"#, &file[end..]);

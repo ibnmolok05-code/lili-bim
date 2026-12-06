@@ -185,7 +185,7 @@ impl Profile {
 
     pub fn name(self) -> &'static str {
         match self {
-            Profile::BimCraft => "BIMCraft",
+            Profile::BimCraft => "Lili BIM",
             Profile::Revit => "Revit-like",
             Profile::Archicad => "Archicad-like",
             Profile::Empty => "Empty",
@@ -2157,7 +2157,7 @@ fn parse_json_file(value: &Value, mut out: ParsedProfile) -> ParsedProfile {
 
 /// The v2 text: `<action> = <binding>`, one line per binding, actions by id.
 pub fn serialize_shortcuts(shortcuts: &Shortcuts, mode: ExportMode) -> String {
-    let mut text = String::from("# BIMCraft keyboard shortcuts\n# version: 2\nversion = 2\n");
+    let mut text = String::from("# Lili BIM keyboard shortcuts\n# version: 2\nversion = 2\n");
     text.push_str(&format!("profile = {}\n\n", shortcuts.profile.code()));
     for (id, keys) in shortcuts.actions() {
         if keys.is_empty() {
@@ -2225,7 +2225,7 @@ fn escape_cell(text: &str) -> String {
 /// the reserved combinations, and any conflicts.
 pub fn markdown(shortcuts: &Shortcuts, options: &MarkdownOptions) -> String {
     let lang = options.lang;
-    let mut text = String::from("# BIMCraft — ");
+    let mut text = String::from("# Lili BIM — ");
     text.push_str(&localized(lang, "Keyboard Shortcuts"));
     text.push_str("\n\n");
     text.push_str(&format!(
@@ -4122,7 +4122,7 @@ mod tests {
     #[test]
     fn the_help_file_is_not_an_import_and_markdown_is_a_file_to_read_only() {
         let _ = Session::new();
-        assert_eq!(parse_shortcuts("# BIMCraft — keyboard shortcuts\n").bindings.len(), 0);
+        assert_eq!(parse_shortcuts("# Lili BIM — keyboard shortcuts\n").bindings.len(), 0);
     }
 
     #[test]

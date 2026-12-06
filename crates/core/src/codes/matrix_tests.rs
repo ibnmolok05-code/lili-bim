@@ -1835,7 +1835,7 @@ fn a_utility_held_alone_answers_as_bimcrafts_own_word_for_word() {
             run(&mut held, "building_code", json!({"discipline": "electrical", "set": code.amends, "amendments": [code.code]}));
             let mut none = Session::new();
             let named = run(&mut held, cmd, probe.clone());
-            assert_eq!(named, run(&mut none, cmd, probe.clone()), "{} {key}: held alone, as BIMCraft's own", code.code);
+            assert_eq!(named, run(&mut none, cmd, probe.clone()), "{} {key}: held alone, as Lili BIM's own", code.code);
             let mut implicit = probe.clone();
             if let Some(o) = implicit.as_object_mut() {
                 o.remove("utility");

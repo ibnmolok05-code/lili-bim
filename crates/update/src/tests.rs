@@ -405,7 +405,7 @@ use crate::prefs::{self, Prefs};
 #[test]
 fn preferences_check_by_default_and_keep_what_was_saved() {
     let dir = Scratch::new("prefs");
-    let path = dir.0.join("BIMCraft").join("update.json");
+    let path = dir.0.join("Lili BIM").join("update.json");
     assert_eq!(Prefs::load(&path), Prefs::default());
     assert_eq!(Prefs::default(), Prefs { check: true, skip: None });
     let chosen = Prefs { check: false, skip: Some(v("0.5.0")) };
@@ -437,7 +437,7 @@ fn a_damaged_preferences_file_gives_the_defaults_a_field_at_a_time() {
 fn preferences_sit_beside_the_favorites_under_a_name_of_their_own() {
     let same = |favorites: &str, update: &str| assert_eq!(prefs::beside(Path::new(favorites)), PathBuf::from(update), "{favorites}");
     same("/h/.config/bimcraft/favorites.json", "/h/.config/bimcraft/update.json");
-    same("/Users/x/Library/Application Support/BIMCraft/favorites.json", "/Users/x/Library/Application Support/BIMCraft/update.json");
+    same("/Users/x/Library/Application Support/Lili BIM/favorites.json", "/Users/x/Library/Application Support/Lili BIM/update.json");
     same("favorites.json", "update.json");
     // Wherever the user pointed the favorites (`BIMCRAFT_FAVORITES`), whatever the file is called.
     same("/data/mine.json", "/data/update.json");
@@ -597,29 +597,29 @@ use crate::install::{self, Finish};
 fn only_the_exe_the_installer_put_in_program_files_is_updated_in_place() {
     let pf = "C:\\Program Files";
     let yes = [
-        "C:\\Program Files\\BIMCraft\\bimcraft.exe",
+        "C:\\Program Files\\Lili BIM\\bimcraft.exe",
         "c:\\program files\\bimcraft\\BIMCRAFT.EXE",
-        "\\\\?\\C:\\Program Files\\BIMCraft\\bimcraft.exe",
-        "C:/Program Files/BIMCraft/bimcraft.exe",
+        "\\\\?\\C:\\Program Files\\Lili BIM\\bimcraft.exe",
+        "C:/Program Files/Lili BIM/bimcraft.exe",
     ];
     for exe in yes {
         assert!(install::is_installed(exe, pf), "{exe}");
     }
-    assert!(install::is_installed("C:\\Program Files\\BIMCraft\\bimcraft.exe", "C:\\Program Files\\"));
+    assert!(install::is_installed("C:\\Program Files\\Lili BIM\\bimcraft.exe", "C:\\Program Files\\"));
     let no = [
-        "D:\\dev\\BIMCraft\\target\\release\\bimcraft.exe",
-        "C:\\Program Files\\BIMCraft\\sub\\bimcraft.exe",
-        "C:\\Program Files (x86)\\BIMCraft\\bimcraft.exe",
+        "D:\\dev\\Lili BIM\\target\\release\\bimcraft.exe",
+        "C:\\Program Files\\Lili BIM\\sub\\bimcraft.exe",
+        "C:\\Program Files (x86)\\Lili BIM\\bimcraft.exe",
         "C:\\Program Files\\Other\\bimcraft.exe",
-        "C:\\Program Files\\BIMCraft\\bimcraft-cli.exe",
-        "C:\\Program Files\\BIMCraft\\bimcraft.exe.bak",
+        "C:\\Program Files\\Lili BIM\\bimcraft-cli.exe",
+        "C:\\Program Files\\Lili BIM\\bimcraft.exe.bak",
         "/usr/bin/bimcraft",
         "",
     ];
     for exe in no {
         assert!(!install::is_installed(exe, pf), "{exe}");
     }
-    assert!(!install::is_installed("C:\\Program Files\\BIMCraft\\bimcraft.exe", ""));
+    assert!(!install::is_installed("C:\\Program Files\\Lili BIM\\bimcraft.exe", ""));
 }
 
 #[test]
@@ -642,7 +642,7 @@ fn a_folder_that_can_be_written_to_marks_a_process_with_administrator_rights() {
 #[test]
 fn the_copy_does_nothing_for_arguments_an_update_does_not_make() {
     let finish = |msi: &str, exe: &str| Finish { msi: msi.into(), sha256: [0; 32], exe: exe.into(), project: None };
-    let (installed, good) = ("C:\\Program Files\\BIMCraft\\bimcraft.exe", "/tmp/bimcraft-update-1f-2a-0/bimcraft-0.5.0-windows-x64.msi");
+    let (installed, good) = ("C:\\Program Files\\Lili BIM\\bimcraft.exe", "/tmp/bimcraft-update-1f-2a-0/bimcraft-0.5.0-windows-x64.msi");
     let pf = Some("C:\\Program Files");
     assert!(install::plausible(&finish(good, installed), pf));
     assert!(install::plausible(&finish(good, "/anything"), None), "where there's no Program Files to check against");
@@ -656,7 +656,7 @@ fn the_copy_does_nothing_for_arguments_an_update_does_not_make() {
         ("/tmp/Documents/bimcraft-0.5.0-windows-x64.msi", installed),
         ("bimcraft-0.5.0-windows-x64.msi", installed),
         (good, "C:\\evil\\any.exe"),
-        (good, "C:\\Program Files\\BIMCraft\\other.exe"),
+        (good, "C:\\Program Files\\Lili BIM\\other.exe"),
     ];
     for (msi, exe) in bad {
         assert!(!install::plausible(&finish(msi, exe), pf), "{msi} then {exe}");
@@ -666,7 +666,7 @@ fn the_copy_does_nothing_for_arguments_an_update_does_not_make() {
 #[test]
 fn the_handover_names_what_to_install_and_what_to_start_again() {
     let (msi, exe, project) =
-        (Path::new("/t/bimcraft-update-1/x.msi"), Path::new("/p/BIMCraft/bimcraft.exe"), Path::new("/w/house.bimcraft"));
+        (Path::new("/t/bimcraft-update-1/x.msi"), Path::new("/p/Lili BIM/bimcraft.exe"), Path::new("/w/house.bimcraft"));
     let digest = sha(b"x");
     let parse = |args: Vec<OsString>| install::parse(args);
     let with = parse(install::helper_args(msi, &digest, exe, Some(project))).unwrap();
@@ -1652,8 +1652,8 @@ mod exec {
 fn an_appimage_is_known_by_what_its_runtime_sets_and_by_this_program_being_inside_it() {
     let os = |s: &str| Some(OsString::from(s));
     let exe = Path::new("/tmp/.mount_BIMCraAbc123/usr/bin/bimcraft");
-    let found = detect::appimage_file(os("/home/me/Apps/BIMCraft.AppImage"), os("/tmp/.mount_BIMCraAbc123"), exe);
-    assert_eq!(found, Some(PathBuf::from("/home/me/Apps/BIMCraft.AppImage")));
+    let found = detect::appimage_file(os("/home/me/Apps/Lili BIM.AppImage"), os("/tmp/.mount_BIMCraAbc123"), exe);
+    assert_eq!(found, Some(PathBuf::from("/home/me/Apps/Lili BIM.AppImage")));
     let cases = [
         ("no APPIMAGE", None, os("/tmp/.mount_BIMCraAbc123")),
         ("no APPDIR", os("/home/me/b.AppImage"), None),
@@ -1682,12 +1682,12 @@ fn a_mac_app_is_known_by_the_bundle_this_program_stands_in() {
     }
     for exe in [
         "",
-        "BIMCraft",
+        "Lili BIM",
         "/usr/local/bin/bimcraft",
-        "/Users/me/BIMCraft/target/release/bimcraft",
+        "/Users/me/Lili BIM/target/release/bimcraft",
         "/Applications/BIMCraft.app/Contents/Resources/bimcraft",
         "/Applications/BIMCraft.app/Contents/MacOS",
-        "/Applications/BIMCraft/Contents/MacOS/BIMCraft",
+        "/Applications/Lili BIM/Contents/MacOS/Lili BIM",
         "/Applications/BIMCraft.app/MacOS/BIMCraft",
         "/Applications/BIMCraft.app/Contents/Frameworks/MacOS/BIMCraft",
         "/Applications/BIMCraft.app/Other/MacOS/BIMCraft",
@@ -1701,7 +1701,7 @@ fn a_mac_app_is_known_by_the_bundle_this_program_stands_in() {
 fn a_bundle_is_ours_when_its_identifier_says_so() {
     let plist = |id: &str| {
         format!(
-            "<?xml version=\"1.0\"?>\n<plist><dict>\n  <key>CFBundleName</key>\n  <string>BIMCraft</string>\n  <key>CFBundleIdentifier</key>\n  <string>{id}</string>\n</dict></plist>"
+            "<?xml version=\"1.0\"?>\n<plist><dict>\n  <key>CFBundleName</key>\n  <string>Lili BIM</string>\n  <key>CFBundleIdentifier</key>\n  <string>{id}</string>\n</dict></plist>"
         )
     };
     assert!(detect::names_bundle(&plist("io.github.ibnmolok05_code.lili_bim")));
@@ -1754,7 +1754,7 @@ mod appimage {
     fn rig_with(reply: &str, exit: i32, needs_unpacking: bool) -> Rig {
         let dir = Scratch::new("appimage");
         let log = dir.0.join("log");
-        let target = script(&dir.0, "BIMCraft.AppImage", &format!("echo old >> {}", log.display()));
+        let target = script(&dir.0, "Lili BIM.AppImage", &format!("echo old >> {}", log.display()));
         // Without the right to run, so that the new file only runs because the update gave it that.
         std::fs::set_permissions(&target, std::fs::Permissions::from_mode(0o600)).unwrap();
         let download = dir.0.join("download");
@@ -1824,7 +1824,7 @@ mod appimage {
         let r = rig("bimcraft 0.5.0", 0);
         let victim = r.dir.0.join("precious");
         std::fs::write(&victim, "keep me").unwrap();
-        let planted = r.dir.0.join(format!(".BIMCraft.AppImage.update-{}", std::process::id()));
+        let planted = r.dir.0.join(format!(".Lili BIM.AppImage.update-{}", std::process::id()));
         std::os::unix::fs::symlink(&victim, &planted).unwrap();
         let old_bytes = std::fs::read(&r.target).unwrap();
         let e = appimage::replace(&r.new, &r.target, "0.5.0", None).unwrap_err();
@@ -1866,15 +1866,15 @@ mod appimage {
     fn an_appimage_that_cannot_be_written_beside_or_a_download_that_is_gone_is_an_error() {
         let _one = serial();
         let r = rig("bimcraft 0.5.0", 0);
-        assert!(appimage::replace(&r.new, Path::new("/no/such/folder/BIMCraft.AppImage"), "0.5.0", None).is_err());
+        assert!(appimage::replace(&r.new, Path::new("/no/such/folder/Lili BIM.AppImage"), "0.5.0", None).is_err());
         assert!(appimage::replace(&r.dir.0.join("missing"), &r.target, "0.5.0", None).is_err());
         assert!(leftovers(&r).is_empty());
     }
 
     #[test]
     fn the_new_appimage_starts_with_the_project_and_with_none_of_the_old_ones_environment() {
-        let with = appimage::relaunch(Path::new("/home/me/BIMCraft.AppImage"), Some(Path::new("/w/house.bimcraft")), false);
-        assert_eq!(with.get_program(), "/home/me/BIMCraft.AppImage");
+        let with = appimage::relaunch(Path::new("/home/me/Lili BIM.AppImage"), Some(Path::new("/w/house.bimcraft")), false);
+        assert_eq!(with.get_program(), "/home/me/Lili BIM.AppImage");
         assert_eq!(with.get_args().collect::<Vec<_>>(), ["/w/house.bimcraft"]);
         let removed: Vec<_> =
             with.get_envs().filter(|(_, value)| value.is_none()).map(|(key, _)| key.to_string_lossy().into_owned()).collect();
@@ -1898,8 +1898,8 @@ mod appimage {
 
 #[test]
 fn a_plists_strings_are_read_by_their_keys() {
-    let plist = "<dict><key>CFBundleExecutable</key>\n  <string>BIMCraft</string><key>CFBundleName</key><string>Name</string></dict>";
-    assert_eq!(detect::plist_string(plist, "CFBundleExecutable"), Some("BIMCraft"));
+    let plist = "<dict><key>CFBundleExecutable</key>\n  <string>Lili BIM</string><key>CFBundleName</key><string>Name</string></dict>";
+    assert_eq!(detect::plist_string(plist, "CFBundleExecutable"), Some("Lili BIM"));
     assert_eq!(detect::plist_string(plist, "CFBundleName"), Some("Name"));
     for (plist, key) in [
         (plist, "CFBundleVersion"),
@@ -1919,7 +1919,7 @@ mod macos {
     use super::*;
     use crate::macos::{self, Tools};
 
-    const PLIST: &str = "<plist><dict><key>CFBundleExecutable</key><string>BIMCraft</string>\n<key>CFBundleIdentifier</key><string>io.github.ibnmolok05_code.lili_bim</string></dict></plist>";
+    const PLIST: &str = "<plist><dict><key>CFBundleExecutable</key><string>Lili BIM</string>\n<key>CFBundleIdentifier</key><string>io.github.ibnmolok05_code.lili_bim</string></dict></plist>";
 
     /// A disk image's contents (what `hdiutil attach` is made to mount) holding a BIMCraft.app that says it is `version`, and an installed
     /// BIMCraft.app that is the old one, in a folder of their own, with stand-ins for the macOS programs that write down how they were run.
@@ -1941,7 +1941,7 @@ mod macos {
             std::fs::create_dir_all(contents.join("Resources")).unwrap();
             std::fs::write(contents.join("Info.plist"), PLIST).unwrap();
             std::fs::write(contents.join("Resources").join(marker), "").unwrap();
-            script(&contents.join("MacOS"), "BIMCraft", version_script);
+            script(&contents.join("MacOS"), "Lili BIM", version_script);
         };
         let image = dir.0.join("image");
         app(&image, "new", &format!("if [ \"$1\" = \"--version\" ]; then echo \"{says}\"; fi"));
@@ -2113,10 +2113,10 @@ mod macos {
     #[test]
     fn a_program_name_that_is_a_path_is_refused_and_nothing_is_run() {
         let _one = serial();
-        for name in ["../MacOS/BIMCraft", "/bin/sh", "..", "", "a/b"] {
+        for name in ["../MacOS/Lili BIM", "/bin/sh", "..", "", "a/b"] {
             let r = rig("bimcraft 0.5.0", 0, 0, 0);
             let plist = r.dir.0.join("image").join("BIMCraft.app").join("Contents").join("Info.plist");
-            std::fs::write(&plist, PLIST.replace("<string>BIMCraft</string>", &format!("<string>{name}</string>"))).unwrap();
+            std::fs::write(&plist, PLIST.replace("<string>Lili BIM</string>", &format!("<string>{name}</string>"))).unwrap();
             let e = replace(&r, None).unwrap_err();
             assert!(e.contains("names no program"), "{name:?}: {e}");
             assert!(marker(&r, "old") && leftovers(&r).is_empty(), "{name:?}");
@@ -2212,7 +2212,7 @@ fn a_download_that_is_not_the_one_that_was_checked_is_not_installed_on_any_syste
 
 #[test]
 fn the_test_program_is_no_kind_of_install() {
-    assert_eq!(Install::detect(), None, "a build run by cargo test is not an installed BIMCraft, whatever its environment");
+    assert_eq!(Install::detect(), None, "a build run by cargo test is not an installed Lili BIM, whatever its environment");
 }
 
 #[cfg(unix)]
@@ -2244,7 +2244,7 @@ mod installs {
 
     fn image(name: &str) -> Image {
         let dir = Scratch::new(name);
-        let file = dir.0.join("BIMCraft.AppImage");
+        let file = dir.0.join("Lili BIM.AppImage");
         std::fs::write(&file, "an appimage").unwrap();
         let mount = dir.0.join("mnt");
         std::fs::create_dir_all(mount.join("usr").join("bin")).unwrap();
@@ -2310,7 +2310,7 @@ mod installs {
         let net = Arc::new(Fake::default().answer(LATEST_URL, release_of("v0.5.0", &files("0.5.0"), None)));
         let shut_in = dir.0.join("shut");
         std::fs::create_dir(&shut_in).unwrap();
-        let place = Install { target: Target::AppImage(Arch::X86_64), place: shut_in.join("BIMCraft.AppImage") };
+        let place = Install { target: Target::AppImage(Arch::X86_64), place: shut_in.join("Lili BIM.AppImage") };
         let offered = |net: &Arc<Fake>, place: &Install| {
             let mut u = Updater::new(net.clone(), v("0.4.0"), None, || {}).inline().in_folder(dir.0.clone()).found(place.clone());
             u.check_at_startup();
@@ -2334,7 +2334,7 @@ mod installs {
         if let Some(plist) = plist {
             std::fs::write(app.join("Contents").join("Info.plist"), plist).unwrap();
         }
-        app.join("Contents").join("MacOS").join("BIMCraft")
+        app.join("Contents").join("MacOS").join("Lili BIM")
     }
 
     #[test]
@@ -2351,7 +2351,7 @@ mod installs {
         bundle(&dir, Some(PLIST));
         let link = dir.0.join("link");
         std::os::unix::fs::symlink(dir.0.join("Applications"), &link).unwrap();
-        let exe = link.join("BIMCraft.app").join("Contents").join("MacOS").join("BIMCraft");
+        let exe = link.join("BIMCraft.app").join("Contents").join("MacOS").join("Lili BIM");
         let place = detect::mac_install(&exe).unwrap().place;
         assert_eq!(place, std::fs::canonicalize(dir.0.join("Applications").join("BIMCraft.app")).unwrap());
     }
@@ -2385,7 +2385,7 @@ mod installs {
         let _one = serial();
         let dir = Scratch::new("inst6");
         let log_file = dir.0.join("log");
-        let target = script(&dir.0, "BIMCraft.AppImage", "echo old");
+        let target = script(&dir.0, "Lili BIM.AppImage", "echo old");
         let body =
             format!("if [ \"$1\" = \"--version\" ]; then echo bimcraft 0.5.0; exit 0; fi\necho \"ran $@\" >> {}", log_file.display());
         let (folder, new) = download(&dir, "bimcraft-0.5.0-linux-x86_64.AppImage", &body);
@@ -2401,7 +2401,7 @@ mod installs {
     fn a_download_that_is_not_the_one_that_was_checked_is_not_installed() {
         let _one = serial();
         let dir = Scratch::new("inst10");
-        let target = script(&dir.0, "BIMCraft.AppImage", "echo old");
+        let target = script(&dir.0, "Lili BIM.AppImage", "echo old");
         let old_bytes = std::fs::read(&target).unwrap();
         let (folder, new) = download(&dir, "bimcraft-0.5.0-linux-x86_64.AppImage", "echo bimcraft 0.5.0");
         let changed = Handover { sha256: sha(b"the file that was checked"), ..job(&new, None) };
@@ -2419,7 +2419,7 @@ mod installs {
     fn a_download_in_any_other_folder_is_never_removed() {
         let _one = serial();
         let dir = Scratch::new("inst9");
-        let target = script(&dir.0, "BIMCraft.AppImage", "echo old");
+        let target = script(&dir.0, "Lili BIM.AppImage", "echo old");
         let folder = dir.0.join("Downloads");
         std::fs::create_dir(&folder).unwrap();
         let new = script(&folder, "bimcraft-0.5.0-linux-x86_64.AppImage", "echo bimcraft 0.5.0");
@@ -2432,7 +2432,7 @@ mod installs {
     fn a_hand_over_that_fails_leaves_the_install_and_the_download_as_they_were() {
         let _one = serial();
         let dir = Scratch::new("inst7");
-        let target = script(&dir.0, "BIMCraft.AppImage", "echo old");
+        let target = script(&dir.0, "Lili BIM.AppImage", "echo old");
         let old_bytes = std::fs::read(&target).unwrap();
         let (folder, new) = download(&dir, "bimcraft-0.5.0-linux-x86_64.AppImage", "echo bimcraft 0.4.9");
         let install = Install { target: Target::AppImage(Arch::X86_64), place: target.clone() };

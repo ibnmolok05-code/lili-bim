@@ -149,7 +149,7 @@ mod tests {
         assert_eq!(back.library, s.model.library);
         assert_eq!(back.elements, s.model.elements);
         file["format"] = json!(bimcraft_core::model::FORMAT + 1);
-        assert!(Model::read(&file.to_string()).unwrap_err().contains("newer BIMCraft"));
+        assert!(Model::read(&file.to_string()).unwrap_err().contains("newer Lili BIM"));
     }
 
     #[test]

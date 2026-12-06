@@ -5348,9 +5348,9 @@ fn open_file(s: &mut Session, p: &Value) -> R {
     let budget = budget.watched(progress.clone());
     let most = budget.left().unwrap_or(MAX_FILE);
     stage(ui_msg!("Unpacking the project"));
-    let text = crate::bimc::unpack(bytes, most).map_err(|e| bad(c, format!("{} is not a BIMCraft project: {e}", path.display())))?;
+    let text = crate::bimc::unpack(bytes, most).map_err(|e| bad(c, format!("{} is not a Lili BIM project: {e}", path.display())))?;
     let (mut m, left_out) = Model::read_within(&text, &budget).map_err(|e| match budget.check() {
-        Ok(()) => bad(c, format!("{} is not a BIMCraft project: {e}", path.display())),
+        Ok(()) => bad(c, format!("{} is not a Lili BIM project: {e}", path.display())),
         Err(_) => bad(c, format!("{}: {e}", path.display())),
     })?;
     drop(text);
@@ -10463,7 +10463,7 @@ fn read_dxf_file(s: &Session, path: &str) -> Result<(Vec<u8>, Vec<String>), Stri
             };
             return read(&full).map_err(|e| format!("{}: {e}", full.display()));
         }
-        other => return Err(format!("{}: a .{other} file isn't a CAD drawing BIMCraft reads; it reads DXF", full.display())),
+        other => return Err(format!("{}: a .{other} file isn't a CAD drawing Lili BIM reads; it reads DXF", full.display())),
     }
     let len = std::fs::metadata(&full).map_err(|e| format!("{}: {e}", full.display()))?.len();
     if len > crate::dxf::MAX_BYTES as u64 {
@@ -19341,7 +19341,7 @@ fn shared_parameters(s: &mut Session, p: &Value) -> R {
             let name = string(c, p, "name")?.ok_or_else(|| bad(c, "`name` is required: the parameter's"))?;
             let kind: crate::family::Kind = match p.get("kind") {
                 v if absent(v) => return Err(bad(c, "`kind` is required: what the parameter holds")),
-                Some(v) => serde_json::from_value(v.clone()).map_err(|_| bad(c, format!("`kind` is none BIMCraft has: {v}")))?,
+                Some(v) => serde_json::from_value(v.clone()).map_err(|_| bad(c, format!("`kind` is none Lili BIM has: {v}")))?,
                 None => return Err(bad(c, "`kind` is required")),
             };
             let of = category()?;

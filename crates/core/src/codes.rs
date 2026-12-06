@@ -730,7 +730,7 @@ pub fn own_name(name: &str) -> Result<String, String> {
         return Err(format!("a building code's name is 1 to {MAX_NAME} characters on one line"));
     }
     if codes().iter().any(|c| c.code.eq_ignore_ascii_case(name) || c.name.eq_ignore_ascii_case(name)) {
-        return Err(format!("`{name}` is a building code BIMCraft has: give the project's own another name"));
+        return Err(format!("`{name}` is a building code Lili BIM has: give the project's own another name"));
     }
     Ok(name.to_string())
 }

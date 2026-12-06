@@ -296,7 +296,7 @@ fn tables(w: &mut Writer, layers: &BTreeMap<String, ()>, linetypes: &BTreeMap<Ve
     }
     for (key, name) in linetypes {
         w.record("LTYPE", &t, "AcDbLinetypeTableRecord", name);
-        w.pair(3, "BIMCraft");
+        w.pair(3, "Lili BIM");
         w.pair(72, 65);
         w.pair(73, key.len());
         w.pair(40, num(key.iter().map(|v| v.abs() as f64 / 100.0).sum()));

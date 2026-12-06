@@ -299,7 +299,7 @@ mod tests {
         assert_eq!(left, [format!("/elements/{id}/future_field")]);
         assert_eq!(model.guid(id), s.model.guid(id));
         native["format"] = json!(bimcraft_core::model::FORMAT + 1);
-        assert!(Model::read(&native.to_string()).unwrap_err().contains("newer BIMCraft"));
+        assert!(Model::read(&native.to_string()).unwrap_err().contains("newer Lili BIM"));
     }
 
     #[test]

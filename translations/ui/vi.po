@@ -90,7 +90,7 @@ msgid "1 page"
 msgstr ""
 
 #: crates/ui-egui/src/classification.rs:366
-msgid "1. Load the tables you hold, from their .csv or .xlsx. BIMCraft ships none."
+msgid "1. Load the tables you hold, from their .csv or .xlsx. Lili BIM ships none."
 msgstr ""
 
 #: crates/ui-egui/src/classification.rs:435
@@ -206,12 +206,12 @@ msgid "A / puts it inside another: Issue/PDF"
 msgstr ""
 
 #: crates/ui-egui/src/start.rs:321
-msgid "A BIMCraft project or an IFC file."
-msgstr "Một dự án BIMCraft hoặc một tệp IFC."
+msgid "A Lili BIM project or an IFC file."
+msgstr "Một dự án Lili BIM hoặc một tệp IFC."
 
 #: crates/ui-egui/src/start.rs:319
-msgid "A BIMCraft project, an IFC or a Revit file."
-msgstr "Một dự án BIMCraft, một tệp IFC hoặc Revit."
+msgid "A Lili BIM project, an IFC or a Revit file."
+msgstr "Một dự án Lili BIM, một tệp IFC hoặc Revit."
 
 #: crates/ui-egui/src/materials.rs:627
 msgid "A JPG or PNG of up to {} MB, kept at up to {} px a side"
@@ -453,7 +453,7 @@ msgid "A picture (PNG or JPEG) placed in the title block, under its lines and le
 msgstr ""
 
 #: crates/ui-egui/src/plugins.rs:462
-msgid "A plugin is a folder with plugin.json and its module; BIMCraft runs its functions in a sandbox, through commands."
+msgid "A plugin is a folder with plugin.json and its module; Lili BIM runs its functions in a sandbox, through commands."
 msgstr ""
 
 #: crates/ui-egui/src/shortcuts.rs:2655
@@ -1700,8 +1700,8 @@ msgid "Asking the host to let you in. Read out these digits: the host lets you i
 msgstr "Đang nhờ chủ phiên cho bạn vào. Hãy đọc các chữ số này: chủ phiên chỉ cho bạn vào nếu thấy các số giống vậy: {}"
 
 #: crates/ui-egui/src/updates.rs:128
-msgid "Asks to save first if there are unsaved changes, then closes BIMCraft, installs the update and starts it again."
-msgstr "Sẽ hỏi lưu trước nếu có thay đổi chưa lưu, rồi đóng BIMCraft, cài đặt bản cập nhật và khởi động lại."
+msgid "Asks to save first if there are unsaved changes, then closes Lili BIM, installs the update and starts it again."
+msgstr "Sẽ hỏi lưu trước nếu có thay đổi chưa lưu, rồi đóng Lili BIM, cài đặt bản cập nhật và khởi động lại."
 
 #: crates/ui-egui/src/asset_manager.rs:152
 msgid "Asset Manager"
@@ -1866,73 +1866,73 @@ msgid "BACK"
 msgstr ""
 
 #: crates/ui-egui/src/manage_links.rs:16
-msgid "BIMCraft"
+msgid "Lili BIM"
 msgstr ""
 
 #: crates/ui-egui/src/asset_manager.rs:286
 #: crates/ui-egui/src/asset_manager.rs:294
-msgid "BIMCraft assets"
+msgid "Lili BIM assets"
 msgstr ""
 
 #: apps/bimcraft/src/startup.rs:149
-msgid "BIMCraft couldn't start"
-msgstr "BIMCraft không thể khởi động"
+msgid "Lili BIM couldn't start"
+msgstr "Lili BIM không thể khởi động"
 
 #: crates/ui-egui/src/editor.rs:1390
 #: crates/ui-egui/src/editor.rs:1582
 #: crates/ui-egui/src/editor.rs:1606
 #: crates/ui-egui/src/sketch.rs:1402
-msgid "BIMCraft family"
-msgstr "Họ BIMCraft"
+msgid "Lili BIM family"
+msgstr "Họ Lili BIM"
 
 #: crates/ui-egui/src/lib.rs:4486
-msgid "BIMCraft project"
-msgstr "Dự án BIMCraft"
+msgid "Lili BIM project"
+msgstr "Dự án Lili BIM"
 
 #: crates/ui-egui/src/links.rs:58
-msgid "BIMCraft project or IFC"
-msgstr "Dự án BIMCraft hoặc IFC"
+msgid "Lili BIM project or IFC"
+msgstr "Dự án Lili BIM hoặc IFC"
 
 #: crates/ui-egui/src/lib.rs:4724
-msgid "BIMCraft project, IFC or Revit"
-msgstr "Dự án BIMCraft, IFC hoặc Revit"
+msgid "Lili BIM project, IFC or Revit"
+msgstr "Dự án Lili BIM, IFC hoặc Revit"
 
 #: crates/ui-egui/src/project_templates.rs:183
 #: crates/ui-egui/src/project_templates.rs:244
 #: crates/ui-egui/src/project_templates.rs:290
-msgid "BIMCraft template"
-msgstr "Mẫu BIMCraft"
+msgid "Lili BIM template"
+msgstr "Mẫu Lili BIM"
 
 #: crates/ui-egui/src/start.rs:495
-msgid "BIMCraft {} is available"
-msgstr "Đã có BIMCraft {}"
+msgid "Lili BIM {} is available"
+msgstr "Đã có Lili BIM {}"
 
 #: crates/ui-egui/src/updates.rs:94
-msgid "BIMCraft {} is available. You have {}."
-msgstr "Đã có BIMCraft {}. Bạn đang dùng {}."
+msgid "Lili BIM {} is available. You have {}."
+msgstr "Đã có Lili BIM {}. Bạn đang dùng {}."
 
 #: crates/ui-egui/src/start.rs:505
-msgid "BIMCraft {} is ready to install"
-msgstr "BIMCraft {} đã sẵn sàng để cài đặt"
+msgid "Lili BIM {} is ready to install"
+msgstr "Lili BIM {} đã sẵn sàng để cài đặt"
 
 #: crates/ui-egui/src/updates.rs:122
-msgid "BIMCraft {} is ready. It will close, update and start again."
-msgstr "BIMCraft {} đã sẵn sàng. Ứng dụng sẽ đóng, cập nhật và khởi động lại."
+msgid "Lili BIM {} is ready. It will close, update and start again."
+msgstr "Lili BIM {} đã sẵn sàng. Ứng dụng sẽ đóng, cập nhật và khởi động lại."
 
 #: crates/ui-egui/src/start.rs:515
-msgid "BIMCraft {} is up to date"
-msgstr "BIMCraft {} đã là bản mới nhất"
+msgid "Lili BIM {} is up to date"
+msgstr "Lili BIM {} đã là bản mới nhất"
 
 #: crates/ui-egui/src/updates.rs:45
-msgid "BIMCraft {} is up to date."
-msgstr "BIMCraft {} đã là bản mới nhất."
+msgid "Lili BIM {} is up to date."
+msgstr "Lili BIM {} đã là bản mới nhất."
 
 #: crates/ui-egui/src/codes.rs:902
-msgid "BIMCraft's"
+msgid "Lili BIM's"
 msgstr ""
 
 #: crates/ui-egui/src/settings.rs:615
-msgid "BIMCraft's own: the tools in a palette, the Inspector and the Navigator on the right"
+msgid "Lili BIM's own: the tools in a palette, the Inspector and the Navigator on the right"
 msgstr ""
 
 #: crates/ui-egui/src/orbit.rs:738
@@ -3109,7 +3109,7 @@ msgid "Classify"
 msgstr ""
 
 #: crates/ui-egui/src/pyaddins.rs:848
-msgid "Claude Code and Codex write PyAddins for you with BIMCraft's skill: install it, then give the agent BIMCraft's tools."
+msgid "Claude Code and Codex write PyAddins for you with Lili BIM's skill: install it, then give the agent Lili BIM's tools."
 msgstr ""
 
 #: crates/ui-egui/src/coordinates.rs:985
@@ -4036,12 +4036,12 @@ msgid "Co-Work"
 msgstr "Co-Work"
 
 #: crates/ui-egui/src/lib.rs:5904
-msgid "Co-Work (CW): host this project for others on BIMCraft, or join someone's session, and see each other's edits live"
+msgid "Co-Work (CW): host this project for others on Lili BIM, or join someone's session, and see each other's edits live"
 msgstr ""
 
 #: crates/ui-egui/src/cowork.rs:735
-msgid "Co-Work lets others on BIMCraft work on this project with you, live (Collaborate > Co-Work, CW)."
-msgstr "Co-Work cho phép người khác dùng BIMCraft làm việc cùng bạn trên dự án này theo thời gian thực (Cộng tác > Co-Work, CW)."
+msgid "Co-Work lets others on Lili BIM work on this project with you, live (Collaborate > Co-Work, CW)."
+msgstr "Co-Work cho phép người khác dùng Lili BIM làm việc cùng bạn trên dự án này theo thời gian thực (Cộng tác > Co-Work, CW)."
 
 #: crates/ui-egui/src/cowork.rs:441
 msgid "Co-Work: hosting, {} in"
@@ -4600,7 +4600,7 @@ msgid "Copy to Clipboard"
 msgstr ""
 
 #: crates/ui-egui/src/clipboard.rs:257
-msgid "Copy to Clipboard (Ctrl+C): the selection, to paste in any view, or in another BIMCraft"
+msgid "Copy to Clipboard (Ctrl+C): the selection, to paste in any view, or in another Lili BIM"
 msgstr ""
 
 #: crates/ui-egui/src/editor/clipboard.rs:89
@@ -6053,12 +6053,12 @@ msgstr "Tải xuống"
 
 #: crates/ui-egui/src/start.rs:499
 #: crates/ui-egui/src/updates.rs:114
-msgid "Downloading BIMCraft {}…"
-msgstr "Đang tải xuống BIMCraft {}…"
+msgid "Downloading Lili BIM {}…"
+msgstr "Đang tải xuống Lili BIM {}…"
 
 #: crates/ui-egui/src/updates.rs:97
-msgid "Downloads and checks the update; BIMCraft then closes, updates and starts again."
-msgstr "Tải xuống và kiểm tra bản cập nhật; sau đó BIMCraft sẽ đóng, cập nhật và khởi động lại."
+msgid "Downloads and checks the update; Lili BIM then closes, updates and starts again."
+msgstr "Tải xuống và kiểm tra bản cập nhật; sau đó Lili BIM sẽ đóng, cập nhật và khởi động lại."
 
 #: crates/ui-egui/src/fillpatterns.rs:547
 msgid "Drafting"
@@ -9100,8 +9100,8 @@ msgid "Install Skill"
 msgstr ""
 
 #: crates/ui-egui/src/updates.rs:71
-msgid "Installing BIMCraft {}…"
-msgstr "Đang cài đặt BIMCraft {}…"
+msgid "Installing Lili BIM {}…"
+msgstr "Đang cài đặt Lili BIM {}…"
 
 #: crates/ui-egui/src/adaptive_editor.rs:725
 #: crates/ui-egui/src/editor/dimensions.rs:1050
@@ -9417,7 +9417,7 @@ msgid "Kept in settings.json encrypted with the passphrase alone (AES-256-GCM, P
 msgstr ""
 
 #: crates/ui-egui/src/assistant.rs:214
-msgid "Kept in settings.json scrambled with a key built into BIMCraft: it can't be read at a glance, but anyone who has BIMCraft can unscramble it. A passphrase makes it encryption. Leave Remember off on a computer others use."
+msgid "Kept in settings.json scrambled with a key built into Lili BIM: it can't be read at a glance, but anyone who has Lili BIM can unscramble it. A passphrase makes it encryption. Leave Remember off on a computer others use."
 msgstr ""
 
 #: crates/ui-egui/src/steel.rs:97
@@ -10004,8 +10004,8 @@ msgid "Link Model"
 msgstr "Liên kết mô hình"
 
 #: crates/ui-egui/src/lib.rs:5836
-msgid "Link Model (LK): another project, a BIMCraft file or an IFC, shown in this one as a reference that can't be edited: halftone in the plans, the sections and the 3D view, and snapped to"
-msgstr "Liên kết mô hình (LK): một dự án khác, tệp BIMCraft hoặc IFC, hiển thị trong dự án này như một tham chiếu không thể chỉnh sửa: nửa tông trong mặt bằng, mặt cắt và khung nhìn 3D, và có thể bắt điểm"
+msgid "Link Model (LK): another project, a Lili BIM file or an IFC, shown in this one as a reference that can't be edited: halftone in the plans, the sections and the 3D view, and snapped to"
+msgstr "Liên kết mô hình (LK): một dự án khác, tệp Lili BIM hoặc IFC, hiển thị trong dự án này như một tham chiếu không thể chỉnh sửa: nửa tông trong mặt bằng, mặt cắt và khung nhìn 3D, và có thể bắt điểm"
 
 #: crates/ui-egui/src/lib.rs:5893
 msgid "Link PDF…"
@@ -10076,7 +10076,7 @@ msgid "Load Family: a family file loaded into this family, to place with Compone
 msgstr "Nạp họ: một tệp họ được nạp vào họ này, để đặt bằng lệnh Thành phần"
 
 #: crates/ui-egui/src/sketch.rs:1400
-msgid "Load Family: a family saved as a .bimf file (or an earlier .json), BIMCraft's own"
+msgid "Load Family: a family saved as a .bimf file (or an earlier .json), Lili BIM's own"
 msgstr ""
 
 #: crates/ui-egui/src/materials.rs:547
@@ -11962,7 +11962,7 @@ msgstr "Không tìm thấy"
 #: crates/ui-egui/src/editor/document.rs:2293
 #: crates/ui-egui/src/editor/document.rs:2336
 #: crates/ui-egui/src/editor/temp_hide.rs:233
-msgid "Not in BIMCraft yet"
+msgid "Not in Lili BIM yet"
 msgstr ""
 
 #: crates/ui-egui/src/project_templates.rs:276
@@ -12492,8 +12492,8 @@ msgid "Opens"
 msgstr "Hướng mở"
 
 #: crates/ui-egui/src/settings.rs:872
-msgid "Opens the control port now and whenever BIMCraft starts: an agent connects with bimcraft-cli mcp --connect. Only this machine can reach it, and only with the token in bridge.json beside your favorites"
-msgstr "Mở cổng điều khiển ngay bây giờ và mỗi khi BIMCraft khởi động: tác nhân kết nối bằng bimcraft-cli mcp --connect. Chỉ máy này truy cập được, và chỉ với token trong bridge.json cạnh mục yêu thích"
+msgid "Opens the control port now and whenever Lili BIM starts: an agent connects with bimcraft-cli mcp --connect. Only this machine can reach it, and only with the token in bridge.json beside your favorites"
+msgstr "Mở cổng điều khiển ngay bây giờ và mỗi khi Lili BIM khởi động: tác nhân kết nối bằng bimcraft-cli mcp --connect. Chỉ máy này truy cập được, và chỉ với token trong bridge.json cạnh mục yêu thích"
 
 #: crates/ui-egui/src/updates.rs:100
 msgid "Opens the release page on GitHub. This copy can't update itself."
@@ -14474,7 +14474,7 @@ msgid "Python"
 msgstr ""
 
 #: crates/ui-egui/src/pyaddins.rs:413
-msgid "Python: the Python scripts run in; BIMCraft has none of its own (3.9 or newer)"
+msgid "Python: the Python scripts run in; Lili BIM has none of its own (3.9 or newer)"
 msgstr ""
 
 #: crates/core/src/snap.rs:67
@@ -16163,7 +16163,7 @@ msgid "Scripts are kept in {}"
 msgstr ""
 
 #: crates/ui-egui/src/pyaddins.rs:825
-msgid "Scripts run in your own Python, 3.9 or newer: BIMCraft has none of its own. Leave the path empty to use the one found."
+msgid "Scripts run in your own Python, 3.9 or newer: Lili BIM has none of its own. Leave the path empty to use the one found."
 msgstr ""
 
 #: crates/ui-egui/src/classification.rs:555
@@ -19141,7 +19141,7 @@ msgid "There is a script named {} already."
 msgstr ""
 
 #: crates/ui-egui/src/pyaddins.rs:491
-msgid "There is no PyAddins folder: BIMCraft found no home folder to keep scripts in."
+msgid "There is no PyAddins folder: Lili BIM found no home folder to keep scripts in."
 msgstr ""
 
 #: crates/ui-egui/src/lib.rs:7081
@@ -19243,7 +19243,7 @@ msgid "This code doesn't allow winders. Use a landing at the turn instead."
 msgstr ""
 
 #: crates/ui-egui/src/swap.rs:57
-msgid "This computer is out of memory and is using its disk instead ({} swapped): BIMCraft and other programs will be slow until memory is freed. Close other programs or views you don't need."
+msgid "This computer is out of memory and is using its disk instead ({} swapped): Lili BIM and other programs will be slow until memory is freed. Close other programs or views you don't need."
 msgstr ""
 
 #: crates/ui-egui/src/settings.rs:727
@@ -22394,8 +22394,8 @@ msgid "{} answers left out"
 msgstr ""
 
 #: crates/ui-egui/src/cowork.rs:394
-msgid "{} are in your Co-Work session: closing BIMCraft ends it for them, and they keep a read-only copy."
-msgstr "{} đang trong phiên Co-Work của bạn: đóng BIMCraft sẽ kết thúc phiên với họ, và họ giữ một bản sao chỉ đọc."
+msgid "{} are in your Co-Work session: closing Lili BIM ends it for them, and they keep a read-only copy."
+msgstr "{} đang trong phiên Co-Work của bạn: đóng Lili BIM sẽ kết thúc phiên với họ, và họ giữ một bản sao chỉ đọc."
 
 #: crates/ui-egui/src/cowork.rs:708
 msgid "{} asked you to leave"
@@ -22658,7 +22658,7 @@ msgid "{} joined the session"
 msgstr "{} đã tham gia phiên"
 
 #: crates/ui-egui/src/asset_manager.rs:121
-msgid "{} left out: this BIMCraft can't read them."
+msgid "{} left out: this version of Lili BIM can't read them."
 msgstr ""
 
 #: crates/ui-egui/src/cowork.rs:164
@@ -22943,7 +22943,7 @@ msgid "{} walls, {} floors and {} roofs framed as {}: {} members."
 msgstr ""
 
 #: crates/ui-egui/src/codes.rs:1058
-msgid "{} was chosen in edition {}, which this version of BIMCraft no longer has. Edition {} is used instead."
+msgid "{} was chosen in edition {}, which this version of Lili BIM no longer has. Edition {} is used instead."
 msgstr ""
 
 #: crates/ui-egui/src/pyaddins.rs:307
@@ -23150,8 +23150,8 @@ msgid "{}: the offset is a length"
 msgstr ""
 
 #: crates/ui-egui/src/revit.rs:138
-msgid "{}: this build of BIMCraft was made without Revit support (`--no-default-features`); build with the default `rvt` feature to read Revit files"
-msgstr "{}: bản dựng BIMCraft này không hỗ trợ Revit (`--no-default-features`); hãy dựng với tính năng mặc định `rvt` để đọc tệp Revit"
+msgid "{}: this build of Lili BIM was made without Revit support (`--no-default-features`); build with the default `rvt` feature to read Revit files"
+msgstr "{}: bản dựng Lili BIM này không hỗ trợ Revit (`--no-default-features`); hãy dựng với tính năng mặc định `rvt` để đọc tệp Revit"
 
 #: crates/ui-egui/src/adaptive_editor.rs:231
 msgid "{}: valid"

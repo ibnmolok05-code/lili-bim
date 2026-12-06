@@ -55,7 +55,7 @@ pub fn is_dwg(bytes: &[u8]) -> bool {
 /// The DXF the DWG `bytes` hold, within `limits`.
 pub fn to_dxf(bytes: &[u8], limits: Limits) -> Result<Converted, String> {
     if bytes.len() > limits.dwg_bytes {
-        return Err(format!("the file is {}, larger than the {} of DWG BIMCraft reads", mb(bytes.len()), mb(limits.dwg_bytes)));
+        return Err(format!("the file is {}, larger than the {} of DWG Lili BIM reads", mb(bytes.len()), mb(limits.dwg_bytes)));
     }
     if !is_dwg(bytes) {
         return Err("it isn't a DWG file (a DWG begins with its version, AC1015 to AC1032)".into());
@@ -76,7 +76,7 @@ pub fn to_dxf(bytes: &[u8], limits: Limits) -> Result<Converted, String> {
         .map_err(|_| "the DWG reader failed writing this file as DXF".to_string())?;
     if out.over {
         return Err(format!(
-            "this {} DWG became more than {} of DXF, the most BIMCraft reads; the file may be damaged",
+            "this {} DWG became more than {} of DXF, the most Lili BIM reads; the file may be damaged",
             mb(bytes.len()),
             mb(limits.dxf_bytes)
         ));
@@ -89,7 +89,7 @@ pub fn to_dxf(bytes: &[u8], limits: Limits) -> Result<Converted, String> {
 pub fn read_file(path: &Path, limits: Limits) -> Result<Converted, String> {
     let len = std::fs::metadata(path).map_err(|e| e.to_string())?.len();
     if len > limits.dwg_bytes as u64 {
-        return Err(format!("the file is {}, larger than the {} of DWG BIMCraft reads", mb(len as usize), mb(limits.dwg_bytes)));
+        return Err(format!("the file is {}, larger than the {} of DWG Lili BIM reads", mb(len as usize), mb(limits.dwg_bytes)));
     }
     to_dxf(&std::fs::read(path).map_err(|e| e.to_string())?, limits)
 }
@@ -189,7 +189,7 @@ pub fn in_child(exe: &Path, path: &Path, time: Duration) -> Result<Converted, St
     match ran.status {
         None => Err(format!("the DWG reader took longer than {} s on this file and was stopped", time.as_secs())),
         Some(s) if s.success() && ran.out.len() as u64 >= cap => {
-            Err(format!("this DWG became more than {} of DXF, the most BIMCraft reads", mb(Limits::DEFAULT.dxf_bytes)))
+            Err(format!("this DWG became more than {} of DXF, the most Lili BIM reads", mb(Limits::DEFAULT.dxf_bytes)))
         }
         Some(s) if s.success() => Ok(Converted { dxf: ran.out, notes }),
         Some(_) if !why.is_empty() => Err(why.join("; ")),
@@ -283,7 +283,7 @@ const OLDEST: acadrust::DxfVersion = acadrust::DxfVersion::AC1018;
 /// ([`write_in_child`]).
 pub fn to_dwg(dxf: &[u8], limits: Limits) -> Result<Vec<u8>, String> {
     if dxf.len() > limits.dxf_bytes {
-        return Err(format!("the drawing is {} of DXF, more than the {} BIMCraft writes as DWG", mb(dxf.len()), mb(limits.dxf_bytes)));
+        return Err(format!("the drawing is {} of DXF, more than the {} Lili BIM writes as DWG", mb(dxf.len()), mb(limits.dxf_bytes)));
     }
     let data = dxf.to_vec();
     let mut doc = std::panic::catch_unwind(move || acadrust::DxfReader::from_reader(Cursor::new(data)).and_then(acadrust::DxfReader::read))
@@ -297,7 +297,7 @@ pub fn to_dwg(dxf: &[u8], limits: Limits) -> Result<Vec<u8>, String> {
         .map_err(|_| "the DWG writer failed on this drawing".to_string())?
         .map_err(|e| format!("the DWG couldn't be written: {e}"))?;
     if dwg.len() > limits.dwg_bytes {
-        return Err(format!("the DWG would be {}, more than the {} BIMCraft writes", mb(dwg.len()), mb(limits.dwg_bytes)));
+        return Err(format!("the DWG would be {}, more than the {} Lili BIM writes", mb(dwg.len()), mb(limits.dwg_bytes)));
     }
     Ok(dwg)
 }
@@ -368,7 +368,7 @@ pub fn write_in_child(exe: &Path, dxf: &[u8], time: Duration, stop: &dyn Fn() ->
     match ran.status {
         None if stop() => Err("cancelled".to_string()),
         None => Err(format!("the DWG writer took longer than {} s and was stopped", time.as_secs())),
-        Some(s) if s.success() && ran.out.len() as u64 >= cap => Err("the DWG came out larger than BIMCraft writes".to_string()),
+        Some(s) if s.success() && ran.out.len() as u64 >= cap => Err("the DWG came out larger than Lili BIM writes".to_string()),
         Some(s) if s.success() && is_dwg(&ran.out) => Ok(ran.out),
         Some(s) if s.success() => Err("the DWG writer gave back no DWG".to_string()),
         Some(_) if !why.is_empty() => Err(why.join("; ")),

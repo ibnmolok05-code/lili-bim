@@ -176,7 +176,7 @@ pub fn read_file(path: &std::path::Path) -> Result<Read, String> {
 
 /// `patterns` as a PAT file in millimetres, solid ones left out (a PAT file has no way to say solid).
 pub fn write<'a>(patterns: impl IntoIterator<Item = (&'a String, &'a FillPattern)>) -> String {
-    let mut out = String::from(";%UNITS=MM\n;%VERSION=3.0\n;Fill patterns from BIMCraft\n");
+    let mut out = String::from(";%UNITS=MM\n;%VERSION=3.0\n;Fill patterns from Lili BIM\n");
     let num = |x: f64| {
         let r = (x * 1e6).round() / 1e6;
         format!("{}", r + 0.0)

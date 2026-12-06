@@ -324,7 +324,7 @@ impl SharedFile {
                     file.min_version = whole("MINVERSION", need(cols, "MINVERSION")?).map_err(said)?;
                     if file.min_version > VERSION {
                         return Err(said(format!(
-                            "a file of version {}, which a reader of version {} at least reads; BIMCraft reads up to {VERSION}",
+                            "a file of version {}, which a reader of version {} at least reads; Lili BIM reads up to {VERSION}",
                             file.version, file.min_version
                         )));
                     }
@@ -396,7 +396,7 @@ impl SharedFile {
 
     /// The file's text, in version 2's layout: lines ended as Windows ends them, the parameters in their groups' order.
     pub fn to_text(&self) -> String {
-        let mut out = String::from("# Shared parameters, written by BIMCraft: tab-separated, one header line for each kind of line.\r\n");
+        let mut out = String::from("# Shared parameters, written by Lili BIM: tab-separated, one header line for each kind of line.\r\n");
         out.push_str(&format!("*META\tVERSION\tMINVERSION\r\nMETA\t{VERSION}\t{MIN_VERSION}\r\n*GROUP\tID\tNAME\r\n"));
         for g in &self.groups {
             out.push_str(&format!("GROUP\t{}\t{}\r\n", g.id, g.name));

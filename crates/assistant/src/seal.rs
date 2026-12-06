@@ -62,7 +62,7 @@ const SALT: usize = 16;
 const NONCE: usize = 12;
 const TAG: usize = 16;
 
-const WRONG: &str = "The saved key does not open: it was saved by another build of BIMCraft, or the file was changed";
+const WRONG: &str = "The saved key does not open: it was saved by another build of Lili BIM, or the file was changed";
 const WRONG_PASSPHRASE: &str = "Wrong passphrase, or the saved key was changed";
 
 /// The secret this build seals with: the one it was built with, else [`DEV_SECRET`].

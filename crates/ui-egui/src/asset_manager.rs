@@ -119,7 +119,7 @@ impl BimApp {
         );
         if count("left_out") > 0 {
             text += " ";
-            text += &tf("{} left out: this BIMCraft can't read them.", &[&count("left_out").to_string()]);
+            text += &tf("{} left out: this version of Lili BIM can't read them.", &[&count("left_out").to_string()]);
         }
         self.status = crate::Status { text, error: false };
         if let Some(mut d) = self.asset_manager.take() {
@@ -284,7 +284,7 @@ impl BimApp {
         }
         if import {
             let existing = EXISTING[d.existing].0;
-            let dialog = rfd::AsyncFileDialog::new().add_filter(t("BIMCraft assets"), &[bimcraft_core::files::ASSETS]);
+            let dialog = rfd::AsyncFileDialog::new().add_filter(t("Lili BIM assets"), &[bimcraft_core::files::ASSETS]);
             self.ask_file(ctx, dialog, false, move |app, path| {
                 app.import_assets_from(&path, existing);
             });
@@ -292,7 +292,7 @@ impl BimApp {
         if export_some || export_all {
             let chosen = if export_all { json!({}) } else { d.chosen() };
             let dialog = rfd::AsyncFileDialog::new()
-                .add_filter(t("BIMCraft assets"), &[bimcraft_core::files::ASSETS])
+                .add_filter(t("Lili BIM assets"), &[bimcraft_core::files::ASSETS])
                 .set_file_name(format!("{}.{}", self.session.model.name, bimcraft_core::files::ASSETS));
             self.ask_file(ctx, dialog, true, move |app, path| {
                 app.export_assets_to(&path, chosen);

@@ -27,7 +27,7 @@ fn has(h: &Harness<BimApp>, keys: &str, action: &str) -> bool {
 
 #[test]
 fn a_shortcut_made_is_kept_in_the_settings_and_works_in_the_next_window() {
-    for (profile, build) in [("Rev", app as fn(&str) -> Harness<'static, BimApp>), ("BIMCraft", bimcraft)] {
+    for (profile, build) in [("Rev", app as fn(&str) -> Harness<'static, BimApp>), ("Lili BIM", bimcraft)] {
         let dir = tempfile::tempdir().unwrap();
         let file = dir.path().join("settings.json");
         let mut h = build("");

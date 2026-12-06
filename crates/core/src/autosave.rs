@@ -182,7 +182,7 @@ fn lease(path: &Path, leases: &mut BTreeMap<PathBuf, File>) -> Result<(), String
     lock.push(".lock");
     let file =
         OpenOptions::new().read(true).write(true).create(true).truncate(false).open(PathBuf::from(lock)).map_err(|e| e.to_string())?;
-    file.try_lock().map_err(|e| format!("recovery file is in use by another BIMCraft window: {e}"))?;
+    file.try_lock().map_err(|e| format!("recovery file is in use by another Lili BIM window: {e}"))?;
     leases.insert(path.to_path_buf(), file);
     Ok(())
 }

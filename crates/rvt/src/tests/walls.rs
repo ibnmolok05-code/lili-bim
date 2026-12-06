@@ -102,7 +102,7 @@ fn a_wall_whose_exterior_is_to_the_right_of_its_line_is_turned_round() {
     straight(&mut p, 100, true);
     let i = import(&p);
     let (_, w) = walls(&i)[0];
-    assert_eq!((w.start.0, w.end.0), (6096.0, 0.0), "the exterior is to the left of a BIMCraft wall");
+    assert_eq!((w.start.0, w.end.0), (6096.0, 0.0), "the exterior is to the left of a Lili BIM wall");
     // With no orientation in its data the wall stays as drawn, and the import says so.
     let mut q = base(2024);
     straight(&mut q, 100, false);

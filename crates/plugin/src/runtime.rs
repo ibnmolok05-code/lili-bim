@@ -352,7 +352,7 @@ fn request(caller: &mut Caller<'_, HostState>, text: &str) -> Result<Value, Stri
     }
     let Some(cmd) = engine::find(&command) else {
         let why = match state.session.as_ref().and_then(|s| s.external_command(&command)) {
-            Some(_) => format!("a plugin may call BIMCraft's commands, not another plugin's (`{command}`)"),
+            Some(_) => format!("a plugin may call Lili BIM's commands, not another plugin's (`{command}`)"),
             None => format!("unknown command `{command}`"),
         };
         state.log.note(&state.plugin, crate::Level::Error, why.clone());

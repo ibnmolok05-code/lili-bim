@@ -34,7 +34,7 @@ pub fn page(name: &str, bytes: Vec<u8>, page: usize) -> Result<(Picture, [f64; 2
     if !bytes.starts_with(b"%PDF") {
         return Err("it isn't a PDF".into());
     }
-    let pdf = hayro::hayro_syntax::Pdf::new(bytes).map_err(|e| format!("it isn't a PDF BIMCraft can read: {e:?}"))?;
+    let pdf = hayro::hayro_syntax::Pdf::new(bytes).map_err(|e| format!("it isn't a PDF Lili BIM can read: {e:?}"))?;
     let pages = pdf.pages();
     let count = pages.len();
     let Some(p) = page.checked_sub(1).and_then(|i| pages.get(i)) else {
@@ -338,7 +338,7 @@ pub fn thumbnails(bytes: Vec<u8>, side: u32, mut each: impl FnMut(usize, u32, u3
     if !bytes.starts_with(b"%PDF") {
         return Err("it isn't a PDF".into());
     }
-    let pdf = hayro::hayro_syntax::Pdf::new(bytes).map_err(|e| format!("it isn't a PDF BIMCraft can read: {e:?}"))?;
+    let pdf = hayro::hayro_syntax::Pdf::new(bytes).map_err(|e| format!("it isn't a PDF Lili BIM can read: {e:?}"))?;
     let side = f64::from(side.clamp(16, MAX_THUMBNAIL_SIDE));
     let fonts = interpreter(&Default::default());
     for (i, p) in pdf.pages().iter().enumerate().take(MAX_THUMBNAILS) {
@@ -371,7 +371,7 @@ pub fn pages(bytes: Vec<u8>) -> Result<Vec<[f64; 2]>, String> {
     if !bytes.starts_with(b"%PDF") {
         return Err("it isn't a PDF".into());
     }
-    let pdf = hayro::hayro_syntax::Pdf::new(bytes).map_err(|e| format!("it isn't a PDF BIMCraft can read: {e:?}"))?;
+    let pdf = hayro::hayro_syntax::Pdf::new(bytes).map_err(|e| format!("it isn't a PDF Lili BIM can read: {e:?}"))?;
     Ok(pdf
         .pages()
         .iter()
@@ -390,7 +390,7 @@ pub fn drawing(bytes: Vec<u8>, page: usize) -> Result<Drawing, String> {
     if !bytes.starts_with(b"%PDF") {
         return Err("it isn't a PDF".into());
     }
-    let pdf = hayro::hayro_syntax::Pdf::new(bytes).map_err(|e| format!("it isn't a PDF BIMCraft can read: {e:?}"))?;
+    let pdf = hayro::hayro_syntax::Pdf::new(bytes).map_err(|e| format!("it isn't a PDF Lili BIM can read: {e:?}"))?;
     let pages = pdf.pages();
     let count = pages.len();
     let Some(p) = page.checked_sub(1).and_then(|i| pages.get(i)) else {

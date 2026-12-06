@@ -68,6 +68,6 @@ mod tests {
         let big = dir.path().join("big.bimc");
         std::fs::File::create(&big).unwrap().set_len(300 << 20).unwrap();
         let e = s.execute("open", &json!({"path": big})).unwrap_err();
-        assert!(e.contains("is not a BIMCraft project") && !e.contains("too large"), "{e}");
+        assert!(e.contains("is not a Lili BIM project") && !e.contains("too large"), "{e}");
     }
 }

@@ -212,7 +212,7 @@ impl State {
         }
         if !self.protect {
             let said = msg!(
-                "Kept in settings.json scrambled with a key built into BIMCraft: it can't be read at a glance, but anyone who has BIMCraft can unscramble it. A passphrase makes it encryption. Leave Remember off on a computer others use."
+                "Kept in settings.json scrambled with a key built into Lili BIM: it can't be read at a glance, but anyone who has Lili BIM can unscramble it. A passphrase makes it encryption. Leave Remember off on a computer others use."
             );
             ui.label(RichText::new(t(said)).small().color(pal().muted));
             return;

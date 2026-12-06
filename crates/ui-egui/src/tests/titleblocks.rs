@@ -147,7 +147,7 @@ fn the_tools_palette_opens_title_blocks_and_the_inspector_picks_a_sheets() {
     assert_eq!(h.state().session.model.title_blocks["Title Block 1"].fields.len(), 1);
     // TB opens it here too.
     shortcut(&mut h, "TB");
-    assert!(h.state().title_blocks_dialog.is_some(), "TB in BIMCraft's profile");
+    assert!(h.state().title_blocks_dialog.is_some(), "TB in Lili BIM's profile");
     press(&mut h, "Cancel");
     // The sheet on the built-in one picks ESCRITORIO in the Inspector, and fills in its sheet field there.
     let sheets = ids(&h, "sheet");

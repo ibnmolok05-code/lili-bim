@@ -900,7 +900,7 @@ fn amendments(ui: &mut Ui, m: &Model, d: &mut CodesDialog, tab: &mut Tab, all: &
                     ui.set_width(280.0);
                     ui.add(egui::Label::new(RichText::new(&name)).truncate()).on_hover_text(&name);
                 });
-                let whose = if own { t("the project's") } else { t("BIMCraft's") };
+                let whose = if own { t("the project's") } else { t("Lili BIM's") };
                 ui.label(RichText::new(whose).color(pal().muted).small());
                 let r = ui.radio(target.as_deref() == Some(a.as_str()), t("save changes here"));
                 r.widget_info(|| WidgetInfo::labeled(WidgetType::RadioButton, true, tf("Save changes in {}", &[&name])));
@@ -1056,7 +1056,7 @@ fn discipline_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Act
     for (code, pinned, now) in gone {
         ui.label(
             RichText::new(tf(
-                "{} was chosen in edition {}, which this version of BIMCraft no longer has. Edition {} is used instead.",
+                "{} was chosen in edition {}, which this version of Lili BIM no longer has. Edition {} is used instead.",
                 &[&code, &pinned, &now],
             ))
             .color(OUTSIDE)

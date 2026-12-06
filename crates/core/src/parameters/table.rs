@@ -354,7 +354,7 @@ pub fn read_dictionary(text: &str) -> Result<Read, String> {
     let v: Value = serde_json::from_str(text).map_err(|e| format!("it isn't a dictionary: {e}"))?;
     let format = v.get("format").and_then(Value::as_u64).ok_or("it isn't a dictionary: it has no `format`")?;
     if format > u64::from(DICTIONARY_FORMAT) {
-        return Err(format!("it is a dictionary of format {format}, newer than this BIMCraft's {DICTIONARY_FORMAT}: update BIMCraft"));
+        return Err(format!("it is a dictionary of format {format}, newer than this version of Lili BIM's {DICTIONARY_FORMAT}: update Lili BIM"));
     }
     let name =
         v.get("name").and_then(Value::as_str).map(clip).filter(|n| !n.is_empty()).ok_or("it isn't a dictionary: it has no `name`")?;

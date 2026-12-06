@@ -30,7 +30,7 @@ fn manage_links_lists_a_link_with_its_instances_and_unloads_and_reloads_it() {
     press(&mut h, "Manage Links");
     assert!(h.state().manage_links.is_some());
     let name = path.file_stem().unwrap().to_string_lossy().into_owned();
-    assert!(h.query_by_label("BIMCraft (1)").is_some(), "the tab says how many files it lists");
+    assert!(h.query_by_label("Lili BIM (1)").is_some(), "the tab says how many files it lists");
     let rows = h.state().manage_links.as_ref().unwrap().rows();
     assert_eq!((rows.len(), rows[0]["instances"].clone()), (1, json!(2)), "{rows:?}");
     assert!(h.query_by_label("Loaded").is_some());

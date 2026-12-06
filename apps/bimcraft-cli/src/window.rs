@@ -61,7 +61,7 @@ impl Window {
         let mut window = Window { reader, writer: stream, token: entry.token.clone(), read_only: false, window_read_only: false };
         let hello = window.ask(json!({"op": "hello"}))?;
         if hello["app"] != "bimcraft" {
-            return Err(format!("port {} is not a BIMCraft window", entry.port));
+            return Err(format!("port {} is not a Lili BIM window", entry.port));
         }
         window.window_read_only = hello["read_only"].as_bool().unwrap_or(false);
         Ok(window)

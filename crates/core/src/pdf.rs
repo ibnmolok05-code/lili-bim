@@ -138,7 +138,7 @@ impl Version {
 }
 
 /// The creating application's default name.
-pub const CREATOR: &str = "BIMCraft";
+pub const CREATOR: &str = "Lili BIM";
 
 /// The producing application's default name, including this build's version.
 pub fn producer() -> String {
@@ -505,11 +505,11 @@ mod tests {
                 body.split_once("\nendobj").unwrap().0
             });
             for (key, tag, expected) in [
-                ("Creator", "xmp:CreatorTool", creator.unwrap_or("BIMCraft").to_string()),
+                ("Creator", "xmp:CreatorTool", creator.unwrap_or("Lili BIM").to_string()),
                 (
                     "Producer",
                     "pdf:Producer",
-                    producer.map(str::to_string).unwrap_or_else(|| format!("BIMCraft {}", env!("CARGO_PKG_VERSION"))),
+                    producer.map(str::to_string).unwrap_or_else(|| format!("Lili BIM {}", env!("CARGO_PKG_VERSION"))),
                 ),
             ] {
                 if archive == Archive::A4 || version == Version::V20 || expected.trim().is_empty() {

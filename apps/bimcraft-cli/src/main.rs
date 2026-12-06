@@ -148,7 +148,7 @@ fn cli(args: &[String], out: &mut impl Write) -> Result<(), String> {
             }
             line(
                 out,
-                "\nGive the agent BIMCraft's tools (--connect: the project open in the window, started with `bimcraft --control 0`):"
+                "\nGive the agent Lili BIM's tools (--connect: the project open in the window, started with `bimcraft --control 0`):"
                     .into(),
             )?;
             for c in skill::mcp_commands(&skill::cli_beside()) {

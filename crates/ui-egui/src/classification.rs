@@ -364,7 +364,7 @@ impl BimApp {
         ui.label(RichText::new(sys.note).color(pal().muted).small());
         ui.add_space(6.0);
         if !sys.tables.is_empty() {
-            ui.label(RichText::new(t("1. Load the tables you hold, from their .csv or .xlsx. BIMCraft ships none.")).strong());
+            ui.label(RichText::new(t("1. Load the tables you hold, from their .csv or .xlsx. Lili BIM ships none.")).strong());
             Grid::new("classification-tables").striped(true).num_columns(5).show(ui, |ui| {
                 for h in [msg!("Table"), msg!("Whose code"), msg!("Loaded"), "", ""] {
                     ui.label(RichText::new(t(h)).strong());

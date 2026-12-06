@@ -259,7 +259,7 @@ fn the_windows_title_names_the_file_before_the_project() {
     let dir = tempfile::tempdir().unwrap();
     let mut h = own(BOX);
     h.state_mut().session.path = Some(dir.path().join("Sample House.bimcraft"));
-    let title = "Sample House · Project · Floor Plan: Level 1 · BIMCraft";
+    let title = "Sample House · Project · Floor Plan: Level 1 · Lili BIM";
     assert_eq!(h.state().window_title("Floor Plan: Level 1"), title);
     assert!(asked(&mut h).contains(&ViewportCommand::Title(title.to_owned())), "the system's bar hears it");
 }
@@ -267,7 +267,7 @@ fn the_windows_title_names_the_file_before_the_project() {
 #[test]
 fn a_project_never_saved_keeps_the_title_it_had() {
     let h = own(BOX);
-    assert_eq!(h.state().window_title("Floor Plan: Level 1"), "Project · Floor Plan: Level 1 · BIMCraft");
+    assert_eq!(h.state().window_title("Floor Plan: Level 1"), "Project · Floor Plan: Level 1 · Lili BIM");
     assert_eq!(h.state().bar_title("Floor Plan: Level 1", 2000.0, &measuring()), "Project · Floor Plan: Level 1");
 }
 
@@ -288,7 +288,7 @@ fn the_unsaved_star_stays_on_the_project_name() {
     let mut h = own(BOX);
     h.state_mut().session.path = Some(dir.path().join("Sample House.bimcraft"));
     let _ = h.state_mut().run("wall", json!({"points": [[0, 0], [1000, 0]]}));
-    assert_eq!(h.state().window_title("Floor Plan: Level 1"), "Sample House · Project* · Floor Plan: Level 1 · BIMCraft");
+    assert_eq!(h.state().window_title("Floor Plan: Level 1"), "Sample House · Project* · Floor Plan: Level 1 · Lili BIM");
     assert_eq!(h.state().bar_title("Floor Plan: Level 1", 2000.0, &measuring()), "Sample House · Project · Floor Plan: Level 1");
 }
 
@@ -311,7 +311,7 @@ fn save_as_renames_the_file_in_the_title_at_once() {
     h.state_mut().session.path = Some(dir.path().join("First.bimcraft"));
     assert!(h.state().window_title("Floor Plan: Level 1").starts_with("First · "));
     h.state_mut().session.path = Some(dir.path().join("Second.bimcraft"));
-    let title = "Second · Project · Floor Plan: Level 1 · BIMCraft";
+    let title = "Second · Project · Floor Plan: Level 1 · Lili BIM";
     assert_eq!(h.state().window_title("Floor Plan: Level 1"), title);
     assert!(asked(&mut h).contains(&ViewportCommand::Title(title.to_owned())));
 }
@@ -324,5 +324,5 @@ fn a_family_document_keeps_its_own_title_and_never_the_projects_file() {
     h.state_mut().edit_family("Table");
     let family = h.state().family_title().expect("the family document has the window");
     assert!(!family.contains("Sample House"), "the project's file is no part of a family's title");
-    assert!(asked(&mut h).contains(&ViewportCommand::Title(format!("{family} · BIMCraft"))));
+    assert!(asked(&mut h).contains(&ViewportCommand::Title(format!("{family} · Lili BIM"))));
 }

@@ -65,9 +65,9 @@ pub fn default_path() -> Option<PathBuf> {
     }
     let home = || std::env::var_os("HOME").filter(|h| !h.is_empty()).map(PathBuf::from);
     let folder = if cfg!(target_os = "windows") {
-        PathBuf::from(std::env::var_os("APPDATA").filter(|p| !p.is_empty())?).join("BIMCraft")
+        PathBuf::from(std::env::var_os("APPDATA").filter(|p| !p.is_empty())?).join("Lili BIM")
     } else if cfg!(target_os = "macos") {
-        home()?.join("Library").join("Application Support").join("BIMCraft")
+        home()?.join("Library").join("Application Support").join("Lili BIM")
     } else {
         std::env::var_os("XDG_CONFIG_HOME")
             .filter(|p| !p.is_empty())

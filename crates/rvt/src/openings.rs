@@ -263,7 +263,7 @@ pub(crate) fn import(cx: &mut Import, f: &Facts, g: &Gathered) {
                     // for another plane, so it is left out.
                     let planes = [crate::roofs::OST_ROOFS, crate::floors::OST_FLOORS, crate::floors::OST_CEILINGS];
                     if planes.iter().any(|c| f.of_category(*c).any(|o| r.refs.contains(&u64::from(o.id)))) {
-                        return Err("it is set in a roof or a floor (a skylight), and BIMCraft's windows stand in walls".into());
+                        return Err("it is set in a roof or a floor (a skylight), and Lili BIM's windows stand in walls".into());
                     }
                     return Err("its record names no wall".into());
                 }
@@ -375,7 +375,7 @@ pub(crate) fn import(cx: &mut Import, f: &Facts, g: &Gathered) {
                 cx.note(
                     "opening",
                     id,
-                    "it overlaps a neighbour in its wall by up to a tenth of its width, which BIMCraft does not allow: narrowed to fit",
+                    "it overlaps a neighbour in its wall by up to a tenth of its width, which Lili BIM does not allow: narrowed to fit",
                 );
             }
         }

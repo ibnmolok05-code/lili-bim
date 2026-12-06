@@ -4,14 +4,14 @@
   <id>io.github.ibnmolok05_code.lili_bim</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>Apache-2.0</project_license>
-  <name>BIMCraft</name>
+  <name>Lili BIM</name>
   <summary>Model buildings and draw them</summary>
   <developer id="io.github.ibnmolok05_code">
-    <name>BIMCraft</name>
+    <name>Lili</name>
   </developer>
   <description>
     <p>
-      BIMCraft is an open-source building information modeling application. Draw walls, floors,
+      Lili BIM is an open-source building information modeling application. Draw walls, floors,
       roofs, ceilings, stairs, doors and windows on levels; the plans, sections, elevations and
       3D view are drawn from the one model, and rooms, schedules and sheets follow it.
     </p>

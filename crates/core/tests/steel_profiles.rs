@@ -160,7 +160,7 @@ mod native_versions {
         let mut future = encoded;
         future["format"] = json!(bimcraft_core::model::FORMAT + 1);
         let error = Model::read(&serde_json::to_string(&future).unwrap()).unwrap_err();
-        assert!(error.contains("saved by a newer BIMCraft"), "{error}");
+        assert!(error.contains("saved by a newer Lili BIM"), "{error}");
     }
 }
 

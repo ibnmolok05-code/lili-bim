@@ -306,7 +306,7 @@ pub(crate) fn command(s: &mut Session, p: &Value) -> Result<Value, String> {
             let id = wanted.clone().ok_or_else(|| bad(c, "`collection` is required: the name to keep it under"))?;
             check_name(&id).map_err(|e| bad(c, e))?;
             if built_in().iter().any(|x| x.id.eq_ignore_ascii_case(&id)) {
-                return Err(bad(c, format!("`{id}` is one of BIMCraft's collections; name it otherwise")));
+                return Err(bad(c, format!("`{id}` is one of Lili BIM's collections; name it otherwise")));
             }
             if kept.collections.contains_key(&id) && !flag(c, p, "replace")? {
                 return Err(bad(c, format!("you have a collection `{id}` already: name it otherwise, or `replace` it")));
@@ -329,7 +329,7 @@ pub(crate) fn command(s: &mut Session, p: &Value) -> Result<Value, String> {
         "remove" => {
             let id = wanted.clone().ok_or_else(|| bad(c, "`collection` is required: the one to take away"))?;
             if kept.collections.remove(&id).is_none() {
-                return Err(bad(c, format!("you have no collection `{id}`; BIMCraft's own can't be taken away")));
+                return Err(bad(c, format!("you have no collection `{id}`; Lili BIM's own can't be taken away")));
             }
             kept.write(&need_path()?).map_err(|e| bad(c, e))?;
             Ok(json!({"removed": id}))

@@ -224,11 +224,11 @@ pub fn import(m: &mut Model, bytes: &[u8], sel: &Selection, existing: Existing) 
         return Err(format!("it's {} bytes; an assets file is up to {MAX_FILE}", bytes.len()));
     }
     let files: BTreeMap<String, Vec<u8>> = crate::bimc::unzip_files(bytes, MAX_FILE * 4)?.into_iter().collect();
-    let json = files.get(ENTRY).ok_or_else(|| format!("it is a zip without an `{ENTRY}`: not a BIMCraft assets file"))?;
+    let json = files.get(ENTRY).ok_or_else(|| format!("it is a zip without an `{ENTRY}`: not a Lili BIM assets file"))?;
     let raw: Value = serde_json::from_slice(json).map_err(|e| format!("its `{ENTRY}` isn't JSON: {e}"))?;
     let format = raw.get("format").and_then(Value::as_u64).ok_or_else(|| format!("its `{ENTRY}` has no `format`"))?;
     if format > u64::from(FORMAT) {
-        return Err(format!("it is an assets file of format {format}, newer than this BIMCraft reads ({FORMAT}): update BIMCraft"));
+        return Err(format!("it is an assets file of format {format}, newer than this version of Lili BIM reads ({FORMAT}): update Lili BIM"));
     }
     let file: File = serde_json::from_value(raw).map_err(|e| format!("its `{ENTRY}`: {e}"))?;
     for (kind, n) in [
@@ -365,7 +365,7 @@ fn rename_refs(kind: &str, value: &mut Value, here: &BTreeMap<&'static str, BTre
 
 /// Asset `value` of `kind` put in `m` as `name`; or why it can't be read.
 fn put(m: &mut Model, kind: &str, name: &str, value: Value) -> Result<(), String> {
-    let why = |e: serde_json::Error| format!("this BIMCraft can't read it: {e}");
+    let why = |e: serde_json::Error| format!("this version of Lili BIM can't read it: {e}");
     match kind {
         "materials" => {
             let x = serde_json::from_value(value).map_err(why)?;
