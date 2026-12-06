@@ -44,6 +44,19 @@ pub enum GroundRule {
     Elevation(f64),
 }
 
+/// Where ground came from.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum GroundSource {
+    /// The project's own setting.
+    Setting,
+    /// A level at exactly elevation 0.
+    LevelAtZero,
+    /// A level named Ground / الدور الأرضي.
+    NamedGround,
+    /// The lowest level at or above 0.
+    LowestAboveZero,
+}
+
 /// What the height rests on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum HeightBasis {
@@ -59,6 +72,11 @@ pub enum HeightBasis {
 #[derive(Clone, Debug, PartialEq)]
 pub struct Reading {
     pub ground_mm: f64,
+    pub ground_source: GroundSource,
+    /// What the model's own levels say ground is, with no setting. The figure that lost when the setting disagrees.
+    pub model_ground_mm: Option<f64>,
+    /// True when a project setting is in use and the model's own levels give a different ground (or none).
+    pub ground_overridden: bool,
     /// Ground to the highest level.
     pub top_level_m: f64,
     /// Ground to the top of the highest roof, else wall. `None` when the caller supplied neither.
@@ -74,24 +92,31 @@ fn is_ground_name(name: &str) -> bool {
     n == "ground" || n.starts_with("ground ") || n.contains("الدور الأرضي") || n.contains("الدور الارضي")
 }
 
-/// Ground's elevation (mm), or `None` when there is none.
-pub fn ground_mm(levels: &[LevelInput], rule: GroundRule) -> Option<f64> {
+/// Ground's elevation (mm) and where it came from, or `None` when there is none.
+pub fn ground(levels: &[LevelInput], rule: GroundRule) -> Option<(f64, GroundSource)> {
     if let GroundRule::Elevation(e) = rule {
-        return e.is_finite().then_some(e);
+        return e.is_finite().then_some((e, GroundSource::Setting));
     }
     let ok: Vec<&LevelInput> = levels.iter().filter(|l| l.elevation_mm.is_finite()).collect();
     if let Some(l) = ok.iter().find(|l| l.elevation_mm == 0.0) {
-        return Some(l.elevation_mm);
+        return Some((l.elevation_mm, GroundSource::LevelAtZero));
     }
     if let Some(l) = ok.iter().filter(|l| is_ground_name(&l.name)).min_by(|a, b| a.elevation_mm.total_cmp(&b.elevation_mm)) {
-        return Some(l.elevation_mm);
+        return Some((l.elevation_mm, GroundSource::NamedGround));
     }
-    ok.iter().map(|l| l.elevation_mm).filter(|e| *e >= 0.0).min_by(|a, b| a.total_cmp(b))
+    ok.iter().map(|l| l.elevation_mm).filter(|e| *e >= 0.0).min_by(|a, b| a.total_cmp(b)).map(|e| (e, GroundSource::LowestAboveZero))
+}
+
+/// Ground's elevation (mm), or `None` when there is none.
+pub fn ground_mm(levels: &[LevelInput], rule: GroundRule) -> Option<f64> {
+    ground(levels, rule).map(|g| g.0)
 }
 
 /// Read height and storeys. `roof_tops_mm` and `wall_tops_mm` are absolute top elevations, as the caller read them.
 pub fn read(levels: &[LevelInput], roof_tops_mm: &[f64], wall_tops_mm: &[f64], rule: GroundRule) -> Option<Reading> {
-    let ground = ground_mm(levels, rule)?;
+    let (ground, ground_source) = ground(levels, rule)?;
+    let model_ground_mm = self::ground(levels, GroundRule::Default).map(|g| g.0);
+    let ground_overridden = ground_source == GroundSource::Setting && model_ground_mm != Some(ground);
     let mut above: Vec<f64> = levels.iter().map(|l| l.elevation_mm).filter(|e| e.is_finite() && *e >= ground).collect();
     above.sort_by(|a, b| a.total_cmp(b));
     if above.is_empty() {
@@ -117,7 +142,17 @@ pub fn read(levels: &[LevelInput], roof_tops_mm: &[f64], wall_tops_mm: &[f64], r
         Some(h) if h > top_level_m => (h, kind),
         _ => (top_level_m, HeightBasis::TopLevel),
     };
-    Some(Reading { ground_mm: ground, top_level_m, highest_point_m, height_m, basis, storeys })
+    Some(Reading {
+        ground_mm: ground,
+        ground_source,
+        model_ground_mm,
+        ground_overridden,
+        top_level_m,
+        highest_point_m,
+        height_m,
+        basis,
+        storeys,
+    })
 }
 
 /// `(height_m, storeys)` from level elevations alone, top-level basis, default ground.
@@ -250,5 +285,28 @@ mod tests {
         assert_eq!(r.basis, HeightBasis::TopLevel);
         assert!(read(&[], &[5000.0], &[], GroundRule::Default).is_none());
         assert!(read(&lv(&[("B", -3000.0)]), &[], &[], GroundRule::Default).is_none());
+    }
+
+    #[test]
+    fn a_setting_that_disagrees_with_the_model_is_visible_in_the_reading() {
+        let l = lv(&[("Ground", 0.0), ("L2", 4000.0)]);
+        let r = read(&l, &[], &[], GroundRule::Elevation(-3000.0)).unwrap();
+        assert_eq!((r.ground_mm, r.ground_source), (-3000.0, GroundSource::Setting));
+        assert_eq!(r.model_ground_mm, Some(0.0));
+        assert!(r.ground_overridden);
+        assert_eq!(r.top_level_m, 7.0);
+    }
+
+    #[test]
+    fn a_setting_that_agrees_is_not_an_override_and_no_setting_names_its_source() {
+        let l = lv(&[("L1", 0.0), ("L2", 4000.0)]);
+        let r = read(&l, &[], &[], GroundRule::Elevation(0.0)).unwrap();
+        assert!(!r.ground_overridden);
+        let r = read(&l, &[], &[], GroundRule::Default).unwrap();
+        assert_eq!((r.ground_source, r.ground_overridden), (GroundSource::LevelAtZero, false));
+        let r = read(&lv(&[("Ground", 1500.0), ("L2", 5000.0)]), &[], &[], GroundRule::Default).unwrap();
+        assert_eq!(r.ground_source, GroundSource::NamedGround);
+        let r = read(&lv(&[("A", 200.0), ("B", 3000.0)]), &[], &[], GroundRule::Default).unwrap();
+        assert_eq!(r.ground_source, GroundSource::LowestAboveZero);
     }
 }
