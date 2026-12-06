@@ -16,6 +16,21 @@ dependency named, and every place where the Rust behaves differently from Bunyan
   at check time (not checkable, with the reason), which is too late to be useful to whoever typed it. This needs the
   rule-facing intents, which is B3: see Parked.
 
+### B3, the last slices
+
+1. Bunyan's planner ranked alternatives by a weighted objective score as well as by rule errors; the objectives came from
+   the optimizer, which is not ported, so this crate ranks by rule errors first and smallest change second. `PlanOption`
+   therefore has no score field.
+2. Bunyan's delta was a list of sentences built for its window. Here it is a typed comparison used by both the chat and
+   the plan preview, so the two cannot disagree about what changed.
+3. Bunyan's per-rule breakdown lived in its UI; here `CheckResult::per_rule()` is the one source and the chat quotes it.
+4. Bunyan refused an unreadable condition in its rule editor. Here the refusal is in `rule::validate`, which every
+   approval path goes through, so a rule that would never check cannot be approved at all.
+5. Bunyan's four document intents did real work, because its session owned the files and the extraction pipeline. This
+   crate has no file session: they are understood, refused with the reason, and answered by the app.
+6. The chat's `Host` gained five methods with defaults that answer "not available". Bunyan's host interface was one
+   object that had everything, which is why nothing there could be missing without failing to compile.
+
 ### B1, standards as data
 
 - Approve both: a set's rules are approved rule by rule, and the set is approved on top of them. The engine runs
@@ -42,6 +57,21 @@ dependency named, and every place where the Rust behaves differently from Bunyan
 - If a field is added to a building type, add it to `confirm::model_fingerprint` and to its test. A field the
   fingerprint does not read is a model change the app cannot see.
 
+### B3, the delta, the per-rule breakdown, the planner's options and the chat
+
+- Keep the previous `CheckResult` (one earlier result is enough): `what_changed` compares the last two, and without it
+  the assistant can only say it has nothing to compare with.
+- Render `delta::DeltaEntry` in MSA from its kind, rule, element, code and condition. A rule that left the scope is its
+  own kind and must never be shown as resolved.
+- Show `FixPlan::side_effects()` in the preview before the confirmation: a change on an element the plan did not claim is
+  the thing a person most needs to see. Show `FixPlan::options` next to the kept value, and `RuleBreakdown` as the
+  per-rule table.
+- Implement the five new `chat::Host` methods (`previous_result`, `model_summary`, `standards`, `project_profile`,
+  `plan_fix`). Their defaults answer "not available", so an unwired host fails visibly instead of guessing.
+- Intercept the four document intents before calling `chat::execute`: `list_files`, `ask_document`,
+  `compare_documents`, `extract_rules` are in the closed schema and the crate refuses them with that reason, because it
+  holds no files. The app is the only place they can be answered.
+
 ## Deliberate omissions, as decisions on record
 
 - `ParamMap` (a core property to the parameter names a Revit template uses): not ported. It exists to read a Revit
@@ -52,11 +82,13 @@ dependency named, and every place where the Rust behaves differently from Bunyan
 
 ## Parked, with the dependency named
 
-- The delta sentence for a rule that left the scope between two checks has nowhere to live until B3 adds the delta.
-  Bunyan had it; this crate has no delta at all yet. Do not re-derive why it is missing.
-- Refusing an unreadable condition before the check depends on B3's rule-facing intents. Until then the only refusal
-  is at check time.
-- The five items in Bunyan's own `docs/PARKED.md` stay there, unchanged by the port.
+- The four document intents (`list_files`, `ask_document`, `compare_documents`, `extract_rules`) wait for the app: it
+  owns the session's files and the extraction that answers them. B3 put them in the closed schema and made the crate
+  refuse them with that reason, so nothing is lost between here and there.
+- The integration itself is a separate pass owned by the Lili BIM agent, working from this note. Nothing in this crate
+  is wired to the app, and no call site exists yet.
+- The five items in Bunyan's own `docs/PARKED.md` stay there, unchanged by the port. (The delta sentence and the
+  condition refusal, both parked in B0 and B1, are delivered by B3: `delta::between` and `rule::validate`.)
 
 ## Where this differs from Bunyan's C#
 
@@ -84,6 +116,21 @@ dependency named, and every place where the Rust behaves differently from Bunyan
 5. Bunyan's delta can say a rule "left the scope" between two checks. There is no delta here yet (B3).
 6. Bunyan refuses a bad condition at the rule-editing layer as well as the engine; here only the engine refuses it,
    because the crate has no rule editor. B3's rule-facing intents must repeat the refusal (see Parked).
+
+### B3, the last slices
+
+1. Bunyan's planner ranked alternatives by a weighted objective score as well as by rule errors; the objectives came from
+   the optimizer, which is not ported, so this crate ranks by rule errors first and smallest change second. `PlanOption`
+   therefore has no score field.
+2. Bunyan's delta was a list of sentences built for its window. Here it is a typed comparison used by both the chat and
+   the plan preview, so the two cannot disagree about what changed.
+3. Bunyan's per-rule breakdown lived in its UI; here `CheckResult::per_rule()` is the one source and the chat quotes it.
+4. Bunyan refused an unreadable condition in its rule editor. Here the refusal is in `rule::validate`, which every
+   approval path goes through, so a rule that would never check cannot be approved at all.
+5. Bunyan's four document intents did real work, because its session owned the files and the extraction pipeline. This
+   crate has no file session: they are understood, refused with the reason, and answered by the app.
+6. The chat's `Host` gained five methods with defaults that answer "not available". Bunyan's host interface was one
+   object that had everything, which is why nothing there could be missing without failing to compile.
 
 ### B1, standards as data
 
