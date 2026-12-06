@@ -19,7 +19,7 @@
   previous choice unless DESKTOPSHORTCUT=1 or DESKTOPSHORTCUT=0 is given.
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="BIMCraft" Manufacturer="IPedrax" Version="$(var.Version)" UpgradeCode="5D7C2E8B-3F4A-4C1E-9B6D-2A8F0E1C7B34" Scope="perMachine" Compressed="yes" Language="1033">
+  <Package Name="BIMCraft" Manufacturer="BIMCraft" Version="$(var.Version)" UpgradeCode="5D7C2E8B-3F4A-4C1E-9B6D-2A8F0E1C7B34" Scope="perMachine" Compressed="yes" Language="1033">
     <SummaryInformation Description="BIMCraft: building information modeling in pure Rust" />
     <!-- Whatever their language: 0.1.0 and 0.2.0 were language neutral, and an upgrade that only
          looked for 1033 left them installed beside it. -->
@@ -30,9 +30,9 @@
          from a file named .ico or .exe: without the extension, the shortcuts showed no icon. -->
     <Icon Id="BIMCraftIcon.ico" SourceFile="assets\app-icon\bimcraft.ico" />
     <Property Id="ARPPRODUCTICON" Value="BIMCraftIcon.ico" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/IPedrax/BIMCraft" />
-    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/IPedrax/BIMCraft/releases" />
-    <Property Id="ARPHELPLINK" Value="https://github.com/IPedrax/BIMCraft/issues" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/ibnmolok05-code/lili-bim" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/ibnmolok05-code/lili-bim/releases" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/ibnmolok05-code/lili-bim/issues" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="INSTALLFOLDER" Name="BIMCraft">

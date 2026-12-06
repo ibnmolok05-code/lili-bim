@@ -12,7 +12,6 @@
   Model a building the way Revit does: levels, walls, doors and windows, floors and ceilings, rooms, columns, stairs,
   ramps and railings, roofs and shafts that know about each other. Draw plans, sections, elevations and a 3D view from them, lay them out on sheets, and read and
   write IFC. Every action is a command, so agents can drive it as well as you can.<br>
-  <i>By IPedrax.</i>
 </p>
 
 <p align="center">
@@ -297,7 +296,7 @@ out, and from a set its API writes (labels and a list value), while a set anothe
 BIMCraft needs Rust 1.95 or later (egui 0.36 and sysinfo 0.40; krilla, which writes PDF, 1.92).
 
 ```sh
-git clone https://github.com/IPedrax/bimcraft
+git clone https://github.com/ibnmolok05-code/lili-bim
 cd bimcraft
 cargo run --release -p bimcraft -- --sample       # opens the sample house
 ```
@@ -886,7 +885,7 @@ click Open Anyway next to the message about BIMCraft. Until then the disk image 
 that message; only the app inside is signed. On macOS 14 and earlier, Control-click the app, then Open. BIMCraft looks for a newer
 version itself and replaces the app in place (see [Updates](#updates)).
 
-Versions are published on the [releases page](https://github.com/IPedrax/bimcraft/releases) as they're tagged, with a
+Versions are published on the [releases page](https://github.com/ibnmolok05-code/lili-bim/releases) as they're tagged, with a
 `SHA256SUMS` of every file. Between releases, the Release workflow (Actions > Release > Run workflow) builds them all
 for any commit, as that run's artifacts. The scripts behind them are in `packaging/` (`linux/package.sh`,
 `linux/flatpak-bundle.sh`, `linux/arch-package.sh`, `macos/package.sh`, each with its `--help`), and run on your own
@@ -985,7 +984,6 @@ its own makes the check fail, quietly, and a corporate root isn't consulted. Sig
 ## License and credits
 
 BIMCraft is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
-Copyright (c) 2026 IPedrax and the BIMCraft contributors.
 
 The one exception is the Revit file reader, [`crates/rvt`](crates/rvt), which holds code ported from
 [rvt-rs](https://github.com/DrunkOnJava/rvt-rs) (Copyright 2026 Griffin Long) and is Apache-2.0 only: see its
@@ -1008,5 +1006,5 @@ the ArtCraft team, as its logo follows CADCraft's style.
 
 <p align="center">
   <img alt="" src="assets/app-icon/bimcraft-64.png" width="28"><br>
-  <sub>Made by IPedrax, in pure Rust.</sub>
+  <sub>Written in pure Rust.</sub>
 </p>

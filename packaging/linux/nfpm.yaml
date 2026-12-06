@@ -11,7 +11,7 @@ release: 1
 section: graphics
 priority: optional
 maintainer: ${BIMCRAFT_MAINTAINER}
-homepage: https://github.com/IPedrax/BIMCraft
+homepage: https://github.com/ibnmolok05-code/lili-bim
 license: Apache-2.0
 description: |-
   Open-source building information modeling: walls, floors, roofs, ceilings,

@@ -8,7 +8,7 @@ body:
       value: |
         Thanks for reporting this. A bug that can be reproduced can be fixed, so the more of this form you fill in, the faster it goes.
 
-        Please look through the [issues](https://github.com/IPedrax/BIMCraft/issues?q=is%3Aissue) first. If yours is there, add what you know to it instead of opening another.
+        Please look through the [issues](https://github.com/ibnmolok05-code/lili-bim/issues?q=is%3Aissue) first. If yours is there, add what you know to it instead of opening another.
 
   - type: checkboxes
     id: checks

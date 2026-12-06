@@ -10,7 +10,7 @@ Sources inspected:
 
 - [Section views plan](section-views-plan.md), including its checklist.
 - [Spatial core plan](spatial-core-plan.md), including its status list.
-- [PR #188 description](https://github.com/IPedrax/BIMCraft/pull/188).
+- PR #188 description.
 - [Performance measurements](performance.md).
 - Relevant geometry, rendering, cache, storage, sheet, and UI implementation referenced below.
 

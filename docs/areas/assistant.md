@@ -158,8 +158,8 @@ has a key pays with it while one who has none is lent one. The whole of it is in
 
 ## Not done
 
-- A dry run (`Session::script_dry_run`) the assistant could offer before it changes anything, and reviewable edits ([discussion
-  274](https://github.com/IPedrax/BIMCraft/discussions/274)): the tools are the MCP server's `execute`, not its `script`.
+- A dry run (`Session::script_dry_run`) the assistant could offer before it changes anything, and reviewable edits (discussion
+  274): the tools are the MCP server's `execute`, not its `script`.
 - Pictures the assistant makes: it cannot look at a plan or the 3D view itself, only read the model (the user may attach a picture).
 - Streaming: a reply arrives whole, so a long one shows nothing until it is done (Stop gives up on it), and *Working…* does not turn: the
   reply wakes the window, so nothing asks for a frame after frame meanwhile.

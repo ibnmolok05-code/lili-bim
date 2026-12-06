@@ -22,7 +22,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=io.github.ipedrax.bimcraft
+APP_ID=io.github.ibnmolok05_code.lili_bim
 
 SKIP_BUILD=0
 FORMATS="appimage deb rpm tar"
@@ -45,7 +45,7 @@ esac
 case " $FORMATS " in
   *" appimage "*) [ -z "${CROSS_TARGET:-}" ] || { echo "error: no AppImage for a cross build: --formats \"deb rpm tar\"" >&2; exit 2; } ;;
 esac
-export BIMCRAFT_MAINTAINER="${BIMCRAFT_MAINTAINER:-IPedrax <https://github.com/IPedrax/BIMCraft>}"
+export BIMCRAFT_MAINTAINER="${BIMCRAFT_MAINTAINER:-BIMCraft <https://github.com/ibnmolok05-code/lili-bim>}"
 BASENAME="bimcraft-$VERSION-linux-$ARCH"
 
 echo "==> BIMCraft $VERSION for Linux $ARCH ($FORMATS)"
@@ -132,7 +132,7 @@ if has appimage; then
   # fetch only the blocks that changed in a newer release, through the .zsync published beside
   # each AppImage. `latest` is the newest release that isn't a pre-release; a fork's builds
   # point at its own releases through GITHUB_REPOSITORY.
-  REPO="${GITHUB_REPOSITORY:-IPedrax/BIMCraft}"
+  REPO="${GITHUB_REPOSITORY:-ibnmolok05-code/lili-bim}"
   UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|bimcraft-*-linux-$ARCH.AppImage.zsync"
   # Extract-and-run works without FUSE (containers, CI); the AppImage it writes embeds the static
   # runtime, so users don't need libfuse2 either. appimagetool writes the .zsync, when zsyncmake

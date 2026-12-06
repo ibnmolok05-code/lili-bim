@@ -6,7 +6,7 @@
   <mime-type type="application/x-bimcraft">
     <comment>BIMCraft project</comment>
     <sub-class-of type="application/json"/>
-    <generic-icon name="io.github.ipedrax.bimcraft"/>
+    <generic-icon name="io.github.ibnmolok05_code.lili_bim"/>
     <glob pattern="*.bimc"/>
     <glob pattern="*.bimt"/>
     <glob pattern="*.bimb"/>
@@ -15,7 +15,7 @@
   <mime-type type="application/x-bimcraft-family">
     <comment>BIMCraft family</comment>
     <sub-class-of type="application/json"/>
-    <generic-icon name="io.github.ipedrax.bimcraft"/>
+    <generic-icon name="io.github.ibnmolok05_code.lili_bim"/>
     <glob pattern="*.bimf"/>
   </mime-type>
   <mime-type type="application/x-ifc">

@@ -52,7 +52,7 @@ pkgver=@PKGVER@
 pkgrel=1
 pkgdesc='Open-source building information modeling: plans, sections, 3D, schedules and IFC'
 arch=('@ARCH@')
-url='https://github.com/IPedrax/BIMCraft'
+url='https://github.com/ibnmolok05-code/lili-bim'
 license=('Apache-2.0')
 # The window and OpenGL are loaded while it runs. Without the X11 libraries a session that isn't Wayland
 # gets no window at all, so they are dependencies (an optional dependency isn't installed with the package).

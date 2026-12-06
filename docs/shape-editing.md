@@ -6,7 +6,7 @@ terrace, a roof garden, a podium's paving, a shower floor or a car park deck nee
 each floor is level or one sloped plane, and nothing else. The rules in [CLAUDE.md](../CLAUDE.md) apply to all of it
 (everything is a command, `Model::check` validates, the core has no UI, test first, clean room).
 
-Status, on the branch `mod-16-shape-editing` (raised upstream as IPedrax/BIMCraft#183):
+Status, on the branch `mod-16-shape-editing` (raised upstream as the upstream project#183):
 
 - **Phase 0**, the triangulation, is built (`crates/core/src/triangulation.rs`).
 - **Phase 1**, shapes on floors, is built (`crates/core/src/shape_tests.rs`, and
@@ -322,4 +322,4 @@ tapering screeds, and IFC carries them. The desktop tools follow.
    Generated creases dashed apart from the user's split lines, or shown only while selected, could come with the
    desktop tools.
 5. Upstream first: IDEAS asks for an issue naming **MOD-16** before the work starts, so the fork doesn't drift from
-   `IPedrax/BIMCraft`.
+   `the upstream project`.

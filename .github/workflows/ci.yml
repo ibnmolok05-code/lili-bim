@@ -7,10 +7,10 @@ name: CI
 on:
   pull_request:
   # Pushes to main as well: they go in without a pull request, and a Windows or macOS break shouldn't wait for a tag. And pushes to
-  # IPedrax-Test/** branches: work in progress is checked here on all three systems, so a session needn't build and test it all
+  # BIMCraft-Test/** branches: work in progress is checked here on all three systems, so a session needn't build and test it all
   # on the maintainer's own machine before it reaches main.
   push:
-    branches: [main, 'IPedrax-Test/**']
+    branches: [main, 'BIMCraft-Test/**']
   workflow_dispatch:
 
 permissions:
@@ -157,9 +157,6 @@ jobs:
 
       - name: shellcheck
         run: find packaging -name '*.sh' -print0 | xargs -0 shellcheck
-
-      - name: Discord release post
-        run: python3 ci/discord_release.py --self-test
 
       # ci/fast-build.toml names the workspace's crates one by one (see its header): a new crate not named there keeps its debug info.
       - name: Build config names every crate

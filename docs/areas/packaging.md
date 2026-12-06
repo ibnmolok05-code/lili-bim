@@ -7,15 +7,15 @@ Moved from the root `CLAUDE.md`, word for word: the root keeps the rules and the
   `linux-riscv64` job shows); `flatpak-bundle.sh` and `arch-package.sh` repackage that tarball as a Flatpak and an Arch
   package; `packaging/macos/package.sh` writes the DMG, on a Mac. After touching `packaging/`, run shellcheck on the scripts
   and actionlint on the workflow, run the Linux one through, and install the deb in a clean container. The app id is
-  `io.github.ipedrax.bimcraft` everywhere (`APP_ID`, the desktop file, AppStream, the Flatpak, the bundle); the icons come
+  `io.github.ibnmolok05_code.lili_bim` everywhere (`APP_ID`, the desktop file, AppStream, the Flatpak, the bundle); the icons come
   from `packaging/icons.sh`.
 - File types are registered by every package, and a new extension goes in all of them (`bimcraft_core::files` names them): a
   project is `application/x-bimcraft` (the globs `*.bimc`, `*.bimt`, `*.bimb` and the old `*.bimcraft` in the MIME XML, the
-  `BIMCraft.Project` ProgId's extensions in `bimcraft.wxs`, the `io.github.ipedrax.bimcraft.project` type's in `Info.plist.in`) and a
-  family is `application/x-bimcraft-family` (`*.bimf`, `BIMCraft.Family`, `io.github.ipedrax.bimcraft.family`). An old extension stays
+  `BIMCraft.Project` ProgId's extensions in `bimcraft.wxs`, the `io.github.ibnmolok05_code.lili_bim.project` type's in `Info.plist.in`) and a
+  family is `application/x-bimcraft-family` (`*.bimf`, `BIMCraft.Family`, `io.github.ibnmolok05_code.lili_bim.family`). An old extension stays
   registered while files of it are about; the desktop file, the AppStream `<provides>` and the Flatpak install the same MIME XML.
-- The APT repository is `https://bimcraft.ipedrax.com` (GitHub Pages with a custom domain: a CNAME `bimcraft` to `ipedrax.github.io` at Cloudflare,
-  DNS only, not proxied, and `ipedrax.com` verified for the account, whose TXT record must stay). `release.yml`'s last two jobs build it for
+- The APT repository is whatever root `BASE_URL` names when `apt-repo.sh` runs (a GitHub Pages site, say; the domain and its DNS are the
+  maintainer's to set). `release.yml`'s last two jobs build it for
   a stable tag once the release exists: `apt` takes the `.deb` files of the newest three stable releases with `gh release download`, signs with
   the key in the secret `APT_SIGNING_KEY` of the environment `apt` (tags `v*` only), and runs `packaging/linux/apt-repo.sh`
   (`apt-ftparchive`, rebuilt whole each time: no database, and the pool is what fills the site's 1 GB, hence three releases), then

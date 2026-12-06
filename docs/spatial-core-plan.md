@@ -2,7 +2,7 @@
 
 A plan, done in pieces on `feat/spatial-core`, for a core that is **functionally equal to today's and structurally faster**:
 every command, file, drawing, schedule and export gives the same result, and the work an edit costs follows what it
-touches, not the size of the project. Background: [discussion #118](https://github.com/IPedrax/BIMCraft/discussions/118)
+touches, not the size of the project. Background: discussion #118
 and [performance.md](performance.md).
 
 ## The idea in one paragraph

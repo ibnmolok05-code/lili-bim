@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- AppStream metadata, for software centres. package.sh substitutes @VERSION@ and @DATE@. -->
 <component type="desktop-application">
-  <id>io.github.ipedrax.bimcraft</id>
+  <id>io.github.ibnmolok05_code.lili_bim</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>Apache-2.0</project_license>
   <name>BIMCraft</name>
   <summary>Model buildings and draw them</summary>
-  <developer id="io.github.ipedrax">
-    <name>IPedrax</name>
+  <developer id="io.github.ibnmolok05_code">
+    <name>BIMCraft</name>
   </developer>
   <description>
     <p>
@@ -20,11 +20,11 @@
       by AI agents through its command line and MCP server.
     </p>
   </description>
-  <launchable type="desktop-id">io.github.ipedrax.bimcraft.desktop</launchable>
-  <icon type="stock">io.github.ipedrax.bimcraft</icon>
+  <launchable type="desktop-id">io.github.ibnmolok05_code.lili_bim.desktop</launchable>
+  <icon type="stock">io.github.ibnmolok05_code.lili_bim</icon>
   <!-- Only url types appstream 0.15 knows (Ubuntu 22.04, where CI validates): no vcs-browser. -->
-  <url type="homepage">https://github.com/IPedrax/BIMCraft</url>
-  <url type="bugtracker">https://github.com/IPedrax/BIMCraft/issues</url>
+  <url type="homepage">https://github.com/ibnmolok05-code/lili-bim</url>
+  <url type="bugtracker">https://github.com/ibnmolok05-code/lili-bim/issues</url>
   <categories>
     <category>Graphics</category>
     <category>Engineering</category>
@@ -38,7 +38,7 @@
   <screenshots>
     <screenshot type="default">
       <caption>The sample house: its plan with dimensions, door and window tags and a section</caption>
-      <image>https://raw.githubusercontent.com/IPedrax/BIMCraft/main/docs/images/desktop.png</image>
+      <image>https://raw.githubusercontent.com/ibnmolok05-code/lili-bim/main/docs/images/desktop.png</image>
     </screenshot>
   </screenshots>
   <requires>

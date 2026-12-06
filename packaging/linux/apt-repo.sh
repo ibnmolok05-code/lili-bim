@@ -10,13 +10,13 @@
 #
 # Writes <site-dir>/{pool,dists/stable/...}, the public key (bimcraft-archive-keyring.gpg binary, .asc armored) and
 # bimcraft.sources, the file a user drops in /etc/apt/sources.list.d, and an index.html with the install lines. BASE_URL is where
-# the site is served: the domain's root, bimcraft.ipedrax.com (GitHub Pages with a custom domain).
+# the site is served: the site's root, set it in BASE_URL (a GitHub Pages site, say).
 set -euo pipefail
 
 DEBS="${1:?usage: apt-repo.sh <debs-dir> <site-dir> <signing-key>}"
 SITE="${2:?usage: apt-repo.sh <debs-dir> <site-dir> <signing-key>}"
 KEY="${3:?usage: apt-repo.sh <debs-dir> <site-dir> <signing-key>}"
-BASE_URL="${BASE_URL:-https://bimcraft.ipedrax.com}"
+BASE_URL="${BASE_URL:?set BASE_URL to the root the site is served from, e.g. https://example.org}"
 SUITE=stable
 COMPONENT=main
 KEYRING=bimcraft-archive-keyring
@@ -76,6 +76,6 @@ cat >index.html <<HTML
 sudo curl -fsSLo /etc/apt/keyrings/$KEYRING.gpg $BASE_URL/$KEYRING.gpg
 sudo curl -fsSLo /etc/apt/sources.list.d/bimcraft.sources $BASE_URL/bimcraft.sources
 sudo apt update &amp;&amp; sudo apt install bimcraft</pre>
-<p><a href="https://github.com/IPedrax/BIMCraft">BIMCraft on GitHub</a></p>
+<p><a href="https://github.com/ibnmolok05-code/lili-bim">BIMCraft on GitHub</a></p>
 HTML
 echo "wrote $SITE: ${archs[*]}, $(find pool -name '*.deb' | wc -l) packages, $(du -sh pool | cut -f1) of pool"
