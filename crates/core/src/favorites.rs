@@ -73,7 +73,7 @@ pub fn default_path() -> Option<PathBuf> {
             .filter(|p| !p.is_empty())
             .map(PathBuf::from)
             .or_else(|| home().map(|h| h.join(".config")))?
-            .join("bimcraft")
+            .join("Lili BIM")
     };
     Some(folder.join("favorites.json"))
 }

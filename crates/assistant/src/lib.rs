@@ -63,7 +63,7 @@ pub const MAX_TODO_TEXT: usize = 200;
 pub const KEY_MAX: usize = 512;
 
 /// What the model is told it is, and how to work. The last line is the guard against what the project's own text says.
-pub const SYSTEM: &str = "You are BIMCraft's built-in assistant. You manage the project the user has open in this window, a \
+pub const SYSTEM: &str = "You are Lili BIM's built-in assistant. You manage the project the user has open in this window, a \
 Revit-class building model, only through your tools. Lengths are millimetres; x east, y north, z up; a new project has Level 1 (0) \
 and Level 2 (3000). Look before you change: inspect_model shows the project at a glance, query_elements lists elements with their \
 ids, list_commands (with a filter such as wall or door) shows a command's parameters. Change the project with execute {command, \

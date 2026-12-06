@@ -1,18 +1,18 @@
 ---
 name: bimcraft-pyaddins
-description: Write, test and publish BIMCraft PyAddins - Python scripts that automate a BIMCraft model, shown in its Script Automation palette (Player) and as buttons on its PyAddins tab. Use when the user asks for a BIMCraft script, plugin, add-in, macro, automation, or a new ribbon button.
+description: Write, test and publish Lili BIM PyAddins - Python scripts that automate a Lili BIM model, shown in its Script Automation palette (Player) and as buttons on its PyAddins tab. Use when the user asks for a Lili BIM script, plugin, add-in, macro, automation, or a new ribbon button.
 ---
 
-# BIMCraft PyAddins
+# Lili BIM PyAddins
 
-A PyAddin is one Python file in the user's PyAddins folder. BIMCraft lists it in its Script Automation palette with a form
+A PyAddin is one Python file in the user's PyAddins folder. Lili BIM lists it in its Script Automation palette with a form
 built from its `main`'s parameters, and can put it on its PyAddins tab as a button. It runs in the user's own Python (3.9 or
-newer) and changes the model only through BIMCraft's commands.
+newer) and changes the model only through Lili BIM's commands.
 
 ## Setup
 
 `bimcraft-cli skill install` puts this skill where Claude Code and Codex find it, and prints the `claude mcp add` and
-`codex mcp add` lines that give the agent BIMCraft's tools. PyAddins > Python in the window has the same button.
+`codex mcp add` lines that give the agent Lili BIM's tools. PyAddins > Python in the window has the same button.
 
 ## Tools
 
@@ -27,9 +27,9 @@ Use the `bimcraft` MCP server (`bimcraft-cli mcp`, or `bimcraft-cli mcp --connec
 - `list_commands {filter}` shows each command's parameters. `query_elements` and `render` let you check what a run did.
 
 Without the MCP server, write the file to the folder yourself:
-- Linux: `~/.config/BIMCraft/pyaddins/scripts/<name>.py`
-- macOS: `~/Library/Application Support/BIMCraft/pyaddins/scripts/<name>.py`
-- Windows: `%APPDATA%\BIMCraft\pyaddins\scripts\<name>.py`
+- Linux: `~/.config/Lili BIM/pyaddins/scripts/<name>.py`
+- macOS: `~/Library/Application Support/Lili BIM/pyaddins/scripts/<name>.py`
+- Windows: `%APPDATA%\Lili BIM\pyaddins\scripts\<name>.py`
 
 ## Workflow
 
