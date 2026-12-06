@@ -3663,7 +3663,7 @@ msgstr "اضغط بداية خط الفصل."
 
 #: crates/ui-egui/src/lib.rs:7502
 msgid "Click the slope arrow's tail: where the floor's top stays at its height offset."
-msgstr ""
+msgstr "انقر ذيل سهم الميل: حيث يبقى سطح الأرضية عند إزاحة ارتفاعه."
 
 #: crates/ui-egui/src/draw.rs:643
 msgid "Click the spline's first control point."
@@ -3671,7 +3671,7 @@ msgstr "اضغط نقطة التحكم الأولى للمنحنى."
 
 #: crates/ui-egui/src/lib.rs:7357
 msgid "Click the start of the angle, or type an angle and press Enter."
-msgstr ""
+msgstr "انقر بداية الزاوية، أو اكتب زاوية واضغط Enter."
 
 #: crates/ui-egui/src/lib.rs:7480
 msgid "Click the start of the line the roof's profile runs along."
@@ -3683,11 +3683,11 @@ msgstr "اضغط بداية محور الانعكاس."
 
 #: crates/ui-egui/src/structure.rs:46
 msgid "Click the start of the run: a chain of clicks makes one for each step, Esc ends it."
-msgstr ""
+msgstr "انقر بداية الشوط: سلسلة نقرات تصنع واحداً لكل خطوة، وEsc ينهيها."
 
 #: crates/ui-egui/src/workplane.rs:590
 msgid "Click the work plane's first point on the model; it snaps to a corner near the pointer. Esc goes back to the dialog."
-msgstr ""
+msgstr "انقر النقطة الأولى لمستوى العمل على النموذج؛ يلتقط إلى ركن قريب من المؤشر. Esc يعود إلى مربع الحوار."
 
 #: crates/ui-egui/src/workplane.rs:591
 msgid "Click the work plane's second point."
@@ -3727,31 +3727,31 @@ msgstr "اضغط لوضع عمود، بالارتفاع الذي يحدده شر
 
 #: crates/ui-egui/src/structure.rs:48
 msgid "Click to place a structural column, as high as the Options Bar says."
-msgstr ""
+msgstr "انقر لوضع عمود إنشائي، بالارتفاع الذي يقوله شريط الخيارات."
 
 #: crates/ui-egui/src/structure.rs:49
 msgid "Click to place an isolated footing: its top at the Options Bar's offset, as thick as it says."
-msgstr ""
+msgstr "انقر لوضع قاعدة منفصلة: سطحها عند إزاحة شريط الخيارات، وبسماكة ما يقوله."
 
 #: crates/ui-egui/src/properties.rs:2639
 msgid "Click to see which rules, and what would bring it inside them"
-msgstr ""
+msgstr "انقر لترى أي القواعد، وما الذي يعيدها داخلها"
 
 #: crates/ui-egui/src/lib.rs:7265
 msgid "Click to select what the view cuts or sees; the middle button pans, the wheel zooms."
-msgstr ""
+msgstr "انقر لتحديد ما يقطعه المنظر أو يراه؛ والزر الأوسط يحرّك، والعجلة تقرّب."
 
 #: crates/ui-egui/src/adaptive_view.rs:238
 msgid "Click to select, Ctrl adds; drag a box to select (left to right what is inside it, right to left what it touches); drag a point or a gizmo arrow to move it; Shift and the middle button orbit."
-msgstr ""
+msgstr "انقر لتحديد، وCtrl يضيف؛ واسحب مربعاً لتحديد (من اليسار لليمين ما بداخله، ومن اليمين لليسار ما يلامسه)؛ واسحب نقطة أو سهم أداة تحريك لتحريكه؛ وShift مع الزر الأوسط يدير."
 
 #: crates/ui-egui/src/lib.rs:7320
 msgid "Click to select, Tab for what's underneath, Ctrl adds, Shift takes away; drag to box or to move."
-msgstr ""
+msgstr "انقر لتحديد، وTab لما هو تحته، وCtrl يضيف، وShift يزيل؛ واسحب لتحديد مربع أو للتحريك."
 
 #: crates/ui-egui/src/lib.rs:7258
 msgid "Click to select, drag a box to select several. Shift and the middle button orbit, the middle button pans, the wheel zooms. Alt (Option on a Mac) and the left button stand in for the middle one."
-msgstr ""
+msgstr "انقر لتحديد، واسحب مربعاً لتحديد عدة. وShift مع الزر الأوسط يدير، والزر الأوسط يحرّك، والعجلة تقرّب. وAlt (Option على Mac) مع الزر الأيسر يقوم مقام الأوسط."
 
 #: crates/ui-egui/src/draw.rs:641
 msgid "Click to size the arc. Esc cancels."
@@ -3759,11 +3759,11 @@ msgstr "اضغط لتحديد حجم القوس. Esc يلغي."
 
 #: crates/ui-egui/src/editor/sketch.rs:1574
 msgid "Click two lines that meet: they are rounded by an arc of the Options Bar's radius."
-msgstr ""
+msgstr "انقر خطين متقاطعين: يُدوَّران بقوس بنصف قطر شريط الخيارات."
 
 #: crates/ui-egui/src/editor/document.rs:1642
 msgid "Click two points: a reference line between them, on the view's work plane."
-msgstr ""
+msgstr "انقر نقطتين: خط مرجعي بينهما، على مستوى عمل المنظر."
 
 #: crates/ui-egui/src/editor/document.rs:1644
 msgid "Click two points: a reference plane through them."
@@ -3775,7 +3775,7 @@ msgstr "اضغط نقطتين: المحور الذي يدور حوله المق�
 
 #: crates/ui-egui/src/sketch.rs:1493
 msgid "Click walls in the view to pick them: DRAW follows just those, or every wall when none is picked"
-msgstr ""
+msgstr "انقر حوائط في المنظر لاختيارها: يرسم DRAW هذه فقط، أو كل الحوائط إذا لم يُختَر شيء"
 
 #: crates/ui-egui/src/editor/document.rs:1647
 msgid "Click what moves onto it."
@@ -3783,7 +3783,7 @@ msgstr "اضغط ما ينتقل إليه."
 
 #: crates/ui-egui/src/lib.rs:7433
 msgid "Click what the camera looks at; its eye and target heights are the Options Bar's."
-msgstr ""
+msgstr "انقر ما تنظر إليه الكاميرا؛ وارتفاعا عينها وهدفها من شريط الخيارات."
 
 #: crates/ui-egui/src/draw.rs:626
 msgid "Click where a corner goes. Esc cancels."
@@ -3791,7 +3791,7 @@ msgstr "اضغط موضع الركن. Esc يلغي."
 
 #: crates/ui-egui/src/lib.rs:7401
 msgid "Click where it ends: the group repeats along the line every spacing."
-msgstr ""
+msgstr "انقر حيث ينتهي: تتكرر المجموعة على طول الخط بكل مسافة."
 
 #: crates/ui-egui/src/lib.rs:7513
 msgid "Click where it ends: the top folds along it. Esc cancels."
@@ -3803,7 +3803,7 @@ msgstr "اضغط موضع وضعه."
 
 #: crates/ui-egui/src/lib.rs:7445
 msgid "Click where it starts: the middle of its first riser. Esc cancels."
-msgstr ""
+msgstr "انقر حيث يبدأ: منتصف قائمته الأولى. Esc يلغي."
 
 #: crates/ui-egui/src/lib.rs:7362
 msgid "Click where its leader ends. Esc cancels."
@@ -3815,7 +3815,7 @@ msgstr "اضغط موضع نهاية الزاوية."
 
 #: crates/ui-egui/src/draw.rs:635
 msgid "Click where the arc ends, the shorter way round. Esc cancels."
-msgstr ""
+msgstr "انقر حيث ينتهي القوس، بالطريق الأقصر. Esc يلغي."
 
 #: crates/ui-egui/src/draw.rs:631
 msgid "Click where the arc ends."
@@ -3827,7 +3827,7 @@ msgstr "اضغط موضع نهاية القوس. Esc يلغي."
 
 #: crates/ui-egui/src/lib.rs:7417
 msgid "Click where the arc goes: the angle on that side. Esc cancels."
-msgstr ""
+msgstr "انقر موضع القوس: الزاوية على ذلك الجانب. Esc يلغي."
 
 #: crates/ui-egui/src/draw.rs:630
 msgid "Click where the arc starts."
@@ -3835,11 +3835,11 @@ msgstr "اضغط موضع بداية القوس."
 
 #: crates/ui-egui/src/lib.rs:7354
 msgid "Click where the base point goes, or type a distance and press Enter. Esc cancels."
-msgstr ""
+msgstr "انقر موضع نقطة الأساس، أو اكتب مسافة واضغط Enter. Esc يلغي."
 
 #: crates/ui-egui/src/lib.rs:7432
 msgid "Click where the camera's eye stands: it looks at the point you click next."
-msgstr ""
+msgstr "انقر موضع عين الكاميرا: تنظر إلى النقطة التي تنقرها بعدها."
 
 #: crates/ui-egui/src/editor/document.rs:1648
 msgid "Click where the component goes, on the view's work plane."
@@ -3847,11 +3847,11 @@ msgstr "اضغط موضع المكوّن، على مستوى عمل المنظر
 
 #: crates/ui-egui/src/lib.rs:7436
 msgid "Click where the component goes; Space turns it a quarter turn."
-msgstr ""
+msgstr "انقر موضع المكوّن؛ وSpace يدوّره ربع دورة."
 
 #: crates/ui-egui/src/lib.rs:7355
 msgid "Click where the copy's base point goes, or type a distance and press Enter. Esc cancels."
-msgstr ""
+msgstr "انقر موضع نقطة أساس النسخة، أو اكتب مسافة واضغط Enter. Esc يلغي."
 
 #: crates/ui-egui/src/lib.rs:7498
 msgid "Click where the detail line starts; Q pins a guide there."
@@ -3863,7 +3863,7 @@ msgstr "اضغط موضع القطر. Esc يلغي."
 
 #: crates/ui-egui/src/lib.rs:7422
 msgid "Click where the dimension's arc goes, or pick two points on the arc to measure between. Esc cancels."
-msgstr ""
+msgstr "انقر موضع قوس البُعد، أو اختر نقطتين على القوس للقياس بينهما. Esc يلغي."
 
 #: crates/ui-egui/src/lib.rs:7399
 msgid "Click where the group's origin goes."
@@ -3908,31 +3908,31 @@ msgstr "اضغط موضع بداية التفصيل المتكرر."
 
 #: crates/ui-egui/src/lib.rs:7512
 msgid "Click where the split line starts: a point, a corner or an edge of the top."
-msgstr ""
+msgstr "انقر حيث يبدأ خط القسمة: نقطة أو ركن أو حرف من السطح العلوي."
 
 #: crates/ui-egui/src/lib.rs:7448
 msgid "Click where the stair starts. It is drawn along the line you click, a flight or a landing at a time."
-msgstr ""
+msgstr "انقر حيث يبدأ السلم. يُرسم على طول الخط الذي تنقره، طلعة أو بسطة في كل مرة."
 
 #: crates/ui-egui/src/lib.rs:7474
 msgid "Click where this flight ends, at the Options Bar's slope: past the top, the ramp is done. Landing, in the ribbon, draws a landing next; a double click or Enter finishes the ramp as drawn."
-msgstr ""
+msgstr "انقر حيث تنتهي هذه الطلعة، بميل شريط الخيارات: وبعد القمة يكون المنحدر تاماً. وLanding في الشريط يرسم بسطة بعدها؛ والنقر المزدوج أو Enter ينهي المنحدر كما رُسم."
 
 #: crates/ui-egui/src/lib.rs:7457
 msgid "Click where this flight ends: past the top, the stair is done. Landing, in the ribbon, draws a landing next; a double click or Enter finishes the stair as drawn, its top under its top level by what is not drawn."
-msgstr ""
+msgstr "انقر حيث تنتهي هذه الطلعة: وبعد القمة يكون السلم تاماً. وLanding في الشريط يرسم بسطة بعدها؛ والنقر المزدوج أو Enter ينهي السلم كما رُسم، وقمته تحت مستواه الأعلى بما لم يُرسم."
 
 #: crates/ui-egui/src/lib.rs:7469
 msgid "Click where this landing ends. Flight, in the ribbon, goes on with a flight; a double click or Enter finishes the ramp."
-msgstr ""
+msgstr "انقر حيث تنتهي هذه البسطة. وFlight في الشريط يكمل بطلعة؛ والنقر المزدوج أو Enter ينهي المنحدر."
 
 #: crates/ui-egui/src/lib.rs:7452
 msgid "Click where this landing ends. Steps, in the ribbon, goes on with a flight; a double click or Enter finishes the stair."
-msgstr ""
+msgstr "انقر حيث تنتهي هذه البسطة. وSteps في الشريط يكمل بطلعة؛ والنقر المزدوج أو Enter ينهي السلم."
 
 #: crates/ui-egui/src/lang.rs:28
 msgid "Click which way it climbs: its risers take it up to the level above. Esc cancels."
-msgstr ""
+msgstr "انقر اتجاه صعوده: قوائمه تصعد به إلى المستوى الأعلى. Esc يلغي."
 
 #: crates/core/src/title_starters.rs:35
 #: crates/core/src/title_starters.rs:57
@@ -4021,11 +4021,11 @@ msgstr "إغلاق كل المناظر إلا هذا"
 #: crates/ui-egui/src/dock.rs:1319
 #: crates/ui-egui/src/lib.rs:7682
 msgid "Close {}"
-msgstr ""
+msgstr "إغلاق {}"
 
 #: crates/ui-egui/src/titleblocks.rs:304
 msgid "Closed polyline, {} points"
-msgstr ""
+msgstr "خط متعدد مغلق، {} نقطة"
 
 #: crates/ui-egui/src/cowork.rs:476
 #: crates/ui-egui/src/cowork.rs:589
@@ -4037,15 +4037,15 @@ msgstr "عمل مشترك"
 
 #: crates/ui-egui/src/lib.rs:5904
 msgid "Co-Work (CW): host this project for others on BIMCraft, or join someone's session, and see each other's edits live"
-msgstr ""
+msgstr "Co-Work (CW): استضف هذا المشروع لآخرين على BIMCraft، أو انضم إلى جلسة شخص آخر، وشاهدوا تعديلات بعضكم مباشرة"
 
 #: crates/ui-egui/src/cowork.rs:735
 msgid "Co-Work lets others on BIMCraft work on this project with you, live (Collaborate > Co-Work, CW)."
-msgstr ""
+msgstr "يتيح Co-Work لآخرين على BIMCraft العمل معك على هذا المشروع مباشرة (Collaborate > Co-Work، CW)."
 
 #: crates/ui-egui/src/cowork.rs:441
 msgid "Co-Work: hosting, {} in"
-msgstr ""
+msgstr "Co-Work: جارٍ الاستضافة، {} داخلاً"
 
 #: crates/ui-egui/src/cowork.rs:447
 msgid "Co-Work: who is in this session (CW)"
@@ -4053,7 +4053,7 @@ msgstr "عمل مشترك: من في هذه الجلسة (CW)"
 
 #: crates/ui-egui/src/cowork.rs:442
 msgid "Co-Work: {}'s session"
-msgstr ""
+msgstr "Co-Work: جلسة {}"
 
 #: crates/core/src/graphics.rs:306
 #: crates/ui-egui/src/editor/visibility.rs:99
@@ -4066,7 +4066,7 @@ msgstr "فحص الكود"
 
 #: crates/ui-egui/src/lib.rs:6519
 msgid "Code Check: see which building code rules this stair breaks, and what to change"
-msgstr ""
+msgstr "Code Check: اعرف أي قواعد كود بناء يخالفها هذا السلم، وما يجب تغييره"
 
 #: crates/ui-egui/src/codes.rs:1085
 msgid "Code Sections"
@@ -4167,7 +4167,7 @@ msgstr "دمج مع السابق"
 
 #: crates/ui-egui/src/phasing.rs:563
 msgid "Combine: what was made, taken down and shown in this phase goes to the neighbouring one, and this one goes"
-msgstr ""
+msgstr "Combine: ما أُنشئ وأُزيل وأُظهر في هذه المرحلة ينتقل إلى المرحلة المجاورة، وهذه تُزال"
 
 #: crates/ui-egui/src/browser.rs:291
 #: crates/ui-egui/src/settings.rs:921
@@ -4180,7 +4180,7 @@ msgstr "الأمر"
 
 #: crates/ui-egui/src/script.rs:73
 msgid "Commands, one a line (id {json params}; # starts a comment):"
-msgstr ""
+msgstr "أوامر، كل سطر أمر واحد (id {json params}؛ و# يبدأ تعليقاً):"
 
 #: crates/core/src/materials.rs:25
 msgid "Comments"
@@ -4205,11 +4205,11 @@ msgstr "مكوّن"
 
 #: crates/ui-egui/src/lib.rs:5374
 msgid "Component (CM): a family's type, where you click; Space turns it"
-msgstr ""
+msgstr "Component (CM): نوع عائلة، حيث تنقر؛ وSpace يدوّره"
 
 #: crates/ui-egui/src/editor/document.rs:599
 msgid "Component (CM): an instance of a family loaded into this one, placed by a click in a plan or an elevation"
-msgstr ""
+msgstr "Component (CM): نموذج من عائلة محمّلة في هذه، يوضع بنقرة في مخطط أو واجهة"
 
 #: crates/ui-egui/src/lib.rs:5206
 #: crates/ui-egui/src/settings.rs:856
@@ -4235,7 +4235,7 @@ msgstr "بلوك خرساني"
 
 #: crates/core/src/codes.rs:317
 msgid "Concrete cover by exposure class, steel ratios, bars, stirrups and skin bars, used by the reinforcement check."
-msgstr ""
+msgstr "الغطاء الخرساني حسب فئة التعرّض، ونسب الحديد، والأسياخ والكانات وأسياخ الوجه، يستخدمها فحص التسليح."
 
 #: crates/core/src/commands.rs:1244
 msgid "Conduit"
@@ -4247,7 +4247,7 @@ msgstr "مواسير وأسلاك"
 
 #: crates/ui-egui/src/mep.rs:217
 msgid "Conduit (CN): click its start and its end; a chain of clicks makes a conduit for each step"
-msgstr ""
+msgstr "Conduit (CN): انقر بدايته ونهايته؛ وسلسلة النقرات تصنع مواسير كهرباء لكل خطوة"
 
 #: crates/core/src/codes.rs:404
 #: crates/core/src/commands.rs:3614
@@ -4260,7 +4260,7 @@ msgstr "الثقة"
 
 #: crates/ui-egui/src/standards.rs:275
 msgid "Configure national and international technical drawing standards (NBR, ISO, ANSI, EU). Adapting the program applies standard line weights, sheet formats, object styles, and dimensioning conventions."
-msgstr ""
+msgstr "اضبط معايير الرسم الفني الوطنية والدولية (NBR، ISO، ANSI، EU). وتطبيق المعيار يطبّق أوزان الخطوط القياسية وصيغ اللوحات وأنماط الكائنات وأعراف الأبعاد."
 
 #: crates/ui-egui/src/parameters.rs:1101
 msgid "Conflict"
@@ -4272,7 +4272,7 @@ msgstr "ربط المناسيب"
 
 #: crates/ui-egui/src/lib.rs:6493
 msgid "Connect Levels: carry the stair on up to a level you pick, repeating it on every level on the way"
-msgstr ""
+msgstr "Connect Levels: واصل السلم صعوداً إلى مستوى تختاره، مكرراً إياه في كل مستوى في الطريق"
 
 #: crates/ui-egui/src/finishes.rs:16
 msgid "Connected Floor and Ceiling"
@@ -4346,7 +4346,7 @@ msgstr "جهد الموصل"
 
 #: crates/ui-egui/src/editor/document.rs:2267
 msgid "Connector: a pipe, power, switch, data or earthing connector, where the family joins a system"
-msgstr ""
+msgstr "Connector: وصلة ماسورة أو كهرباء أو مفتاح أو بيانات أو تأريض، حيث تنضم العائلة إلى نظام"
 
 #: crates/core/src/family/select.rs:94
 #: crates/ui-egui/src/editor/document.rs:1347
@@ -4383,11 +4383,11 @@ msgstr "القيود غير مستوفاة"
 
 #: crates/ui-egui/src/editor/shape_handles.rs:365
 msgid "Constraints are not satisfied: a lock or a dimension holds the profile where it is."
-msgstr ""
+msgstr "القيود غير محققة: قفل أو بُعد يثبّت الملف الجانبي في مكانه."
 
 #: crates/ui-egui/src/editor/handle_params.rs:154
 msgid "Constraints are not satisfied: {} can't put it where the drag takes it."
-msgstr ""
+msgstr "القيود غير محققة: لا يستطيع {} وضعه حيث يأخذه السحب."
 
 #: crates/core/src/family.rs:361
 #: crates/ui-egui/src/properties.rs:673
@@ -4422,7 +4422,7 @@ msgstr "رجوع عن التحويل"
 
 #: crates/ui-egui/src/lib.rs:6475
 msgid "Convert Back: make this sketched stair the stair it was before it was converted"
-msgstr ""
+msgstr "Convert Back: اجعل هذا السلم المرسوم هو السلم الذي كان عليه قبل تحويله"
 
 #: crates/core/src/commands.rs:1167
 msgid "Convert Coordinates"
@@ -4434,7 +4434,7 @@ msgstr "تحويل الخطوط"
 
 #: crates/ui-egui/src/lib.rs:3793
 msgid "Convert Lines: make the selected folding lines split lines, so the top keeps folding along them"
-msgstr ""
+msgstr "Convert Lines: حوّل خطوط الثني المحددة إلى خطوط قسمة، ليواصل السطح العلوي الانثناء عليها"
 
 #: crates/core/src/commands.rs:2645
 #: crates/ui-egui/src/draw.rs:1149
@@ -4443,7 +4443,7 @@ msgstr "تحويل المنحنى"
 
 #: crates/ui-egui/src/draw.rs:1147
 msgid "Convert Spline: a spline through points becomes the same curve by its control points, or one by its control points a spline through points"
-msgstr ""
+msgstr "Convert Spline: خط انسيابي عبر نقاط يصبح المنحنى نفسه بنقاط تحكّمه، أو واحداً بنقاط تحكّمه خط انسيابي عبر نقاط"
 
 #: crates/core/src/commands.rs:3179
 msgid "Convert Stair to Sketch"
@@ -4455,7 +4455,7 @@ msgstr "تحويل إلى رسم"
 
 #: crates/ui-egui/src/lib.rs:6468
 msgid "Convert to Sketch: turn every riser into a line you can drag by its ends, to match an odd shape"
-msgstr ""
+msgstr "Convert to Sketch: حوّل كل قائمة إلى خط يمكنك سحبه من طرفيه، لمطابقة شكل غير منتظم"
 
 #: crates/ui-egui/src/codes.rs:1388
 msgid "Cooling design temperature"
@@ -4471,7 +4471,7 @@ msgstr "الإحداثيات"
 
 #: crates/ui-egui/src/spots.rs:264
 msgid "Coordinates acquired from {}."
-msgstr ""
+msgstr "أُخذت الإحداثيات من {}."
 
 #: crates/ui-egui/src/export/mod.rs:693
 msgid "Coordinates from"
@@ -4492,30 +4492,30 @@ msgstr "تم النسخ"
 
 #: crates/ui-egui/src/inquiry.rs:178
 msgid "Copied the names of {} {}."
-msgstr ""
+msgstr "نُسخت أسماء {} {}."
 
 #: crates/ui-egui/src/editor/selection.rs:313
 #: crates/ui-egui/src/inquiry.rs:195
 msgid "Copied {} GUIDs."
-msgstr ""
+msgstr "نُسخ {} GUID."
 
 #: crates/ui-egui/src/editor/selection.rs:310
 #: crates/ui-egui/src/inquiry.rs:194
 msgid "Copied {} IDs."
-msgstr ""
+msgstr "نُسخ {} معرّفاً."
 
 #: crates/ui-egui/src/inquiry.rs:196
 msgid "Copied {} IFC GlobalIds."
-msgstr ""
+msgstr "نُسخ {} IFC GlobalId."
 
 #: crates/ui-egui/src/clipboard.rs:374
 msgid "Copied {} elements to the clipboard."
-msgstr ""
+msgstr "نُسخ {} عنصراً إلى الحافظة."
 
 #: crates/ui-egui/src/editor/selection.rs:318
 #: crates/ui-egui/src/inquiry.rs:197
 msgid "Copied {} rows, tab-separated."
-msgstr ""
+msgstr "نُسخ {} صفاً، مفصولة بعلامات جدولة."
 
 #: crates/ui-egui/src/export/mod.rs:524
 msgid "Copies"
@@ -4548,7 +4548,7 @@ msgstr "نسخ (CO): اضغط نقطة أساس، ثم موضع النسخة"
 
 #: crates/ui-egui/src/editor/document.rs:816
 msgid "Copy (CO): copies of what is selected, from a point clicked to another"
-msgstr ""
+msgstr "Copy (CO): نسخ من المحدد، من نقطة منقورة إلى أخرى"
 
 #: crates/ui-egui/src/editor/selection.rs:315
 #: crates/ui-egui/src/inquiry.rs:197
@@ -4601,11 +4601,11 @@ msgstr "نسخ إلى الحافظة"
 
 #: crates/ui-egui/src/clipboard.rs:257
 msgid "Copy to Clipboard (Ctrl+C): the selection, to paste in any view, or in another BIMCraft"
-msgstr ""
+msgstr "Copy to Clipboard (Ctrl+C): التحديد، للصق في أي منظر أو في BIMCraft آخر"
 
 #: crates/ui-egui/src/editor/clipboard.rs:89
 msgid "Copy to Clipboard (Ctrl+C): what is selected, or the lines picked in a sketch, for Paste"
-msgstr ""
+msgstr "Copy to Clipboard (Ctrl+C): المحدد، أو الخطوط المختارة في رسم، للصق"
 
 #: crates/ui-egui/src/adaptive_view.rs:244
 #: crates/ui-egui/src/editor/modify.rs:450
@@ -4614,19 +4614,19 @@ msgstr "نسخ: اضغط النقطة التي تنسخ منها."
 
 #: crates/ui-egui/src/editor/modify.rs:457
 msgid "Copy: click the point to copy to (Shift or Constrain keeps it square)."
-msgstr ""
+msgstr "Copy: انقر النقطة التي تنسخ إليها (Shift أو Constrain يحفظه مربعاً)."
 
 #: crates/ui-egui/src/editor/modify.rs:455
 msgid "Copy: click where each copy goes (Multiple is on: one more copy each click). Esc stops."
-msgstr ""
+msgstr "Copy: انقر موضع كل نسخة (Multiple مفعّل: نسخة أخرى مع كل نقرة). Esc يوقف."
 
 #: crates/ui-egui/src/editor/modify.rs:1683
 msgid "Copy: copies of what is selected, from a point clicked to another"
-msgstr ""
+msgstr "Copy: نسخ من المحدد، من نقطة منقورة إلى أخرى"
 
 #: crates/ui-egui/src/editor/document.rs:1657
 msgid "Copying the selection: let go to put the copies there, Ctrl let go first to move it instead; Esc gives it up."
-msgstr ""
+msgstr "جارٍ نسخ التحديد: اترك لتضع النسخ هناك، واترك Ctrl أولاً لتحريكه بدلاً من ذلك؛ وEsc يتخلى عنه."
 
 #: crates/ui-egui/src/sketch.rs:537
 #: crates/ui-egui/src/sketch.rs:1476
@@ -4663,64 +4663,64 @@ msgstr "التكلفة"
 #: crates/ui-egui/src/editor/document.rs:2455
 #: crates/ui-egui/src/orbit.rs:1783
 msgid "Could not fit the 3D view: {}"
-msgstr ""
+msgstr "لم يتسع المنظر الثلاثي: {}"
 
 #: crates/ui-egui/src/shortcuts.rs:3249
 msgid "Could not open the file: {}"
-msgstr ""
+msgstr "تعذّر فتح الملف: {}"
 
 #: crates/ui-egui/src/shortcuts.rs:3864
 #: crates/ui-egui/src/shortcuts.rs:3879
 msgid "Could not write the file: {}"
-msgstr ""
+msgstr "تعذّر كتابة الملف: {}"
 
 #: crates/ui-egui/src/plugins.rs:477
 msgid "Couldn't be read: {}"
-msgstr ""
+msgstr "تعذّرت القراءة: {}"
 
 #: crates/ui-egui/src/updates.rs:46
 msgid "Couldn't check for updates: {}"
-msgstr ""
+msgstr "تعذّر التحقق من التحديثات: {}"
 
 #: crates/ui-egui/src/updates.rs:47
 msgid "Couldn't download the update: {}"
-msgstr ""
+msgstr "تعذّر تنزيل التحديث: {}"
 
 #: crates/ui-egui/src/export/worker.rs:175
 #: crates/ui-egui/src/export/worker.rs:212
 msgid "Couldn't export: {}"
-msgstr ""
+msgstr "تعذّر التصدير: {}"
 
 #: crates/ui-egui/src/cowork/door.rs:35
 #: crates/ui-egui/src/cowork.rs:531
 msgid "Couldn't find {}: type an IP address or a name, with a port after a colon if it isn't {}"
-msgstr ""
+msgstr "لم يُعثر على {}: اكتب عنوان IP أو اسماً، مع منفذ بعد نقطتين إن لم يكن {}"
 
 #: crates/ui-egui/src/cowork/door.rs:136
 msgid "Couldn't host the session: {}"
-msgstr ""
+msgstr "تعذّرت استضافة الجلسة: {}"
 
 #: crates/ui-egui/src/updates.rs:48
 msgid "Couldn't install the update: {}"
-msgstr ""
+msgstr "تعذّر تثبيت التحديث: {}"
 
 #: crates/ui-egui/src/control.rs:365
 msgid "Couldn't listen on port {} for agents: {}"
-msgstr ""
+msgstr "تعذّر الاستماع على المنفذ {} للوكلاء: {}"
 
 #: crates/ui-egui/src/cowork.rs:502
 msgid "Couldn't listen on port {}: {}"
-msgstr ""
+msgstr "تعذّر الاستماع على المنفذ {}: {}"
 
 #: crates/ui-egui/src/opening.rs:62
 #: crates/ui-egui/src/revit.rs:154
 #: crates/ui-egui/src/revit.rs:175
 msgid "Couldn't open {}: {}"
-msgstr ""
+msgstr "تعذّر فتح {}: {}"
 
 #: crates/ui-egui/src/export/worker.rs:211
 msgid "Couldn't print: {}"
-msgstr ""
+msgstr "تعذّرت الطباعة: {}"
 
 #: crates/ui-egui/src/project_templates.rs:159
 #: crates/ui-egui/src/recent.rs:129
@@ -4728,11 +4728,11 @@ msgstr ""
 #: crates/ui-egui/src/updates.rs:146
 #: crates/ui-egui/src/updates.rs:162
 msgid "Couldn't save the setting: {}"
-msgstr ""
+msgstr "تعذّر حفظ الإعداد: {}"
 
 #: crates/ui-egui/src/profile.rs:139
 msgid "Couldn't sketch the profile in {}"
-msgstr ""
+msgstr "تعذّر رسم الملف الجانبي في {}"
 
 #: crates/core/src/schedule.rs:223
 #: crates/ui-egui/src/filter.rs:31
@@ -4749,7 +4749,7 @@ msgstr "العدد"
 
 #: crates/ui-egui/src/assistant.rs:286
 msgid "Counted from what each reply reports, on this computer. The provider's own page is the bill."
-msgstr ""
+msgstr "معدود مما يذكره كل رد، على هذا الحاسوب. وصفحة المزوّد نفسها هي الفاتورة."
 
 #: crates/ui-egui/src/coordinates.rs:935
 msgid "Country"
@@ -4757,7 +4757,7 @@ msgstr "البلد"
 
 #: crates/ui-egui/src/parameters.rs:1628
 msgid "Counts up by itself each time the file is saved, so a project can tell it is behind."
-msgstr ""
+msgstr "يزيد من نفسه مع كل حفظ للملف، ليعرف المشروع أنه متأخر."
 
 #: crates/ui-egui/src/reinforce.rs:186
 #: crates/ui-egui/src/reinforce.rs:343
@@ -4800,7 +4800,7 @@ msgstr "إنشاء دائرة"
 
 #: crates/ui-egui/src/mep.rs:196
 msgid "Create Circuit: the selected devices on the selected distribution board, behind one breaker"
-msgstr ""
+msgstr "Create Circuit: الأجهزة المحددة على لوحة التوزيع المحددة، خلف قاطع واحد"
 
 #: crates/ui-egui/src/lib.rs:2420
 msgid "Create Extrusion Roof"
@@ -4824,7 +4824,7 @@ msgstr "إنشاء شكل"
 
 #: crates/ui-egui/src/editor/document.rs:1021
 msgid "Create Form: a solid or a void of the lines selected: one closed profile extruded, two or more lofted"
-msgstr ""
+msgstr "Create Form: مجسّم أو فراغ من الخطوط المحددة: ملف جانبي مغلق واحد مبثوق، أو اثنان أو أكثر مرفوعان"
 
 #: crates/core/src/commands.rs:2801
 #: crates/ui-egui/src/context.rs:113
@@ -4835,19 +4835,19 @@ msgstr "إنشاء مجموعة"
 
 #: crates/ui-egui/src/groups.rs:369
 msgid "Create Group (GP): select model elements, or a view's detail lines, regions, notes and dimensions; of a mixed selection, it asks which kind to group"
-msgstr ""
+msgstr "Create Group (GP): حدد عناصر نموذج، أو خطوط تفاصيل منظر ومناطقه وملاحظاته وأبعاده؛ وفي التحديد المختلط يسأل أي نوع يجمّع"
 
 #: crates/ui-egui/src/draw.rs:726
 msgid "Create Group (GP): the selected detail lines, filled regions, notes and dimensions made one detail group"
-msgstr ""
+msgstr "Create Group (GP): خطوط التفاصيل والمناطق المعبأة والملاحظات والأبعاد المحددة تصبح مجموعة تفاصيل واحدة"
 
 #: crates/ui-egui/src/groups.rs:367
 msgid "Create Group (GP): the selected lines, regions, notes and dimensions made one detail group"
-msgstr ""
+msgstr "Create Group (GP): الخطوط والمناطق والملاحظات والأبعاد المحددة تصبح مجموعة تفاصيل واحدة"
 
 #: crates/ui-egui/src/groups.rs:366
 msgid "Create Group (GP): the selected model elements made one model group"
-msgstr ""
+msgstr "Create Group (GP): عناصر النموذج المحددة تصبح مجموعة نموذج واحدة"
 
 #: crates/ui-egui/src/sketch.rs:174
 msgid "Create Masking Region Boundary"
@@ -4875,7 +4875,7 @@ msgstr "إنشاء مجموعة طباعة"
 
 #: crates/ui-egui/src/browser.rs:445
 msgid "Create Print Set of {}…"
-msgstr ""
+msgstr "إنشاء مجموعة طباعة من {}…"
 
 #: crates/ui-egui/src/browser.rs:447
 msgid "Create Print Set…"
@@ -4916,7 +4916,7 @@ msgstr "إنشاء مشابه"
 
 #: crates/ui-egui/src/editor/measure.rs:90
 msgid "Create Similar makes a reference plane, a reference line or a dimension in a plan or an elevation."
-msgstr ""
+msgstr "Create Similar ينشئ مستوى مرجعياً أو خطاً مرجعياً أو بُعداً في مخطط أو واجهة."
 
 #: crates/ui-egui/src/lib.rs:2416
 msgid "Create Stair"
@@ -4928,7 +4928,7 @@ msgstr "إنشاء لوحة تكيّفية بأربع نقاط"
 
 #: crates/ui-egui/src/lib.rs:1764
 msgid "Create {}"
-msgstr ""
+msgstr "إنشاء {}"
 
 #: crates/core/src/title_starters.rs:44
 msgid "Created by"
@@ -4945,7 +4945,7 @@ msgstr "قص المنظر"
 
 #: crates/ui-egui/src/lib.rs:5679
 msgid "Crop View: show only the crop region; drag its edges by their grips"
-msgstr ""
+msgstr "Crop View: أظهر منطقة الاقتصاص فقط؛ واسحب حوافها من مقابضها"
 
 #: crates/ui-egui/src/spots.rs:284
 msgid "Cross"
@@ -4997,7 +4997,7 @@ msgstr "حائط ستائري"
 
 #: crates/ui-egui/src/lib.rs:5368
 msgid "Curtain Wall: a wall divided by its type's pattern into panels and mullions"
-msgstr ""
+msgstr "Curtain Wall: حائط يقسمه نمط نوعه إلى ألواح وقوائم"
 
 #: crates/ui-egui/src/properties.rs:613
 msgid "Curtain Walls"
@@ -5021,7 +5021,7 @@ msgstr "مخصص"
 
 #: crates/ui-egui/src/codes.rs:1006
 msgid "Custom (based on {})"
-msgstr ""
+msgstr "مخصّص (على أساس {})"
 
 #: crates/ui-egui/src/export/mod.rs:602
 msgid "Custom region"
@@ -5119,7 +5119,7 @@ msgstr "مسقط القطع"
 
 #: crates/ui-egui/src/structure.rs:128
 msgid "Cut Plan (CU): how many stock bars of the length you type to buy for the bars, and which pieces go in each"
-msgstr ""
+msgstr "Cut Plan (CU): كم سيخاً من الطول الذي تكتبه تشتري للأسياخ، وأي القطع في كل سيخ"
 
 #: crates/ui-egui/src/viewrange.rs:184
 msgid "Cut Plane"
@@ -5127,7 +5127,7 @@ msgstr "مستوى القطع"
 
 #: crates/ui-egui/src/codes.rs:1551
 msgid "Cut an opening in the floor above the stair where the headroom is too low"
-msgstr ""
+msgstr "اقطع فتحة في الأرضية فوق السلم حيث الصافي منخفض جداً"
 
 #: crates/core/src/commands.rs:2526
 #: crates/ui-egui/src/clipboard.rs:130
@@ -5137,7 +5137,7 @@ msgstr "قص إلى الحافظة"
 
 #: crates/ui-egui/src/clipboard.rs:127
 msgid "Cut to Clipboard (Ctrl+X): the selection, taken away to paste elsewhere"
-msgstr ""
+msgstr "Cut to Clipboard (Ctrl+X): التحديد، مأخوذاً للصق في مكان آخر"
 
 #: crates/ui-egui/src/editor/options.rs:18
 msgid "Cut with Voids When Loaded"
@@ -5145,7 +5145,7 @@ msgstr "القطع بالفراغات عند التحميل"
 
 #: crates/ui-egui/src/clipboard.rs:375
 msgid "Cut {} elements to the clipboard."
-msgstr ""
+msgstr "قُص {} عنصراً إلى الحافظة."
 
 #: crates/ui-egui/src/editor/extrusion.rs:276
 msgid "Cuts"
@@ -5167,7 +5167,7 @@ msgstr "رسم"
 
 #: crates/ui-egui/src/sketch.rs:1496
 msgid "DRAW: redraw the outline, along the walls picked or every wall"
-msgstr ""
+msgstr "DRAW: أعد رسم المحيط، على طول الحوائط المختارة أو كل الحوائط"
 
 #: crates/ui-egui/src/settings.rs:560
 msgid "Dark"
@@ -5212,7 +5212,7 @@ msgstr "مخرج بيانات"
 
 #: crates/ui-egui/src/mep.rs:116
 msgid "Data Outlet (DT): a data point, where you click on the wall; Space turns it"
-msgstr ""
+msgstr "Data Outlet (DT): نقطة بيانات، حيث تنقر على الحائط؛ وSpace يدوّرها"
 
 #: crates/ui-egui/src/editor.rs:1041
 msgid "Data Outlets"
@@ -5248,7 +5248,7 @@ msgstr "القرار"
 
 #: crates/ui-egui/src/parameters.rs:1131
 msgid "Decision for {}"
-msgstr ""
+msgstr "قرار بشأن {}"
 
 #: crates/ui-egui/src/editor/visibility.rs:110
 #: crates/ui-egui/src/titleblocks.rs:155
@@ -5401,7 +5401,7 @@ msgstr "حذف رأس"
 
 #: crates/ui-egui/src/draw.rs:1129
 msgid "Delete Vertex: click a polyline's corner or a spline's point to take it out"
-msgstr ""
+msgstr "Delete Vertex: انقر ركن خط متعدد أو نقطة خط انسيابي لإزالتها"
 
 #: crates/ui-egui/src/electrical.rs:413
 msgid "Delete Wire Type"
@@ -5409,27 +5409,27 @@ msgstr "حذف نوع سلك"
 
 #: crates/ui-egui/src/coordinates.rs:649
 msgid "Delete location {}"
-msgstr ""
+msgstr "حذف الموقع {}"
 
 #: crates/ui-egui/src/electrical.rs:455
 msgid "Delete size {}"
-msgstr ""
+msgstr "حذف المقاس {}"
 
 #: crates/ui-egui/src/electrical.rs:380
 msgid "Delete system {}"
-msgstr ""
+msgstr "حذف النظام {}"
 
 #: crates/ui-egui/src/asset_manager.rs:262
 msgid "Delete the checked assets, or the one picked; refused while something uses one"
-msgstr ""
+msgstr "احذف الأصول المؤشّرة، أو المختار؛ ويُرفض ما دام شيء يستخدم أحدها"
 
 #: crates/ui-egui/src/parameters.rs:967
 msgid "Delete the parameters no value, schedule, filter, tag or formula uses."
-msgstr ""
+msgstr "احذف المعاملات التي لا تستخدمها أي قيمة أو جدول أو مرشّح أو وسم أو صيغة."
 
 #: crates/ui-egui/src/shortcuts.rs:3192
 msgid "Delete the preset “{}”?"
-msgstr ""
+msgstr "أتحذف الإعداد المسبق “{}”؟"
 
 #: crates/ui-egui/src/assistant.rs:521
 msgid "Delete the saved chats"
@@ -5437,7 +5437,7 @@ msgstr "حذف المحادثات المحفوظة"
 
 #: crates/ui-egui/src/codes.rs:1035
 msgid "Delete this code from the project. If the project uses it, its rules are kept."
-msgstr ""
+msgstr "احذف هذا الكود من المشروع. وإذا كان المشروع يستخدمه، تبقى قواعده."
 
 #: crates/ui-egui/src/codes/tree.rs:374
 #: crates/ui-egui/src/codes/tree.rs:494
@@ -5449,13 +5449,13 @@ msgstr "حذف هذا الصف"
 
 #: crates/ui-egui/src/electrical.rs:308
 msgid "Delete voltage {}"
-msgstr ""
+msgstr "حذف الجهد {}"
 
 #: crates/ui-egui/src/asset_manager.rs:263
 #: crates/ui-egui/src/lib.rs:1765
 #: crates/ui-egui/src/lineweights.rs:56
 msgid "Delete {}"
-msgstr ""
+msgstr "حذف {}"
 
 #: crates/core/src/panel_schedule.rs:273
 #: crates/core/src/panel_schedule.rs:380
@@ -5478,7 +5478,7 @@ msgstr "هدم"
 
 #: crates/ui-egui/src/lib.rs:6639
 msgid "Demolish (DW): click an element to take it down in the view's phase; click it again to take it back"
-msgstr ""
+msgstr "Demolish (DW): انقر عنصراً لإزالته في مرحلة المنظر؛ وانقر عليه مرة أخرى لإعادته"
 
 #: crates/ui-egui/src/phasing.rs:60
 msgid "Demolished"
@@ -5494,7 +5494,7 @@ msgstr "تابع"
 
 #: crates/ui-egui/src/adaptive_editor.rs:241
 msgid "Depends on: {}"
-msgstr ""
+msgstr "يعتمد على: {}"
 
 #: crates/core/src/family.rs:3286
 #: crates/ui-egui/src/editor/extrusion.rs:334
@@ -5526,7 +5526,7 @@ msgstr "الوصف"
 #: crates/ui-egui/src/parameters.rs:904
 #: crates/ui-egui/src/parameters.rs:1775
 msgid "Description of {}"
-msgstr ""
+msgstr "وصف {}"
 
 #: crates/core/src/codes.rs:452
 msgid "Design Conditions"
@@ -5545,7 +5545,7 @@ msgstr "خيارات التصميم"
 
 #: crates/ui-egui/src/lib.rs:6109
 msgid "Design Options (DO): sets of options for a part of the design, and the one new elements are made in"
-msgstr ""
+msgstr "Design Options (DO): مجموعات خيارات لجزء من التصميم، والمجموعة التي تُنشأ فيها العناصر الجديدة"
 
 #: crates/core/src/family.rs:3395
 msgid "Desk"
@@ -5563,7 +5563,7 @@ msgstr "فصل القمة/القاعدة"
 
 #: crates/ui-egui/src/lib.rs:6547
 msgid "Detach Top/Base: the tops and bases of the walls and columns their own again"
-msgstr ""
+msgstr "Detach Top/Base: تعود قمم الحوائط والأعمدة وقواعدها خاصة بها"
 
 #: crates/core/src/commands.rs:16461
 #: crates/ui-egui/src/draw.rs:693
@@ -5574,7 +5574,7 @@ msgstr "تفصيل"
 
 #: crates/ui-egui/src/structure.rs:109
 msgid "Detail (DD): the detail drawing of the selected reinforced beams, columns, footings or floors: elevation or plan, tagged bars, sections and steel list"
-msgstr ""
+msgstr "Detail (DD): رسم تفصيلي للكمرات والأعمدة والقواعد والأرضيات المسلّحة المحددة: واجهة أو مخطط، وأسياخ موسومة، وقطاعات، وجدول حديد"
 
 #: crates/ui-egui/src/draw.rs:718
 msgid "Detail Group"
@@ -5594,15 +5594,15 @@ msgstr "مستوى التفصيل"
 
 #: crates/ui-egui/src/footer.rs:319
 msgid "Detail Level: Coarse draws what is cut in one poché, Medium adds the layers and the symbols of openings, Fine the patterns"
-msgstr ""
+msgstr "Detail Level: Coarse يرسم ما يُقطع بمسح واحد، وMedium يضيف الطبقات ورموز الفتحات، وFine النقوش"
 
 #: crates/ui-egui/src/footer.rs:385
 msgid "Detail Level: the family forms the 3D view draws, as their Visibility Settings say"
-msgstr ""
+msgstr "Detail Level: الأشكال التي يرسمها المنظر الثلاثي للعائلة، كما تقول إعدادات ظهورها"
 
 #: crates/ui-egui/src/editor/document.rs:1440
 msgid "Detail Level: the forms and symbols each view of the family draws, as their Visibility Settings say"
-msgstr ""
+msgstr "Detail Level: الأشكال والرموز التي يرسمها كل منظر للعائلة، كما تقول إعدادات ظهورها"
 
 #: crates/ui-egui/src/editor/visibility.rs:96
 #: crates/ui-egui/src/editor.rs:1239
@@ -5616,15 +5616,15 @@ msgstr "خط تفصيل"
 
 #: crates/ui-egui/src/draw.rs:695
 msgid "Detail Line (DL): each click makes a line from the one before, in the Options Bar's line style; the Draw panel has the other shapes"
-msgstr ""
+msgstr "Detail Line (DL): كل نقرة تصنع خطاً من الذي قبلها، بأسلوب الخط في شريط الخيارات؛ ولوحة Draw فيها الأشكال الأخرى"
 
 #: crates/ui-egui/src/groups.rs:147
 msgid "Detail elements only ({})"
-msgstr ""
+msgstr "عناصر التفاصيل فقط ({})"
 
 #: crates/ui-egui/src/orbit.rs:1788
 msgid "Detail shown from {} to {}; {} elements farther away are left out to fit the memory there is."
-msgstr ""
+msgstr "التفاصيل معروضة من {} إلى {}؛ و{} عنصراً أبعد تُستبعد لتناسب الذاكرة المتاحة."
 
 #: crates/ui-egui/src/mep.rs:69
 msgid "Device"
@@ -5632,7 +5632,7 @@ msgstr "جهاز"
 
 #: crates/ui-egui/src/mep.rs:71
 msgid "Device (DV): an outlet or a switch, where you click on the wall; Space turns it"
-msgstr ""
+msgstr "Device (DV): مخرج أو مفتاح، حيث تنقر على الحائط؛ وSpace يدوّره"
 
 #: crates/ui-egui/src/properties.rs:3538
 msgid "Devices"
@@ -5680,11 +5680,11 @@ msgstr "القطر"
 
 #: crates/ui-egui/src/editor/document.rs:327
 msgid "Diameter Dimension: pick a circle or an arc of a form's sketch, then click where it goes"
-msgstr ""
+msgstr "Diameter Dimension: اختر دائرة أو قوساً من رسم شكل، ثم انقر موضعه"
 
 #: crates/ui-egui/src/lib.rs:5502
 msgid "Diameter Dimension: pick a round column, a curved wall, a circle or an arc, then click where it goes"
-msgstr ""
+msgstr "Diameter Dimension: اختر عموداً دائرياً أو حائطاً منحنياً أو دائرة أو قوساً، ثم انقر موضعه"
 
 #: crates/ui-egui/src/dimtypes.rs:185
 msgid "Diameter Symbol"
@@ -5712,7 +5712,7 @@ msgstr "القاموس:"
 
 #: crates/ui-egui/src/coordinates.rs:788
 msgid "Did the surveyor's numbers change by a fixed amount? Type the change here and every location moves by it in one go, for example 5 m more elevation."
-msgstr ""
+msgstr "هل تغيّرت أرقام المسّاح بمقدار ثابت؟ اكتب التغيير هنا فتنتقل كل المواقع به دفعة واحدة، مثلاً 5 م منسوباً أعلى."
 
 #: crates/ui-egui/src/dimtypes.rs:94
 #: crates/ui-egui/src/editor/document.rs:293
@@ -5757,15 +5757,15 @@ msgstr "قيمة البُعد"
 
 #: crates/ui-egui/src/editor/shape_handles.rs:111
 msgid "Dimension label {} sets this edge: change it in Family Types."
-msgstr ""
+msgstr "تسمية البُعد {} تضبط هذا الحرف: غيّرها في Family Types."
 
 #: crates/ui-egui/src/editor/shape_handles.rs:112
 msgid "Dimension label {} sets this end: change it in Family Types."
-msgstr ""
+msgstr "تسمية البُعد {} تضبط هذه النهاية: غيّرها في Family Types."
 
 #: crates/ui-egui/src/standards.rs:210
 msgid "Dimension lines, witness lines, terminators, text placement, and level marker symbols."
-msgstr ""
+msgstr "خطوط الأبعاد وخطوط الشهود ونهاياتها وموضع النص ورموز علامات المناسيب."
 
 #: crates/ui-egui/src/canvas.rs:5500
 msgid "Dimension text"
@@ -5774,11 +5774,11 @@ msgstr "نص البُعد"
 #: crates/ui-egui/src/canvas.rs:5509
 #: crates/ui-egui/src/canvas.rs:5571
 msgid "Dimension {}"
-msgstr ""
+msgstr "البُعد {}"
 
 #: crates/ui-egui/src/editor/dimensions.rs:718
 msgid "Dimension {} reports `{}` already: a reporting parameter is one dimension's."
-msgstr ""
+msgstr "البُعد {} يذكر `{}` بالفعل: المعامل المُبلِّغ يخص بُعداً واحداً."
 
 #: crates/core/src/family/select.rs:92
 #: crates/core/src/family.rs:362
@@ -5792,16 +5792,16 @@ msgstr "الأبعاد"
 #: crates/ui-egui/src/editor/document.rs:292
 #: crates/ui-egui/src/editor/sketch_dims.rs:228
 msgid "Dimensions are drawn in a plan or an elevation, not in {3D}."
-msgstr ""
+msgstr "تُرسم الأبعاد في مخطط أو واجهة، لا في {3D}."
 
 #: crates/ui-egui/src/editor/clipboard.rs:114
 #: crates/ui-egui/src/editor/clipboard.rs:179
 msgid "Dimensions copied alone are pasted into views: use Aligned to Current View or Aligned to Selected Views."
-msgstr ""
+msgstr "الأبعاد المنسوخة وحدها تُلصق في المناظر: استخدم Aligned to Current View أو Aligned to Selected Views."
 
 #: crates/ui-egui/src/editor/exists.rs:424
 msgid "Dimensions of the family you are loading can't be kept: {}"
-msgstr ""
+msgstr "أبعاد العائلة التي تحمّلها لا يمكن الاحتفاظ بها: {}"
 
 #: crates/ui-egui/src/editor/connectors.rs:296
 msgid "Direction"
@@ -5870,19 +5870,19 @@ msgstr "إلغاء الربط"
 
 #: crates/ui-egui/src/workplane.rs:283
 msgid "Dissociate: a component stays on its host, which it moves with"
-msgstr ""
+msgstr "Dissociate: يبقى المكوّن على مضيفه، ويتحرك معه"
 
 #: crates/ui-egui/src/editor/work_plane.rs:204
 msgid "Dissociate: a family's work plane is always one of its planes or lines, which forms are drawn on"
-msgstr ""
+msgstr "Dissociate: مستوى عمل العائلة هو دائماً أحد مستوياتها أو خطوطها، وتُرسم الأشكال عليه"
 
 #: crates/ui-egui/src/workplane.rs:281
 msgid "Dissociate: only a work plane on a reference plane follows it; this one follows nothing"
-msgstr ""
+msgstr "Dissociate: مستوى العمل على مستوى مرجعي فقط يتبعه؛ وهذا لا يتبع شيئاً"
 
 #: crates/ui-egui/src/workplane.rs:279
 msgid "Dissociate: the work plane left where its reference plane is now, no longer following it"
-msgstr ""
+msgstr "Dissociate: تُرك مستوى العمل حيث مستوى مرجعه الآن، ولم يعد يتبعه"
 
 #: crates/core/src/fixtures.rs:298
 msgid "Distribution Board"
@@ -5905,7 +5905,7 @@ msgstr "تثبيت كل المناظر"
 
 #: crates/ui-egui/src/lib.rs:5800
 msgid "Dock All Views: every floating view back onto the tab bar, in one view under the tabs"
-msgstr ""
+msgstr "Dock All Views: كل منظر عائم يعود إلى شريط التبويبات، في منظر واحد تحت التبويبات"
 
 #: crates/ui-egui/src/dock.rs:1378
 msgid "Dock Bottom"
@@ -5926,7 +5926,7 @@ msgstr "تثبيت في المناظر"
 #: crates/ui-egui/src/dock.rs:903
 #: crates/ui-egui/src/dock.rs:1322
 msgid "Dock {}"
-msgstr ""
+msgstr "إرساء {}"
 
 #: crates/ui-egui/src/export/mod.rs:152
 #: crates/ui-egui/src/publisher.rs:953
@@ -5957,7 +5957,7 @@ msgstr "إنهاء أدوات التعديل"
 
 #: crates/ui-egui/src/lib.rs:4959
 msgid "Done keeps the tools, panels and layout in the selected preset"
-msgstr ""
+msgstr "Done يحفظ الأدوات واللوحات والتخطيط في الإعداد المسبق المختار"
 
 #: crates/ui-egui/src/pyaddins.rs:800
 msgid "Done."
@@ -5993,7 +5993,7 @@ msgstr "نافذة سطح"
 
 #: crates/ui-egui/src/lib.rs:5438
 msgid "Dormer: click a roof's slope where its front wall goes; the roof opens under it"
-msgstr ""
+msgstr "Dormer: انقر ميل سطح حيث يقع حائطه الأمامي؛ وينفتح السطح تحته"
 
 #: crates/core/src/lines.rs:179
 #: crates/ui-egui/src/dimtypes.rs:121
@@ -6032,7 +6032,7 @@ msgstr "مفصلي مزدوج"
 
 #: crates/ui-egui/src/settings.rs:692
 msgid "Double-clicking a tab's name does the same; a click on a tab then shows its tools until one is picked"
-msgstr ""
+msgstr "النقر المزدوج على اسم تبويب يفعل الشيء نفسه؛ والنقرة على تبويب تعرض أدواته حتى يُختار أحدها"
 
 #: crates/ui-egui/src/graphics.rs:1263
 #: crates/ui-egui/src/linestyles/creator.rs:179
@@ -6045,7 +6045,7 @@ msgstr "موصل هبوط"
 
 #: crates/ui-egui/src/mep.rs:275
 msgid "Down Conductor (DC): click its start and its end; the same point twice and two heights stand it up a wall"
-msgstr ""
+msgstr "Down Conductor (DC): انقر بدايته ونهايته؛ ونفس النقطة مرتين وارتفاعان يقيمانه على حائط"
 
 #: crates/ui-egui/src/start.rs:492
 msgid "Download"
@@ -6054,11 +6054,11 @@ msgstr "تنزيل"
 #: crates/ui-egui/src/start.rs:499
 #: crates/ui-egui/src/updates.rs:114
 msgid "Downloading BIMCraft {}…"
-msgstr ""
+msgstr "جارٍ تنزيل BIMCraft {}…"
 
 #: crates/ui-egui/src/updates.rs:97
 msgid "Downloads and checks the update; BIMCraft then closes, updates and starts again."
-msgstr ""
+msgstr "ينزّل التحديث ويتحقق منه؛ ثم يغلق BIMCraft ويحدّثه ويبدأه من جديد."
 
 #: crates/ui-egui/src/fillpatterns.rs:547
 msgid "Drafting"
@@ -6070,23 +6070,23 @@ msgstr "سحب العناصر عند التحديد"
 
 #: crates/ui-egui/src/editor/selection.rs:385
 msgid "Drag Elements on Selection is of a family's plans and elevations."
-msgstr ""
+msgstr "Drag Elements on Selection يخص مخططات العائلة وواجهاتها."
 
 #: crates/ui-egui/src/editor/selection.rs:382
 msgid "Drag Elements on Selection: on, a drag from the face of a form or a nested instance that isn't selected is that element's and selects it; off, a selection box begins there. With Select Elements by Face off a face picks nothing, so it changes nothing"
-msgstr ""
+msgstr "Drag Elements on Selection: عند التفعيل، السحب من وجه شكل أو نموذج متداخل غير محدد يخص ذلك العنصر ويحدده؛ وعند الإيقاف يبدأ مربع تحديد هناك. ومع إيقاف Select Elements by Face لا يختار وجه شيئاً، فلا يغيّر شيئاً"
 
 #: crates/ui-egui/src/editor/document.rs:1668
 msgid "Drag a face to move what it is of, a selected form's arrows to move its sides and ends, from nothing to box; click to select, Ctrl to add, Shift to take away."
-msgstr ""
+msgstr "اسحب وجهاً لتحريك ما هو منه، أو أسهم شكل محدد لتحريك جوانبه ونهاياته، أو من الفراغ لتحيط بمربع؛ وانقر لتحديد، وCtrl للإضافة، وShift للإزالة."
 
 #: crates/ui-egui/src/editor/document.rs:1671
 msgid "Drag a face to move what it is of, from nothing to box; click a form, a nested instance, a reference plane, a reference line or a dimension to select it, Ctrl to add, Shift to take away."
-msgstr ""
+msgstr "اسحب وجهاً لتحريك ما هو منه، أو من الفراغ لتحيط بمربع؛ وانقر شكلاً أو نموذجاً متداخلاً أو مستوى مرجعياً أو خطاً مرجعياً أو بُعداً لتحديده، وCtrl للإضافة، وShift للإزالة."
 
 #: crates/ui-egui/src/editor/document.rs:1674
 msgid "Drag a selected form's arrows to move its sides and ends; click a form, a nested instance, a reference plane, a reference line or a dimension to select it, Ctrl to add, Shift to take away; drag from nothing to box."
-msgstr ""
+msgstr "اسحب أسهم شكل محدد لتحريك جوانبه ونهاياته؛ وانقر شكلاً أو نموذجاً متداخلاً أو مستوى مرجعياً أو خطاً مرجعياً أو بُعداً لتحديده، وCtrl للإضافة، وShift للإزالة؛ واسحب من الفراغ لتحيط بمربع."
 
 #: crates/ui-egui/src/codes.rs:887
 msgid "Drag to change the order"
@@ -6094,7 +6094,7 @@ msgstr "اسحب لتغيير الترتيب"
 
 #: crates/ui-egui/src/editor/document.rs:1664
 msgid "Drag to move what is selected (what a lock, a label or a formula holds stays, and the move is refused); click to select, Ctrl to add, Shift to take away."
-msgstr ""
+msgstr "اسحب لتحريك المحدد (وما يثبّته قفل أو تسمية أو صيغة يبقى، ويُرفض التحريك)؛ وانقر لتحديد، وCtrl للإضافة، وShift للإزالة."
 
 #: crates/ui-egui/src/materials.rs:743
 msgid "Drag to turn it; double-click to set it straight"
@@ -6102,7 +6102,7 @@ msgstr "اسحب لتدويره؛ انقر نقرًا مزدوجًا لضبطه 
 
 #: crates/ui-egui/src/editor/document.rs:1661
 msgid "Drag with Ctrl to copy what is selected, the copies selected after (a lock to what isn't copied is dropped); let Ctrl go to move it instead."
-msgstr ""
+msgstr "اسحب مع Ctrl لنسخ المحدد، والنسخ محددة بعده (ويُسقط قفل إلى ما لم يُنسخ)؛ واترك Ctrl لتحريكه بدلاً من ذلك."
 
 #: crates/ui-egui/src/draw.rs:336
 #: crates/ui-egui/src/editor/document.rs:2287
@@ -6127,7 +6127,7 @@ msgstr "الرسم من الأعلى"
 
 #: crates/ui-egui/src/lib.rs:6379
 msgid "Draw from Top: start where the stair arrives upstairs and draw it down. Useful when the top landing has to sit in an exact spot."
-msgstr ""
+msgstr "Draw from Top: ابدأ من حيث يصل السلم في الأعلى وارسمه نازلاً. مفيد عندما يجب أن تقع البسطة العليا في موضع دقيق."
 
 #: crates/ui-egui/src/properties.rs:545
 msgid "Draw in Front of Model"
@@ -6135,7 +6135,7 @@ msgstr "الرسم أمام النموذج"
 
 #: crates/ui-egui/src/sketch.rs:576
 msgid "Draw one outline, with any openings inside it: these lines make {} separate outlines."
-msgstr ""
+msgstr "ارسم محيطاً واحداً، بأي فتحات داخله: هذه الخطوط تصنع {} محيطات منفصلة."
 
 #: crates/ui-egui/src/export/mod.rs:604
 msgid "Draw region…"
@@ -6147,7 +6147,7 @@ msgstr "رسم المنظر الثلاثي الأبعاد على كارت الر
 
 #: crates/ui-egui/src/editor/sketch.rs:1566
 msgid "Draw the path: lines and arcs end to end, open or closed; then Edit Profile."
-msgstr ""
+msgstr "ارسم المسار: خطوط وأقواس متصلة الطرفين، مفتوحة أو مغلقة؛ ثم Edit Profile."
 
 #: crates/ui-egui/src/export/mod.rs:372
 msgid "Draw the region first"
@@ -6180,7 +6180,7 @@ msgstr "المجاري والمواسير"
 
 #: crates/core/src/curtain.rs:726
 msgid "Due to the defined wall length the last grid segment draws a malformed panel"
-msgstr ""
+msgstr "بسبب طول الحائط المحدد يرسم آخر مقطع شبكة لوحاً مشوهاً"
 
 #: crates/ui-egui/src/pyaddins.rs:171
 msgid "Dummy Script"
@@ -6205,7 +6205,7 @@ msgstr "تكرار المنظر"
 
 #: crates/ui-egui/src/lib.rs:5691
 msgid "Duplicate View (DP): a new plan of this level with its own annotation; with detailing, it starts with this plan's; as a dependent, it follows this plan's range and graphics"
-msgstr ""
+msgstr "Duplicate View (DP): مخطط جديد لهذا المستوى بتعليقاته الخاصة؛ ومع detailing يبدأ بتعليقات هذا المخطط؛ وكتبع، يتبع نطاق هذا المخطط ورسومه"
 
 #: crates/ui-egui/src/lib.rs:5619
 msgid "Duplicate View: open a plan first"
@@ -6243,11 +6243,11 @@ msgstr "كل عنصر"
 
 #: crates/ui-egui/src/settings.rs:771
 msgid "Each face of the box shows what it cuts in its cut pattern. Off, the faces are left hollow and moving the box is faster"
-msgstr ""
+msgstr "كل وجه من الصندوق يعرض ما يقطعه بنقش قطعه. وعند الإيقاف تبقى الأوجه مجوّفة وتحريك الصندوق أسرع"
 
 #: crates/core/src/codes.rs:461
 msgid "Each fixture's design flows, weight, fixture units and minimum drain."
-msgstr ""
+msgstr "تصرفات كل تجهيزة ووزنها ووحداتها وأقل تصريف لها."
 
 #: crates/ui-egui/src/fillpatterns.rs:574
 msgid "Each line's angle, origin and spacing"
@@ -6255,19 +6255,19 @@ msgstr "زاوية كل خط وأصله وتباعده"
 
 #: crates/ui-egui/src/coordinates.rs:608
 msgid "Each location gives the Survey Point's shared coordinates and the angle to true north, so one building can stand on several sites. Type any value; the model never moves."
-msgstr ""
+msgstr "كل موقع يعطي الإحداثيات المشتركة لنقطة الرفع والزاوية إلى الشمال الحقيقي، فيستطيع مبنى واحد الوقوف على عدة مواقع. اكتب أي قيمة؛ ولا يتحرك النموذج أبداً."
 
 #: crates/ui-egui/src/lineweights.rs:107
 msgid "Each pen's width on paper, mm, for dimensions, tags, text, grids, levels and marks, at any scale. Pen 0 is always a hairline."
-msgstr ""
+msgstr "عرض كل قلم على الورق، بالمليمتر، للأبعاد والوسوم والنصوص والشبكات والمناسيب والعلامات، بأي مقياس. والقلم 0 دائماً خط شعري."
 
 #: crates/ui-egui/src/lineweights.rs:43
 msgid "Each pen's width on paper, mm, in views at each scale: a view between two takes the nearer one's. Pen 0 is always a hairline."
-msgstr ""
+msgstr "عرض كل قلم على الورق، بالمليمتر، في المناظر بكل مقياس: والمنظر بين مقياسين يأخذ مقياس الأقرب. والقلم 0 دائماً خط شعري."
 
 #: crates/ui-egui/src/presets.rs:307
 msgid "Each preset keeps its own palettes, panels, tools, scale and profile: save one, then Edit it"
-msgstr ""
+msgstr "كل إعداد مسبق يحفظ لوحاته ولوحاته الجانبية وأدواته ومقياسه وملفه الخاص: احفظ واحداً، ثم حرّره"
 
 #: crates/ui-egui/src/classification.rs:238
 msgid "Each type"
@@ -6284,7 +6284,7 @@ msgstr "موصل التأريض"
 
 #: crates/ui-egui/src/mep.rs:284
 msgid "Earthing Conductor (GC): click its start and its end; a chain of clicks makes the ring or the mesh, under the level"
-msgstr ""
+msgstr "Earthing Conductor (GC): انقر بدايته ونهايته؛ وسلسلة نقرات تصنع الحلقة أو الشبكة، تحت المستوى"
 
 #: crates/ui-egui/src/editor/connectors.rs:34
 msgid "Earthing Connector"
@@ -6292,7 +6292,7 @@ msgstr "وصلة التأريض"
 
 #: crates/ui-egui/src/editor/connectors.rs:34
 msgid "Earthing Connector: where an earthing conductor meets the family"
-msgstr ""
+msgstr "Earthing Connector: حيث يلتقي موصل تأريض بالعائلة"
 
 #: crates/core/src/fixtures.rs:423
 msgid "Earthing Electrode"
@@ -6300,7 +6300,7 @@ msgstr "قطب التأريض"
 
 #: crates/ui-egui/src/mep.rs:98
 msgid "Earthing Electrode (EG): a rod driven down from the level, where you click; Space turns it"
-msgstr ""
+msgstr "Earthing Electrode (EG): قضيب مدقوق نازلاً من المستوى، حيث تنقر؛ وSpace يدوّره"
 
 #: crates/ui-egui/src/editor.rs:1039
 msgid "Earthing Electrodes"
@@ -6315,7 +6315,7 @@ msgstr "الشرق"
 #: crates/ui-egui/src/coordinates.rs:622
 #: crates/ui-egui/src/coordinates.rs:685
 msgid "East ({})"
-msgstr ""
+msgstr "شرق ({})"
 
 #: crates/ui-egui/src/properties.rs:300
 #: crates/ui-egui/src/spots.rs:331
@@ -6366,7 +6366,7 @@ msgstr "تعديل مراجع البُعد"
 
 #: crates/ui-egui/src/lib.rs:6164
 msgid "Edit Dimension References: click a picked reference to take it out, another element to add it; click away places the line. Enter confirms, Esc cancels"
-msgstr ""
+msgstr "Edit Dimension References: انقر مرجعاً مختاراً لإزالته، أو عنصراً آخر لإضافته؛ والنقر بعيداً يضع الخط. Enter يؤكد، وEsc يلغي"
 
 #: crates/ui-egui/src/editor/document.rs:1262
 #: crates/ui-egui/src/editor/extrusion.rs:366
@@ -6386,11 +6386,11 @@ msgstr "تعديل العائلة"
 
 #: crates/ui-egui/src/sketch.rs:1408
 msgid "Edit Family: the family of what is selected, or of the component being placed"
-msgstr ""
+msgstr "Edit Family: عائلة المحدد، أو عائلة المكوّن الذي يُوضع"
 
 #: crates/ui-egui/src/editor/nested.rs:369
 msgid "Edit Family: the nested family opens over this one; its Load into Project loads it back here"
-msgstr ""
+msgstr "Edit Family: تُفتح العائلة المتداخلة فوق هذه؛ وLoad into Project فيها يحمّلها عائدة إلى هنا"
 
 #: crates/ui-egui/src/properties.rs:2773
 msgid "Edit Framing Type"
@@ -6404,11 +6404,11 @@ msgstr "تعديل المجموعة"
 
 #: crates/ui-egui/src/groups.rs:393
 msgid "Edit Group: change its members; Finish changes every group of its type"
-msgstr ""
+msgstr "Edit Group: غيّر أعضاءها؛ وFinish يغيّر كل مجموعات نوعها"
 
 #: crates/ui-egui/src/lib.rs:7242
 msgid "Edit Group: only the group's members can be picked and changed; the rest is greyed. Finish Edit Group keeps it."
-msgstr ""
+msgstr "Edit Group: يمكن اختيار أعضاء المجموعة وتغييرهم فقط؛ والباقي باهت. وFinish Edit Group يحفظها."
 
 #: crates/ui-egui/src/fillpatterns.rs:527
 #: crates/ui-egui/src/fillpatterns.rs:574
@@ -6421,7 +6421,7 @@ msgstr "تعديل الخيار"
 
 #: crates/ui-egui/src/phasing.rs:393
 msgid "Edit Option: new elements are made in this option, and the view on screen shows it"
-msgstr ""
+msgstr "Edit Option: تُنشأ العناصر الجديدة في هذا الخيار، والمنظر على الشاشة يعرضه"
 
 #: crates/ui-egui/src/editor/types_dialog.rs:436
 msgid "Edit Parameter"
@@ -6440,7 +6440,7 @@ msgstr "تعديل المقطع"
 
 #: crates/ui-egui/src/sketch.rs:1385
 msgid "Edit Profile: change the extrusion roof's open profile on its upright plane"
-msgstr ""
+msgstr "Edit Profile: غيّر الملف الجانبي المفتوح لسطح البثق على مستواه القائم"
 
 #: crates/ui-egui/src/editor/sketch.rs:1698
 msgid "Edit Profile: sketch the profile on its plane, square to the path at its first line's middle"
