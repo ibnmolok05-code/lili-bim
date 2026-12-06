@@ -18,7 +18,7 @@ use egui::{Align, Context, Id as UiId, Label, Layout, RichText, ScrollArea, Ui};
 use crate::markdown::{self, Document};
 use crate::popup::Modal;
 use crate::{
-use crate::lang::Rows;
+    lang::Rows,
     BimApp, Tab,
     lang::{t, tf},
     style::pal,
