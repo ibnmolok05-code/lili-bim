@@ -16,7 +16,7 @@ use lili_interop::handoff::{Envelope, FailureCode, RunResult};
 use lili_interop::project::Output;
 
 /// Who this app is in the family: what a handoff is addressed to and what a result reports from.
-pub const ME: &str = "lili.apps.bim";
+pub const ME: &str = bimcraft_lili::APP_ID;
 
 /// What the family's launch form asks of the app.
 pub trait App {

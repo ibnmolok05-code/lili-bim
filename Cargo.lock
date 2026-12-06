@@ -542,6 +542,7 @@ dependencies = [
  "jpeg-encoder",
  "jxl-oxide",
  "krilla",
+ "lili-interop",
  "proj4rs",
  "quick-xml",
  "rayon",
@@ -583,6 +584,13 @@ dependencies = [
  "proc-macro2",
  "syn 2.0.119",
  "tempfile",
+]
+
+[[package]]
+name = "bimcraft-lili"
+version = "0.12.0"
+dependencies = [
+ "lili-interop",
 ]
 
 [[package]]

@@ -309,7 +309,7 @@ fn type_rows(tb: &mut Table, d: &mut SpotTypeDialog, fonts: &[String]) {
                 ui.add(crate::lang::field(find).hint_text(t("Search fonts")).desired_width(180.0));
                 let find = find.trim().to_lowercase();
                 for f in fonts.iter().filter(|f| f.to_lowercase().contains(&find)) {
-                    ui.selectable_value(font, f.clone(), f);
+                    crate::font_choice(ui, font, f);
                 }
             })
             .response

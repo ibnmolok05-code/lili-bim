@@ -11,6 +11,9 @@ workspace = true
 
 [dependencies]
 bimcraft-i18n = { workspace = true }
+# The family's shared font catalog (text::family): the Hub's families, with their weights and
+# variable axes, which the text pickers offer before the system's fonts.
+lili-interop = { workspace = true }
 # Shaping the runs of a note's line (text/shape.rs): joining and ordering Arabic, so the
 # shaper's output is drawn rather than one glyph per character.
 rustybuzz = "0.20"

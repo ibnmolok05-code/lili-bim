@@ -404,6 +404,17 @@ enum Tab {
 }
 
 /// A key for the tab, for the frame data egui keeps between frames: a plain sort in reading order.
+/// A font a text type may name, in a picker. The family's catalog lists each of its families with
+/// the weights it ships and the axes of a variable one, and the item says so on hover; "VF" after
+/// the name marks a variable font.
+pub fn font_choice(ui: &mut egui::Ui, current: &mut String, name: &str) -> egui::Response {
+    let chosen = ui.selectable_value(current, name.to_string(), bimcraft_core::text::family::label(name));
+    match bimcraft_core::text::family::details(name) {
+        Some(details) => chosen.on_hover_text(details),
+        None => chosen,
+    }
+}
+
 fn tab_key(tab: Tab) -> u64 {
     match tab {
         Tab::Architecture => 0,

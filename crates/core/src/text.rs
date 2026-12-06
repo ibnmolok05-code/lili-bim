@@ -154,16 +154,101 @@ pub fn known_in(index: &system::Index, name: &str) -> Option<String> {
     if let Some(b) = BUNDLED.iter().find(|b| b.eq_ignore_ascii_case(name)) {
         return Some(b.to_string());
     }
+    if let Some(f) = family::known(name) {
+        return Some(f);
+    }
     if let Some(f) = index.family(name).and_then(|f| f.first()) {
         return Some(f.family.clone());
     }
     system::substitutes(name).iter().find(|s| s.eq_ignore_ascii_case(name)).map(|s| s.to_string())
 }
 
-/// Every font a text type can name here, by name: Arial, ours and the system's.
+/// The family's shared font catalog, as the Hub advertises it: `LILIFONTS_INDEX` names the index,
+/// and it lists each family with the weights it ships, the axes of a variable one and the rights
+/// its license grants. A run outside the Hub has no catalog and the app falls back to its own
+/// fonts and the system's, which is what it did before the family existed.
+pub mod family {
+    use std::sync::OnceLock;
+
+    use lili_interop::fonts::FontIndex;
+
+    /// The catalog, read once: the file does not change under a running app.
+    fn index() -> Option<&'static FontIndex> {
+        static INDEX: OnceLock<Option<FontIndex>> = OnceLock::new();
+        INDEX.get_or_init(FontIndex::from_env).as_ref()
+    }
+
+    /// The families the catalog lists, in its own order.
+    pub fn names() -> Vec<String> {
+        index().map(|i| i.families.iter().map(|f| f.family.clone()).collect()).unwrap_or_default()
+    }
+
+    /// `name` as the catalog spells it, if it lists a family by that name.
+    pub fn known(name: &str) -> Option<String> {
+        let name = name.trim();
+        names().into_iter().find(|f| f.eq_ignore_ascii_case(name))
+    }
+
+    /// Whether `name` is a variable font: the pickers mark it "VF" and offer its axes.
+    pub fn is_variable(name: &str) -> bool {
+        index().and_then(|i| i.find(name)).is_some_and(|f| !f.axes.is_empty())
+    }
+
+    /// The weights a family ships, lightest first; empty when the catalog does not list it.
+    pub fn weights(name: &str) -> Vec<u16> {
+        index().and_then(|i| i.find(name)).map(|f| f.weights.clone()).unwrap_or_default()
+    }
+
+    /// A family's variable axes, each as its tag, its lowest and its highest setting.
+    pub fn axes(name: &str) -> Vec<(String, f64, f64)> {
+        let Some(family) = index().and_then(|i| i.find(name)) else {
+            return Vec::new();
+        };
+        family
+            .axes
+            .iter()
+            .filter_map(|(tag, range)| {
+                let low = range.get(0).and_then(serde_json::Value::as_f64)?;
+                let high = range.get(1).and_then(serde_json::Value::as_f64)?;
+                Some((tag.clone(), low, high))
+            })
+            .collect()
+    }
+
+    /// What a family's hover text says: the weights it ships and, for a variable one, its axes.
+    pub fn details(name: &str) -> Option<String> {
+        let weights = weights(name);
+        let axes = axes(name);
+        if weights.is_empty() && axes.is_empty() {
+            return None;
+        }
+        let mut parts = Vec::new();
+        if let (Some(lightest), Some(heaviest)) = (weights.iter().min(), weights.iter().max()) {
+            parts.push(if lightest == heaviest { format!("weight {lightest}") } else { format!("weights {lightest}-{heaviest}") });
+        }
+        for (tag, low, high) in axes {
+            parts.push(format!("{tag} {low}-{high}"));
+        }
+        Some(parts.join(", "))
+    }
+
+    /// The name a picker shows for a family: marked "VF" when it is a variable font.
+    pub fn label(name: &str) -> String {
+        if is_variable(name) {
+            format!("{name} (VF)")
+        } else {
+            name.to_string()
+        }
+    }
+}
+
+/// Every font a text type can name here, by name: Arial, ours, the family's catalog and the system's.
 pub fn families() -> Vec<String> {
-    let mut out: Vec<String> =
-        std::iter::once(ARIAL.to_string()).chain(BUNDLED.iter().map(|b| b.to_string())).chain(system::index().names()).collect();
+    let mut out: Vec<String> = std::iter::once(ARIAL.to_string())
+        .chain(BUNDLED.iter().map(|b| b.to_string()))
+        .chain(family::names())
+        .chain(system::index().names())
+        .collect();
     out.sort_by_key(|n| n.to_lowercase());
     out.dedup_by(|a, b| a.eq_ignore_ascii_case(b));
     out

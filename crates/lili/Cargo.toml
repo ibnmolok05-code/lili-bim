@@ -1,0 +1,13 @@
+[package]
+name = "bimcraft-lili"
+description = "Lili BIM's place in the family: its identity in handoff envelopes and its LiliKeys check"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lili-interop = { workspace = true }

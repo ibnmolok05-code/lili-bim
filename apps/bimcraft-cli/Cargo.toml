@@ -29,6 +29,8 @@ bimcraft-dwg = { workspace = true, optional = true }
 serde_json = { workspace = true }
 # The family contract: the arguments every Lili app parses, its exit codes, the handoff envelope.
 lili-interop = { workspace = true }
+# Lili BIM's place in the family: the id a handoff is addressed to, and the LiliKeys check.
+bimcraft-lili = { path = "../../crates/lili" }
 
 [dev-dependencies]
 tempfile = { workspace = true }

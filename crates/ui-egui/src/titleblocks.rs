@@ -372,7 +372,7 @@ fn size_tab(ui: &mut Ui, d: &mut TitleBlocksDialog) {
         ComboBox::from_id_salt("title-block-font").selected_text(d.tb.font.clone()).width(220.0).show_ui(ui, |ui| {
             ScrollArea::vertical().max_height(260.0).show(ui, |ui| {
                 for f in &fonts {
-                    ui.selectable_value(&mut d.tb.font, f.clone(), f);
+                    crate::font_choice(ui, &mut d.tb.font, f);
                 }
             });
         });
