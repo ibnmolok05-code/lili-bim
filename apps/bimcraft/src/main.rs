@@ -31,7 +31,7 @@ const USAGE: &str = "USAGE: bimcraft [FILE] [--sample | --highrise | --tower] [-
              pan, view, orbit, idle, screenshot, quit; `bimcraft_ui_egui::bench`), the report as JSON to --bench-out
   --version  the release
 
-It looks for a newer version when it starts (File > Check for updates at startup switches that off).
+It looks for nothing on the network: there is no updater in this build.
 Set BIMCRAFT_NO_UPDATE_CHECK=1 and it never makes a request.";
 
 /// What the desktop knows the app by: Wayland's app id and X11's window class, which a Linux desktop
@@ -82,10 +82,6 @@ fn pressure() -> Option<bimcraft_core::memory::Pressure> {
 fn main() -> ExitCode {
     bimcraft_core::memory::install(meter());
     bimcraft_core::memory::install_pressure(pressure);
-    // An update runs the installer from a copy of this program, once the app has exited: nothing else here applies to it.
-    if let Some(finish) = bimcraft_update::install::parse(std::env::args_os().skip(1)) {
-        return bimcraft_update::install::run(&finish);
-    }
     // Started as the child that reads one DWG for a window (`bimcraft-dwg`): no window of its own.
     if let Some(code) = dwg_child(&std::env::args().skip(1).collect::<Vec<_>>()) {
         return code;
@@ -130,7 +126,7 @@ fn main() -> ExitCode {
                 return ExitCode::SUCCESS;
             }
             "-V" | "--version" => {
-                println!("{}", bimcraft_update::version_line(env!("CARGO_PKG_VERSION")));
+                println!("Lili BIM {}", env!("CARGO_PKG_VERSION"));
                 return ExitCode::SUCCESS;
             }
             "--sample" => session.script(SAMPLE).map(|_| ()),
@@ -306,15 +302,6 @@ fn main() -> ExitCode {
             app.use_graphics_card(state);
         }
         let ctx = cc.egui_ctx.clone();
-        // The settings sit beside the favorites, in the folder the core finds for the user's own files.
-        let prefs = bimcraft_core::favorites::default_path().map(|path| bimcraft_update::prefs::beside(&path));
-        app.updates = bimcraft_update::Updater::desktop(prefs, move || ctx.request_repaint());
-        // A benchmark asks nothing of the network.
-        if let Some(updates) = app.updates.as_mut()
-            && !benching
-        {
-            updates.check_at_startup();
-        }
         // The assistant reaches the network only when the user gives it a key and sends a message (`bimcraft-assistant`).
         app.assistant.attach(std::sync::Arc::new(bimcraft_assistant::net::Ureq::new()));
         // The 3D mouse is read on a thread of its own too, which wakes the window as its cap moves.

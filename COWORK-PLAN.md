@@ -407,7 +407,7 @@ than pixels, which a harness without a graphics card can't give for the 3D view.
   server, keeps discovery on the LAN, and is tested on this machine's address. The detail goes in a new
   `docs/areas/cowork.md` and `crates/cowork/CLAUDE.md`, and the module map gains the three new modules. CLAUDE.md stays under
   3,000 words (`agent_docs`).
-- `crates/update`'s `network_offenders` test: `bimcraft-cowork` joins the crates only the desktop may depend on.
+- The `network_offenders` test (it lived in the updater crate, since removed): `bimcraft-cowork` joins the crates only the desktop may depend on.
 - `docs/areas/assistant.md`: the shared conversation, the modes, the ask, turns across keys.
 - ROADMAP.md, 1.x: Co-Work goes in as live co-editing on a host's window, before the central server with element ownership,
   which it doesn't replace (no server, no offline work, no ownership).

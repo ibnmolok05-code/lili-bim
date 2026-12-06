@@ -13,7 +13,6 @@ workspace = true
 bimcraft-i18n = { workspace = true }
 bimcraft-core = { workspace = true }
 bimcraft-plugin = { workspace = true }
-bimcraft-update = { workspace = true }
 bimcraft-assistant = { workspace = true }
 bimcraft-cowork = { workspace = true }
 # The user's Python scripts (PyAddins): their folder, their forms and their runs.
@@ -34,11 +33,12 @@ sys-locale = { workspace = true }
 hidapi = { version = "2.6.7", default-features = false, features = ["windows-native"] }
 
 [dev-dependencies]
+# The NOTICE test hashes the bundled fonts to check the digests it names.
+sha2 = "0.10"
 tempfile = { workspace = true }
 # `wgpu` lets a test render the window to a picture (looking at the result); `image` names the picture's type.
 egui_kittest = { workspace = true, features = ["wgpu"] }
 image = { version = "0.25", default-features = false }
-bimcraft-update = { workspace = true, features = ["testing"] }
 bimcraft-assistant = { workspace = true, features = ["testing"] }
 
 [build-dependencies]

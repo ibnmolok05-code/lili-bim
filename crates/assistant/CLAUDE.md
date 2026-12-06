@@ -1,10 +1,8 @@
 # bimcraft-assistant
 
 The AI chat of the desktop: a conversation with a model (Anthropic, OpenAI or Google, the user's choice and the user's key) that manages
-the project open in the window through the commands, and the second code that reaches the network (the first is
-[`bimcraft-update`](../update/CLAUDE.md)). `apps/bimcraft` attaches `net::Ureq` and `crates/ui-egui` draws the palette
-(`assistant.rs` there); the core, the CLI and the MCP server do not depend on this crate, and a test in `crates/update` reads every
-manifest for that and for `ureq`. How it works for the user, and what it sends where: [the assistant](../../docs/areas/assistant.md).
+the project open in the window through the commands, and the only code that reaches the network. `apps/bimcraft` attaches `net::Ureq`
+and `crates/ui-egui` draws the palette (`assistant.rs` there); the core, the CLI and the MCP server do not depend on this crate. How it works for the user, and what it sends where: [the assistant](../../docs/areas/assistant.md).
 
 What comes from the network is hostile, and what goes out is the user's:
 

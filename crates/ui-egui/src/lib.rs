@@ -123,7 +123,6 @@ mod titleblocks;
 mod triad;
 mod typeprops;
 mod underlay;
-mod updates;
 mod view_worker;
 pub mod window;
 mod workplane;
@@ -404,6 +403,11 @@ enum Tab {
 }
 
 /// A key for the tab, for the frame data egui keeps between frames: a plain sort in reading order.
+/// The status box's error state: what went wrong, said in red under the ribbon.
+pub(crate) fn failed(text: String) -> Status {
+    Status { text, error: true }
+}
+
 /// A font a text type may name, in a picker. The family's catalog lists each of its families with
 /// the weights it ships and the axes of a variable one, and the item says so on hover; "VF" after
 /// the name marks a variable font.
@@ -412,6 +416,14 @@ pub fn font_choice(ui: &mut egui::Ui, current: &mut String, name: &str) -> egui:
     match bimcraft_core::text::family::details(name) {
         Some(details) => chosen.on_hover_text(details),
         None => chosen,
+    }
+}
+
+impl BimApp {
+    /// Always false: this build has no updater, so no release is ever being put in place. The close
+    /// guards and the panels ask, so the answer stays here rather than at each of them.
+    pub(crate) fn installing(&self) -> bool {
+        false
     }
 }
 
@@ -1300,7 +1312,6 @@ pub struct BimApp {
     title: String,
     styled: bool,
     /// The updater, which the desktop app attaches: a window starts without one, and so never phones home.
-    pub updates: Option<bimcraft_update::Updater>,
     /// The Assistant palette's: the user's provider, model and key, and the chat, which the desktop app gives a network (`assistant::State::attach`): a window starts without one.
     pub assistant: assistant::State,
     /// The 3D mouse's reader, which the desktop app attaches: a window starts without one, so a test never opens a device.
@@ -2227,7 +2238,6 @@ impl BimApp {
             closing: false,
             title: String::new(),
             styled: false,
-            updates: None,
             assistant: assistant::State::default(),
             space_mouse: None,
             revit: None,
@@ -2568,12 +2578,11 @@ impl BimApp {
         let hanzi = lang::use_cjk_font(&ctx, self.font_finder);
         if self.lang.is_chinese() && !hanzi {
             self.lang = Lang::English;
-            self.status = updates::failed(t(lang::NO_CHINESE_FONT).to_string());
+            self.status = failed(t(lang::NO_CHINESE_FONT).to_string());
         }
         lang::set(self.lang);
         self.pump(&ctx);
         self.tidy();
-        self.poll_updates(&ctx);
         self.poll_revit(&ctx);
         self.poll_opening(&ctx);
         self.poll_swap(&ctx);
@@ -2657,9 +2666,6 @@ impl BimApp {
                 .frame(card)
                 .show_separator_line(false)
                 .show(ui, |ui| if family { self.family_ribbon(ui) } else { self.ribbon(ui) });
-        }
-        if self.has_update_banner() {
-            Panel::top("update").frame(Frame::NONE).show_separator_line(false).show(ui, |ui| self.update_banner(ui));
         }
         if self.has_swap_banner() {
             Panel::top("swap").frame(Frame::NONE).show_separator_line(false).show(ui, |ui| self.swap_banner(ui));
@@ -4634,7 +4640,7 @@ impl BimApp {
         fresh.docking = std::mem::take(&mut self.docking);
         (fresh.settings_path, fresh.settings_kept) = (self.settings_path.take(), self.settings_kept.take());
         fresh.window = std::mem::take(&mut self.window);
-        (fresh.updates, fresh.revit) = (self.updates.take(), self.revit.take());
+        fresh.revit = self.revit.take();
         // The assistant's network and the user's choices are the window's, not the project's: its conversation ends with the project.
         fresh.assistant = std::mem::take(&mut self.assistant);
         fresh.assistant.project_replaced();
@@ -5234,7 +5240,6 @@ impl BimApp {
             }
         });
         self.report_menu(ui);
-        self.update_menu(ui);
         ui.separator();
         if item(ui, msg!("Settings…"), Some(KeyboardShortcut::new(Modifiers::COMMAND, Key::Comma))) {
             self.settings_page = Some(settings::Page::Interface);

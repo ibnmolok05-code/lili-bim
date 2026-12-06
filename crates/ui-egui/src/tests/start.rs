@@ -40,7 +40,6 @@ fn the_start_page_offers_new_and_open_and_says_where_the_source_is() {
     h.get_by_label("Open…");
     h.get_by_label("No recent projects yet");
     h.get_by_label("Source code on GitHub");
-    h.get_by_label("This copy doesn't look for updates.");
     assert!(h.query_by_label("Back to Project").is_none(), "an empty project is nothing to go back to");
     press(&mut h, "New Project");
     empty_project(&mut h);
@@ -113,27 +112,6 @@ fn recent_files_are_tiles_with_a_picture_that_open_with_a_click() {
     assert_eq!(walls(&h).len(), 4);
 }
 
-#[test]
-fn the_footer_says_whether_an_update_is_out() {
-    use bimcraft_update::testing::{Fake, release_json};
-    use bimcraft_update::{LATEST_URL, Updater, Version};
-    let dir = tempfile::tempdir().unwrap();
-    let offer = |tag: &str| {
-        let net = std::sync::Arc::new(Fake::default().answer(LATEST_URL, release_json(tag, None)));
-        Updater::new(net, Version::new(0, 4, 0), None, || {}).inline()
-    };
-    let mut h = home(dir.path(), &[]);
-    h.state_mut().updates = Some(offer("v0.5.0"));
-    h.run();
-    h.get_by_label("Check for updates").click();
-    h.run();
-    h.get_by_label("Lili BIM 0.5.0 is available");
-    h.get_by_label("Download");
-    h.state_mut().updates = Some(offer("v0.4.0"));
-    h.state_mut().updates.as_mut().unwrap().check_now();
-    h.run();
-    h.get_by_label("Lili BIM 0.4.0 is up to date");
-}
 
 /// The ids of every element a model holds, to compare two models by what they are made of.
 fn element_ids(m: &bimcraft_core::model::Model) -> Vec<Id> {

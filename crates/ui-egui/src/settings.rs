@@ -27,7 +27,7 @@ use crate::dock::{Docking, Palette, Policy};
 use crate::lang::{Lang, t, tf};
 use crate::presets::{Preset, Scale, hidden_from_json, panels_from_json, presets_from_json};
 use crate::style::{GuideStyle, Profile, Scheme, pal};
-use crate::updates::failed;
+use crate::failed;
 use crate::lang::Rows;
 
 /// The settings file's name, in the folder of the favorites.
@@ -349,7 +349,6 @@ impl Page {
         Page::Agents,
         Page::Assistant,
         Page::Cowork,
-        Page::Updates,
     ];
 
     pub fn name(self) -> &'static str {
@@ -362,7 +361,6 @@ impl Page {
             Page::Agents => msg!("Agents"),
             Page::Assistant => msg!("Assistant"),
             Page::Cowork => msg!("Co-Work"),
-            Page::Updates => msg!("Updates"),
         }
     }
 }
@@ -539,7 +537,6 @@ impl BimApp {
                             Page::Agents => self.agents_page(ui),
                             Page::Assistant => self.assistant_page(ui),
                             Page::Cowork => self.cowork_page(ui),
-                            Page::Updates => self.updates_page(ui),
                         });
                     });
                 });
@@ -721,13 +718,6 @@ impl BimApp {
         });
     }
 
-    fn updates_page(&mut self, ui: &mut Ui) {
-        if self.updates.is_some() {
-            self.update_menu(ui);
-        } else {
-            ui.label(RichText::new(t("This copy doesn't look for updates.")).color(pal().muted));
-        }
-    }
 }
 
 impl BimApp {

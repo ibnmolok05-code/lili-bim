@@ -19,11 +19,11 @@ const FONTS: [(&str, &str); 2] = [("ibm-plex-sans", "IBMPlexSans-Variable.ttf"),
 fn the_notice_names_the_fonts_the_executable_holds_and_each_has_its_licence_beside_it() {
     let notice = read("NOTICE");
     for (dir, file) in FONTS {
-        let sum: String = bimcraft_update::sha256_file(&root().join("assets/fonts").join(dir).join(file))
-            .unwrap()
-            .iter()
-            .map(|b| format!("{b:02x}"))
-            .collect();
+        let sum: String = {
+            use sha2::Digest;
+            let bytes = std::fs::read(root().join("assets/fonts").join(dir).join(file)).unwrap();
+            sha2::Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect()
+        };
         assert!(notice.contains(file) && notice.contains(&sum), "NOTICE names {file} by its sha256, {sum}");
         let ofl = read(&format!("assets/fonts/{dir}/OFL.txt"));
         assert!(ofl.starts_with("Copyright © 2017 IBM Corp. with Reserved Font Name \"Plex\""), "{dir}'s notice");

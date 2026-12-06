@@ -491,7 +491,6 @@ dependencies = [
  "bimcraft-pyaddins",
  "bimcraft-rvt",
  "bimcraft-ui-egui",
- "bimcraft-update",
  "cap",
  "eframe",
  "fmv-macos-events",
@@ -643,7 +642,6 @@ dependencies = [
  "bimcraft-i18n",
  "bimcraft-plugin",
  "bimcraft-pyaddins",
- "bimcraft-update",
  "bytemuck",
  "eframe",
  "egui",
@@ -656,18 +654,9 @@ dependencies = [
  "rfd",
  "serde",
  "serde_json",
+ "sha2",
  "sys-locale",
  "tempfile",
-]
-
-[[package]]
-name = "bimcraft-update"
-version = "0.12.0"
-dependencies = [
- "ring",
- "semver",
- "serde_json",
- "ureq",
 ]
 
 [[package]]

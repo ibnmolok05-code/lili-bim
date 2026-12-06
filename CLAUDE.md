@@ -41,14 +41,13 @@ and MCP server, and milestone 2, the egui desktop app, are done. What works and 
   the model. Logic any front end needs (what a plan shows, what's under the cursor) belongs in the core: the canvas draws
   `render::draw` and picks with `Drawing::pick`. UI behaviour is tested with egui_kittest: clicks at model points
   (`BimApp::screen`), buttons by label, keys (`crates/ui-egui/src/tests.rs`).
-- **Only the desktop app reaches the network, and only through three crates.** `crates/update` is the updater: GitHub's
-  releases, checked at start unless the user turned it off. `crates/assistant` is the AI chat: the provider the user chose, only
+- **Only the desktop app reaches the network, and only through two crates.** `crates/assistant` is the AI chat: the provider the user chose, only
   once they have given a key and sent a message, and what the assistant reads of the open project goes with it. `crates/cowork` is
   Co-Work: only the host or guests the user chose, by a code or an address, never a server, and discovery stays on the LAN. None
   is a dependency of the core, the CLI or the MCP server, no other crate may use `ureq`, and a test reads every manifest. What
-  comes from the network is hostile. A `BimApp` starts with `updates: None` and no assistant network, so no test reaches it, and
-  Co-Work's tests stay on this machine's address. The checks are in [crates/update/CLAUDE.md](crates/update/CLAUDE.md),
-  [crates/assistant/CLAUDE.md](crates/assistant/CLAUDE.md) and [crates/cowork/CLAUDE.md](crates/cowork/CLAUDE.md).
+  comes from the network is hostile. A `BimApp` starts with no assistant network, so no test reaches it, and Co-Work's tests stay on
+  this machine's address. The checks are in [crates/assistant/CLAUDE.md](crates/assistant/CLAUDE.md) and
+  [crates/cowork/CLAUDE.md](crates/cowork/CLAUDE.md).
 - **Test first.** Write the failing test, watch it fail, then write the code. Drawings and IFC are tested through their output:
   pixels of the PNG, entity references in the STEP file.
 - **Keep the agent docs layered.** This file stays short: the rules, the checks, the conventions and a map of the modules. A
@@ -138,8 +137,6 @@ PyAddins, the user's scripts: [notes](crates/pyaddins/CLAUDE.md), [area](docs/ar
 
 `crates/i18n` (`bimcraft-i18n`; [notes](crates/i18n/CLAUDE.md)): embedded lookup, build-time PO compilation and the
 `cargo i18n` extraction, merge and validation tools. Area: [translations](docs/areas/translations.md).
-
-`crates/update` (the updater, the only code that phones home; notes and its module map: [crates/update/CLAUDE.md](crates/update/CLAUDE.md); area: [updates](docs/areas/updates.md)).
 
 `crates/assistant` (`bimcraft-assistant`, the AI chat, which the core never depends on; notes: [crates/assistant/CLAUDE.md](crates/assistant/CLAUDE.md); area: [the assistant](docs/areas/assistant.md)): `anthropic.rs`, `openai.rs`, `gemini.rs` the provider clients (pure: a conversation to a request, a reply to a `Reply`); `net.rs` HTTPS to the three API hosts; `seal.rs` the saved key, scrambled under a secret built in; `tools.rs` the model's tools, run through `bridge::run`; `chat.rs` the turn loop on a `Session`; `testing.rs` a fake network. The Classification Manager asks through `complete` too.
 

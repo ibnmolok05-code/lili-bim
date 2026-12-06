@@ -271,7 +271,7 @@ Lili BIM is in early, fast development. Honest status:
 | Plugins | WebAssembly extensions of your own, in a folder the app reads at start: a plugin is a folder with `plugin.json` (its id, version, author, the host ABI, its functions with their JSON parameters and the ribbon tab and panel each sits on) and a module built for `wasm32-unknown-unknown` with `bimcraft-plugin-sdk`. Its functions run in a sandbox with no files, clock, randomness or network (64 MB of memory, about a second of fuel, 1000 commands a call, 16 MB a reply), reach the model only through `Session::execute` (so validation and rollback come with them), and one call is one undo step named after it; a failing call leaves neither a step nor a change. Commands that read or write files need the `files` permission, which the user grants in Manage > Plugins; the host checks it before the call, and the catalog marks each such command. Their commands are in the catalog marked with their plugin, so the CLI, scripts and MCP agents run them without a new tool (`plugin:<id>:<function>`), and Manage > Plugins lists what loaded, what failed and why, the log and each plugin's on/off switch. A plugin declares its own ribbon tab (or its functions go in the common Plugins section) and the app draws the panels; a tab whose plugin is switched off goes at once. A function whose `params` name properties opens a form the app draws from them, and a plugin of ABI 2 may declare dockable palettes of labels, fields, buttons, a table and text, which the app draws and docks like its own palettes and whose answers fill them; ABI 1 plugins keep working unchanged. See [plugins](docs/areas/plugins.md) |
 | Assistant | Assistant (AI, or View > User Interface) is a chat with Claude, OpenAI's models or Gemini, on your own key, that looks at the open project and changes it through the same commands agents use: File > Settings > Assistant holds the provider, the model and the key, which comes from `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `GEMINI_API_KEY`, else you type it (Remember keeps it in `settings.json` scrambled, not as typed, which stops it being read at a glance and not anyone who has Lili BIM, and says so; Also protect it with a passphrase makes it encrypted under a passphrase you type once a session, as strong as the passphrase is hard to guess). Before your first message it says that your messages, and what the assistant reads of the project, go to the provider you chose; nothing is sent before that, and the update check, the assistant and Co-Work (only while you host or join a session) are the only things in Lili BIM that reach the network. Everything it changes for one message is one undo step named `Assistant: <your message>`; it never reads or writes a file, replaces the project or makes a picture, and what it reads and how long it goes on are capped. See [the assistant](docs/areas/assistant.md) |
 | Co-Work | Collaborate > Co-Work (CW): host the open project for others on Lili BIM, or join someone's session. The host gets a 16-letter code; others on the same network find the session in their Join list and type the code, and from another network they type the host's address and port too (the window listens on 0.0.0.0 and port 41730 by default; forwarding a port or a VPN is for you to set up, File > Settings > Co-Work). Everything between the windows is encrypted under the code. A guest's edits go to the host and everyone's edits reach everyone; a guest's window keeps the host's project read-only, and keeps it so when the session ends, to save as a file of its own. Each person's Undo takes back their own edits, and says who changed the same thing after when it can't. Everyone sees the others' cursors, cameras and selections in their colours (on plans, sections, sheets and in 3D), a guest's Run Script and imports go to the host, someone without the code can ask to join (the two compare six digits first), a host can hand the session to a guest, and everyone shares the host's AI chat: whoever has an AI key uses their own, and one who has none is lent the host's, or a guest's who agrees; a key never leaves its owner's machine. See [Co-Work](docs/areas/cowork.md) |
-| Updates | The desktop app asks GitHub for the latest release when it starts, on a thread of its own, so it never delays the start, and says so in a banner when one is newer: Update now, Later or Skip this version. Update now downloads the new version and checks its SHA-256 against the digest GitHub lists for it; Restart and install then asks to save, closes, replaces the program in place and starts again with the same project. That works for the copy the Windows installer made, an AppImage and the macOS app, where you can write to their folder. Any other copy (a package from your distribution, a tarball, a build from source) gets a Download button for the release's page, and a Flatpak, which has no network, never checks. File > Check for updates at startup switches the check off, and `BIMCRAFT_NO_UPDATE_CHECK` keeps the app from making any request. `bimcraft-cli` and the MCP server never phone home; see [Updates](#updates) for what the check does and doesn't protect against, and for what has run on which system |
+| Updates | None: this build carries no updater, so it never checks for, downloads or installs a newer version, and nothing in it names a release |
 
 The export writes one type object for each type its walls, slabs, beams, columns, footings, doors, windows, roofs, ceilings, components and runs use (`IfcWallType`, `IfcSlabType`, `IfcBeamType`, `IfcColumnType`, `IfcFootingType`, `IfcDoorType`, `IfcWindowType`, `IfcRoofType`, `IfcCoveringType`, the class each component is written as where IFC4 has a type for it, and `IfcPipeSegmentType`, `IfcDuctSegmentType`, `IfcCableCarrierSegmentType` and `IfcCableSegmentType`), related to its occurrences by `IfcRelDefinesByType`; strip footings have none yet. Beams and columns carry `Qto_BeamBaseQuantities` and `Qto_ColumnBaseQuantities`.
 
@@ -455,7 +455,7 @@ or an explicit Don't Save removes the current recovery copy, except a postponed 
 | Undo, redo | Ctrl+Z, Ctrl+Y, or the Quick Access Toolbar. The arrow beside Undo (and Redo) lists the steps, the latest first, named for what each made or took away (Create Walls, Delete Door) or else its command (Move); hovering one marks it and those above it, and a click undoes (or redoes) them all, up to the last 200 |
 | Start page | Started with no file, the window opens on a start page: Models (New Project, Open and the sample) and Families (New Family and Open Family…), the last ten files as tiles with a picture of each project's 3D view (drawn on a thread of its own; right-click to take one off the list), and along the bottom the source code's page, the version and whether an update is out (with Update now or Download). The quick access bar's Home or Ctrl+D brings it back over the open project, and Back (top left), Back to the project, Home or Ctrl+D again go back to it as it was |
 | Files | Ctrl+N, Ctrl+O, Ctrl+S; Open takes IFC files too, and a note says what came in and what was left out; the File tab saves, and exports IFC, the sheets as PDF, and the view on screen as PNG (or a plan as SVG) |
-| Updates | File > Check for Updates Now looks by hand, and File > Check for updates at startup (on) says whether Lili BIM looks when it starts. A banner under the Options Bar offers a newer version: Update now (for the Windows installer's copy, an AppImage or the macOS app: it downloads and checks the update, then Restart and install asks to save, closes Lili BIM, replaces it and opens the same project again), or Download (every other copy: it opens the release's page), Later (it asks again next time), and Skip this version (not until a newer one) |
+| Updates | None: this build carries no updater, so it never checks for, downloads or installs a newer version, and nothing in it names a release |
 
 Each of these runs a command, so what you do in the window is checked, undone and saved exactly as from the CLI or an agent.
 
@@ -763,16 +763,6 @@ crates/rvt             bimcraft-rvt: the Revit file reader (Apache-2.0 only; the
   container.rs, gzip.rs  a Compound File opened under limits, its gzip streams and stored pages inflated under caps
   info.rs, atom.rs, preview.rs, schema.rs  BasicFileInfo, the Atom entry, the preview PNG, Formats/Latest (classes with tags)
   elem_table.rs, inventory.rs  the ElementIds a file declares; its elements by category, and its levels
-crates/update          bimcraft-update: the updater, which only the desktop app uses; the core, the CLI and MCP never depend on it
-  lib.rs               a release read from GitHub's reply, its file for this kind of install chosen and downloaded into a folder of its own, checked
-  net.rs               HTTPS to GitHub and its release CDN, redirects followed by hand
-  prefs.rs             update.json, beside the favorites in the user's own configuration folder
-  detect.rs            which kind of install this is (the Windows installer's copy, an AppImage, the macOS app) and what replaces it
-  install.rs           the Windows hand-over: a copy of the app waits for it to exit, runs the installer, starts the app again
-  appimage.rs          an AppImage replaced by the new file once the new file has run
-  macos.rs             the macOS app replaced from the disk image: mounted, copied, verified, run, swapped in
-  exec.rs              the programs an update runs, under a time limit, and the check of a new build's version
-  updater.rs           the state the banner draws (idle, offered, downloading, ready, installing), worked on threads of their own
 crates/ui-egui         bimcraft-ui-egui: the desktop front end, a thin shell over the session
   lib.rs               the window: Quick Access Toolbar, ribbon tabs, Options Bar, browser, view tabs, status bar, files
   canvas.rs            the plan: pan, zoom, the navigation bar, picking, the tools and their previews
@@ -893,93 +883,8 @@ machine too.
 
 ### Updates
 
-The desktop app looks for a newer release when it starts: one HTTPS request to `api.github.com` for this repository's latest
-release, made on a thread of its own with a 15 second timeout, so the window never waits for it. Being offline, being rate
-limited, or getting a reply that isn't a release is ignored without a word. It sends nothing of yours beyond what any HTTPS
-request carries: your address, and a `User-Agent` naming Lili BIM's version (it follows `HTTPS_PROXY` and `ALL_PROXY` like
-other tools do). A release counts when it's published (not a draft, not a pre-release) and its tag, `vMAJOR.MINOR.PATCH`, is
-a later version than the one running, as semver orders them. A banner then offers it: Update now, Later (it asks again next
-time), or Skip this version (it stays quiet until a newer one comes). File > Check for Updates Now looks by hand, and says
-when there's nothing newer or the check failed.
-
-The check is switched off in File > Check for updates at startup; that choice is kept in `update.json` beside your
-favorites, in your own configuration folder (`%APPDATA%\Lili BIM`, `~/Library/Application Support/Lili BIM`, or
-`$XDG_CONFIG_HOME/bimcraft`, else `~/.config/bimcraft`; `BIMCRAFT_FAVORITES` moves both), not in a project. Setting the environment variable `BIMCRAFT_NO_UPDATE_CHECK` (to anything but empty)
-keeps the app from making any request, and hides the menu items. `bimcraft-cli` and the MCP server never check for anything.
-
-**Windows.** Update now works for the copy the installer put in `Program Files\Lili BIM`; a copy in a folder you picked is
-told of the new version with a Download button, and the new installer offers that folder again. It downloads
-`bimcraft-<ver>-windows-x64.msi` from the release into a new folder in your temp folder and checks it. Restart and install
-then asks to save any unsaved changes, closes Lili BIM, and hands over to a copy of itself that waits for Lili BIM to be
-gone, checks the file once more, runs Windows' own `msiexec` on it while holding the file open, so that nothing can change it
-(`/passive`: a progress bar, and Windows asks permission, because the installer is for every user) and starts Lili BIM again
-with the project that was open. If you cancel the permission prompt the old version starts again, and the offer comes back at
-the next start unless you skipped it. The installer's log is `install.log` in that folder, which Lili BIM removes at a start
-a day or more later.
-
-**Linux.** Update now works for an AppImage whose folder you can write to, on x86_64 or aarch64 (if you start it through a
-link, the file the link points to is the one replaced). It downloads `bimcraft-<ver>-linux-<arch>.AppImage` into a new folder
-in your temp folder and checks it. Restart and install then asks to save, checks the file once more, and copies it next to your
-AppImage under a hidden name, on the same disk, so that the last step can't be left half done. It runs that copy with
-`--version`, as you would run it and, if that fails (no FUSE, say), once more asking it to unpack itself first, which needs
-none, giving each try at most a minute; the copy must print `bimcraft <version>` for the release's version. Only then is it
-renamed over your AppImage, and the new one starts (unpacking itself, if it had to for the check) with the project that was
-open as Lili BIM closes. The file keeps its name, so a shortcut to it keeps working, even when the name holds the old version.
-If the new build doesn't run, or says another version, your AppImage is as it was, the hidden copy is deleted and a note says
-why. A package from your distribution (`.deb`, `.rpm`, Arch) is files that belong to root and to your package manager, so it is
-told of the newer release and not replaced; so are the tarball, a build from source, and an AppImage in a folder you can't
-write to. A Flatpak has no network and never checks. None of this has run against a real AppImage: it is tested with scripts
-that stand in for one, which is what the checks on the new file and the swap need, but not the AppImage runtime itself.
-
-**macOS.** Update now works for Lili BIM.app when its folder is one you can write to (Applications, for an administrator, or
-`~/Applications`). It downloads `bimcraft-<ver>-macos-universal.dmg` into a new folder in your temp folder and checks it.
-Restart and install then asks to save, checks the file once more, mounts the disk image read-only and out of Finder's sight,
-copies Lili BIM.app out of it with `ditto` to a hidden app beside yours, lets the image go, and runs `codesign --verify
---strict --deep` on the copy, as the release script does. It runs the copy once with `--version`, which must print `bimcraft
-<version>`, and swaps it in by two renames: the old app is put back if the second fails, and deleted once the new one is in.
-The new app starts with the project that was open as Lili BIM closes. If a step before the swap fails, your app is as it was, and
-a note says why; if the new app is in but won't start, the note says that, and Lili BIM stays open. **This has not run on a Mac.** The steps are tested only against shell scripts that stand in for `hdiutil`, `ditto`,
-`codesign` and `open`, so three things stay open until someone tries it. Whether macOS asks permission, or refuses, when an
-app signed ad hoc replaces its own bundle (macOS 13 and later guard apps against changes by others; if it refuses, the update
-fails with that error and the old app stays). Whether Gatekeeper asks again about the new app: it is signed ad hoc like the
-old one, and the copy Lili BIM makes carries no mark from a download. And whether `open` hands the project to the new app: Finder
-hands projects over another way, which the app also reads, and if `open` doesn't do it the new version starts with a blank
-project, while the project is still in the file you saved. An app run from the disk image itself, or from the folder it was
-downloaded to, can't be replaced (macOS runs a downloaded app from a read-only copy until it is moved): it is told of the newer
-version and sent to the page, so move Lili BIM to Applications first.
-
-**Everything else.** A build from source, a copy kept anywhere else, and a Windows copy running as an administrator are told
-of a newer release, and the banner's Download button opens its page. Replacing a program that came from `cargo` or a package
-manager is not the updater's to do, and the copy that runs the Windows installer would have an administrator's rights, in a
-folder other programs can write to. Run Lili BIM as yourself.
-
-**What the check protects against.** The update is fetched only from this repository's release on github.com and GitHub's
-release CDN, over HTTPS: the address is built from the release's tag, never taken from the reply, redirects are followed one
-by one and only into this repository's releases on github.com or to the CDN, and an asset is taken only if it's named exactly
-for that version and kind of install. The reply is read up to 1 MiB, and the download is held to the size GitHub lists for the
-file (at most 128 MiB) and must match it to the byte. Its SHA-256 must equal the digest GitHub's API gives for that asset, when
-it arrives and again just before it is installed; and where the release lists a `SHA256SUMS` file, the sum in it must be the
-same one. The two come from different places (the release workflow writes the file, GitHub works out the digest when an asset is
-uploaded), so a file replaced afterwards without the other being updated is refused. Nothing runs that failed a check, and the
-file is deleted. A damaged or truncated download, a cache or a mirror serving something else, and a server that sends more than
-it should are all stopped by this. On Linux and macOS the new build must also run and say its version before it takes the old
-one's place, which shows that it loads here, though not that its window opens.
-
-**What it doesn't.** None of the three files is signed by a developer identity that Lili BIM checks: the Windows installer isn't
-code-signed (so Windows can't say who made it), the macOS app is signed ad hoc (which says that it is intact, not who made it),
-and the AppImage isn't signed. The digest says only that the file is the one GitHub lists: someone who could publish a release
-in this repository (a stolen token or account), or GitHub itself, would publish a digest that matches their file. On Linux and
-macOS the new build is run once, as you, with `--version` before it replaces the old one; that is no more trust than starting it
-after, and the digest check comes first, but it is a program from the internet that runs because you clicked. A program already
-running as you could swap the file in your temp folder after the first check, and the second check, made just before the install,
-catches that. On Linux and macOS nothing holds the file between that check and its use, which is a matter of moments, and a
-program that could win that race could replace your AppImage or your app directly. On Windows the copy that runs the installer
-holds the file open so that nothing can write to it until Windows Installer is done. If Windows Installer won't open a file held
-that way, the copy lets go, checks it once more and runs it unheld, and then a swap is possible for as long as you take over the
-permission prompt, which looks the same either way, since it can't say whose file it is. The updater doesn't mark the file as
-downloaded from the internet, so SmartScreen doesn't ask as it does for one saved by a browser; the permission prompt still
-comes from Windows. The certificates it trusts are Mozilla's, built in, so a network that inspects HTTPS with a certificate of
-its own makes the check fail, quietly, and a corporate root isn't consulted. Signed installers are on the roadmap.
+None. This build carries no updater: it does not look for a newer release, download one, or install one, and the app makes no
+request of its own. Releases, when there are any, are on the [releases page](https://github.com/ibnmolok05-code/lili-bim/releases).
 
 ## License and credits
 

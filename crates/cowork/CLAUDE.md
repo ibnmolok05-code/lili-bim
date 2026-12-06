@@ -3,7 +3,7 @@
 Co-Work's transport: a host's window and its guests over TCP, everything encrypted under the join code, and hosts found on the
 LAN. It carries JSON messages (each an object with an `op`) and knows nothing of what they say; the desktop builds and reads
 them. The design is in [COWORK-PLAN.md](../../COWORK-PLAN.md), what is built in [Co-Work](../../docs/areas/cowork.md). Only the
-desktop depends on it (`network_offenders` in `crates/update` reads every manifest).
+desktop depends on it.
 
 It talks only to peers the user chose, by a code or an address, never to a server, and what comes in is hostile:
 

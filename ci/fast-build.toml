@@ -46,5 +46,3 @@ debug = 0
 [profile.dev.package.bimcraft-ui-egui]
 debug = 0
 
-[profile.dev.package.bimcraft-update]
-debug = 0

@@ -2,7 +2,7 @@
 
 A chat in the desktop (`crates/assistant`, drawn by `crates/ui-egui/src/assistant.rs`) with a model of the user's choice, on the user's
 own key, that manages the project open in the window. It looks at the project and changes it only through commands, as the MCP
-server's agents do, and it is the second code that reaches the network (the first is the updater, [updates](updates.md)).
+server's agents do, and it is the only code that reaches the network.
 
 ## What the user sees
 

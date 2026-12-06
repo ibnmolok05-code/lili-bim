@@ -340,7 +340,7 @@ pub(crate) struct Shown<'a> {
 
 /// The card's failure to draw the 3D view, as the status bar says it.
 fn card_failed(e: &str) -> Status {
-    crate::updates::failed(crate::lang::tf("The graphics card couldn't draw the 3D view ({}): it is drawn on the processor", &[e]))
+    crate::failed(crate::lang::tf("The graphics card couldn't draw the 3D view ({}): it is drawn on the processor", &[e]))
 }
 
 /// The 3D view between frames.

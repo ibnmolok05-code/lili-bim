@@ -11,7 +11,6 @@ use std::time::{Duration, SystemTime};
 
 use bimcraft_core::model::Model;
 use bimcraft_core::view3d::{AZIMUTH, ELEVATION, Scene};
-use bimcraft_update::State;
 use egui::epaint::{Mesh, PathShape, Shadow};
 use egui::{
     Align, Align2, Color32, ColorImage, Context, CornerRadius, FontId, Frame, Layout, OpenUrl, Panel, Pos2, Rect, Response, RichText,
@@ -280,17 +279,6 @@ impl BimApp {
             }
             Click::Back => self.home.shown = false,
             Click::Page(url) => ctx.open_url(OpenUrl::new_tab(url)),
-            Click::Update => {
-                if let Some(u) = self.updates.as_mut() {
-                    u.update_now();
-                }
-            }
-            Click::Check => {
-                if let Some(u) = self.updates.as_mut() {
-                    u.check_now();
-                }
-            }
-            Click::Restart => self.guard(Pending::Update, &ctx),
         }
     }
 
@@ -472,57 +460,7 @@ impl BimApp {
                 let ink = if self.status.error { pal().error } else { pal().muted };
                 ui.label(RichText::new(&self.status.text).color(ink));
             }
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| self.update_status(ui, click));
         });
-    }
-
-    /// Whether an update is out, right to left.
-    fn update_status(&self, ui: &mut Ui, click: &mut Option<Click>) {
-        let Some(u) = self.updates.as_ref() else {
-            ui.label(RichText::new(t("This copy doesn't look for updates.")).color(pal().muted));
-            return;
-        };
-        let current = u.current().to_string();
-        match u.state() {
-            State::Available(release) => {
-                let version = release.version.to_string();
-                if release.installer.is_some() {
-                    if ui.button(RichText::new(t("Update now")).strong()).clicked() {
-                        *click = Some(Click::Update);
-                    }
-                } else if ui.button(t("Download")).clicked() {
-                    *click = Some(Click::Page(release.page.clone()));
-                }
-                pill(ui, &tf("Lili BIM {} is available", &[&version]), pal().accent);
-            }
-            State::Downloading { release, .. } => {
-                ui.spinner();
-                ui.label(tf("Downloading Lili BIM {}…", &[&release.version.to_string()]));
-            }
-            State::Ready { release, .. } => {
-                if ui.button(RichText::new(t("Restart and install")).strong()).clicked() {
-                    *click = Some(Click::Restart);
-                }
-                pill(ui, &tf("Lili BIM {} is ready to install", &[&release.version.to_string()]), pal().accent);
-            }
-            State::Installing { .. } => {
-                ui.spinner();
-            }
-            State::Idle if u.checking() => {
-                ui.spinner();
-                ui.label(RichText::new(t("Checking for updates…")).color(pal().muted));
-            }
-            State::Idle if u.up_to_date() => {
-                ui.label(RichText::new(tf("Lili BIM {} is up to date", &[&current])).color(pal().muted));
-                let (rect, _) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::hover());
-                icons::paint(ui.painter(), Icon::Check, rect, pal().context);
-            }
-            State::Idle => {
-                if ui.link(t("Check for updates")).clicked() {
-                    *click = Some(Click::Check);
-                }
-            }
-        }
     }
 }
 

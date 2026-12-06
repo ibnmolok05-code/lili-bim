@@ -125,7 +125,7 @@ is, nothing is written for either agent, and the error names the file. The repos
   Player shows it; no channel from the MCP server to the window is needed, and it works with no window open.
 - **Agents through MCP and a skill.** The tools write and run scripts the same way for Claude Code, Codex or any MCP client; the
   skill teaches the API and the workflow (save, run on a scratch model, check, undo, then a button). The app itself does not
-  call an AI service: only the updater phones home.
+  call an AI service: nothing here phones home.
 - **Samples once.** A new folder gets Change Wall Type, written once, so a sample the user deletes stays deleted.
 
 ## Not yet
