@@ -13,6 +13,8 @@
 //! - [`fixes`]: a plan of commands, each one simulated on a copy of the model and the rule engine run again, with the
 //!   errors and not-checkables before and after. The plan is shown before anything is applied; what it will not do by
 //!   itself is listed as advice.
+//! - [`confirm`]: what will be applied is what was previewed. A plan carries a token over its own commands and over
+//!   the model and rules it was planned from; the app hands the token back and the crate says whether to go ahead.
 //! - [`chat`]: a closed list of intents an assistant may ask for, a strict parser with no closest match, and a host
 //!   interface with no write method at all.
 //! - [`scope`]: whether a rule applies to this building at all. A rule can carry a condition (`height_m > 22.86`),
@@ -36,6 +38,7 @@
 
 pub mod chat;
 pub mod codes;
+pub mod confirm;
 pub mod engine;
 pub mod fixes;
 pub mod rule;

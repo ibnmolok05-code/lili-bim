@@ -32,6 +32,24 @@ dependency named, and every place where the Rust behaves differently from Bunyan
 - When a rule moves from one set to another, re-stamp (`RuleSet::stamp`) and re-approve it: stamping writes the set
   key into the rule, which is part of the rule's content hash, so the move drops the old approval by design.
 
+### B2, the plan confirm token
+
+- Keep the token from the preview and hand it back with the plan it applies. Call `confirm::verify` immediately before
+  the app applies anything, with the plan it showed and the model and rules it is holding now. The crate applies
+  nothing: the app's own command layer does, in one undo step.
+- Render the three refusals in MSA, and do not resolve them by re-planning and applying: a re-plan is a new preview
+  that the user has to see.
+- If a field is added to a building type, add it to `confirm::model_fingerprint` and to its test. A field the
+  fingerprint does not read is a model change the app cannot see.
+
+## Deliberate omissions, as decisions on record
+
+- `ParamMap` (a core property to the parameter names a Revit template uses): not ported. It exists to read a Revit
+  template, and this crate has no host. The app's thin layer owns its own parameter mapping.
+- The host layers (Revit, AutoCAD, ETABS), DXF reading and writing, the CAD-to-model comparison, the NSGA-II
+  optimizer, and generating a model from a reference drawing: not ported, for the same reason or because they are
+  generation work rather than compliance. This is the same list as the crate's own module documentation.
+
 ## Parked, with the dependency named
 
 - The delta sentence for a rule that left the scope between two checks has nowhere to live until B3 adds the delta.
@@ -41,6 +59,17 @@ dependency named, and every place where the Rust behaves differently from Bunyan
 - The five items in Bunyan's own `docs/PARKED.md` stay there, unchanged by the port.
 
 ## Where this differs from Bunyan's C#
+
+### B2, the plan confirm token
+
+1. Bunyan has no confirm token at all: its preview and its apply were one dialog in one session, so a plan could not
+   outlive the preview. This is an addition the port needs, not a translation of anything.
+2. The model fingerprint is new. Bunyan's plan never recorded which model it was made from. It reads every field that
+   decides a check, as the numbers are held bit for bit, so 0.0 and -0.0 differ and nothing is rounded away.
+3. The rules fingerprint is new as well: approved rules only, by qualified id and content hash, so editing a pending
+   rule changes nothing and approving one does.
+4. `verify` returns a typed `PlanProblem` (the plan changed, the model changed, the rules changed) rather than a
+   sentence; the app renders which one it is.
 
 ### B0, the condition field
 

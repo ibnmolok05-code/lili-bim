@@ -7,7 +7,9 @@
 //! not do by itself (moving a wall to widen a corridor, redesigning a stair) comes back as advice, with the numbers.
 //!
 //! Nothing here touches a model: a plan is a list of [`FixCommand`]s for the window to preview and apply, so the
-//! application goes through the program's own commands and one undo step.
+//! application goes through the program's own commands and one undo step. A plan carries the fingerprints of the model
+//! and the rules it was made from, and [`crate::confirm`] is what the app asks before it applies anything, so the plan
+//! applied is the plan that was shown.
 
 use crate::engine::{self, Building, Equipment, RuleFamily, Severity, Violation};
 use crate::rule::{self, Rule};
@@ -63,6 +65,11 @@ pub struct FixPlan {
     pub not_checkable_after: usize,
     /// The building after the plan's changes, for a preview that draws it.
     pub after: Building,
+    /// A fingerprint of the model this plan was made from, so applying it to a changed model is refused: see
+    /// [`crate::confirm`].
+    pub model_fingerprint: String,
+    /// A fingerprint of the approved rules it was made under.
+    pub rules_fingerprint: String,
 }
 
 impl FixPlan {
@@ -92,6 +99,8 @@ pub fn plan(b: &Building, rules: &[Rule], families: &[&dyn RuleFamily]) -> FixPl
         errors_before: before.error_count(),
         not_checkable_before: before.not_checkable_count(),
         after: b.clone(),
+        model_fingerprint: crate::confirm::model_fingerprint(b),
+        rules_fingerprint: crate::confirm::rules_fingerprint(rules),
         ..FixPlan::default()
     };
 
