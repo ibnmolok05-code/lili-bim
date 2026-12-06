@@ -870,7 +870,7 @@ impl BimApp {
         heading(ui, msg!("Control port"));
         let mut on = self.control.is_some();
         let tip =
-            t("Opens the control port now and whenever BIMCraft starts: an agent connects with bimcraft-cli mcp --connect. Only this \
+            t("Opens the control port now and whenever Lili BIM starts: an agent connects with bimcraft-cli mcp --connect. Only this \
              machine can reach it, and only with the token in bridge.json beside your favorites");
         if ui.checkbox(&mut on, t("Let agents work on this project")).on_hover_text(tip).changed() {
             self.set_agents(on);

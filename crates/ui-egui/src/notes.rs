@@ -562,6 +562,34 @@ impl BimApp {
                     if !drawn.family().eq_ignore_ascii_case(d.t.font.trim()) {
                         tb.shown("", &tf("Not on this system: drawn with {}", &[drawn.family()]));
                     }
+                    // What the family's catalog says this font can be set to: the weights it ships,
+                    // and the axes of a variable one. A font the catalog does not list has neither,
+                    // and the type keeps the regular or bold it had.
+                    let font_name = d.t.font.clone();
+                    let weights = bimcraft_core::text::family::weights(&font_name);
+                    if !weights.is_empty() {
+                        let mut weight = d.t.weight.unwrap_or(if d.t.bold { 700 } else { 400 });
+                        tb.row(t("Weight"), |ui, l| {
+                            ComboBox::from_id_salt("text-type-weight")
+                                .selected_text(weight.to_string())
+                                .width(ui.available_width())
+                                .show_ui(ui, |ui| {
+                                    for w in &weights {
+                                        ui.selectable_value(&mut weight, *w, w.to_string());
+                                    }
+                                })
+                                .response
+                                .labelled_by(l)
+                        });
+                        d.t.weight = Some(weight);
+                    }
+                    for (tag, low, high) in bimcraft_core::text::family::axes(&font_name) {
+                        let mut value = d.t.axes.get(&tag).copied().unwrap_or(low);
+                        tb.drag(&tag, DragValue::new(&mut value).range(low..=high).speed(0.1).max_decimals(2));
+                        if value != d.t.axes.get(&tag).copied().unwrap_or(low) {
+                            d.t.axes.insert(tag, value);
+                        }
+                    }
                     tb.drag(t("Text Size"), DragValue::new(&mut d.t.size).range(0.1..=100.0).speed(0.1).max_decimals(2).suffix(" mm"));
                     tb.check(t("Bold"), &mut d.t.bold);
                     tb.check(t("Italic"), &mut d.t.italic);

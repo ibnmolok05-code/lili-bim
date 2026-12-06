@@ -518,6 +518,7 @@ version = "0.12.0"
 dependencies = [
  "bimcraft-core",
  "bimcraft-dwg",
+ "bimcraft-lili",
  "bimcraft-plugin",
  "bimcraft-pyaddins",
  "bimcraft-rvt",

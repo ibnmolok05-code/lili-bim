@@ -69,7 +69,7 @@ msgstr "الفئة"
 msgid "Ceiling Luminaire"
 msgstr "وحدة إنارة سقفية"
 
-#: crates/core/src/render.rs:4460
+#: crates/core/src/render.rs:4540
 msgid "Ceiling Plan"
 msgstr "مخطط السقف"
 
@@ -152,8 +152,8 @@ msgstr "تشبيك"
 msgid "Cut to Clipboard"
 msgstr "قص إلى الحافظة"
 
-#: crates/core/src/render.rs:5747
-#: crates/core/src/render.rs:6193
+#: crates/core/src/render.rs:5827
+#: crates/core/src/render.rs:6273
 msgid "DN"
 msgstr "DN"
 
@@ -571,7 +571,7 @@ msgstr "معدن"
 msgid "Mounting Height"
 msgstr "ارتفاع التركيب"
 
-#: crates/core/src/render.rs:4193
+#: crates/core/src/render.rs:4273
 msgid "NOT ENCLOSED"
 msgstr "غير محاط"
 
@@ -699,7 +699,7 @@ msgstr "رقم المشروع"
 msgid "Property Line"
 msgstr "خط الملكية"
 
-#: crates/core/src/render.rs:4193
+#: crates/core/src/render.rs:4273
 msgid "REDUNDANT"
 msgstr "زائد عن الحاجة"
 
@@ -989,8 +989,8 @@ msgstr "رحلة"
 msgid "Type"
 msgstr "النوع"
 
-#: crates/core/src/render.rs:5747
-#: crates/core/src/render.rs:6193
+#: crates/core/src/render.rs:5827
+#: crates/core/src/render.rs:6273
 msgid "UP"
 msgstr "UP"
 

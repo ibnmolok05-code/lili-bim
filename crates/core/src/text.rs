@@ -68,6 +68,9 @@ pub enum Source {
 pub struct Face {
     pub source: Source,
     pub weight: Option<u16>,
+    /// The other variable axes it is set to, each as its four-letter tag and its value in hundredths
+    /// (`opsz` 11.5 is `11.5 * 100`), so a face still hashes and compares as the drawing it makes.
+    pub axes: Vec<(String, i32)>,
     pub heavy: bool,
     pub slant: bool,
 }
@@ -76,7 +79,7 @@ impl Face {
     /// One of ours, bold and italic as asked: Plex Sans by its own weight, the others drawn heavier; all slanted.
     pub fn bundled(source: Source, bold: bool, italic: bool) -> Face {
         let sans = source == Source::Sans;
-        Face { source, weight: (bold && sans).then_some(700), heavy: bold && !sans, slant: italic }
+        Face { source, weight: (bold && sans).then_some(700), axes: Vec::new(), heavy: bold && !sans, slant: italic }
     }
 
     /// The family that letters it.
@@ -138,6 +141,7 @@ fn pick(faces: &[system::SystemFace], bold: bool, italic: bool) -> Option<Face> 
     Some(Face {
         source: Source::File { path: f.path.clone(), index: f.index, family: Arc::from(f.family.as_str()) },
         weight: (bold && f.variable).then_some(700),
+        axes: Vec::new(),
         heavy: bold && !f.variable && f.weight < 600,
         slant: italic && !f.italic,
     })
@@ -280,6 +284,15 @@ pub struct TextType {
     pub border_offset: f64,
     #[serde(default = "default_pen")]
     pub border_pen: crate::pen::Pen,
+    /// The weight it is set at (100 to 900), when the font has one to set: a variable font's `wght`,
+    /// or which of the family's faces is chosen. Absent, the type is regular or bold as `bold` says,
+    /// which is what every file saved before the pickers could set a weight means.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<u16>,
+    /// The settings of the font's other variable axes (a four-letter tag and its value), for a
+    /// variable font: `opsz` 11.5, `slnt` -10. Empty for a static font.
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub axes: std::collections::BTreeMap<String, f64>,
 }
 
 fn sans() -> String {
@@ -314,6 +327,8 @@ impl Default for TextType {
             border: false,
             border_offset: default_offset(),
             border_pen: default_pen(),
+            weight: None,
+            axes: std::collections::BTreeMap::new(),
         }
     }
 }
@@ -585,6 +600,10 @@ fn drawn(face: &Face, c: char) -> Option<Shape> {
     if let Some(w) = face.weight {
         parsed.set_variation(ttf_parser::Tag::from_bytes(b"wght"), f32::from(w));
     }
+    for (tag, value) in &face.axes {
+        let bytes: Vec<u8> = tag.as_bytes().iter().copied().chain(std::iter::repeat(b' ')).take(4).collect();
+        parsed.set_variation(ttf_parser::Tag::from_bytes(&[bytes[0], bytes[1], bytes[2], bytes[3]]), *value as f32 / 100.0);
+    }
     let glyph = parsed.glyph_index(c).filter(|g| g.0 != 0)?;
     let em = f32::from(parsed.units_per_em().max(16));
     // Its capitals' height as it says, else as its H stands (an older font's OS/2 table doesn't say), else half its em.
@@ -778,6 +797,17 @@ pub struct Layout {
 }
 
 /// `text` laid out in type `t`, each character in its `styles` (as [`styles`] gives them).
+/// The face `t` letters `bold` or `italic` characters in: the font it names, set to the weight and
+/// the axes it asks for. A type with neither is what it always was.
+fn face_for(t: &TextType, bold: bool, italic: bool) -> Face {
+    let mut face = resolve(&t.font, bold, italic);
+    if let Some(w) = t.weight {
+        face.weight = Some(w);
+    }
+    face.axes = t.axes.iter().map(|(tag, value)| (tag.clone(), (value * 100.0).round() as i32)).collect();
+    face
+}
+
 pub fn layout(t: &TextType, text: &str, styles: &[Style]) -> Layout {
     let (font, size, wf) = (t.font.clone(), t.size, t.width_factor);
     let mut lines = Vec::new();
@@ -792,7 +822,7 @@ pub fn layout(t: &TextType, text: &str, styles: &[Style]) -> Layout {
             // A line with right-to-left characters is ordered and shaped as a whole, then each
             // glyph is drawn: the shaper's glyph, not the character's own.
             let first = styles.get(index).copied().unwrap_or_default();
-            let face = resolve(&font, first.bold, first.italic);
+            let face = face_for(t, first.bold, first.italic);
             let chain = [
                 face.clone(),
                 Face::bundled(Source::Sans, first.bold, first.italic),
@@ -833,7 +863,7 @@ pub fn layout(t: &TextType, text: &str, styles: &[Style]) -> Layout {
         } else {
             for (byte, ch) in line.char_indices() {
                 let style = styles.get(index).copied().unwrap_or_default();
-                let face = resolve(&font, style.bold, style.italic);
+                let face = face_for(t, style.bold, style.italic);
                 let shape = shape(&face, ch);
                 let advance = f64::from(shape.advance) * size * wf;
                 let text_range = byte_start + byte..byte_start + byte + ch.len_utf8();
