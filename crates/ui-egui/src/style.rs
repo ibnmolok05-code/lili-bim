@@ -638,19 +638,34 @@ pub fn families() -> [FontFamily; 3] {
 // The core's, which text types letter notes in: the window holds one copy.
 use bimcraft_core::text::{PLEX_MONO, PLEX_SANS};
 
+/// The Arabic faces the repository keeps in `fonts/`, embedded so a window draws Arabic on any machine: Cairo, the
+/// interface's, and Noto Naskh Arabic behind it for a letter Cairo has not. A system font is not asked for one: a machine
+/// without an Arabic font would draw empty boxes, which is what Lili Presentation did.
+const CAIRO: &[u8] = include_bytes!("../../../fonts/Cairo-Regular.ttf");
+const NOTO_NASKH: &[u8] = include_bytes!("../../../fonts/NotoNaskhArabic-Regular.ttf");
+
 /// IBM Plex Sans (regular, and semibold as a family of its own) and Plex Mono first, egui's own faces behind them for the
 /// symbols Plex hasn't.
 fn fonts() -> FontDefinitions {
     let mut fonts = FontDefinitions::default();
     let behind = fonts.families.get(&FontFamily::Proportional).cloned().unwrap_or_default();
+    // The Arabic faces come after Plex and before egui's own: a letter Plex has is Plex's, an Arabic one is Cairo's.
+    let arabic = ["cairo".to_owned(), "noto-naskh-arabic".to_owned()];
+    fonts.font_data.insert("cairo".to_owned(), Arc::new(FontData::from_static(CAIRO)));
+    fonts.font_data.insert("noto-naskh-arabic".to_owned(), Arc::new(FontData::from_static(NOTO_NASKH)));
     for (name, weight, family) in [("plex-sans", 400.0, FontFamily::Proportional), (SEMIBOLD, 600.0, FontFamily::Name(SEMIBOLD.into()))] {
         let mut data = FontData::from_static(PLEX_SANS);
         data.tweak.coords = VariationCoords::new([(b"wght", weight)]);
         fonts.font_data.insert(name.to_owned(), Arc::new(data));
-        fonts.families.insert(family, std::iter::once(name.to_owned()).chain(behind.iter().cloned()).collect());
+        let chain = std::iter::once(name.to_owned()).chain(arabic.iter().cloned()).chain(behind.iter().cloned());
+        fonts.families.insert(family, chain.collect());
     }
     fonts.font_data.insert("plex-mono".to_owned(), Arc::new(FontData::from_static(PLEX_MONO)));
-    fonts.families.entry(FontFamily::Monospace).or_default().insert(0, "plex-mono".to_owned());
+    let mono = fonts.families.entry(FontFamily::Monospace).or_default();
+    mono.insert(0, "plex-mono".to_owned());
+    for name in &arabic {
+        mono.push(name.clone());
+    }
     fonts
 }
 
