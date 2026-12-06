@@ -10799,47 +10799,47 @@ msgstr "ملليمترات"
 
 #: crates/ui-egui/src/codes.rs:752
 msgid "Min. Area"
-msgstr ""
+msgstr "أدنى مساحة"
 
 #: crates/ui-egui/src/codes.rs:754
 msgid "Min. Height"
-msgstr ""
+msgstr "أدنى ارتفاع"
 
 #: crates/ui-egui/src/codes.rs:753
 msgid "Min. Width"
-msgstr ""
+msgstr "أدنى عرض"
 
 #: crates/ui-egui/src/minimap.rs:69
 msgid "Minimap"
-msgstr ""
+msgstr "خريطة مصغرة"
 
 #: crates/ui-egui/src/minimap.rs:84
 msgid "Minimap of the view"
-msgstr ""
+msgstr "خريطة مصغرة للمنظر"
 
 #: crates/ui-egui/src/titlebar.rs:83
 msgid "Minimize"
-msgstr ""
+msgstr "تصغير"
 
 #: crates/ui-egui/src/lib.rs:4952
 msgid "Minimize the Ribbon"
-msgstr ""
+msgstr "تصغير الشريط"
 
 #: crates/ui-egui/src/settings.rs:691
 msgid "Minimize the ribbon to its tabs"
-msgstr ""
+msgstr "تصغير الشريط إلى تبويباته"
 
 #: crates/ui-egui/src/electrical.rs:296
 msgid "Minimum"
-msgstr ""
+msgstr "الحد الأدنى"
 
 #: crates/ui-egui/src/editor/pivot.rs:335
 msgid "Minimum Angle"
-msgstr ""
+msgstr "أدنى زاوية"
 
 #: crates/core/src/codes.rs:510
 msgid "Minimum Fixtures by Use"
-msgstr ""
+msgstr "أدنى عدد تجهيزات حسب الاستخدام"
 
 #: crates/core/src/codes.rs:269
 msgid "Minimum area, width, height and natural light of rooms, by the kind of room its name shows."
@@ -10848,26 +10848,26 @@ msgstr ""
 #: crates/ui-egui/src/steel.rs:97
 #: crates/ui-egui/src/steel.rs:440
 msgid "Minimum offcut"
-msgstr ""
+msgstr "أدنى قصاصة"
 
 #: crates/core/src/commands.rs:2560
 #: crates/ui-egui/src/editor/modify.rs:1212
 msgid "Mirror"
-msgstr ""
+msgstr "انعكاس"
 
 #: crates/ui-egui/src/editor/document.rs:803
 #: crates/ui-egui/src/editor/modify.rs:70
 #: crates/ui-egui/src/editor/modify.rs:91
 msgid "Mirror - Draw Axis"
-msgstr ""
+msgstr "انعكاس - رسم المحور"
 
 #: crates/ui-egui/src/editor/modify.rs:469
 msgid "Mirror - Draw Axis: click the axis' first point."
-msgstr ""
+msgstr "انعكاس - رسم المحور: اضغط النقطة الأولى للمحور."
 
 #: crates/ui-egui/src/editor/modify.rs:470
 msgid "Mirror - Draw Axis: click the axis' second point."
-msgstr ""
+msgstr "انعكاس - رسم المحور: اضغط النقطة الثانية للمحور."
 
 #: crates/ui-egui/src/editor/modify.rs:1691
 msgid "Mirror - Draw Axis: what is selected, mirrored across a line drawn by two clicks; Copy keeps the original"
@@ -10877,7 +10877,7 @@ msgstr ""
 #: crates/ui-egui/src/editor/modify.rs:69
 #: crates/ui-egui/src/editor/modify.rs:90
 msgid "Mirror - Pick Axis"
-msgstr ""
+msgstr "انعكاس - اختيار المحور"
 
 #: crates/ui-egui/src/editor/modify.rs:464
 msgid "Mirror - Pick Axis: click a line of the sketch, a reference plane or a reference line as the axis."
@@ -10893,35 +10893,35 @@ msgstr ""
 
 #: crates/ui-egui/src/lib.rs:471
 msgid "Mirror Draw Axis"
-msgstr ""
+msgstr "انعكاس برسم المحور"
 
 #: crates/ui-egui/src/lib.rs:470
 msgid "Mirror Pick Axis"
-msgstr ""
+msgstr "انعكاس باختيار المحور"
 
 #: crates/ui-egui/src/lib.rs:6242
 msgid "Mirror, Draw Axis (DM): click the axis's two ends"
-msgstr ""
+msgstr "انعكاس، رسم المحور (DM): اضغط طرفي المحور"
 
 #: crates/ui-egui/src/lib.rs:6235
 msgid "Mirror, Pick Axis (MM): pick a wall or grid to mirror across"
-msgstr ""
+msgstr "انعكاس، اختيار المحور (MM): اختر حائطًا أو شبكة للانعكاس عليها"
 
 #: crates/ui-egui/src/properties.rs:322
 #: crates/ui-egui/src/properties.rs:331
 msgid "Mirrored"
-msgstr ""
+msgstr "منعكس"
 
 #: crates/ui-egui/src/curtain.rs:311
 msgid "Mitre"
-msgstr ""
+msgstr "وصلة ميتري"
 
 #: crates/ui-egui/src/editor/nested.rs:368
 #: crates/ui-egui/src/editor/sketch.rs:1660
 #: crates/ui-egui/src/editor/sketch.rs:1895
 #: crates/ui-egui/src/lib.rs:6560
 msgid "Mode"
-msgstr ""
+msgstr "الوضع"
 
 #: crates/core/src/materials.rs:27
 #: crates/ui-egui/src/assistant.rs:492
@@ -10931,32 +10931,32 @@ msgstr ""
 #: crates/ui-egui/src/fillpatterns.rs:548
 #: crates/ui-egui/src/stairtype.rs:292
 msgid "Model"
-msgstr ""
+msgstr "النموذج"
 
 #: crates/ui-egui/src/graphics.rs:36
 msgid "Model Categories"
-msgstr ""
+msgstr "فئات النموذج"
 
 #: crates/ui-egui/src/display.rs:56
 msgid "Model Display"
-msgstr ""
+msgstr "عرض النموذج"
 
 #: crates/ui-egui/src/groups.rs:380
 #: crates/ui-egui/src/groups.rs:471
 msgid "Model Group"
-msgstr ""
+msgstr "مجموعة نموذج"
 
 #: crates/ui-egui/src/lineweights.rs:18
 msgid "Model Line Weights"
-msgstr ""
+msgstr "أوزان خطوط النموذج"
 
 #: crates/ui-egui/src/editor/document.rs:605
 msgid "Model Text"
-msgstr ""
+msgstr "نص النموذج"
 
 #: crates/ui-egui/src/lib.rs:5305
 msgid "Model by Face"
-msgstr ""
+msgstr "نموذج بالوجه"
 
 #: crates/ui-egui/src/groups.rs:142
 msgid "Model elements only ({})"
@@ -10968,11 +10968,11 @@ msgstr ""
 
 #: crates/ui-egui/src/editor/document.rs:2289
 msgid "Model: lines drawn are model lines"
-msgstr ""
+msgstr "نموذج: الخطوط المرسومة خطوط نموذج"
 
 #: crates/ui-egui/src/start.rs:312
 msgid "Models"
-msgstr ""
+msgstr "النماذج"
 
 #: crates/core/src/commands.rs:2417
 #: crates/ui-egui/src/editor/document.rs:767
@@ -10986,37 +10986,37 @@ msgstr ""
 #: crates/ui-egui/src/lib.rs:5245
 #: crates/ui-egui/src/parameters.rs:1099
 msgid "Modify"
-msgstr ""
+msgstr "تعديل"
 
 #: crates/ui-egui/src/editor/sketch.rs:1806
 msgid "Modify (MD): pick lines of the sketch, and drag their ends"
-msgstr ""
+msgstr "تعديل (MD): اختر خطوط الرسم، واسحب أطرافها"
 
 #: crates/ui-egui/src/editor/document.rs:958
 #: crates/ui-egui/src/lib.rs:5245
 msgid "Modify (MD): select elements"
-msgstr ""
+msgstr "تعديل (MD): اختر العناصر"
 
 #: crates/ui-egui/src/lib.rs:6532
 msgid "Modify Column"
-msgstr ""
+msgstr "تعديل العمود"
 
 #: crates/ui-egui/src/lib.rs:6313
 msgid "Modify Lines"
-msgstr ""
+msgstr "تعديل الخطوط"
 
 #: crates/ui-egui/src/lib.rs:6442
 msgid "Modify Ramp"
-msgstr ""
+msgstr "تعديل المنحدر"
 
 #: crates/ui-egui/src/lib.rs:6463
 msgid "Modify Stair"
-msgstr ""
+msgstr "تعديل السلم"
 
 #: crates/core/src/commands.rs:656
 #: crates/ui-egui/src/lib.rs:3785
 msgid "Modify Sub Elements"
-msgstr ""
+msgstr "تعديل العناصر الفرعية"
 
 #: crates/ui-egui/src/lib.rs:3783
 msgid "Modify Sub Elements: select a point, a corner or an edge of the top, then type its height on the Options Bar or its label"
@@ -11024,189 +11024,189 @@ msgstr ""
 
 #: crates/ui-egui/src/lib.rs:6532
 msgid "Modify Wall"
-msgstr ""
+msgstr "تعديل الحائط"
 
 #: crates/ui-egui/src/editor/document.rs:387
 msgid "Modify | Align"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:435
 msgid "Modify | Blend"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:405
 msgid "Modify | Connectors"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/sketch.rs:266
 msgid "Modify | Create Blend Base Boundary"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/sketch.rs:264
 msgid "Modify | Create Blend Top Boundary"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/sketch.rs:178
 msgid "Modify | Create Extrusion"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/sketch.rs:179
 msgid "Modify | Create Revolve"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/sketch.rs:267
 msgid "Modify | Create Void Blend Base Boundary"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/sketch.rs:265
 msgid "Modify | Create Void Blend Top Boundary"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/sketch.rs:180
 msgid "Modify | Create Void Extrusion"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/sketch.rs:181
 msgid "Modify | Create Void Revolve"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:390
 msgid "Modify | Dimensions"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/sketch.rs:182
 msgid "Modify | Edit Extrusion"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/sketch.rs:183
 msgid "Modify | Edit Revolve"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:434
 msgid "Modify | Extrusion"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:424
 #: crates/ui-egui/src/editor/document.rs:432
 msgid "Modify | Form"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:423
 msgid "Modify | Lines"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:378
 #: crates/ui-egui/src/editor/document.rs:419
 msgid "Modify | Multi-Select"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:381
 msgid "Modify | Nested Instance"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:408
 msgid "Modify | Offset"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:393
 msgid "Modify | Pivot"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:374
 msgid "Modify | Place Component"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:384
 msgid "Modify | Place Dimensions"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:359
 msgid "Modify | Place Lines"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:368
 msgid "Modify | Place Reference Line"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:371
 msgid "Modify | Place Reference Plane"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:358
 msgid "Modify | Place Reference Point"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:399
 msgid "Modify | Reference Lines"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:396
 msgid "Modify | Reference Planes"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:422
 msgid "Modify | Reference Points"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:436
 msgid "Modify | Revolve"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:437
 msgid "Modify | Sweep"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/sketch.rs:269
 msgid "Modify | Sweep > Edit Profile"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/sketch.rs:268
 msgid "Modify | Sweep > Sketch Path"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:438
 msgid "Modify | Swept Blend"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/sketch.rs:272
 msgid "Modify | Swept Blend > Edit Profile 1"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/sketch.rs:271
 msgid "Modify | Swept Blend > Edit Profile 2"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/sketch.rs:270
 msgid "Modify | Swept Blend > Sketch Path"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:402
 msgid "Modify | Symbols"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:440
 msgid "Modify | Void Blend"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:439
 msgid "Modify | Void Extrusion"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:441
 msgid "Modify | Void Revolve"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:442
 msgid "Modify | Void Sweep"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/editor/document.rs:443
 msgid "Modify | Void Swept Blend"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/sketch.rs:176
 msgid "Modify | Walls > Edit Profile"
-msgstr ""
+msgstr "تعديل "
 
 #: crates/ui-egui/src/curtain.rs:942
 msgid "Module {} x {}, thickness {}"
@@ -11214,78 +11214,78 @@ msgstr ""
 
 #: crates/ui-egui/src/properties.rs:688
 msgid "Monolithic Slab Thickness"
-msgstr ""
+msgstr "سماكة البلاطة المصمتة"
 
 #: crates/core/src/fixtures.rs:287
 msgid "Mounting Height"
-msgstr ""
+msgstr "ارتفاع التركيب"
 
 #: crates/core/src/commands.rs:2485
 #: crates/ui-egui/src/editor/document.rs:809
 #: crates/ui-egui/src/underlay.rs:441
 msgid "Move"
-msgstr ""
+msgstr "نقل"
 
 #: crates/ui-egui/src/lib.rs:6269
 msgid "Move (MV): click a base point, then where it goes"
-msgstr ""
+msgstr "نقل (MV): اضغط نقطة أساس، ثم موضع الانتقال"
 
 #: crates/ui-egui/src/editor/document.rs:806
 msgid "Move (MV): what is selected, from a point clicked to another"
-msgstr ""
+msgstr "نقل (MV): ما هو محدد، من نقطة مضغوطة إلى أخرى"
 
 #: crates/core/src/commands.rs:95
 msgid "Move Adaptive Point"
-msgstr ""
+msgstr "نقل نقطة تكيّفية"
 
 #: crates/ui-egui/src/editor/document.rs:1316
 #: crates/ui-egui/src/editor/types_dialog.rs:471
 #: crates/ui-egui/src/project_templates.rs:308
 #: crates/ui-egui/src/properties.rs:4701
 msgid "Move Down"
-msgstr ""
+msgstr "تحريك لأسفل"
 
 #: crates/ui-egui/src/underlay.rs:243
 msgid "Move Underlay: click a point to move it from (Esc to stop)"
-msgstr ""
+msgstr "نقل الطبقة السفلية: اضغط نقطة للنقل منها (Esc للتوقف)"
 
 #: crates/ui-egui/src/underlay.rs:244
 msgid "Move Underlay: click where that point goes"
-msgstr ""
+msgstr "نقل الطبقة السفلية: اضغط موضع ذهاب تلك النقطة"
 
 #: crates/ui-egui/src/editor/document.rs:1313
 #: crates/ui-egui/src/editor/types_dialog.rs:468
 #: crates/ui-egui/src/project_templates.rs:308
 #: crates/ui-egui/src/properties.rs:4694
 msgid "Move Up"
-msgstr ""
+msgstr "تحريك لأعلى"
 
 #: crates/ui-egui/src/codes.rs:894
 msgid "Move down"
-msgstr ""
+msgstr "تحريك لأسفل"
 
 #: crates/ui-egui/src/coordinates.rs:722
 #: crates/ui-egui/src/coordinates.rs:1532
 msgid "Move the point only"
-msgstr ""
+msgstr "نقل النقطة فقط"
 
 #: crates/ui-egui/src/coordinates.rs:727
 #: crates/ui-egui/src/coordinates.rs:1532
 msgid "Move the shared coordinates with it"
-msgstr ""
+msgstr "نقل الإحداثيات المشتركة معه"
 
 #: crates/ui-egui/src/underlay.rs:441
 msgid "Move the underlay by two points picked in the view"
-msgstr ""
+msgstr "نقل الطبقة السفلية بنقطتين مختارتين في المنظر"
 
 #: crates/ui-egui/src/codes.rs:889
 msgid "Move up"
-msgstr ""
+msgstr "تحريك لأعلى"
 
 #: crates/ui-egui/src/adaptive_view.rs:243
 #: crates/ui-egui/src/editor/modify.rs:449
 msgid "Move: click the point to move from."
-msgstr ""
+msgstr "نقل: اضغط النقطة التي تنتقل منها."
 
 #: crates/ui-egui/src/editor/modify.rs:452
 msgid "Move: click the point to move to (Shift or Constrain keeps it square). Esc picks another start."
@@ -11293,7 +11293,7 @@ msgstr ""
 
 #: crates/ui-egui/src/editor/modify.rs:1682
 msgid "Move: what is selected, from a point clicked to another"
-msgstr ""
+msgstr "نقل: ما هو محدد، من نقطة مضغوطة إلى أخرى"
 
 #: crates/ui-egui/src/editor/handles3d.rs:263
 msgid "Moved {} mm"
@@ -11313,15 +11313,15 @@ msgstr ""
 
 #: crates/ui-egui/src/curtain.rs:301
 msgid "Mullion Type"
-msgstr ""
+msgstr "نوع القائمة"
 
 #: crates/core/src/graphics.rs:166
 msgid "Mullions"
-msgstr ""
+msgstr "القوائم"
 
 #: crates/ui-egui/src/lib.rs:2447
 msgid "Multi-Select"
-msgstr ""
+msgstr "تحديد متعدد"
 
 #: crates/ui-egui/src/editor/document.rs:1058
 #: crates/ui-egui/src/editor/document.rs:1171
@@ -11331,11 +11331,11 @@ msgstr ""
 #: crates/ui-egui/src/editor/modify.rs:495
 #: crates/ui-egui/src/lib.rs:6947
 msgid "Multiple"
-msgstr ""
+msgstr "متعدد"
 
 #: crates/ui-egui/src/properties.rs:2440
 msgid "Multiple Categories"
-msgstr ""
+msgstr "فئات متعددة"
 
 #: crates/ui-egui/src/properties.rs:1883
 #: crates/ui-egui/src/properties.rs:1907
@@ -11346,39 +11346,39 @@ msgstr ""
 #: crates/ui-egui/src/lib.rs:6823
 #: crates/ui-egui/src/properties.rs:450
 msgid "Multistorey"
-msgstr ""
+msgstr "متعدد الطوابق"
 
 #: crates/ui-egui/src/shortcuts.rs:3091
 msgid "My presets"
-msgstr ""
+msgstr "إعداداتي"
 
 #: crates/ui-egui/src/coordinates.rs:1508
 msgid "N/S"
-msgstr ""
+msgstr "شمال/جنوب"
 
 #: crates/ui-egui/src/standards.rs:136
 msgid "NBR 16752: 25 mm on all formats"
-msgstr ""
+msgstr "NBR 16752: 25 مم على كل الصيغ"
 
 #: crates/ui-egui/src/standards.rs:160
 msgid "NBR 16752: max 178 mm"
-msgstr ""
+msgstr "NBR 16752: بحد أقصى 178 مم"
 
 #: crates/ui-egui/src/standards.rs:78
 msgid "NBR 16861 / NBR 6492 Architectural Line Hierarchy:"
-msgstr ""
+msgstr "NBR 16861 / NBR 6492 ترتيب الخطوط المعماري:"
 
 #: crates/ui-egui/src/standards.rs:177
 msgid "NBR 17067 Folding Rules (Dobramento de Folha):"
-msgstr ""
+msgstr "قواعد طي NBR 17067 (Dobramento de Folha):"
 
 #: crates/ui-egui/src/standards.rs:246
 msgid "NBR 17068: 1 to 2 mm clearance"
-msgstr ""
+msgstr "NBR 17068: خلوص من 1 إلى 2 مم"
 
 #: crates/ui-egui/src/standards.rs:235
 msgid "NBR 17068: 2 to 3 mm extension"
-msgstr ""
+msgstr "NBR 17068: امتداد من 2 إلى 3 مم"
 
 #: crates/ui-egui/src/standards.rs:258
 msgid "NBR 6492: Target in plan (±0.00), equilateral triangle in section"
@@ -11386,7 +11386,7 @@ msgstr ""
 
 #: crates/core/src/render.rs:4193
 msgid "NOT ENCLOSED"
-msgstr ""
+msgstr "غير محاط"
 
 #: crates/core/src/model.rs:2090
 #: crates/ui-egui/src/adaptive_editor.rs:665
@@ -11419,15 +11419,15 @@ msgstr ""
 #: crates/ui-egui/src/titleblocks.rs:699
 #: crates/ui-egui/src/workplane.rs:295
 msgid "Name"
-msgstr ""
+msgstr "الاسم"
 
 #: crates/ui-egui/src/publisher.rs:863
 msgid "Name of each file"
-msgstr ""
+msgstr "اسم كل ملف"
 
 #: crates/ui-egui/src/publisher.rs:607
 msgid "Name of the copy"
-msgstr ""
+msgstr "اسم النسخة"
 
 #: crates/ui-egui/src/parameters.rs:875
 #: crates/ui-egui/src/parameters.rs:1359
@@ -11449,31 +11449,31 @@ msgstr ""
 #: crates/ui-egui/src/typeprops.rs:101
 #: crates/ui-egui/src/workplane.rs:272
 msgid "Name:"
-msgstr ""
+msgstr "الاسم:"
 
 #: crates/core/src/places.rs:276
 msgid "National grid"
-msgstr ""
+msgstr "الشبكة الوطنية"
 
 #: crates/ui-egui/src/codes.rs:755
 msgid "Natural Light"
-msgstr ""
+msgstr "الإضاءة الطبيعية"
 
 #: crates/ui-egui/src/dock.rs:184
 msgid "Navigator"
-msgstr ""
+msgstr "المستكشف"
 
 #: crates/core/src/snap.rs:69
 msgid "Nearest"
-msgstr ""
+msgstr "الأقرب"
 
 #: crates/ui-egui/src/editor/purge.rs:54
 msgid "Nested Families"
-msgstr ""
+msgstr "العائلات المتداخلة"
 
 #: crates/core/src/family/select.rs:95
 msgid "Nested Instances"
-msgstr ""
+msgstr "النسخ المتداخلة"
 
 #: crates/ui-egui/src/editor/modify.rs:578
 msgid "Nested instance {} is placed on what would be {}: move it off first."
@@ -11482,7 +11482,7 @@ msgstr ""
 #: crates/ui-egui/src/adaptive_editor.rs:269
 #: crates/ui-egui/src/cowork/chat.rs:56
 msgid "Never"
-msgstr ""
+msgstr "أبدًا"
 
 #: crates/core/src/commands.rs:109
 #: crates/ui-egui/src/graphics.rs:476
@@ -11490,93 +11490,93 @@ msgstr ""
 #: crates/ui-egui/src/materials.rs:359
 #: crates/ui-egui/src/titleblocks.rs:664
 msgid "New"
-msgstr ""
+msgstr "جديد"
 
 #: crates/core/src/phasing.rs:117
 msgid "New Construction"
-msgstr ""
+msgstr "إنشاء جديد"
 
 #: crates/ui-egui/src/parameters.rs:1587
 msgid "New Dictionary..."
-msgstr ""
+msgstr "قاموس جديد..."
 
 #: crates/ui-egui/src/electrical.rs:135
 msgid "New Distribution System"
-msgstr ""
+msgstr "نظام توزيع جديد"
 
 #: crates/ui-egui/src/editor.rs:835
 #: crates/ui-egui/src/editor.rs:1423
 #: crates/ui-egui/src/start.rs:340
 msgid "New Family"
-msgstr ""
+msgstr "عائلة جديدة"
 
 #: crates/ui-egui/src/phasing.rs:596
 msgid "New Filter"
-msgstr ""
+msgstr "فلتر جديد"
 
 #: crates/ui-egui/src/coordinates.rs:257
 msgid "New Location"
-msgstr ""
+msgstr "موقع جديد"
 
 #: crates/ui-egui/src/adaptive_editor.rs:752
 #: crates/ui-egui/src/editor/types_dialog.rs:418
 msgid "New Parameter"
-msgstr ""
+msgstr "معامل جديد"
 
 #: crates/ui-egui/src/fillpatterns.rs:608
 #: crates/ui-egui/src/linestyles.rs:261
 msgid "New Pattern"
-msgstr ""
+msgstr "نمط جديد"
 
 #: crates/ui-egui/src/publisher.rs:749
 msgid "New Print Set…"
-msgstr ""
+msgstr "مجموعة طباعة جديدة…"
 
 #: crates/ui-egui/src/project_templates.rs:197
 #: crates/ui-egui/src/start.rs:314
 msgid "New Project"
-msgstr ""
+msgstr "مشروع جديد"
 
 #: crates/ui-egui/src/properties.rs:4547
 msgid "New Schedule"
-msgstr ""
+msgstr "جدول جديد"
 
 #: crates/ui-egui/src/pyaddins.rs:501
 #: crates/ui-egui/src/pyaddins.rs:900
 msgid "New Script"
-msgstr ""
+msgstr "سكربت جديد"
 
 #: crates/ui-egui/src/pyaddins.rs:418
 msgid "New Script: a script to start from, in the Player"
-msgstr ""
+msgstr "سكربت جديد: سكربت تبدأ منه، في المشغل"
 
 #: crates/ui-egui/src/phasing.rs:358
 msgid "New Set"
-msgstr ""
+msgstr "مجموعة جديدة"
 
 #: crates/ui-egui/src/linestyles.rs:223
 msgid "New Style"
-msgstr ""
+msgstr "نمط جديد"
 
 #: crates/ui-egui/src/editor/types_dialog.rs:238
 msgid "New Type"
-msgstr ""
+msgstr "نوع جديد"
 
 #: crates/ui-egui/src/electrical.rs:115
 msgid "New Voltage"
-msgstr ""
+msgstr "جهد جديد"
 
 #: crates/ui-egui/src/electrical.rs:151
 msgid "New Wire Type"
-msgstr ""
+msgstr "نوع سلك جديد"
 
 #: crates/ui-egui/src/codes.rs:969
 msgid "New amendment:"
-msgstr ""
+msgstr "تعديل جديد:"
 
 #: crates/ui-egui/src/assistant.rs:439
 msgid "New chat"
-msgstr ""
+msgstr "محادثة جديدة"
 
 #: crates/ui-egui/src/phasing.rs:239
 msgid "New elements are made in this option; the view on screen shows it"
@@ -11584,19 +11584,19 @@ msgstr ""
 
 #: crates/ui-egui/src/phasing.rs:593
 msgid "New filter:"
-msgstr ""
+msgstr "فلتر جديد:"
 
 #: crates/ui-egui/src/templates.rs:485
 msgid "New from This View…"
-msgstr ""
+msgstr "جديد من هذا المنظر…"
 
 #: crates/ui-egui/src/titleblocks.rs:678
 msgid "New from starter:"
-msgstr ""
+msgstr "جديد من البداية:"
 
 #: crates/ui-egui/src/scale.rs:179
 msgid "New length:"
-msgstr ""
+msgstr "طول جديد:"
 
 #: crates/ui-egui/src/sketch.rs:543
 msgid "New line {}"
@@ -11611,19 +11611,19 @@ msgstr ""
 #: crates/ui-egui/src/shortcuts.rs:3136
 #: crates/ui-egui/src/typeprops.rs:101
 msgid "New name"
-msgstr ""
+msgstr "اسم جديد"
 
 #: crates/ui-egui/src/fillpatterns.rs:943
 msgid "New pattern from lines"
-msgstr ""
+msgstr "نمط جديد من خطوط"
 
 #: crates/ui-egui/src/titleblocks.rs:662
 msgid "New title block's name"
-msgstr ""
+msgstr "اسم إطار اللوحة الجديد"
 
 #: crates/ui-egui/src/typeprops.rs:100
 msgid "New type"
-msgstr ""
+msgstr "نوع جديد"
 
 #: crates/ui-egui/src/properties.rs:1884
 msgid "New {}"
@@ -11631,45 +11631,45 @@ msgstr ""
 
 #: crates/ui-egui/src/properties.rs:3120
 msgid "Next Run Goes"
-msgstr ""
+msgstr "النائمة التالية تذهب"
 
 #: crates/ui-egui/src/properties.rs:3181
 msgid "Next Run Width"
-msgstr ""
+msgstr "عرض النائمة التالية"
 
 #: crates/ui-egui/src/classification.rs:515
 msgid "Next Unclassified"
-msgstr ""
+msgstr "التالي غير المصنّف"
 
 #: crates/core/src/schedule.rs:1535
 #: crates/ui-egui/src/properties.rs:1014
 msgid "No"
-msgstr ""
+msgstr "لا"
 
 #: crates/ui-egui/src/assistant.rs:140
 #: crates/ui-egui/src/assistant.rs:426
 msgid "No API key yet. Add one in the Assistant settings."
-msgstr ""
+msgstr "لا يوجد مفتاح API بعد. أضف واحدًا في إعدادات المساعد."
 
 #: crates/ui-egui/src/properties.rs:501
 msgid "No Clip"
-msgstr ""
+msgstr "بلا قص"
 
 #: crates/ui-egui/src/orbit.rs:659
 msgid "No area: its points aren't in one plane"
-msgstr ""
+msgstr "لا مساحة: نقاطه ليست في مستوى واحد"
 
 #: crates/ui-egui/src/graphics.rs:1196
 msgid "No category has that name."
-msgstr ""
+msgstr "لا فئة بهذا الاسم."
 
 #: crates/ui-egui/src/phasing.rs:345
 msgid "No design option sets yet: New Set makes one."
-msgstr ""
+msgstr "لا توجد مجموعات خيارات تصميم بعد: «مجموعة جديدة» تنشئ واحدة."
 
 #: crates/ui-egui/src/parameters.rs:1520
 msgid "No dictionary is loaded in this project yet."
-msgstr ""
+msgstr "لا قاموس محمّل في هذا المشروع بعد."
 
 #: crates/ui-egui/src/graphics.rs:1290
 msgid "No element is hidden or overridden here: select some and Add Selected."
@@ -11677,11 +11677,11 @@ msgstr ""
 
 #: crates/ui-egui/src/favorites.rs:185
 msgid "No favorite families yet: save one from the Family Editor."
-msgstr ""
+msgstr "لا عائلات مفضلة بعد: احفظ واحدة من محرر العائلات."
 
 #: crates/ui-egui/src/favorites.rs:131
 msgid "No favorite materials yet: save one from Manage > Materials."
-msgstr ""
+msgstr "لا مواد مفضلة بعد: احفظ واحدة من إدارة > المواد."
 
 #: crates/ui-egui/src/favorites.rs:157
 msgid "No favorite title blocks yet: save one from View > Title Blocks."
@@ -11689,15 +11689,15 @@ msgstr ""
 
 #: crates/ui-egui/src/graphics.rs:1225
 msgid "No filters applied."
-msgstr ""
+msgstr "لا فلاتر مطبقة."
 
 #: crates/ui-egui/src/graphics.rs:530
 msgid "No filters yet: New makes one."
-msgstr ""
+msgstr "لا فلاتر بعد: «جديد» ينشئ واحدًا."
 
 #: crates/ui-egui/src/publisher.rs:676
 msgid "No folders yet: Add Folder makes one to put print sets in."
-msgstr ""
+msgstr "لا مجلدات بعد: «إضافة مجلد» ينشئ واحدًا لوضع مجموعات الطباعة."
 
 #: crates/ui-egui/src/lang.rs:172
 msgid "No font with Chinese characters was found on this system: install one (such as Noto Sans CJK) and choose Chinese again."
@@ -11721,11 +11721,11 @@ msgstr ""
 
 #: crates/ui-egui/src/parameters.rs:959
 msgid "No longer from a dictionary. They keep their GUIDs."
-msgstr ""
+msgstr "لم تعد من قاموس. تحتفظ بـGUIDs الخاصة بها."
 
 #: crates/ui-egui/src/coordinates.rs:571
 msgid "No map system"
-msgstr ""
+msgstr "لا نظام إحداثي"
 
 #: crates/ui-egui/src/coordinates.rs:986
 msgid "No map system: shared coordinates in metres, and no latitude or longitude"
@@ -11733,11 +11733,11 @@ msgstr ""
 
 #: crates/ui-egui/src/coordinates.rs:1024
 msgid "No place, and no projected system of EPSG's, matches."
-msgstr ""
+msgstr "لا مكان، ولا نظام إسقاط من EPSG، يطابق."
 
 #: crates/ui-egui/src/plugins.rs:469
 msgid "No plugins in the folder."
-msgstr ""
+msgstr "لا إضافات في المجلد."
 
 #: crates/ui-egui/src/presets.rs:199
 msgid "No preset is selected: choose one in Project scale to keep the layout"
@@ -11745,7 +11745,7 @@ msgstr ""
 
 #: crates/ui-egui/src/export/mod.rs:514
 msgid "No printers"
-msgstr ""
+msgstr "لا طابعات"
 
 #: crates/ui-egui/src/export/mod.rs:511
 msgid "No printers: {}"
@@ -11757,11 +11757,11 @@ msgstr ""
 
 #: crates/ui-egui/src/start.rs:365
 msgid "No recent projects yet"
-msgstr ""
+msgstr "لا مشاريع حديثة بعد"
 
 #: crates/ui-egui/src/export/mod.rs:619
 msgid "No region drawn yet"
-msgstr ""
+msgstr "لم تُرسم منطقة بعد"
 
 #: crates/ui-egui/src/lib.rs:7759
 msgid "No rows yet: the {} is empty."
@@ -11769,7 +11769,7 @@ msgstr ""
 
 #: crates/ui-egui/src/pyaddins.rs:513
 msgid "No script matches."
-msgstr ""
+msgstr "لا سكربت يطابق."
 
 #: crates/ui-egui/src/pyaddins.rs:511
 msgid "No scripts yet: New Script starts one, and an agent can write them (pyaddin_save)."
@@ -11778,19 +11778,19 @@ msgstr ""
 #: crates/ui-egui/src/rebar_detail.rs:159
 #: crates/ui-egui/src/rebar_detail.rs:164
 msgid "No sheet"
-msgstr ""
+msgstr "لا لوحة"
 
 #: crates/ui-egui/src/codes.rs:1304
 msgid "No source given."
-msgstr ""
+msgstr "لم يُعطَ مصدر."
 
 #: crates/ui-egui/src/templates.rs:539
 msgid "No template picked."
-msgstr ""
+msgstr "لم يُختر قالب."
 
 #: crates/ui-egui/src/project_templates.rs:267
 msgid "No templates yet."
-msgstr ""
+msgstr "لا قوالب بعد."
 
 #: crates/ui-egui/src/project_templates.rs:202
 msgid "No templates yet: Browse… picks one, and New lists it from then on."
@@ -11798,11 +11798,11 @@ msgstr ""
 
 #: crates/ui-egui/src/favorites.rs:139
 msgid "No texture"
-msgstr ""
+msgstr "لا خامة"
 
 #: crates/ui-egui/src/editor/clipboard.rs:283
 msgid "No view can draw the dimensions copied."
-msgstr ""
+msgstr "لا منظر يمكنه رسم الأبعاد المنسوخة."
 
 #: crates/ui-egui/src/templates.rs:453
 msgid "No {} templates yet: New from This View makes one from a view of the kind."
@@ -11814,7 +11814,7 @@ msgstr ""
 
 #: crates/ui-egui/src/cowork.rs:622
 msgid "Nobody has joined yet."
-msgstr ""
+msgstr "لم ينضم أحد بعد."
 
 #: crates/ui-egui/src/cowork/chat.rs:168
 msgid "Nobody in the session has an AI key to answer with: set one in File > Settings > Assistant"
@@ -11822,15 +11822,15 @@ msgstr ""
 
 #: crates/ui-egui/src/electrical.rs:296
 msgid "Nominal"
-msgstr ""
+msgstr "اسمي"
 
 #: crates/ui-egui/src/standards.rs:252
 msgid "Nominal Text Height:"
-msgstr ""
+msgstr "ارتفاع النص الاسمي:"
 
 #: crates/ui-egui/src/adaptive_editor.rs:526
 msgid "Non-Normalized Curve Parameter"
-msgstr ""
+msgstr "معامل منحنى غير معياري"
 
 #: crates/ui-egui/src/adaptive_editor.rs:271
 #: crates/ui-egui/src/curtain.rs:281
@@ -11857,15 +11857,15 @@ msgstr ""
 #: crates/ui-egui/src/steel.rs:421
 #: crates/ui-egui/src/steel.rs:423
 msgid "None"
-msgstr ""
+msgstr "بدون"
 
 #: crates/ui-egui/src/codes.rs:1151
 msgid "None of the chosen codes has this section yet."
-msgstr ""
+msgstr "لا شيء من الأكواد المختارة لهذا البند بعد."
 
 #: crates/ui-egui/src/browser.rs:402
 msgid "None of these can be printed yet."
-msgstr ""
+msgstr "لا شيء من هذه قابل للطباعة بعد."
 
 #: crates/ui-egui/src/clipboard.rs:595
 msgid "None of this project's views is like the one they were copied from."
@@ -11873,7 +11873,7 @@ msgstr ""
 
 #: crates/ui-egui/src/publisher.rs:591
 msgid "None yet"
-msgstr ""
+msgstr "لا شيء بعد"
 
 #: crates/ui-egui/src/coordinates.rs:970
 msgid "None: shared coordinates in metres, and no latitude or longitude. Choose one…"
@@ -11882,17 +11882,17 @@ msgstr ""
 #: crates/ui-egui/src/adaptive_editor.rs:527
 #: crates/ui-egui/src/adaptive_editor.rs:593
 msgid "Normalized Curve Parameter"
-msgstr ""
+msgstr "معامل منحنى معياري"
 
 #: crates/ui-egui/src/adaptive_editor.rs:529
 msgid "Normalized Segment Length"
-msgstr ""
+msgstr "طول القطعة المعياري"
 
 #: crates/core/src/model.rs:2737
 #: crates/ui-egui/src/coordinates.rs:576
 #: crates/ui-egui/src/coordinates.rs:793
 msgid "North"
-msgstr ""
+msgstr "الشمال"
 
 #: crates/ui-egui/src/coordinates.rs:623
 #: crates/ui-egui/src/coordinates.rs:686
@@ -11902,35 +11902,35 @@ msgstr ""
 #: crates/ui-egui/src/properties.rs:299
 #: crates/ui-egui/src/spots.rs:331
 msgid "North / South"
-msgstr ""
+msgstr "الشمال / الجنوب"
 
 #: crates/ui-egui/src/spots.rs:334
 msgid "North / South Indicator"
-msgstr ""
+msgstr "مؤشر الشمال / الجنوب"
 
 #: crates/ui-egui/src/stairtype.rs:314
 msgid "Nosing"
-msgstr ""
+msgstr "النتوء"
 
 #: crates/ui-egui/src/properties.rs:691
 msgid "Nosing Length"
-msgstr ""
+msgstr "طول النتوء"
 
 #: crates/ui-egui/src/properties.rs:2694
 msgid "Not Bounded"
-msgstr ""
+msgstr "غير محدود"
 
 #: crates/ui-egui/src/phasing.rs:110
 msgid "Not Displayed"
-msgstr ""
+msgstr "غير معروض"
 
 #: crates/ui-egui/src/manage_links.rs:64
 msgid "Not Found"
-msgstr ""
+msgstr "غير موجود"
 
 #: crates/ui-egui/src/manage_links.rs:62
 msgid "Not Loaded"
-msgstr ""
+msgstr "غير محمّل"
 
 #: crates/ui-egui/src/shortcuts.rs:2072
 msgid "Not a binding: \"{}\""
@@ -11942,19 +11942,19 @@ msgstr ""
 
 #: crates/ui-egui/src/shortcuts.rs:2153
 msgid "Not a shortcuts file"
-msgstr ""
+msgstr "ليس ملف اختصارات"
 
 #: crates/ui-egui/src/plugins.rs:612
 msgid "Not allowed"
-msgstr ""
+msgstr "غير مسموح"
 
 #: crates/ui-egui/src/properties.rs:2818
 msgid "Not enclosed: the walls around it don't close."
-msgstr ""
+msgstr "غير محاط: الحوائط حوله لا تُغلق."
 
 #: crates/ui-egui/src/start.rs:431
 msgid "Not found"
-msgstr ""
+msgstr "غير موجود"
 
 #: crates/ui-egui/src/editor/document.rs:2251
 #: crates/ui-egui/src/editor/document.rs:2282
@@ -11963,11 +11963,11 @@ msgstr ""
 #: crates/ui-egui/src/editor/document.rs:2336
 #: crates/ui-egui/src/editor/temp_hide.rs:233
 msgid "Not in BIMCraft yet"
-msgstr ""
+msgstr "ليس في BIMCraft بعد"
 
 #: crates/ui-egui/src/project_templates.rs:276
 msgid "Not listed by New:"
-msgstr ""
+msgstr "غير مذكور في «جديد»:"
 
 #: crates/ui-egui/src/gridtypes.rs:99
 #: crates/ui-egui/src/notes.rs:563
@@ -11976,7 +11976,7 @@ msgstr ""
 
 #: crates/ui-egui/src/assistant.rs:244
 msgid "Not saved with the passphrase yet."
-msgstr ""
+msgstr "لم يُحفظ بعبارة المرور بعد."
 
 #: crates/ui-egui/src/properties.rs:3836
 msgid "Not used: a stair with a Monolithic Slab Thickness is one slab, with no treads, risers or stringers of their own"
@@ -11988,33 +11988,33 @@ msgstr ""
 
 #: crates/ui-egui/src/lib.rs:7585
 msgid "Note"
-msgstr ""
+msgstr "ملاحظة"
 
 #: crates/ui-egui/src/electrical.rs:440
 msgid "Note:"
-msgstr ""
+msgstr "ملاحظة:"
 
 #: crates/ui-egui/src/revit.rs:84
 #: crates/ui-egui/src/revit.rs:252
 msgid "Noted"
-msgstr ""
+msgstr "مُلاحظ"
 
 #: crates/ui-egui/src/panelsched.rs:202
 #: crates/ui-egui/src/parameters.rs:1090
 msgid "Notes"
-msgstr ""
+msgstr "الملاحظات"
 
 #: crates/ui-egui/src/reinforce.rs:542
 msgid "Notes of the check, the bars are made:"
-msgstr ""
+msgstr "ملاحظات الفحص، ومنها تُصنع الأسياخ:"
 
 #: crates/ui-egui/src/find.rs:168
 msgid "Nothing by that name"
-msgstr ""
+msgstr "لا شيء بهذا الاسم"
 
 #: crates/ui-egui/src/editor/clipboard.rs:158
 msgid "Nothing has been copied to the clipboard."
-msgstr ""
+msgstr "لم يُنسخ شيء إلى الحافظة."
 
 #: crates/ui-egui/src/inquiry.rs:90
 msgid "Nothing has that ID or GUID: {}"
@@ -12022,11 +12022,11 @@ msgstr ""
 
 #: crates/ui-egui/src/browser.rs:342
 msgid "Nothing here yet."
-msgstr ""
+msgstr "لا شيء هنا بعد."
 
 #: crates/ui-egui/src/editor/purge.rs:49
 msgid "Nothing in the family is unused."
-msgstr ""
+msgstr "لا شيء في العائلة غير مستخدم."
 
 #: crates/ui-egui/src/coordinates.rs:1339
 msgid "Nothing in the model moves, and the other locations and the map system stay."
@@ -12034,30 +12034,30 @@ msgstr ""
 
 #: crates/ui-egui/src/asset_manager.rs:232
 msgid "Nothing in the project uses it."
-msgstr ""
+msgstr "لا شيء في المشروع يستخدمه."
 
 #: crates/ui-egui/src/editor/sketch.rs:939
 #: crates/ui-egui/src/editor/sketch_dims.rs:116
 msgid "Nothing is being sketched."
-msgstr ""
+msgstr "لا شيء قيد الرسم."
 
 #: crates/ui-egui/src/classification.rs:884
 msgid "Nothing is selected."
-msgstr ""
+msgstr "لا شيء محدد."
 
 #: crates/ui-egui/src/purge.rs:64
 msgid "Nothing is unused."
-msgstr ""
+msgstr "لا شيء غير مستخدم."
 
 #: crates/ui-egui/src/browser.rs:342
 #: crates/ui-egui/src/editor/document.rs:2225
 #: crates/ui-egui/src/editor/types_dialog.rs:294
 msgid "Nothing matches the search."
-msgstr ""
+msgstr "لا شيء يطابق البحث."
 
 #: crates/ui-egui/src/manage_links.rs:134
 msgid "Nothing of this kind is linked or imported."
-msgstr ""
+msgstr "لا شيء من هذا النوع مرتبط أو مستورد."
 
 #: crates/ui-egui/src/editor/clipboard.rs:398
 msgid "Nothing on the clipboard is drawn in this view: paste it in a view that shows it, or Aligned to Same Place."
@@ -12067,16 +12067,16 @@ msgstr ""
 #: crates/ui-egui/src/plugin_panels.rs:476
 #: crates/ui-egui/src/pyaddins.rs:660
 msgid "Nothing selected"
-msgstr ""
+msgstr "لا شيء محدد"
 
 #: crates/ui-egui/src/editor/clipboard.rs:149
 msgid "Nothing selected can be taken away."
-msgstr ""
+msgstr "لا شيء مما هو محدد يمكن أخذه."
 
 #: crates/ui-egui/src/editor/clipboard.rs:245
 #: crates/ui-egui/src/editor/drag_move.rs:344
 msgid "Nothing selected here can be copied."
-msgstr ""
+msgstr "لا شيء مما هو محدد هنا يمكن نسخه."
 
 #: crates/ui-egui/src/graphics.rs:333
 msgid "Nothing selected is hidden in this view. Reveal Hidden Elements (RH) draws what is, to select it."
@@ -12085,28 +12085,28 @@ msgstr ""
 #: crates/ui-egui/src/editor/modify.rs:1007
 #: crates/ui-egui/src/editor/modify.rs:1064
 msgid "Nothing selected is shown in this view."
-msgstr ""
+msgstr "لا شيء مما هو محدد معروض في هذا المنظر."
 
 #: crates/ui-egui/src/classification.rs:895
 msgid "Nothing to classify: everything asked for has a code."
-msgstr ""
+msgstr "لا شيء للتصنيف: كل ما طُلب له كود."
 
 #: crates/ui-egui/src/rebar_detail.rs:260
 msgid "Nothing to draw: the member has no bars."
-msgstr ""
+msgstr "لا شيء للرسم: العضو ليس له أسياخ."
 
 #: crates/ui-egui/src/revit.rs:80
 #: crates/ui-egui/src/revit.rs:245
 msgid "Nothing was left out."
-msgstr ""
+msgstr "لم يُستبعد شيء."
 
 #: crates/ui-egui/src/plugins.rs:487
 msgid "Nothing yet."
-msgstr ""
+msgstr "لا شيء بعد."
 
 #: crates/ui-egui/src/classification.rs:786
 msgid "Now"
-msgstr ""
+msgstr "الآن"
 
 #: crates/ui-egui/src/scale.rs:191
 msgid "Now {}"
@@ -12118,21 +12118,21 @@ msgstr ""
 #: crates/ui-egui/src/parameters.rs:29
 #: crates/ui-egui/src/parameters.rs:46
 msgid "Number"
-msgstr ""
+msgstr "الرقم"
 
 #: crates/ui-egui/src/stairtype.rs:392
 msgid "Number each tread in plan, from the bottom up."
-msgstr ""
+msgstr "رقّم كل نائمة في المسقط، من الأسفل لأعلى."
 
 #: crates/ui-egui/src/editor/connectors.rs:303
 #: crates/ui-egui/src/properties.rs:3504
 #: crates/ui-egui/src/properties.rs:3510
 msgid "Number of Poles"
-msgstr ""
+msgstr "عدد الأقطاب"
 
 #: crates/ui-egui/src/lib.rs:6975
 msgid "Number:"
-msgstr ""
+msgstr "الرقم:"
 
 #: crates/ui-egui/src/codes.rs:1375
 msgid "Numbers for the project's location, taken from the code's maps. Write where each number comes from. Storm drain sizing uses the rainfall."
@@ -12140,7 +12140,7 @@ msgstr ""
 
 #: crates/ui-egui/src/editor/modify.rs:514
 msgid "Numerical"
-msgstr ""
+msgstr "رقمي"
 
 #: crates/ui-egui/src/adaptive_editor.rs:760
 #: crates/ui-egui/src/background_grid.rs:113
@@ -12192,17 +12192,17 @@ msgstr ""
 #: crates/ui-egui/src/viewrange.rs:263
 #: crates/ui-egui/src/workplane.rs:354
 msgid "OK"
-msgstr ""
+msgstr "موافق"
 
 #: crates/ui-egui/src/properties.rs:4281
 msgid "Object Snaps"
-msgstr ""
+msgstr "التقاط الكائنات"
 
 #: crates/core/src/commands.rs:3006
 #: crates/ui-egui/src/editor/document.rs:700
 #: crates/ui-egui/src/objectstyles.rs:63
 msgid "Object Styles"
-msgstr ""
+msgstr "أنماط الكائنات"
 
 #: crates/ui-egui/src/lib.rs:6010
 msgid "Object Styles: the pen each category draws in, seen and cut, in every view"
@@ -12214,7 +12214,7 @@ msgstr ""
 
 #: crates/ui-egui/src/graphics.rs:1205
 msgid "Object Styles…"
-msgstr ""
+msgstr "أنماط الكائنات…"
 
 #: crates/core/src/codes.rs:277
 msgid "Occupant load factors, exit widths, travel distances and corridors."
@@ -12222,15 +12222,15 @@ msgstr ""
 
 #: crates/ui-egui/src/export/mod.rs:552
 msgid "Of"
-msgstr ""
+msgstr "من"
 
 #: crates/ui-egui/src/curtain.rs:925
 msgid "Of One Size, Runs Through"
-msgstr ""
+msgstr "بمقاس واحد، يمتد خلال"
 
 #: crates/ui-egui/src/start.rs:340
 msgid "Of a category you pick."
-msgstr ""
+msgstr "من فئة تختارها."
 
 #: crates/ui-egui/src/properties.rs:4301
 #: crates/ui-egui/src/properties.rs:4304
