@@ -73,8 +73,11 @@ pub(crate) fn menu_button(ui: &mut Ui, label: &str, shown: &str, tip: &str, set_
             p.rect_stroke(rect, 4.0, crate::style::focus_ring(), StrokeKind::Inside);
         }
         let ink = if enabled { pal().text } else { pal().muted };
-        p.galley(pos2(rect.left() + 8.0, rect.center().y - galley.size().y / 2.0), galley, ink);
-        let c = pos2(rect.right() - 10.0, rect.center().y);
+        // Right to left, the name starts at the button's right edge and the menu's mark sits at its left.
+        let rtl = crate::lang::get().is_rtl();
+        let name_x = if rtl { rect.right() - 8.0 - galley.size().x } else { rect.left() + 8.0 };
+        p.galley(pos2(name_x, rect.center().y - galley.size().y / 2.0), galley, ink);
+        let c = pos2(if rtl { rect.left() + 10.0 } else { rect.right() - 10.0 }, rect.center().y);
         p.add(Shape::convex_polygon(vec![c + vec2(-3.5, -2.0), c + vec2(3.5, -2.0), c + vec2(0.0, 2.5)], pal().icon, Stroke::NONE));
         match set_by {
             Some(template) => r.on_disabled_hover_text(controlled_note(template)),
