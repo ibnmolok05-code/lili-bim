@@ -1,0 +1,14 @@
+[package]
+name = "bimcraft-walltypes"
+description = "Wall types assigned from a project specification: a plan a person reviews, questions where it is not sure, and no way to change a model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }

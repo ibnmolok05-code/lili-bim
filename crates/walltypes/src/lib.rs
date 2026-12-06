@@ -1,0 +1,42 @@
+//! Wall types assigned from a project specification, as a plan a person reviews.
+//!
+//! What this crate is: given a project's specification ([`Spec`]) and a snapshot of a model's walls and rooms
+//! ([`Snapshot`]), it decides the assembly every wall should be and returns a [`Plan`]. The plan names each wall, the
+//! assembly it would take and the evidence that decided it, or the question it raises instead of guessing.
+//!
+//! What this crate is not: it cannot change a model. There is no session, no command and no writer here, and nothing
+//! touches the file a project is saved in. Applying a plan is the app's work, one approved wall at a time, and that code
+//! lives outside this crate on purpose.
+//!
+//! It is deterministic: the same spec and the same snapshot give the same plan, entry for entry, ordered by wall id. It
+//! reaches no network, reads no file, and depends on nothing of the workspace but serde.
+//!
+//! Owed, and not built here: a person hands the app a specification as a PDF or a DOCX, never as JSON. Reading that
+//! document is the app's work; this crate's edge is the typed [`Spec`] it produces. Bunyan already extracts a
+//! specification document into proposed rules, with tested TXT, DOCX and PDF-text readers and a Gemini path that has
+//! never run against real Gemini, so the route is to reuse that extraction and hand this crate its output. Until that
+//! exists a spec has to be written by hand.
+//!
+//! The core's building codes carry a fire category with no architectural data behind it yet: `crates/core/src/codes.rs`
+//! names fire resistance by element, compartments and separation, and no section in
+//! `crates/core/data/codes/architectural/` holds one. When someone fills it, this crate is its consumer: an assembly's
+//! rating is what such a section asks for, and the parameter the spec names is where a wall carries it.
+//!
+//! Everything it reports is a code: [`Reason`] for a question, [`Criterion`] for what decided an assignment, and
+//! [`spec::Problem`] or [`snapshot::Problem`] for a spec or a snapshot it refuses. The app renders them in the project's
+//! language. The only English text here is those problems' own, because an agent reads it.
+
+#![deny(missing_docs)]
+
+mod assign;
+mod plan;
+mod snapshot;
+mod spec;
+
+#[cfg(test)]
+mod plan_tests;
+
+pub use assign::plan;
+pub use plan::{Assignment, Criterion, Entry, Evidence, Plan, Question, Reason, RoomRef, Totals};
+pub use snapshot::{Room, RoomId, Snapshot, Wall, WallId};
+pub use spec::{Assembly, Function, Layer, Spec};

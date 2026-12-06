@@ -1,0 +1,64 @@
+# Wall types: the crate's notes
+
+Wall types assigned from a project specification, as a plan a person reviews. This file says where the crate's edge is,
+what it refuses and why, what the app owes it, and what is not built.
+
+## The edge
+
+In: a typed spec (`Spec`) and a snapshot of the model's walls and rooms (`Snapshot`). Out: a `Plan`, one entry per wall,
+ordered by wall id.
+
+Nothing here changes a model: no session, no command, no writer, no file. Applying a plan is the app's work, one `type`
+command per wall a person approved (`crates/core/src/commands.rs`, the `type` command, which takes a wall's `layers` as
+`[{function, material, thickness}]` and changes the type everywhere it is used). The crate cannot be given that power by
+accident, and it should not be.
+
+The snapshot is plain data for the same reason: the core has no "the rooms one wall bounds" lookup (a room is a point
+whose boundary is found from the walls around it, `Model::room_bound`), so whoever fills the snapshot computes the room on
+each side of each wall. A wall's left side is its exterior side, as the model's own walls have it.
+
+## What it refuses, and why
+
+Written as tests before the code (`src/plan_tests.rs`):
+
+- A wall whose type the project does not have: a question, because the wall was made by something this plan cannot see.
+- A wall with no room on either side: a question, because nothing says what it is.
+- An exterior wall thinner than the spec's `min_exterior_thickness_mm`: a question, named by id. Thirteen thin exterior
+  walls are thirteen questions, not thirteen guesses. This is the case the competitor's demo shows and the one to judge
+  the feature by.
+- A wall whose assembly the spec rates and which carries no rating: a question, never a silent pass.
+- No assembly fits: a question. More than one fits equally: a question, with the candidates.
+- A spec that does not hold together: refused whole. Two assemblies of one code, an assembly with no code, no layer, no
+  structure layer, a layer of nothing, layers that do not sum to the declared thickness, a rating with no letters or
+  digits, an assembly that names no criterion at all (it would swallow every wall and hide the ones that fit none).
+- A snapshot naming a room it does not hold, or two walls or rooms of one id: refused whole.
+
+A criterion the spec states beats one it leaves silent: an assembly that names the wall's space, or its rating, wins over
+one that names neither. Two that state the same thing equally are a question.
+
+## The evidence
+
+Every assignment carries the rooms on its two sides, their names, numbers and uses, and the criteria that decided it
+(`Criterion::Exterior`, `Interior`, `FireRating`, `Space`). A person reviewing the plan has to see why this wall got that
+assembly; that is also what makes a question useful.
+
+## What the app owes this crate
+
+- The document reader: a specification arrives as a PDF or a DOCX, never as JSON. Bunyan already extracts a specification
+  document into proposed rules (its TXT, DOCX and PDF-text readers are tested; its Gemini path has never run against real
+  Gemini). Reuse that and hand this crate the typed spec. Until then a spec is written by hand.
+- The snapshot: for each wall, the room on each side, its type name, thickness, level, room bounding, and the fire rating
+  read from the parameter the spec names; and the project's wall type names.
+- The apply step: the `type` command, one wall at a time, for the walls a person approved, and nothing else.
+
+## The fire rating
+
+The model has no fire rating field and this crate does not add one: the project file format stays as it is. A rating is a
+project parameter on walls, and the spec names the parameter (`fire_rating_parameter`). The core's building codes have a
+fire category with no architectural data behind it yet; when it is filled, an assembly's rating is what that section
+would ask for, and this crate is its consumer.
+
+## Not run
+
+No workspace build and no workspace test: this crate is proven by its own tests on hand-built snapshots. No app wiring,
+no window, no real project. Nothing here has been through a real specification document.
