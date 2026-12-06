@@ -1054,7 +1054,7 @@ pub(crate) fn category_label(c: Category) -> String {
 /// A text field `width` points wide, named `label` for screen readers and tests. Sized, not asked for a width: a Grid's
 /// column is as wide as its cell was a frame before, and a field that only wants to be wider would stay clamped to it.
 fn field(ui: &mut Ui, label: String, text: &mut String, width: f32) {
-    let r = ui.add_sized([width, ui.spacing().interact_size.y], TextEdit::singleline(text).id_salt(&label));
+    let r = ui.add_sized([width, ui.spacing().interact_size.y], crate::lang::field(text).id_salt(&label));
     r.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, true, label.as_str()));
 }
 
@@ -1089,7 +1089,7 @@ fn computed(ui: &mut Ui, label: String, kind: Holds, value: Option<&bimcraft_cor
         None => "?".into(),
     };
     let r =
-        ui.add_enabled_ui(false, |ui| ui.add_sized([width, ui.spacing().interact_size.y], TextEdit::singleline(&mut text).id_salt(&label)));
+        ui.add_enabled_ui(false, |ui| ui.add_sized([width, ui.spacing().interact_size.y], crate::lang::field(&mut text).id_salt(&label)));
     r.inner.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, false, label.as_str()));
 }
 

@@ -288,7 +288,7 @@ fn text_field(ui: &mut Ui, s: &mut String) -> bool {
         ui.add(egui::TextEdit::multiline(s).desired_width(ui.available_width().max(200.0)).desired_rows(2)).changed()
     } else {
         let w = width_of(std::iter::once(s.chars().count())).max(160.0);
-        ui.add(egui::TextEdit::singleline(s).desired_width(w)).changed()
+        ui.add(egui::crate::lang::field(s).desired_width(w)).changed()
     }
 }
 
@@ -300,7 +300,7 @@ fn scalar_field(ui: &mut Ui, v: &mut Value) -> bool {
         other => {
             let mut text = cell_text(other);
             let w = width_of(std::iter::once(text.chars().count())).max(70.0);
-            let r = ui.add(egui::TextEdit::singleline(&mut text).desired_width(w));
+            let r = ui.add(egui::crate::lang::field(&mut text).desired_width(w));
             if r.changed() {
                 *other = cell_value(&text);
             }
@@ -484,7 +484,7 @@ fn plain_table(ui: &mut Ui, id: &str, key: &str, rows: &mut Vec<Value>, pasted: 
                     // never share a cell.
                     let typing = ui.make_persistent_id(("plain cell", i, j));
                     typed_so_far(ui, typing, &mut text);
-                    if ui.add(egui::TextEdit::singleline(&mut text).desired_width(w).hint_text("—").id(typing)).changed() {
+                    if ui.add(egui::crate::lang::field(&mut text).desired_width(w).hint_text("—").id(typing)).changed() {
                         ui.data_mut(|d| d.insert_temp(typing, Typing(text.clone())));
                         set_flat(row, j, cell_value(&text));
                     }
@@ -556,7 +556,7 @@ fn object_table(ui: &mut Ui, id: &str, rows: &mut Vec<Value>, hints: &Hints, pas
                     let edit = if c.as_slice() == ["source"] || *w >= 300.0 {
                         egui::TextEdit::multiline(&mut text).desired_width(*w).desired_rows(1).hint_text("—")
                     } else {
-                        egui::TextEdit::singleline(&mut text).desired_width(*w).hint_text("—")
+                        egui::crate::lang::field(&mut text).desired_width(*w).hint_text("—")
                     };
                     let r = ui.add_enabled(open, edit.id(typing));
                     let r = if spread {

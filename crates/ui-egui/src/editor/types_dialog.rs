@@ -203,7 +203,7 @@ pub(super) fn body(ed: &mut FamilyEditor, ui: &mut Ui, base: &Arc<Model>, materi
     ui.add_space(4.0);
     ui.row(|ui| {
         let l = ui.label(t("Search parameters"));
-        let r = ui.add(TextEdit::singleline(&mut ed.types_dialog.search).hint_text(t("Search…")).desired_width(260.0));
+        let r = ui.add(crate::lang::field(&mut ed.types_dialog.search).hint_text(t("Search…")).desired_width(260.0));
         r.labelled_by(l.id);
     });
     if ed.category.hosted() {
@@ -314,7 +314,7 @@ fn row(ed: &mut FamilyEditor, ui: &mut Ui, i: usize, values: &BTreeMap<String, V
             }
             _ => String::new(),
         };
-        ui.add_enabled_ui(false, |ui| ui.add_sized([VALUE_W, h], TextEdit::singleline(&mut text).id_salt(&name)));
+        ui.add_enabled_ui(false, |ui| ui.add_sized([VALUE_W, h], crate::lang::field(&mut text).id_salt(&name)));
         ui.label("");
         ui.label("");
         return false;
@@ -329,7 +329,7 @@ fn row(ed: &mut FamilyEditor, ui: &mut Ui, i: usize, values: &BTreeMap<String, V
         _ if !p.formula.trim().is_empty() => computed(ui, value_label, p.kind, values.get(&name), VALUE_W),
         Holds::FamilyType => {
             let mut none = t("(none)").to_string();
-            let r = ui.add_enabled_ui(false, |ui| ui.add_sized([VALUE_W, h], TextEdit::singleline(&mut none)));
+            let r = ui.add_enabled_ui(false, |ui| ui.add_sized([VALUE_W, h], crate::lang::field(&mut none)));
             r.inner.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, false, value_label.as_str()));
         }
         kind => {
@@ -369,7 +369,7 @@ fn row(ed: &mut FamilyEditor, ui: &mut Ui, i: usize, values: &BTreeMap<String, V
     // Words take no formula, nor does a reporting parameter: its dimension says what it is.
     let formula_label = format!("{} {name}", t("Parameter Formula"));
     if p.kind.text() || p.original.reporting {
-        let r = ui.add_enabled_ui(false, |ui| ui.add_sized([FORMULA_W, h], TextEdit::singleline(&mut p.formula.clone())));
+        let r = ui.add_enabled_ui(false, |ui| ui.add_sized([FORMULA_W, h], crate::lang::field(&mut p.formula.clone())));
         r.inner.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, false, formula_label.as_str()));
     } else {
         field(ui, formula_label, &mut p.formula, FORMULA_W);
@@ -495,7 +495,7 @@ fn naming(ctx: &Context, ed: &mut FamilyEditor) {
         crate::popup::body(ui, |ui| {
             ui.row(|ui| {
                 let l = ui.label(t("Name:"));
-                let r = ui.add_sized([240.0, ui.spacing().interact_size.y], TextEdit::singleline(&mut n.name)).labelled_by(l.id);
+                let r = ui.add_sized([240.0, ui.spacing().interact_size.y], crate::lang::field(&mut n.name)).labelled_by(l.id);
                 ok |= r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
             });
             if let Some(e) = &n.error {
@@ -557,7 +557,7 @@ fn editing(ctx: &Context, ed: &mut FamilyEditor) {
             if e.is_shared {
                 ui.row(|ui| {
                     let l = ui.label(t("Shared parameters file:"));
-                    ui.add_sized([300.0, ui.spacing().interact_size.y], TextEdit::singleline(&mut e.file)).labelled_by(l.id);
+                    ui.add_sized([300.0, ui.spacing().interact_size.y], crate::lang::field(&mut e.file)).labelled_by(l.id);
                 });
                 match &e.read {
                     Some((_, Ok(list))) => {
@@ -583,7 +583,7 @@ fn editing(ctx: &Context, ed: &mut FamilyEditor) {
             Grid::new("family-parameter-properties-grid").num_columns(2).spacing(vec2(12.0, 6.0)).show(ui, |ui| {
                 let l = ui.label(t("Name:"));
                 ui.add_enabled_ui(own, |ui| {
-                    ui.add_sized([260.0, ui.spacing().interact_size.y], TextEdit::singleline(&mut e.name)).labelled_by(l.id);
+                    ui.add_sized([260.0, ui.spacing().interact_size.y], crate::lang::field(&mut e.name)).labelled_by(l.id);
                 });
                 ui.end_row();
                 ui.label("");
@@ -639,7 +639,7 @@ fn editing(ctx: &Context, ed: &mut FamilyEditor) {
                 c.response.labelled_by(l.id);
                 ui.end_row();
                 let l = ui.label(t("Or a heading of its own:"));
-                let r = ui.add(egui::TextEdit::singleline(&mut e.own).desired_width(180.0));
+                let r = ui.add(egui::crate::lang::field(&mut e.own).desired_width(180.0));
                 r.labelled_by(l.id);
                 if let Some(u) = Under::read(&e.own) {
                     e.group = u;

@@ -102,7 +102,7 @@ impl BimApp {
                     let field = ui
                         .add_enabled(
                             !o.by_length,
-                            TextEdit::singleline(&mut o.percent).id(egui::Id::new("scale-percent")).desired_width(72.0).hint_text("100"),
+                            crate::lang::field(&mut o.percent).id(egui::Id::new("scale-percent")).desired_width(72.0).hint_text("100"),
                         )
                         .labelled_by(l.id);
                     ui.label("%");
@@ -179,7 +179,7 @@ impl BimApp {
                     ui.row(|ui| {
                         let l = ui.label(t(msg!("New length:")));
                         let field = ui
-                            .add(TextEdit::singleline(&mut o.length).id(egui::Id::new("scale-length")).desired_width(96.0))
+                            .add(crate::lang::field(&mut o.length).id(egui::Id::new("scale-length")).desired_width(96.0))
                             .labelled_by(l.id);
                         if !o.focused {
                             field.request_focus();

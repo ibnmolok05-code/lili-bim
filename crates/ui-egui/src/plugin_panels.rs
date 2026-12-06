@@ -401,7 +401,7 @@ fn draw_widget(ui: &mut Ui, widget: &Widget, state: &mut PluginPanelState, info:
             } else {
                 let PanelValue::Text(text) = value else { return };
                 let named = caption(ui, label, *unit, info);
-                let edit = if *multiline { TextEdit::multiline(text).desired_rows(3) } else { TextEdit::singleline(text) };
+                let edit = if *multiline { TextEdit::multiline(text).desired_rows(3) } else { crate::lang::field(text) };
                 ui.add(edit.desired_width(ui.available_width())).labelled_by(named);
             }
         }
@@ -413,7 +413,7 @@ fn draw_widget(ui: &mut Ui, widget: &Widget, state: &mut PluginPanelState, info:
                 Unit::Length => info.units.length(0.0),
                 _ => String::new(),
             };
-            let edit = TextEdit::singleline(text).hint_text(hint).desired_width(ui.available_width());
+            let edit = crate::lang::field(text).hint_text(hint).desired_width(ui.available_width());
             ui.add_enabled(enabled, edit).labelled_by(named);
         }
         Widget::Checkbox { id, label } => {

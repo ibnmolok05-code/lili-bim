@@ -404,7 +404,7 @@ pub(crate) fn labelled(ui: &mut Ui, label: &str, text: &mut String, name: String
 
 /// A text field named `name` for screen readers, `width` wide.
 pub(crate) fn edit(ui: &mut Ui, text: &mut String, name: String, width: f32, hint: &str) {
-    let r = ui.add(TextEdit::singleline(text).desired_width(width).hint_text(hint));
+    let r = ui.add(crate::lang::field(text).desired_width(width).hint_text(hint));
     r.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, true, name.clone()));
 }
 

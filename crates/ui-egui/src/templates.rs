@@ -229,7 +229,7 @@ impl BimApp {
                 let id = ui.id().with("set-name");
                 let mut name: String = ui.data_mut(|d| d.get_temp(id)).unwrap_or_default();
                 let l = ui.label(t("Save as"));
-                let edit = ui.add(TextEdit::singleline(&mut name).desired_width(120.0)).labelled_by(l.id);
+                let edit = ui.add(crate::lang::field(&mut name).desired_width(120.0)).labelled_by(l.id);
                 if edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
                     save = Some(std::mem::take(&mut name).trim().to_string());
                     ui.close();
@@ -503,7 +503,7 @@ fn list(ui: &mut Ui, d: &mut TemplatesDialog, m: &Model, here: Option<ViewKind>,
         ui.row(|ui| {
             let l = ui.label(t("Name:"));
             let id = UiId::new("view-template-naming");
-            let r = ui.add(TextEdit::singleline(typed).id(id).desired_width(LIST - 130.0)).labelled_by(l.id);
+            let r = ui.add(crate::lang::field(typed).id(id).desired_width(LIST - 130.0)).labelled_by(l.id);
             if ui.data_mut(|w| w.remove_temp::<bool>(UiId::new("view-template-focus"))).is_some() {
                 r.request_focus();
                 if let Some(mut state) = TextEdit::load_state(ui.ctx(), id) {

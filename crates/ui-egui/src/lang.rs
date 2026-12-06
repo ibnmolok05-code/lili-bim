@@ -158,6 +158,17 @@ impl From<Language> for Lang {
     }
 }
 
+/// A one-line field for typing into: `TextEdit::singleline`, with its text starting at the
+/// right when the interface runs right to left.
+pub fn field<'t>(text: &'t mut dyn egui::TextBuffer) -> egui::TextEdit<'t> {
+    let edit = egui::crate::lang::field(text);
+    if get().is_rtl() {
+        edit.horizontal_align(egui::Align::RIGHT)
+    } else {
+        edit
+    }
+}
+
 /// Rows that follow the interface's direction. `ui.horizontal`, `horizontal_top` and
 /// `horizontal_wrapped` always run left to right; these run right to left when the
 /// language does, and are those same calls, unchanged, when it doesn't.

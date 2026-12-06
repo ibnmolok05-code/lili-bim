@@ -148,7 +148,7 @@ impl BimApp {
                             .width(ui.available_width())
                             .height(320.0)
                             .show_ui(ui, |ui| {
-                                ui.add(TextEdit::singleline(find).hint_text(t("Search fonts")).desired_width(180.0));
+                                ui.add(crate::lang::field(find).hint_text(t("Search fonts")).desired_width(180.0));
                                 let find = find.trim().to_lowercase();
                                 for f in fonts.iter().filter(|f| f.to_lowercase().contains(&find)) {
                                     ui.selectable_value(font, f.clone(), f);
@@ -306,7 +306,7 @@ impl BimApp {
                 Grid::new("dimension-text-fields").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
                     for ((_, label), typed) in FIELDS.iter().zip(d.typed.iter_mut()) {
                         let l = ui.label(t(label));
-                        ui.add_sized([260.0, ui.spacing().interact_size.y], TextEdit::singleline(typed)).labelled_by(l.id);
+                        ui.add_sized([260.0, ui.spacing().interact_size.y], crate::lang::field(typed)).labelled_by(l.id);
                         ui.end_row();
                     }
                 });

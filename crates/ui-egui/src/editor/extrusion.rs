@@ -106,7 +106,7 @@ fn column(ui: &Ui) -> f32 {
 /// "2"), shown as `shown` otherwise: what was typed, read by `parse`, when it changed and reads.
 fn typed(ui: &mut Ui, key: UiId, label: egui::Id, shown: String, w: f32, parse: impl Fn(&str) -> Option<f64>) -> Option<f64> {
     let mut text = ui.data(|d| d.get_temp::<String>(key)).unwrap_or(shown);
-    let r = ui.add(TextEdit::singleline(&mut text).desired_width(w)).labelled_by(label);
+    let r = ui.add(crate::lang::field(&mut text).desired_width(w)).labelled_by(label);
     let read = r.changed().then(|| parse(&text)).flatten().filter(|x| x.is_finite() && x.abs() <= LIMIT);
     if r.has_focus() {
         ui.data_mut(|d| d.insert_temp(key, text));
@@ -135,7 +135,7 @@ fn number_row(
         // Set by a dimension it is locked or measured to (F7): what that comes to, greyed.
         if let Some(x) = driven {
             let mut shown = show(x);
-            ui.add_enabled(false, TextEdit::singleline(&mut shown).desired_width(w))
+            ui.add_enabled(false, crate::lang::field(&mut shown).desired_width(w))
                 .labelled_by(l.id)
                 .on_disabled_hover_text(t("A dimension sets it: unlock it to change it here."));
             return;
@@ -151,7 +151,7 @@ fn number_row(
             }
         } else {
             let mut shown = worth(&text_expr(text), values).map(show).unwrap_or_else(|| "?".into());
-            ui.add_enabled(false, TextEdit::singleline(&mut shown).desired_width(w)).labelled_by(l.id);
+            ui.add_enabled(false, crate::lang::field(&mut shown).desired_width(w)).labelled_by(l.id);
         }
         let kind = if units.is_some() { Holds::Length } else { Holds::Angle };
         links.button(ui, t(label).to_string(), text, kind, row);
@@ -241,7 +241,7 @@ impl BimApp {
                         Some(Val::Text(m)) => m.clone(),
                         _ => String::new(),
                     };
-                    ui.add_enabled(false, TextEdit::singleline(&mut shown).desired_width(w)).labelled_by(l.id);
+                    ui.add_enabled(false, crate::lang::field(&mut shown).desired_width(w)).labelled_by(l.id);
                 } else {
                     let shown = if f.material.is_empty() { t("(none)").to_string() } else { f.material.clone() };
                     let c = ComboBox::from_id_salt(("form-material", i)).selected_text(shown).width(w).truncate().show_ui(ui, |ui| {
@@ -351,7 +351,7 @@ pub(super) fn depth(ui: &mut Ui, units: Units, f: &mut FormText, values: &BTreeM
         }
         _ => {
             let mut shown = shown;
-            ui.add_enabled_ui(false, |ui| ui.add_sized(size, TextEdit::singleline(&mut shown)).labelled_by(l.id));
+            ui.add_enabled_ui(false, |ui| ui.add_sized(size, crate::lang::field(&mut shown)).labelled_by(l.id));
         }
     }
 }

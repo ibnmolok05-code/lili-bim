@@ -1367,7 +1367,7 @@ fn height_options(ui: &mut Ui, m: &Model, level: Id, top: &mut Option<Option<Id>
     });
     combo.response.labelled_by(label.id);
     if now.is_none() {
-        ui.add(TextEdit::singleline(height).desired_width(64.0).hint_text(m.units.name())).labelled_by(label.id);
+        ui.add(crate::lang::field(height).desired_width(64.0).hint_text(m.units.name())).labelled_by(label.id);
     }
 }
 
@@ -6741,7 +6741,7 @@ impl BimApp {
                 Tool::RepeatingDetail(_) => {
                     self.group_options(ui);
                     let l = ui.label(t("Spacing:"));
-                    ui.add(egui::TextEdit::singleline(&mut self.repeat_spacing).desired_width(70.0)).labelled_by(l.id);
+                    ui.add(egui::crate::lang::field(&mut self.repeat_spacing).desired_width(70.0)).labelled_by(l.id);
                 }
                 Tool::Paint => {
                     let label = ui.label(t("Material:"));
@@ -6771,20 +6771,20 @@ impl BimApp {
                 Tool::Ceiling => {
                     let l = ui.label(t("Height Offset:"));
                     let hint = self.session.model.units.name();
-                    ui.add(TextEdit::singleline(&mut self.ceiling_height).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut self.ceiling_height).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
                 }
                 Tool::Camera(_) => {
                     let hint = self.session.model.units.name();
                     let l = ui.label(t("Eye Height:"));
-                    ui.add(TextEdit::singleline(&mut self.camera_eye_height).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut self.camera_eye_height).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
                     let l = ui.label(t("Target Height:"));
-                    ui.add(TextEdit::singleline(&mut self.camera_target_height).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut self.camera_target_height).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
                     let l = ui.label(t("Lens:"));
-                    ui.add(TextEdit::singleline(&mut self.camera_lens).desired_width(48.0).hint_text("mm")).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut self.camera_lens).desired_width(48.0).hint_text("mm")).labelled_by(l.id);
                 }
                 Tool::SlopeArrow(_) => {
                     let l = ui.label(t("Slope:"));
-                    ui.add(TextEdit::singleline(&mut self.floor_slope).desired_width(48.0).hint_text("°")).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut self.floor_slope).desired_width(48.0).hint_text("°")).labelled_by(l.id);
                 }
                 // Add Point along the surface as it is, an offset over it; or Absolute, an elevation above the level.
                 Tool::AddPoint => {
@@ -6793,17 +6793,17 @@ impl BimApp {
                     let hint = self.session.model.units.name();
                     if self.shape_along {
                         let l = ui.label(t("Offset from Surface:"));
-                        ui.add(TextEdit::singleline(&mut self.shape_offset).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
+                        ui.add(crate::lang::field(&mut self.shape_offset).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
                     } else {
                         let l = ui.label(t("Elevation:"));
-                        ui.add(TextEdit::singleline(&mut self.shape_z).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
+                        ui.add(crate::lang::field(&mut self.shape_z).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
                         self.elevation_base(ui);
                     }
                 }
                 Tool::ModifySubElements => {
                     let l = ui.label(t("Elevation:"));
                     let hint = self.session.model.units.name();
-                    let field = ui.add(TextEdit::singleline(&mut self.shape_z).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
+                    let field = ui.add(crate::lang::field(&mut self.shape_z).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
                     // Under Modify Sub Elements, Enter sets the selection to it.
                     if self.tool == Tool::ModifySubElements && field.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
                         self.shape_apply();
@@ -6841,10 +6841,10 @@ impl BimApp {
                         .on_hover_text(t("The line of the stair your clicks follow. It stays put when you change the width."));
                     let l = ui.label(t("Offset:"));
                     let hint = self.session.model.units.name();
-                    ui.add(TextEdit::singleline(&mut self.stair_offset).desired_width(56.0).hint_text(hint)).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut self.stair_offset).desired_width(56.0).hint_text(hint)).labelled_by(l.id);
                     let l = ui.label(t("Width:"));
                     let hint = self.session.model.units.name();
-                    ui.add(TextEdit::singleline(&mut self.stair_width).desired_width(64.0).hint_text(hint))
+                    ui.add(crate::lang::field(&mut self.stair_width).desired_width(64.0).hint_text(hint))
                         .labelled_by(l.id)
                         .on_hover_text(t("How wide the stair is. Change it between clicks to give the next flight or landing its own width."));
                     // The riser and the tread: as typed, to match a drawing exactly; empty, as the rules say.
@@ -6852,11 +6852,11 @@ impl BimApp {
                     let kind = self.types.get("stair").cloned().or_else(|| m.default_type("stair").map(String::from)).unwrap_or_default();
                     let rules = bimcraft_core::codes::limits_of(m, &kind).rules;
                     let l = ui.label(t("Riser:"));
-                    ui.add(TextEdit::singleline(&mut self.stair_riser).desired_width(56.0).hint_text(m.length(rules.riser)))
+                    ui.add(crate::lang::field(&mut self.stair_riser).desired_width(56.0).hint_text(m.length(rules.riser)))
                         .labelled_by(l.id)
                         .on_hover_text(t("The most a riser may be: the stair takes as many risers as it needs to stay under it. Leave it empty to follow the rules."));
                     let l = ui.label(t("Tread:"));
-                    ui.add(TextEdit::singleline(&mut self.stair_tread).desired_width(56.0).hint_text(m.length(rules.going)))
+                    ui.add(crate::lang::field(&mut self.stair_tread).desired_width(56.0).hint_text(m.length(rules.going)))
                         .labelled_by(l.id)
                         .on_hover_text(t("How deep each tread is. Leave it empty to follow the rules."));
                     let l = ui.label(t("Winders:"));
@@ -6879,9 +6879,9 @@ impl BimApp {
                     }
                     let hint = self.session.model.units.name();
                     let l = ui.label(t("Width:"));
-                    ui.add(TextEdit::singleline(&mut self.ramp_width).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut self.ramp_width).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
                     let l = ui.label(t("Slope:"));
-                    ui.add(TextEdit::singleline(&mut self.ramp_slope).desired_width(56.0)).labelled_by(l.id).on_hover_text(t(
+                    ui.add(crate::lang::field(&mut self.ramp_slope).desired_width(56.0)).labelled_by(l.id).on_hover_text(t(
                         "The slope of the flight being drawn: change it between clicks for each flight its own",
                     ));
                     let was = self.slope_unit;
@@ -6918,25 +6918,25 @@ impl BimApp {
                 }
                 Tool::Roof => {
                     let l = ui.label(t("Slope:"));
-                    ui.add(TextEdit::singleline(&mut self.roof_slope).desired_width(48.0).hint_text("°")).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut self.roof_slope).desired_width(48.0).hint_text("°")).labelled_by(l.id);
                     let l = ui.label(t("Overhang:"));
                     let hint = self.session.model.units.name();
-                    ui.add(TextEdit::singleline(&mut self.roof_overhang).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut self.roof_overhang).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
                     ui.checkbox(&mut self.roof_gable, t("Gable"));
                 }
                 Tool::ExtrusionRoof(_) => {
                     let l = ui.label(t("Slope:"));
-                    ui.add(TextEdit::singleline(&mut self.roof_slope).desired_width(48.0).hint_text("°")).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut self.roof_slope).desired_width(48.0).hint_text("°")).labelled_by(l.id);
                     ui.checkbox(&mut self.roof_shed, t("Shed"));
                 }
                 Tool::Dormer => {
                     let hint = self.session.model.units.name();
                     let l = ui.label(t("Width:"));
-                    ui.add(TextEdit::singleline(&mut self.dormer_width).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut self.dormer_width).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
                     let l = ui.label(t("Height:"));
-                    ui.add(TextEdit::singleline(&mut self.dormer_height).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut self.dormer_height).desired_width(64.0).hint_text(hint)).labelled_by(l.id);
                     let l = ui.label(t("Slope:"));
-                    ui.add(TextEdit::singleline(&mut self.roof_slope).desired_width(48.0).hint_text("°")).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut self.roof_slope).desired_width(48.0).hint_text("°")).labelled_by(l.id);
                     ui.checkbox(&mut self.dormer_window, t("Window"));
                 }
                 Tool::Level => self.level_options(ui),
@@ -6965,16 +6965,16 @@ impl BimApp {
                 Tool::Tag => {
                     ui.checkbox(&mut self.tag_leader, t("Leader"));
                     let l = ui.label(t("Label:"));
-                    ui.add(TextEdit::singleline(&mut self.tag_label).desired_width(160.0).hint_text(t("a field, such as Type or Height")))
+                    ui.add(crate::lang::field(&mut self.tag_label).desired_width(160.0).hint_text(t("a field, such as Type or Height")))
                         .labelled_by(l.id);
                 }
                 Tool::DetailView(_) => {
                     let l = ui.label(t("Scale 1:"));
-                    ui.add(egui::TextEdit::singleline(&mut self.drawing.detail_scale).desired_width(48.0)).labelled_by(l.id);
+                    ui.add(egui::crate::lang::field(&mut self.drawing.detail_scale).desired_width(48.0)).labelled_by(l.id);
                     let l = ui.label(t("Name:"));
-                    ui.add(egui::TextEdit::singleline(&mut self.drawing.detail_name).desired_width(180.0)).labelled_by(l.id);
+                    ui.add(egui::crate::lang::field(&mut self.drawing.detail_name).desired_width(180.0)).labelled_by(l.id);
                     let l = ui.label(t("Number:"));
-                    ui.add(egui::TextEdit::singleline(&mut self.drawing.detail_number).desired_width(70.0)).labelled_by(l.id);
+                    ui.add(egui::crate::lang::field(&mut self.drawing.detail_number).desired_width(70.0)).labelled_by(l.id);
                 }
                 Tool::DetailLine(_) => self.line_style_options(ui),
                 // Between endpoints: as the cursor lies, aligned, horizontal or vertical (Space steps them).
@@ -6995,7 +6995,7 @@ impl BimApp {
                 }
                 Tool::Text => {
                     let l = ui.label(t("Text:"));
-                    ui.add(TextEdit::singleline(&mut self.note_text).desired_width(240.0).hint_text(t("what the note says")))
+                    ui.add(crate::lang::field(&mut self.note_text).desired_width(240.0).hint_text(t("what the note says")))
                         .labelled_by(l.id);
                     if ui.checkbox(&mut self.note_leader, t("Leader")).changed() {
                         self.note_arrow = None;
@@ -7134,7 +7134,7 @@ impl BimApp {
     fn offset_options(&mut self, ui: &mut Ui) {
         let l = ui.label(t("Offset:"));
         let hint = self.session.model.units.name();
-        ui.add(TextEdit::singleline(&mut self.offset).desired_width(70.0).hint_text(hint)).labelled_by(l.id);
+        ui.add(crate::lang::field(&mut self.offset).desired_width(70.0).hint_text(hint)).labelled_by(l.id);
         ui.checkbox(&mut self.offset_copy, t("Copy"));
     }
 
@@ -7160,7 +7160,7 @@ impl BimApp {
     /// Rotate's Options Bar: an angle to type (Enter turns by it), Place Centre, and Copy.
     fn rotate_options(&mut self, ui: &mut Ui) {
         let l = ui.label(t("Angle:"));
-        let r = ui.add(TextEdit::singleline(&mut self.angle).desired_width(60.0).hint_text("°")).labelled_by(l.id);
+        let r = ui.add(crate::lang::field(&mut self.angle).desired_width(60.0).hint_text("°")).labelled_by(l.id);
         if r.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
             match (self.angle.trim().parse::<f64>(), &self.tool) {
                 (Ok(a), &Tool::Rotate { centre, .. }) if a.is_finite() => self.turn(centre, a),
@@ -7179,7 +7179,7 @@ impl BimApp {
     /// location's angle), and Place Centre.
     fn rotate_north_options(&mut self, ui: &mut Ui) {
         let l = ui.label(t("Angle:"));
-        let r = ui.add(TextEdit::singleline(&mut self.angle).desired_width(60.0).hint_text("°")).labelled_by(l.id);
+        let r = ui.add(crate::lang::field(&mut self.angle).desired_width(60.0).hint_text("°")).labelled_by(l.id);
         if r.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
             match (self.angle.trim().parse::<f64>(), &self.tool) {
                 (Ok(a), &Tool::RotateNorth { centre, .. }) if a.is_finite() => self.rotate_project_north(Some(a), Some(centre)),
@@ -7202,9 +7202,9 @@ impl BimApp {
 
     fn level_options(&mut self, ui: &mut Ui) {
         let l = ui.label(t("Elevation"));
-        ui.add(TextEdit::singleline(&mut self.new_level.0).desired_width(80.0)).labelled_by(l.id);
+        ui.add(crate::lang::field(&mut self.new_level.0).desired_width(80.0)).labelled_by(l.id);
         let l = ui.label(t("Name"));
-        ui.add(TextEdit::singleline(&mut self.new_level.1).hint_text(t("the next free name")).desired_width(140.0)).labelled_by(l.id);
+        ui.add(crate::lang::field(&mut self.new_level.1).hint_text(t("the next free name")).desired_width(140.0)).labelled_by(l.id);
         if ui.button(t("Create")).clicked() {
             match self.session.model.units.parse(&self.new_level.0) {
                 Some(elevation) => {

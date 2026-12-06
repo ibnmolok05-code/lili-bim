@@ -1487,7 +1487,7 @@ impl BimApp {
         let units = self.session.model.units.name().to_string();
         let l = ui.label(t("Outline Offset:"));
         let field =
-            TextEdit::singleline(&mut self.outline_offset).desired_width(70.0).hint_text(&units).id(egui::Id::new("outline-offset"));
+            crate::lang::field(&mut self.outline_offset).desired_width(70.0).hint_text(&units).id(egui::Id::new("outline-offset"));
         ui.add(field).labelled_by(l.id);
         let n = self.outline_walls.len();
         let walls = if n == 0 { t("Walls: all").to_string() } else { tf("Walls: {}", &[&n.to_string()]) };
@@ -1656,7 +1656,7 @@ impl BimApp {
         let (mut core, mut offset) = (self.pick_core, self.pick_offset.clone());
         let checkbox = ui.checkbox(&mut core, t("Extend into wall (to core)"));
         let l = ui.label(t("Offset:"));
-        let edit = TextEdit::singleline(&mut offset).desired_width(70.0).hint_text(&units).id(egui::Id::new("pick-offset"));
+        let edit = crate::lang::field(&mut offset).desired_width(70.0).hint_text(&units).id(egui::Id::new("pick-offset"));
         let field = ui.add(edit).labelled_by(l.id);
         self.pick_core = core;
         let core_changed = checkbox.changed();

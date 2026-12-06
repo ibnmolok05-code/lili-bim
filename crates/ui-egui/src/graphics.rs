@@ -1153,7 +1153,7 @@ fn visibility_buttons(ui: &mut Ui, d: &mut VgDialog, model: &Model, rows: &[Row]
 fn categories(ui: &mut Ui, d: &mut VgDialog, model: &Model, shown: &Graphics, names: &[&str], enabled: bool) -> bool {
     ui.row(|ui| {
         let l = ui.label(t("Category name search:"));
-        ui.add(TextEdit::singleline(&mut d.search).desired_width(200.0)).labelled_by(l.id);
+        ui.add(crate::lang::field(&mut d.search).desired_width(200.0)).labelled_by(l.id);
     });
     ui.add_space(4.0);
     let needle = d.search.trim().to_lowercase();

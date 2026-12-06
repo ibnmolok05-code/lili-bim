@@ -100,7 +100,7 @@ impl BimApp {
                 ui.add_enabled_ui(b.by == "shared", |ui| {
                     ui.row(|ui| {
                         let l = ui.label(t("Its location"));
-                        ui.add(TextEdit::singleline(&mut b.location).hint_text(t("its active one")).desired_width(200.0)).labelled_by(l.id);
+                        ui.add(crate::lang::field(&mut b.location).hint_text(t("its active one")).desired_width(200.0)).labelled_by(l.id);
                     });
                 });
                 if let Some(e) = &b.error {

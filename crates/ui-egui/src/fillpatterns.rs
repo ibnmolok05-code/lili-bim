@@ -292,7 +292,7 @@ fn fresh(base: &str, taken: &[&str]) -> String {
 
 /// A text field named `name` for screen readers.
 fn name_field(ui: &mut Ui, text: &mut String, name: String) {
-    let r = ui.add_sized(vec2(150.0, 20.0), TextEdit::singleline(text));
+    let r = ui.add_sized(vec2(150.0, 20.0), crate::lang::field(text));
     r.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, true, name.clone()));
 }
 

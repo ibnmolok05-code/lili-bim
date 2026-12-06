@@ -391,7 +391,7 @@ fn library(ui: &mut Ui, d: &mut MaterialsDialog, model: &Model, asked: &mut Aske
         paint_star(ui.painter(), rect.center(), 8.0, d.starred_only, colour);
         r.on_hover_text(t("Favorites only"));
         let hint = t("Search materials");
-        ui.add(TextEdit::singleline(&mut d.search).hint_text(hint).desired_width(f32::INFINITY));
+        ui.add(crate::lang::field(&mut d.search).hint_text(hint).desired_width(f32::INFINITY));
     });
     ui.add_space(4.0);
     let query = d.search.trim().to_lowercase();
@@ -464,7 +464,7 @@ fn settings(ui: &mut Ui, d: &mut MaterialsDialog, model: &Model, m: &Material, a
     heading(ui, t("Identity"));
     Grid::new("material").num_columns(2).spacing(vec2(12.0, 6.0)).min_col_width(LABEL).show(ui, |ui| {
         let l = ui.label(t("Name"));
-        let r = ui.add(TextEdit::singleline(&mut d.name).desired_width(240.0)).labelled_by(l.id);
+        let r = ui.add(crate::lang::field(&mut d.name).desired_width(240.0)).labelled_by(l.id);
         if r.lost_focus() && !d.name.trim().is_empty() && d.name.trim() != d.picked {
             asked.run = Some(json!({"name": d.picked, "rename": d.name.trim()}));
             asked.picked = Some(d.name.trim().to_string());
@@ -687,7 +687,7 @@ fn tile_fields(
         for (k, label) in labels.into_iter().enumerate() {
             let l = ui.label(t(label));
             let hint = if k == 2 { "°" } else { units.name() };
-            let r = ui.add(TextEdit::singleline(&mut typed[k]).desired_width(120.0).hint_text(hint)).labelled_by(l.id);
+            let r = ui.add(crate::lang::field(&mut typed[k]).desired_width(120.0).hint_text(hint)).labelled_by(l.id);
             if r.lost_focus() {
                 let length = |i: usize| units.parse(&typed[i]);
                 match (length(0), length(1), number(&typed[2]), length(3), length(4)) {
@@ -791,7 +791,7 @@ fn parameters(ui: &mut Ui, d: &mut MaterialsDialog, model: &Model, m: &Material,
                 asked.run = Some(json!({"name": picked, "parameters": {name: on}}));
             }
         } else if let Some(text) = typed.get_mut(name) {
-            let r = ui.add(TextEdit::singleline(text).desired_width(150.0)).labelled_by(l.id);
+            let r = ui.add(crate::lang::field(text).desired_width(150.0)).labelled_by(l.id);
             let was = m.parameters.get(name).map_or_else(String::new, |v| parameter_text(kind, v, units));
             if r.lost_focus() && *text != was {
                 match parameter_value(kind, text, units) {
@@ -827,7 +827,7 @@ fn parameters(ui: &mut Ui, d: &mut MaterialsDialog, model: &Model, m: &Material,
         }
         Some((name, kind)) => {
             let l = ui.label(t("Parameter Name"));
-            ui.add(TextEdit::singleline(name).desired_width(f32::INFINITY)).labelled_by(l.id);
+            ui.add(crate::lang::field(name).desired_width(f32::INFINITY)).labelled_by(l.id);
             ui.row(|ui| {
                 let kinds = [
                     (ParameterKind::Text, msg!("Text")),
@@ -912,10 +912,10 @@ impl BimApp {
                 ui.label(RichText::new(file.display().to_string()).small().color(pal().muted));
                 Grid::new("standard-import").num_columns(2).spacing(vec2(8.0, 4.0)).show(ui, |ui| {
                     let l = ui.label(t("Collection Name"));
-                    ui.add(TextEdit::singleline(name).desired_width(320.0)).labelled_by(l.id);
+                    ui.add(crate::lang::field(name).desired_width(320.0)).labelled_by(l.id);
                     ui.end_row();
                     let l = ui.label(t("Source"));
-                    ui.add(TextEdit::singleline(source).desired_width(320.0)).labelled_by(l.id);
+                    ui.add(crate::lang::field(source).desired_width(320.0)).labelled_by(l.id);
                     ui.end_row();
                 });
                 if ui.add_enabled(!name.trim().is_empty(), Button::new(t("Import"))).clicked() {
@@ -924,7 +924,7 @@ impl BimApp {
             }
             ui.add_space(6.0);
             let hint = t("Search by code or name");
-            let search = ui.add(TextEdit::singleline(&mut c.search).hint_text(hint).desired_width(f32::INFINITY));
+            let search = ui.add(crate::lang::field(&mut c.search).hint_text(hint).desired_width(f32::INFINITY));
             search.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, true, hint));
             ui.add_space(4.0);
             let Some(x) = c.collections.get(c.shown) else { return };

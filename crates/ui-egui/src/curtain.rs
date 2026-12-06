@@ -331,7 +331,7 @@ impl CurtainEditor {
             ui.row(|ui| {
                 let id = if columns { letter(i) } else { (i + 1).to_string() };
                 let name = ui.add_sized(vec2(90.0, 20.0), egui::Label::new(format!("{one} {id}")));
-                ui.add(TextEdit::singleline(text).desired_width(90.0)).labelled_by(name.id);
+                ui.add(crate::lang::field(text).desired_width(90.0)).labelled_by(name.id);
                 ui.label(units.name());
             });
         }
@@ -930,7 +930,7 @@ impl BimApp {
                         ui.checkbox(&mut d.l.anchor_rows, t("Restart pattern at levels crossing"));
                         ui.row(|ui| {
                             let name = ui.add_sized(vec2(130.0, 20.0), egui::Label::new(t("Smallest Panel")));
-                            ui.add(TextEdit::singleline(&mut d.smallest).desired_width(90.0)).labelled_by(name.id);
+                            ui.add(crate::lang::field(&mut d.smallest).desired_width(90.0)).labelled_by(name.id);
                             ui.label(model.units.name());
                         });
                     });

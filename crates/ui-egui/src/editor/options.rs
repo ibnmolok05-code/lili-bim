@@ -113,7 +113,7 @@ pub(crate) fn rows(ui: &mut Ui, o: &mut OptionsText, category: Category, units: 
                 // A formula a file or the `family` command gave it: shown, not typed over.
                 Expr::Formula(f) => {
                     let mut shown = f.clone();
-                    let r = ui.add_enabled(false, TextEdit::singleline(&mut shown).desired_width(w));
+                    let r = ui.add_enabled(false, crate::lang::field(&mut shown).desired_width(w));
                     r.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, false, name.as_str()));
                 }
             }
@@ -165,7 +165,7 @@ fn cut_in_views(ui: &mut Ui, o: &mut OptionsText, category: Category) {
 /// A row of text, named `label`, `w` wide, with a hint when it is blank.
 fn text(ui: &mut Ui, salt: &str, label: &str, value: &mut String, w: f32, hint: Option<&str>) {
     let l = ui.label(t(label));
-    let mut edit = TextEdit::singleline(value).id_salt((salt, label));
+    let mut edit = crate::lang::field(value).id_salt((salt, label));
     if let Some(h) = hint {
         edit = edit.hint_text(h);
     }
@@ -179,7 +179,7 @@ fn text(ui: &mut Ui, salt: &str, label: &str, value: &mut String, w: f32, hint: 
 /// back as "2"), shown as `mm` otherwise. What was typed, mm, when it changed and reads as a length within reach.
 fn length(ui: &mut Ui, key: UiId, label: Option<UiId>, name: &str, mm: f64, units: Units, w: f32) -> Option<f64> {
     let mut typed = ui.data(|d| d.get_temp::<String>(key)).unwrap_or_else(|| units.length(mm));
-    let mut r = ui.add_sized([w, ui.spacing().interact_size.y], TextEdit::singleline(&mut typed).id_salt(key));
+    let mut r = ui.add_sized([w, ui.spacing().interact_size.y], crate::lang::field(&mut typed).id_salt(key));
     if let Some(l) = label {
         r = r.labelled_by(l);
     }

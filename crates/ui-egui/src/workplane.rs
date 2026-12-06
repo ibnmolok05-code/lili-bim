@@ -340,7 +340,7 @@ impl BimApp {
                     ui.row(|ui| {
                         ui.add_space(12.0);
                         let label = ui.label(t("Offset"));
-                        ui.add(TextEdit::singleline(&mut d.offset).desired_width(90.0)).labelled_by(label.id);
+                        ui.add(crate::lang::field(&mut d.offset).desired_width(90.0)).labelled_by(label.id);
                         ui.label(t("along its normal: up from a level, out from a surface"));
                     });
                 }

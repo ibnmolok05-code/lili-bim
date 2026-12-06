@@ -497,7 +497,7 @@ pub(crate) fn options_bar(ui: &mut Ui, o: &mut Options, tool: &mut Tool, units: 
         }
         Tool::Rotate { placing, .. } => {
             let l = ui.label(t("Angle:"));
-            let r = ui.add(TextEdit::singleline(&mut o.angle).desired_width(60.0).hint_text("°")).labelled_by(l.id);
+            let r = ui.add(crate::lang::field(&mut o.angle).desired_width(60.0).hint_text("°")).labelled_by(l.id);
             if r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
                 typed = Some(o.angle.trim().parse::<f64>().ok().filter(|a| a.is_finite()).unwrap_or(f64::NAN));
             }
@@ -513,11 +513,11 @@ pub(crate) fn options_bar(ui: &mut Ui, o: &mut Options, tool: &mut Tool, units: 
             ui.radio_value(&mut o.numerical, false, t("Graphical"));
             ui.radio_value(&mut o.numerical, true, t("Numerical"));
             let l = ui.label(t("Scale:"));
-            ui.add_enabled(o.numerical, TextEdit::singleline(&mut o.factor).desired_width(50.0)).labelled_by(l.id);
+            ui.add_enabled(o.numerical, crate::lang::field(&mut o.factor).desired_width(50.0)).labelled_by(l.id);
         }
         Tool::Offset => {
             let l = ui.label(t("Offset:"));
-            ui.add(TextEdit::singleline(&mut o.offset).desired_width(70.0).hint_text(units.name())).labelled_by(l.id);
+            ui.add(crate::lang::field(&mut o.offset).desired_width(70.0).hint_text(units.name())).labelled_by(l.id);
             ui.checkbox(&mut o.offset_copy, t("Copy"));
         }
         Tool::TrimTo { .. } | Tool::Split => {}

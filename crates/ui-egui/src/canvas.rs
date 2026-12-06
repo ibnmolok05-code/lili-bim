@@ -5345,7 +5345,7 @@ impl BimApp {
             let field = ui.id().with(("wall angle", id, start));
             match &mut self.angle_edit {
                 Some((wall, which, typed)) if *wall == id && *which == start => {
-                    let edit = ui.put(at.expand2(vec2(18.0, 2.0)), TextEdit::singleline(typed).id(field).horizontal_align(Align::Center));
+                    let edit = ui.put(at.expand2(vec2(18.0, 2.0)), crate::lang::field(typed).id(field).horizontal_align(Align::Center));
                     if edit.lost_focus() {
                         done = Some((start, ui.input(|i| !i.key_pressed(Key::Escape)).then(|| typed.clone())));
                     } else if !edit.has_focus() {
@@ -5404,7 +5404,7 @@ impl BimApp {
         match &mut self.dim_edit {
             Some((id, n, typed)) if (*id, *n) == key => {
                 self.over_dimension_control = true;
-                let edit = ui.put(at.expand2(vec2(18.0, 2.0)), TextEdit::singleline(typed).id(field).horizontal_align(Align::Center));
+                let edit = ui.put(at.expand2(vec2(18.0, 2.0)), crate::lang::field(typed).id(field).horizontal_align(Align::Center));
                 if edit.lost_focus() {
                     escaped = ui.input(|i| i.key_pressed(Key::Escape));
                     let typed = typed.trim().to_string();

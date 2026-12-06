@@ -367,7 +367,7 @@ fn field_ui(ui: &mut Ui, field: &mut PluginField, info: &FormInfo) {
                 Kind::Length => info.units.length(0.0),
                 _ => String::new(),
             };
-            let edit = TextEdit::singleline(&mut field.text).hint_text(hint).desired_width(ui.available_width());
+            let edit = crate::lang::field(&mut field.text).hint_text(hint).desired_width(ui.available_width());
             let r = ui.add(edit).labelled_by(named);
             if !field.description.is_empty() {
                 r.on_hover_text(&field.description);

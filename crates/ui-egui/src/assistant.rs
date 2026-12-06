@@ -168,7 +168,7 @@ impl State {
                 let typed = !self.passphrase.0.is_empty();
                 go = ui.add_enabled(typed, egui::Button::new(t("Unlock"))).clicked();
                 let width = ui.available_width().max(40.0);
-                let r = ui.add_sized([width, 20.0], TextEdit::singleline(&mut self.passphrase.0).password(true)).labelled_by(l.id);
+                let r = ui.add_sized([width, 20.0], crate::lang::field(&mut self.passphrase.0).password(true)).labelled_by(l.id);
                 go |= typed && r.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
             });
         });
@@ -193,7 +193,7 @@ impl State {
         ui.row(|ui| {
             let l = ui.label(t("API key:"));
             let width = ui.available_width();
-            let edit = TextEdit::singleline(&mut self.key.0).password(true).hint_text(self.provider.env());
+            let edit = crate::lang::field(&mut self.key.0).password(true).hint_text(self.provider.env());
             if ui.add_sized([width, 20.0], edit).labelled_by(l.id).changed() {
                 self.key_saved = false;
                 self.resave();
@@ -229,7 +229,7 @@ impl State {
                 save = ui.add_enabled(ready, egui::Button::new(t("Save the key"))).clicked();
                 let width = ui.available_width().max(40.0);
                 let hint = tf("At least {} characters", &[&seal::PASSPHRASE_MIN.to_string()]);
-                ui.add_sized([width, 20.0], TextEdit::singleline(&mut self.passphrase.0).password(true).hint_text(hint)).labelled_by(l.id);
+                ui.add_sized([width, 20.0], crate::lang::field(&mut self.passphrase.0).password(true).hint_text(hint)).labelled_by(l.id);
             });
         });
         if save {
@@ -500,7 +500,7 @@ impl BimApp {
                     }
                 });
                 let width = ui.available_width().max(40.0);
-                ui.add_sized([width, 20.0], TextEdit::singleline(&mut a.model).hint_text(a.provider.default_model())).labelled_by(l.id);
+                ui.add_sized([width, 20.0], crate::lang::field(&mut a.model).hint_text(a.provider.default_model())).labelled_by(l.id);
             });
         });
         heading(ui, msg!("API key"));

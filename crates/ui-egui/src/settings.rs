@@ -845,7 +845,7 @@ impl BimApp {
             let mut folder = String::new();
             ui.row(|ui| {
                 ui.label(t("Folder for new projects"));
-                ui.add(egui::TextEdit::singleline(&mut folder).desired_width(220.0));
+                ui.add(egui::crate::lang::field(&mut folder).desired_width(220.0));
             });
         });
     }

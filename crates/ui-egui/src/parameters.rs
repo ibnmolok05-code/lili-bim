@@ -542,7 +542,7 @@ fn tick(ui: &mut Ui, on: &mut bool, label: &str) -> bool {
 fn field(ui: &mut Ui, text: &mut String, width: f32, label: &str) -> egui::Response {
     // Sized, not asked for: in a table's grid a field wanting a width gets what's left of the column.
     let height = ui.spacing().interact_size.y;
-    let r = ui.add_sized([width, height], TextEdit::singleline(text));
+    let r = ui.add_sized([width, height], crate::lang::field(text));
     r.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, true, label));
     r
 }

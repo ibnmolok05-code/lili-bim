@@ -3261,7 +3261,7 @@ impl BimApp {
             Some((i, k, t)) if focused && *i == id && k == key => t.clone(),
             _ => current.clone(),
         };
-        let r = ui.add(TextEdit::singleline(&mut typed).id(wid).desired_width(f32::INFINITY).hint_text(hint)).labelled_by(label);
+        let r = ui.add(crate::lang::field(&mut typed).id(wid).desired_width(f32::INFINITY).hint_text(hint)).labelled_by(label);
         if r.has_focus() {
             self.edit = Some((id, key.to_string(), typed));
             return None;
@@ -3859,7 +3859,7 @@ impl BimApp {
                             match unused(key) {
                                 Some(why) => {
                                     tb.row(label, |ui, l| {
-                                        ui.add_enabled(false, TextEdit::singleline(typed).desired_width(ui.available_width()))
+                                        ui.add_enabled(false, crate::lang::field(typed).desired_width(ui.available_width()))
                                             .on_disabled_hover_text(t(why))
                                             .labelled_by(l)
                                     });
@@ -4047,7 +4047,7 @@ fn layer_editor(ui: &mut Ui, layers: &mut Vec<LayerRow>, units: Units, materials
                 }
             });
             c.response.labelled_by(material.id);
-            ui.add_sized([70.0, 20.0], TextEdit::singleline(typed).hint_text(units.name())).labelled_by(thickness.id);
+            ui.add_sized([70.0, 20.0], crate::lang::field(typed).hint_text(units.name())).labelled_by(thickness.id);
             if variable
                 && ui.checkbox(var, t("Variable")).on_hover_text(t("Takes up a shaped top's falls: one layer at most")).changed()
                 && *var
@@ -4568,7 +4568,7 @@ impl BimApp {
                 });
                 ui.add_space(6.0);
                 let l = ui.label(t("Name:"));
-                ui.add(TextEdit::singleline(&mut d.name).desired_width(300.0)).labelled_by(l.id);
+                ui.add(crate::lang::field(&mut d.name).desired_width(300.0)).labelled_by(l.id);
             });
             crate::popup::footer(ui, |ui| {
                 ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
@@ -4750,7 +4750,7 @@ impl BimApp {
                             ui.label(RichText::new(t("Calculated Value")).strong());
                             Grid::new("calculated").num_columns(2).spacing(vec2(12.0, 6.0)).min_col_width(130.0).show(ui, |ui| {
                                 let l = ui.label(t("Name"));
-                                ui.add(TextEdit::singleline(name).desired_width(240.0)).labelled_by(l.id);
+                                ui.add(crate::lang::field(name).desired_width(240.0)).labelled_by(l.id);
                                 ui.end_row();
                                 let l = ui.label(t("Type"));
                                 let now = RESULTS.iter().find(|(k, _)| k == kind).map_or("Number", |(_, n)| n);
@@ -4762,7 +4762,7 @@ impl BimApp {
                                 c.response.labelled_by(l.id);
                                 ui.end_row();
                                 let l = ui.label(t("Formula"));
-                                ui.add(TextEdit::singleline(formula).desired_width(240.0).hint_text("Area * 120")).labelled_by(l.id);
+                                ui.add(crate::lang::field(formula).desired_width(240.0).hint_text("Area * 120")).labelled_by(l.id);
                                 ui.end_row();
                             });
                             ui.row(|ui| {

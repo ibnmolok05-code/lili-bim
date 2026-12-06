@@ -60,7 +60,7 @@ impl BimApp {
                 ui.add_space(6.0);
                 Grid::new("point-cloud-grid").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
                     let l = ui.label(t("Name"));
-                    ui.add_sized([220.0, 20.0], TextEdit::singleline(&mut b.name)).labelled_by(l.id);
+                    ui.add_sized([220.0, 20.0], crate::lang::field(&mut b.name)).labelled_by(l.id);
                     ui.end_row();
                     let l = ui.label(t("Units"));
                     let c = egui::ComboBox::from_id_salt("point-cloud-units").selected_text(b.units).show_ui(ui, |ui| {
@@ -71,7 +71,7 @@ impl BimApp {
                     c.response.labelled_by(l.id);
                     ui.end_row();
                     let l = ui.label(t("Spacing (mm)"));
-                    ui.add_sized([220.0, 20.0], TextEdit::singleline(&mut b.spacing).hint_text(t("all the points"))).labelled_by(l.id);
+                    ui.add_sized([220.0, 20.0], crate::lang::field(&mut b.spacing).hint_text(t("all the points"))).labelled_by(l.id);
                     ui.end_row();
                 });
                 ui.add_space(6.0);

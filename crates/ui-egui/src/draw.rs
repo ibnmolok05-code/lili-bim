@@ -51,7 +51,7 @@ enum Field {
 
 /// A single-line field `width` wide, its text in the error colour while `bad`.
 fn field(text: &mut String, width: f32, bad: bool) -> TextEdit<'_> {
-    let edit = TextEdit::singleline(text).desired_width(width);
+    let edit = crate::lang::field(text).desired_width(width);
     if bad { edit.text_color(pal().error) } else { edit }
 }
 
@@ -743,7 +743,7 @@ impl BimApp {
             let l = ui.label(t("Arc Length:"));
             ui.add(field(arc, 70.0, bad == Some(Field::ArcLength))).labelled_by(l.id);
             let l = ui.label(t("Revision:"));
-            ui.add(TextEdit::singleline(revision).desired_width(90.0)).labelled_by(l.id);
+            ui.add(crate::lang::field(revision).desired_width(90.0)).labelled_by(l.id);
         }
     }
 

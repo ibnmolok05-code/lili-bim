@@ -87,7 +87,7 @@ impl BimApp {
                 ui.add_space(6.0);
                 Grid::new("import-cad-grid").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
                     let l = ui.label(t("Name"));
-                    ui.add_sized([220.0, 20.0], TextEdit::singleline(&mut b.name)).labelled_by(l.id);
+                    ui.add_sized([220.0, 20.0], crate::lang::field(&mut b.name)).labelled_by(l.id);
                     ui.end_row();
                     let l = ui.label(t("Colors"));
                     let now = COLORS.iter().find(|(k, _)| *k == b.colors).map_or("Preserve", |(_, n)| n);

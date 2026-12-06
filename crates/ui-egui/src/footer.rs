@@ -307,7 +307,7 @@ impl BimApp {
                 ui.visuals_mut().extreme_bg_color = pal().surface;
                 ui.visuals_mut().widgets.inactive.bg_stroke = Stroke::new(1.0, pal().border);
                 let l = ui.label(t("Custom"));
-                let edit = ui.add(TextEdit::singleline(&mut self.scale_text).desired_width(96.0)).labelled_by(l.id);
+                let edit = ui.add(crate::lang::field(&mut self.scale_text).desired_width(96.0)).labelled_by(l.id);
                 if edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
                     match units.parse_scale(&self.scale_text) {
                         Some(n) => {

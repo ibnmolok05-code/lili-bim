@@ -318,7 +318,7 @@ impl BimApp {
                         self.browser_find.clear();
                     }
                     let hint = if focused { String::new() } else { t("Search…").to_string() };
-                    let edit = TextEdit::singleline(&mut self.browser_find)
+                    let edit = crate::lang::field(&mut self.browser_find)
                         .id(id)
                         .hint_text(hint)
                         .frame(egui::Frame::NONE)

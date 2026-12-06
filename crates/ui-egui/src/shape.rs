@@ -342,7 +342,7 @@ impl BimApp {
         let mut done = None;
         match &mut self.shape_label_edit {
             Some((p, typed)) if p.dist(q) <= TOL => {
-                let edit = ui.put(at.expand2(vec2(18.0, 2.0)), TextEdit::singleline(typed).id(field).horizontal_align(Align::Center));
+                let edit = ui.put(at.expand2(vec2(18.0, 2.0)), crate::lang::field(typed).id(field).horizontal_align(Align::Center));
                 if edit.lost_focus() {
                     done = Some(ui.input(|i| !i.key_pressed(Key::Escape)).then(|| typed.clone()));
                 } else if !edit.has_focus() {

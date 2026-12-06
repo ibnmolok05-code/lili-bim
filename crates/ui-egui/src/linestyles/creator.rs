@@ -111,7 +111,7 @@ pub(super) fn window(ctx: &Context, d: &mut LineStylesDialog) {
         crate::popup::body(ui, |ui| {
             ui.row(|ui| {
                 let label = ui.label(t("Pattern Name"));
-                let r = ui.add_sized([320.0, 24.0], TextEdit::singleline(&mut editor.name));
+                let r = ui.add_sized([320.0, 24.0], crate::lang::field(&mut editor.name));
                 r.labelled_by(label.id);
             });
             ui.add_space(8.0);
@@ -204,7 +204,7 @@ pub(super) fn window(ctx: &Context, d: &mut LineStylesDialog) {
                                 Segment::Text { size, text, .. } => {
                                     ui.label(t("Size"));
                                     number(ui, size, tf("Segment {} Size", &[&n]), MIN_SEGMENT, MAX_SEGMENT, " mm");
-                                    let r = ui.add_sized([240.0, 24.0], TextEdit::singleline(text).char_limit(256));
+                                    let r = ui.add_sized([240.0, 24.0], crate::lang::field(text).char_limit(256));
                                     r.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, true, tf("Segment {} Text", &[&n])));
                                 }
                                 _ => {}

@@ -263,7 +263,7 @@ fn material_label(material: &str) -> &str {
 
 /// A text field of `width`, named `name` for screen readers.
 fn text_field(ui: &mut Ui, text: &mut String, width: f32, name: String) {
-    let r = ui.add_sized([width, 22.0], TextEdit::singleline(text));
+    let r = ui.add_sized([width, 22.0], crate::lang::field(text));
     r.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, true, name.clone()));
 }
 

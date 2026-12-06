@@ -407,7 +407,7 @@ impl BimApp {
                         ui.row(|ui| {
                             let l = ui.label(t("Destination"));
                             let hint = t("Asked when published");
-                            let edit = TextEdit::singleline(&mut d.draft.folder).char_limit(publish::MAX_PATH).hint_text(hint);
+                            let edit = crate::lang::field(&mut d.draft.folder).char_limit(publish::MAX_PATH).hint_text(hint);
                             ui.add_sized([420.0, 20.0], edit)
                                 .labelled_by(l.id)
                                 .on_hover_text(t("A folder. One that isn't absolute is beside the project's file."));
@@ -608,7 +608,7 @@ impl BimApp {
                 Naming::Duplicate => t("Name of the copy"),
                 Naming::Rename => t("Rename to"),
             });
-            let edit = TextEdit::singleline(name).char_limit(publish::MAX_NAME).desired_width(SETS - 8.0);
+            let edit = crate::lang::field(name).char_limit(publish::MAX_NAME).desired_width(SETS - 8.0);
             let r = ui.add(edit).labelled_by(l.id);
             r.request_focus();
             let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
@@ -693,7 +693,7 @@ impl BimApp {
                         ui.row(|ui| {
                             let l = ui.label(RichText::new(t("Folder")).strong());
                             let edit =
-                                TextEdit::singleline(&mut folder.name).char_limit(publish::MAX_NAME).hint_text(t("The destination itself"));
+                                crate::lang::field(&mut folder.name).char_limit(publish::MAX_NAME).hint_text(t("The destination itself"));
                             ui.add_sized([220.0, 20.0], edit).labelled_by(l.id).on_hover_text(t("A / puts it inside another: Issue/PDF"));
                             let next = next_entry(model, registry, folder).filter(|_| folder.entries.len() < publish::MAX_ENTRIES);
                             let add = ui.add_enabled(next.is_some(), egui::Button::new(t("Add Print Set")));
@@ -871,7 +871,7 @@ impl BimApp {
                             .and_then(|g| export::kind_of(model, model.elements.id(g)));
                         (&mut rule.template, export::default_name(kind.unwrap_or(export::Kind::Sheet)).to_string())
                     };
-                    let edit = TextEdit::singleline(text).char_limit(naming::MAX_TEMPLATE).hint_text(hint);
+                    let edit = crate::lang::field(text).char_limit(naming::MAX_TEMPLATE).hint_text(hint);
                     ui.add_sized([440.0, 20.0], edit).labelled_by(l.id).on_hover_text(t("A / makes a folder; {{ and }} are braces"));
                 });
                 let template = if combined { rule.combined.clone() } else { rule.template.clone() };
@@ -882,9 +882,9 @@ impl BimApp {
                 ui.add_space(6.0);
                 ui.row(|ui| {
                     ui.label(t("Add a parameter"));
-                    ui.add(TextEdit::singleline(&mut rule.find).hint_text(t("Search…")).desired_width(200.0));
+                    ui.add(crate::lang::field(&mut rule.find).hint_text(t("Search…")).desired_width(200.0));
                     let l = ui.label(t("Separator"));
-                    ui.add(TextEdit::singleline(&mut rule.separator).char_limit(8).desired_width(50.0)).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut rule.separator).char_limit(8).desired_width(50.0)).labelled_by(l.id);
                     if ui.button(t("Clear")).clicked() {
                         if combined { rule.combined.clear() } else { rule.template.clear() }
                     }

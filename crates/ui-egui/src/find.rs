@@ -137,7 +137,7 @@ impl BimApp {
             Frame::popup(ui.style()).fill(pal().surface).show(ui, |ui| {
                 ui.set_width(460.0);
                 let field = ui.add(
-                    TextEdit::singleline(&mut query)
+                    crate::lang::field(&mut query)
                         .hint_text(t("Find a tool, a view or a setting"))
                         .desired_width(f32::INFINITY)
                         .font(egui::TextStyle::Heading),

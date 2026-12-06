@@ -442,14 +442,14 @@ fn number_row(ui: &mut Ui, label: &str, value: &mut Expr, values: &BTreeMap<Stri
         .row(|ui| {
             if tied || !editable {
                 let mut shown = worth(value, values).map(crate::editor::number_text).unwrap_or_else(|| "?".into());
-                ui.add_enabled(false, TextEdit::singleline(&mut shown).desired_width(width)).labelled_by(l.id);
+                ui.add_enabled(false, crate::lang::field(&mut shown).desired_width(width)).labelled_by(l.id);
             } else {
                 // What is typed stays as typed while the field has the focus, so "2." is not read back as "2".
                 let key = ui.make_persistent_id(("number-row", label));
                 let mut text = ui
                     .data(|w| w.get_temp::<String>(key))
                     .unwrap_or_else(|| worth(value, values).map(crate::editor::number_text).unwrap_or_default());
-                let r = ui.add(TextEdit::singleline(&mut text).desired_width(width)).labelled_by(l.id);
+                let r = ui.add(crate::lang::field(&mut text).desired_width(width)).labelled_by(l.id);
                 if r.changed()
                     && let Ok(x) = text.trim().parse::<f64>()
                     && x.is_finite()
@@ -503,9 +503,9 @@ fn material_row(ui: &mut Ui, material: &mut String, values: &BTreeMap<String, Va
                     Some(Val::Text(m)) => m.clone(),
                     _ => String::new(),
                 };
-                ui.add_enabled(false, TextEdit::singleline(&mut shown).desired_width(width)).labelled_by(l.id);
+                ui.add_enabled(false, crate::lang::field(&mut shown).desired_width(width)).labelled_by(l.id);
             } else {
-                ui.add(TextEdit::singleline(material).desired_width(width)).labelled_by(l.id);
+                ui.add(crate::lang::field(material).desired_width(width)).labelled_by(l.id);
             }
             equals(ui, label, tied)
         })
@@ -664,7 +664,7 @@ pub(crate) fn point_properties(
     });
     group(ui, msg!("Identity Data"), |ui| {
         let l = ui.label(t("Name"));
-        ui.add(TextEdit::singleline(&mut node.name).desired_width(f32::INFINITY)).labelled_by(l.id);
+        ui.add(crate::lang::field(&mut node.name).desired_width(f32::INFINITY)).labelled_by(l.id);
         ui.end_row();
     });
     if let Some(e) = problem {
@@ -718,7 +718,7 @@ pub(crate) fn associate(
             if let Some((name, instance)) = &mut a.new {
                 egui::Grid::new("parameter-properties").num_columns(2).spacing(egui::vec2(12.0, 6.0)).show(ui, |ui| {
                     let l = ui.label(t("Name:"));
-                    ui.add_sized([220.0, ui.spacing().interact_size.y], TextEdit::singleline(name)).labelled_by(l.id);
+                    ui.add_sized([220.0, ui.spacing().interact_size.y], crate::lang::field(name)).labelled_by(l.id);
                     ui.end_row();
                     ui.label("");
                     ui.row(|ui| {

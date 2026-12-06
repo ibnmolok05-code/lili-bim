@@ -657,12 +657,12 @@ impl BimApp {
                         }
                         ui.row(|ui| {
                             ui.label(t("Code:"));
-                            ui.add_sized([220.0, 22.0], egui::TextEdit::singleline(&mut d.code).hint_text("XXXX-XXXX-XXXX-XXXX"));
+                            ui.add_sized([220.0, 22.0], egui::crate::lang::field(&mut d.code).hint_text("XXXX-XXXX-XXXX-XXXX"));
                         });
                         ui.row(|ui| {
                             ui.label(t("Address:"));
                             let hint = t("on this network, none");
-                            ui.add_sized([220.0, 22.0], egui::TextEdit::singleline(&mut d.address).hint_text(hint));
+                            ui.add_sized([220.0, 22.0], egui::crate::lang::field(&mut d.address).hint_text(hint));
                         });
                         if let Some(digits) = d.shown.as_ref().filter(|_| d.joining.is_some()) {
                             let said = bimcraft_i18n::msg!("Asking the host to let you in. Read out these digits: the host lets you in only if they see the same: {}");
@@ -737,11 +737,11 @@ impl BimApp {
         ui.add_space(6.0);
         ui.row(|ui| {
             ui.label(t("Your name:"));
-            ui.add_sized([200.0, 22.0], egui::TextEdit::singleline(&mut p.name).char_limit(bimcraft_cowork::MAX_NAME));
+            ui.add_sized([200.0, 22.0], egui::crate::lang::field(&mut p.name).char_limit(bimcraft_cowork::MAX_NAME));
         });
         ui.row(|ui| {
             ui.label(t("Listen on:"));
-            ui.add_sized([140.0, 22.0], egui::TextEdit::singleline(&mut p.addr));
+            ui.add_sized([140.0, 22.0], egui::crate::lang::field(&mut p.addr));
             ui.label(t("port"));
             ui.add(egui::DragValue::new(&mut p.port).range(1..=u16::MAX).update_while_editing(false));
         });

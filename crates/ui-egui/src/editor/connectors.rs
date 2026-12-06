@@ -224,7 +224,7 @@ pub(crate) fn connector_properties(ed: &mut FamilyEditor, ui: &mut Ui, i: usize)
     let kind = c.base.kind;
     document::group(ui, msg!("Identity Data"), |ui| {
         ui.label(t("Name"));
-        let r = ui.add_sized([w, ui.spacing().interact_size.y], TextEdit::singleline(&mut c.base.name).id_salt(("fe-connector-name", i)));
+        let r = ui.add_sized([w, ui.spacing().interact_size.y], crate::lang::field(&mut c.base.name).id_salt(("fe-connector-name", i)));
         r.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, true, format!("{} {n}", t("Connector Name"))));
         ui.end_row();
     });

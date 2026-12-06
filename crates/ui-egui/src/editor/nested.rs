@@ -164,7 +164,7 @@ fn width(ui: &Ui) -> f32 {
 /// what was typed, read by `parse`, when it changed and reads.
 fn typed(ui: &mut Ui, key: UiId, label: egui::Id, shown: String, w: f32, parse: impl Fn(&str) -> Option<f64>) -> Option<f64> {
     let mut text = ui.data(|d| d.get_temp::<String>(key)).unwrap_or(shown);
-    let r = ui.add(TextEdit::singleline(&mut text).desired_width(w)).labelled_by(label);
+    let r = ui.add(crate::lang::field(&mut text).desired_width(w)).labelled_by(label);
     let read = r.changed().then(|| parse(&text)).flatten().filter(|x| x.is_finite() && x.abs() <= LIMIT);
     if r.has_focus() {
         ui.data_mut(|d| d.insert_temp(key, text));
@@ -208,7 +208,7 @@ impl Rows<'_> {
                 }
                 Expr::Formula(_) => {
                     let mut shown = worth(e, self.values).map(show).unwrap_or_else(|| "?".into());
-                    ui.add_enabled(false, TextEdit::singleline(&mut shown).desired_width(w)).labelled_by(l.id);
+                    ui.add_enabled(false, crate::lang::field(&mut shown).desired_width(w)).labelled_by(l.id);
                 }
             }
             if equals(ui, label, self.bound(e, kind)) {
@@ -234,7 +234,7 @@ impl Rows<'_> {
             };
             if self.bound(e, kind) {
                 let mut shown = worked_out(e, kind, self.values);
-                ui.add_enabled(false, TextEdit::singleline(&mut shown).desired_width(w)).labelled_by(l.id);
+                ui.add_enabled(false, crate::lang::field(&mut shown).desired_width(w)).labelled_by(l.id);
             } else if kind == Holds::Material {
                 let c =
                     ComboBox::from_id_salt(("nested-material", &id)).selected_text(text.clone()).width(w).truncate().show_ui(ui, |ui| {
@@ -245,7 +245,7 @@ impl Rows<'_> {
                         }
                     });
                 c.response.labelled_by(l.id);
-            } else if ui.add(TextEdit::singleline(&mut text).desired_width(w)).labelled_by(l.id).changed() {
+            } else if ui.add(crate::lang::field(&mut text).desired_width(w)).labelled_by(l.id).changed() {
                 *e = Expr::Formula(text.clone());
             }
             if equals(ui, label, self.bound(e, kind)) {

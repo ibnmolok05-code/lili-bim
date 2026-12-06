@@ -141,7 +141,7 @@ impl BimApp {
                     ui.row(|ui| {
                         let label = if *naming == Naming::New { t("New name") } else { t("Rename to") };
                         let l = ui.label(label);
-                        let edit = egui::TextEdit::singleline(name).char_limit(bimcraft_core::printset::MAX_NAME).desired_width(240.0);
+                        let edit = egui::crate::lang::field(name).char_limit(bimcraft_core::printset::MAX_NAME).desired_width(240.0);
                         let r = ui.add(edit).labelled_by(l.id);
                         r.request_focus();
                         let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
@@ -167,7 +167,7 @@ impl BimApp {
                 ui.row_top(|ui| {
                     ui.vertical(|ui| {
                         ui.set_width(440.0);
-                        ui.add(egui::TextEdit::singleline(&mut d.find).hint_text(t("Search…")).desired_width(440.0));
+                        ui.add(egui::crate::lang::field(&mut d.find).hint_text(t("Search…")).desired_width(440.0));
                         egui::Frame::new().stroke(egui::Stroke::new(1.0, pal().border)).inner_margin(4.0).show(ui, |ui| {
                             egui::ScrollArea::vertical().id_salt("print-set-list").min_scrolled_height(LIST).max_height(LIST).show(
                                 ui,
@@ -289,7 +289,7 @@ impl BimApp {
                 ui.label(tf("A print set of the {} views and sheets picked.", &[&n.views.len().to_string()]));
                 ui.row(|ui| {
                     let l = ui.label(t("Name"));
-                    let edit = egui::TextEdit::singleline(&mut n.name).char_limit(bimcraft_core::printset::MAX_NAME).desired_width(240.0);
+                    let edit = egui::crate::lang::field(&mut n.name).char_limit(bimcraft_core::printset::MAX_NAME).desired_width(240.0);
                     let r = ui.add(edit).labelled_by(l.id);
                     r.request_focus();
                     ok = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));

@@ -560,7 +560,7 @@ fn rules(ui: &mut Ui, rows: &mut [Rule], units: Units, code: &str) {
                     Holds::Degrees => "°",
                     Holds::Number => "",
                 };
-                ui.add_enabled(rule.on[side], TextEdit::singleline(&mut rule.typed[side]).desired_width(64.0).hint_text(hint));
+                ui.add_enabled(rule.on[side], crate::lang::field(&mut rule.typed[side]).desired_width(64.0).hint_text(hint));
             }
             ui.end_row();
         }

@@ -1043,7 +1043,7 @@ impl FamilyEditor {
             crate::popup::body(ui, |ui| {
                 Grid::new("family-dimension-parameter-grid").num_columns(2).spacing(vec2(12.0, 6.0)).show(ui, |ui| {
                     let l = ui.label(t("Name"));
-                    ui.add(TextEdit::singleline(&mut c.name).desired_width(220.0)).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut c.name).desired_width(220.0)).labelled_by(l.id);
                     ui.end_row();
                     ui.label("");
                     ui.row(|ui| {

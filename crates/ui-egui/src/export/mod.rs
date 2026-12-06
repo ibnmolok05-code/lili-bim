@@ -881,7 +881,7 @@ fn page_setup(
                     p.pages = Some(Pages::List(if list.trim().is_empty() { "1".to_string() } else { list.clone() }));
                 }
                 if let Some(Pages::List(text)) = &mut p.pages {
-                    let edit = egui::TextEdit::singleline(text).hint_text("1, 3, 5-7").char_limit(page::MAX_PAGE_LIST).desired_width(150.0);
+                    let edit = egui::crate::lang::field(text).hint_text("1, 3, 5-7").char_limit(page::MAX_PAGE_LIST).desired_width(150.0);
                     ui.add(edit)
                         .on_hover_text(t("Page numbers and runs of them, by commas: 1, 3, 5-7"))
                         .widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::TextEdit, true, t("Pages to print")));
@@ -937,7 +937,7 @@ pub(crate) fn pdf_settings(ui: &mut Ui, s: &mut bimcraft_core::pdf::Settings) {
         let text_row = |ui: &mut Ui, label: &str, value: &mut Option<String>, id: &str| {
             ui.label(t(label));
             let mut text = value.clone().unwrap_or_default();
-            if ui.add_sized([220.0, 20.0], egui::TextEdit::singleline(&mut text).id_salt(id)).changed() {
+            if ui.add_sized([220.0, 20.0], egui::crate::lang::field(&mut text).id_salt(id)).changed() {
                 *value = Some(text).filter(|t| !t.trim().is_empty());
             }
             ui.end_row();
@@ -1188,7 +1188,7 @@ fn pdf_tool_row(ui: &mut Ui, label: &str, default_label: &str, value: &mut Optio
             let mut use_default = value.is_none();
             let mut text = value.clone().unwrap_or_else(|| default.to_string());
             let response = ui.add_enabled_ui(!use_default, |ui| {
-                ui.add_sized([220.0, 20.0], egui::TextEdit::singleline(&mut text))
+                ui.add_sized([220.0, 20.0], egui::crate::lang::field(&mut text))
                     .labelled_by(label.id)
                     .on_hover_text(t("Leave blank to omit this entry."))
             });

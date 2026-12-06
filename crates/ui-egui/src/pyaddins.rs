@@ -497,7 +497,7 @@ impl BimApp {
                 // Exactly what is left beside the button: a field asked for more (its margin comes on top of the width it is
                 // given) would widen the docked palette a little every frame.
                 let w = (ui.available_width() - 26.0 - ui.spacing().item_spacing.x).max(40.0);
-                let edit = TextEdit::singleline(&mut self.pyaddins.search).hint_text(t("Search scripts…"));
+                let edit = crate::lang::field(&mut self.pyaddins.search).hint_text(t("Search scripts…"));
                 ui.add_sized([w, 22.0], edit);
                 if crate::icon_button(ui, Icon::Script, msg!("New Script")).clicked() {
                     self.pyaddins.new_script = Some(self.pyaddins.free_name());
@@ -704,7 +704,7 @@ impl BimApp {
                                 Kind::Length => self.session.model.length(0.0),
                                 _ => String::new(),
                             };
-                            ui.add_sized([width - 8.0, 22.0], TextEdit::singleline(s).id(id).hint_text(hint)).labelled_by(named);
+                            ui.add_sized([width - 8.0, 22.0], crate::lang::field(s).id(id).hint_text(hint)).labelled_by(named);
                         }
                     }
                 }
@@ -744,9 +744,9 @@ impl BimApp {
         let Some(store) = self.pyaddins.store.clone() else { return };
         let width = ui.available_width() - 8.0;
         ui.label(RichText::new(t("Button label")).small().color(pal().muted));
-        ui.add_sized([width, 22.0], TextEdit::singleline(&mut self.pyaddins.draft.0));
+        ui.add_sized([width, 22.0], crate::lang::field(&mut self.pyaddins.draft.0));
         ui.label(RichText::new(t("Ribbon panel")).small().color(pal().muted));
-        ui.add_sized([width, 22.0], TextEdit::singleline(&mut self.pyaddins.draft.1));
+        ui.add_sized([width, 22.0], crate::lang::field(&mut self.pyaddins.draft.1));
         let tip = t("A button on the PyAddins tab that runs this script with the values in the form now");
         if ui.button(t("Make Button")).on_hover_text(tip).clicked() {
             let made = self.form_values(name).and_then(|inputs| {
@@ -833,11 +833,11 @@ impl BimApp {
                     };
                     ui.add_space(6.0);
                     let r = ui.label(t("Path to Python"));
-                    ui.add(TextEdit::singleline(&mut d.python).hint_text("python3").desired_width(f32::INFINITY)).labelled_by(r.id);
+                    ui.add(crate::lang::field(&mut d.python).hint_text("python3").desired_width(f32::INFINITY)).labelled_by(r.id);
                     ui.add_space(6.0);
                     let r = ui.label(t("Editor"));
                     let hint = t("the system's editor for Python, else for text");
-                    ui.add(TextEdit::singleline(&mut d.editor).hint_text(hint).desired_width(f32::INFINITY)).labelled_by(r.id);
+                    ui.add(crate::lang::field(&mut d.editor).hint_text(hint).desired_width(f32::INFINITY)).labelled_by(r.id);
                     if let Some(store) = &self.pyaddins.store {
                         ui.add_space(6.0);
                         ui.label(RichText::new(tf("Scripts are kept in {}", &[&store.dir.display().to_string()])).small().color(pal().muted));
@@ -901,7 +901,7 @@ impl BimApp {
             let r = Modal::new(UiId::new("pyaddins-new"), t("New Script")).width(420.0).show(ctx, |ui| {
                 crate::popup::body(ui, |ui| {
                     ui.label(t("Name"));
-                    let r = ui.add(TextEdit::singleline(&mut name).desired_width(f32::INFINITY));
+                    let r = ui.add(crate::lang::field(&mut name).desired_width(f32::INFINITY));
                     r.request_focus();
                     make |= r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
                 });

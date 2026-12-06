@@ -345,7 +345,7 @@ impl BimApp {
         }
         ui.row(|ui| {
             let label = ui.label(t("Preset name:"));
-            ui.add(TextEdit::singleline(&mut self.preset_name).desired_width(180.0)).labelled_by(label.id);
+            ui.add(crate::lang::field(&mut self.preset_name).desired_width(180.0)).labelled_by(label.id);
             if ui
                 .button(t("Save Preset"))
                 .on_hover_text(t(

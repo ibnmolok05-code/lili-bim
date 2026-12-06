@@ -523,7 +523,7 @@ fn rule_field(ui: &mut Ui, units: Units, key: &str, unit: &str, label: &str, v: 
             let r = if s.chars().count() > 40 {
                 ui.add(egui::TextEdit::multiline(s).desired_width(420.0).desired_rows(2))
             } else {
-                ui.add(egui::TextEdit::singleline(s).desired_width(260.0))
+                ui.add(egui::crate::lang::field(s).desired_width(260.0))
             };
             r.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, true, label));
         }
@@ -763,7 +763,7 @@ fn room_kinds(ui: &mut Ui, units: Units, v: &mut Value) {
                 let Value::Object(o) = row else { continue };
                 let n = (i + 1).to_string();
                 let mut kind = o.get("kind").and_then(Value::as_str).unwrap_or("").to_string();
-                let r = ui.add(egui::TextEdit::singleline(&mut kind).desired_width(130.0));
+                let r = ui.add(egui::crate::lang::field(&mut kind).desired_width(130.0));
                 r.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, true, tf("Kind {} name", &[&n])));
                 if r.changed() {
                     o.insert("kind".into(), json!(kind));
@@ -773,7 +773,7 @@ fn room_kinds(ui: &mut Ui, units: Units, v: &mut Value) {
                     o.get("names").and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_str).map(String::from).collect();
                 let id = ui.id().with(("room-kind-names", i));
                 let mut text = ui.data(|d| d.get_temp::<String>(id)).unwrap_or_else(|| names.join(", "));
-                let r = ui.add(egui::TextEdit::singleline(&mut text).desired_width(240.0).hint_text(t("bedroom, dormitório")));
+                let r = ui.add(egui::crate::lang::field(&mut text).desired_width(240.0).hint_text(t("bedroom, dormitório")));
                 r.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, true, tf("Kind {} room names", &[&n])));
                 if r.changed() {
                     let list: Vec<String> = text.split(',').map(str::trim).filter(|x| !x.is_empty()).map(String::from).collect();
@@ -968,7 +968,7 @@ fn amendments(ui: &mut Ui, m: &Model, d: &mut CodesDialog, tab: &mut Tab, all: &
             c.response.widget_info(|| WidgetInfo::labeled(WidgetType::ComboBox, true, t("Choose Amendments")));
         }
         let l = ui.label(t("New amendment:"));
-        ui.add(egui::TextEdit::singleline(&mut d.amendment).desired_width(160.0).hint_text(t("Name"))).labelled_by(l.id);
+        ui.add(egui::crate::lang::field(&mut d.amendment).desired_width(160.0).hint_text(t("Name"))).labelled_by(l.id);
         actions.create = ui
             .add_enabled(!d.amendment.trim().is_empty(), egui::Button::new(t("Create Amendment")))
             .on_hover_text(t("Make a new, empty amendment for this project. Your changes will be saved in it."))
@@ -1047,7 +1047,7 @@ fn discipline_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Act
     if custom {
         ui.row(|ui| {
             let l = ui.label(t("Save as:"));
-            ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(240.0).hint_text(t("Name"))).labelled_by(l.id);
+            ui.add(egui::crate::lang::field(&mut d.name).desired_width(240.0).hint_text(t("Name"))).labelled_by(l.id);
             actions.save = ui.add_enabled(!d.name.trim().is_empty(), egui::Button::new(t("Save Code"))).clicked();
             ui.label(RichText::new(t("If you don't save it, your changes still apply to this project.")).color(pal().muted).small());
         });
@@ -1070,7 +1070,7 @@ fn discipline_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Act
     ui.row_top(|ui| {
         ui.vertical(|ui| {
             ui.set_width(230.0);
-            let r = ui.add(egui::TextEdit::singleline(&mut d.search).hint_text(t("🔍 find a rule…")).desired_width(220.0));
+            let r = ui.add(egui::crate::lang::field(&mut d.search).hint_text(t("🔍 find a rule…")).desired_width(220.0));
             r.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, true, t("Find a rule")));
             ui.add_space(4.0);
             if disc == Discipline::Electrical {
@@ -1418,7 +1418,7 @@ fn overview_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Actio
             let mut text = d.site.get(key).and_then(Value::as_str).unwrap_or("").to_string();
             let allowed = codes::SITE_TEXTS.iter().find(|(k, _)| *k == key).map_or(&[][..], |(_, a)| *a);
             if allowed.is_empty() {
-                if ui.add(egui::TextEdit::singleline(&mut text).desired_width(120.0)).changed() {
+                if ui.add(egui::crate::lang::field(&mut text).desired_width(120.0)).changed() {
                     if text.trim().is_empty() {
                         d.site.remove(key);
                     } else {
@@ -1455,7 +1455,7 @@ fn site_source(ui: &mut Ui, d: &mut CodesDialog, key: &str) {
     let sources = d.site.entry("sources").or_insert_with(|| json!({}));
     let Some(o) = sources.as_object_mut() else { return };
     let mut text = o.get(key).and_then(Value::as_str).unwrap_or("").to_string();
-    if ui.add(egui::TextEdit::singleline(&mut text).desired_width(260.0).hint_text(t("where this number comes from"))).changed() {
+    if ui.add(egui::crate::lang::field(&mut text).desired_width(260.0).hint_text(t("where this number comes from"))).changed() {
         if text.trim().is_empty() {
             o.remove(key);
         } else {

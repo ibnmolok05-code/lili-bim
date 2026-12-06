@@ -114,11 +114,11 @@ impl BimApp {
                 ui.label(RichText::new(t("Identity Data")).strong());
                 Grid::new("project-info-fields").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
                     let l = ui.label(t("Project Name"));
-                    ui.add(TextEdit::singleline(&mut d.name).desired_width(320.0)).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut d.name).desired_width(320.0)).labelled_by(l.id);
                     ui.end_row();
                     for (key, label, v) in &mut d.fields {
                         let l = ui.label(t(label));
-                        let edit = if *key == "address" { TextEdit::multiline(v).desired_rows(3) } else { TextEdit::singleline(v) };
+                        let edit = if *key == "address" { TextEdit::multiline(v).desired_rows(3) } else { crate::lang::field(v) };
                         ui.add(edit.desired_width(320.0)).labelled_by(l.id);
                         ui.end_row();
                     }
@@ -140,7 +140,7 @@ impl BimApp {
                                     r.labelled_by(l.id);
                                 }
                                 _ => {
-                                    ui.add(TextEdit::singleline(&mut q.typed).desired_width(320.0)).labelled_by(l.id);
+                                    ui.add(crate::lang::field(&mut q.typed).desired_width(320.0)).labelled_by(l.id);
                                 }
                             });
                             ui.end_row();

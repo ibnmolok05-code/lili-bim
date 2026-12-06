@@ -107,7 +107,7 @@ pub(crate) fn head(
             Some(typed) => {
                 ui.row(|ui| {
                     let id = UiId::new((salt, "naming"));
-                    let r = ui.add(TextEdit::singleline(typed).id(id).desired_width(field - 80.0));
+                    let r = ui.add(crate::lang::field(typed).id(id).desired_width(field - 80.0));
                     let name = t(accessible).to_string();
                     r.widget_info(|| WidgetInfo::labeled(WidgetType::TextEdit, true, name.clone()));
                     // Open, the field has the keyboard and its name selected, to type over.
@@ -275,7 +275,7 @@ impl Table<'_> {
     /// A row of text typed, with what it does when hovered.
     pub(crate) fn text_about(&mut self, label: &str, typed: &mut String, hint: &str, about: &str) {
         self.row(label, |ui, l| {
-            ui.add(TextEdit::singleline(typed).hint_text(hint).desired_width(ui.available_width())).labelled_by(l).on_hover_text(about)
+            ui.add(crate::lang::field(typed).hint_text(hint).desired_width(ui.available_width())).labelled_by(l).on_hover_text(about)
         });
     }
 
@@ -291,7 +291,7 @@ impl Table<'_> {
 
     /// A row of text typed: a length, a number, a name.
     pub(crate) fn text(&mut self, label: &str, typed: &mut String, hint: &str) {
-        self.row(label, |ui, l| ui.add(TextEdit::singleline(typed).hint_text(hint).desired_width(ui.available_width())).labelled_by(l));
+        self.row(label, |ui, l| ui.add(crate::lang::field(typed).hint_text(hint).desired_width(ui.available_width())).labelled_by(l));
     }
 
     /// A row of yes or no.

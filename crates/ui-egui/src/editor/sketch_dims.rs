@@ -472,7 +472,7 @@ pub(crate) fn dimension_bar(ui: &mut Ui, ed: &mut FamilyEditor, g: Guid, units: 
     let shown = now.map(|v| if angular { format!("{}", (v * 100.0).round() / 100.0) } else { units.length(v) }).unwrap_or_default();
     let key = UiId::new(("family-sketch-dimension-value", g));
     let mut text = ui.data(|m| m.get_temp::<String>(key)).unwrap_or(shown);
-    let r = ui.add(TextEdit::singleline(&mut text).desired_width(90.0)).labelled_by(l.id);
+    let r = ui.add(crate::lang::field(&mut text).desired_width(90.0)).labelled_by(l.id);
     if r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
         let v = if angular { text.trim().trim_end_matches('°').trim().parse::<f64>().ok() } else { units.parse(&text) };
         match v {

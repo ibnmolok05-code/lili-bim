@@ -357,7 +357,7 @@ impl BimApp {
                 }
             });
             ui.label(t("Edition"));
-            ui.add(TextEdit::singleline(&mut d.edition).desired_width(100.0).hint_text("2024-07"));
+            ui.add(crate::lang::field(&mut d.edition).desired_width(100.0).hint_text("2024-07"));
         });
         let Some(sys) = d.system_def() else { return };
         ui.label(RichText::new(format!("{} · {}", sys.publisher, sys.region)).color(pal().muted));
@@ -554,7 +554,7 @@ impl BimApp {
         }
         ui.row(|ui| {
             ui.label(t("Search"));
-            ui.add(TextEdit::singleline(&mut d.search).desired_width(240.0).hint_text(t("code or title")));
+            ui.add(crate::lang::field(&mut d.search).desired_width(240.0).hint_text(t("code or title")));
             ui.checkbox(&mut d.show_all, t("Whole table"));
         });
         let Some(table) = model.classification.tables.get(&d.table) else { return };

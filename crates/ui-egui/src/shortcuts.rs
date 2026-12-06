@@ -3052,7 +3052,7 @@ impl BimApp {
                 );
                 ui.add_space(4.0);
                 ui.row(|ui| {
-                    ui.add(TextEdit::singleline(&mut self.shortcuts_dialog.search).hint_text(t("Search…")).desired_width(170.0));
+                    ui.add(crate::lang::field(&mut self.shortcuts_dialog.search).hint_text(t("Search…")).desired_width(170.0));
                     ComboBox::from_id_salt("shortcut-filter").selected_text(t(self.shortcuts_dialog.filter.name())).show_ui(ui, |ui| {
                         for f in Filter::ALL {
                             ui.selectable_value(&mut self.shortcuts_dialog.filter, f, t(f.name()));
@@ -3137,7 +3137,7 @@ impl BimApp {
                         let caption = if editor == PresetEditor::SaveAs { t("Preset name") } else { t("New name") };
                         let label = ui.label(caption);
                         let field = ui
-                            .add(TextEdit::singleline(&mut self.shortcuts_dialog.preset_name).desired_width(220.0));
+                            .add(crate::lang::field(&mut self.shortcuts_dialog.preset_name).desired_width(220.0));
                         if std::mem::take(&mut self.shortcuts_dialog.preset_focus) {
                             field.request_focus();
                         }

@@ -158,8 +158,8 @@ fn fields_tab(ui: &mut Ui, d: &mut TitleBlocksDialog) {
         }
         ui.end_row();
         for (i, f) in d.tb.fields.iter_mut().enumerate() {
-            ui.add_sized([110.0, 20.0], TextEdit::singleline(&mut f.key));
-            ui.add_sized([130.0, 20.0], TextEdit::singleline(&mut f.label));
+            ui.add_sized([110.0, 20.0], crate::lang::field(&mut f.key));
+            ui.add_sized([130.0, 20.0], crate::lang::field(&mut f.label));
             ComboBox::from_id_salt(("title-field-scope", i))
                 .selected_text(t(if f.scope == Scope::Project { msg!("Project") } else { msg!("Sheet") }))
                 .width(80.0)
@@ -167,11 +167,11 @@ fn fields_tab(ui: &mut Ui, d: &mut TitleBlocksDialog) {
                     ui.selectable_value(&mut f.scope, Scope::Sheet, t("Sheet"));
                     ui.selectable_value(&mut f.scope, Scope::Project, t("Project"));
                 });
-            ui.add_sized([110.0, 20.0], TextEdit::singleline(&mut f.default));
+            ui.add_sized([110.0, 20.0], crate::lang::field(&mut f.default));
             if f.scope == Scope::Project {
                 let key = f.key.trim().to_ascii_uppercase();
                 let v = d.values.entry(key).or_default();
-                ui.add_sized([150.0, 20.0], TextEdit::singleline(v));
+                ui.add_sized([150.0, 20.0], crate::lang::field(v));
             } else {
                 ui.label(RichText::new(t("each sheet's")).weak());
             }
@@ -219,7 +219,7 @@ fn texts_tab(ui: &mut Ui, d: &mut TitleBlocksDialog) {
             match field {
                 Some(f) => {
                     let tip = tf("What field {} says until a sheet or the project gives it a value", &[&f.key]);
-                    ui.add_sized([200.0, 20.0], TextEdit::singleline(&mut f.default)).on_hover_text(tip);
+                    ui.add_sized([200.0, 20.0], crate::lang::field(&mut f.default)).on_hover_text(tip);
                     ui.row(|ui| {
                         ui.label(RichText::new(format!("{{{}}}", f.key)).monospace().small());
                         let tip = t("It says this again, as plain text, and the field goes when no other text names it");
@@ -229,7 +229,7 @@ fn texts_tab(ui: &mut Ui, d: &mut TitleBlocksDialog) {
                     });
                 }
                 None => {
-                    ui.add_sized([200.0, 20.0], TextEdit::singleline(&mut x.text));
+                    ui.add_sized([200.0, 20.0], crate::lang::field(&mut x.text));
                     let tip = t("The text becomes {KEY}, and what it said becomes the field's default");
                     if let Some(k) = titleblock::whole_key(&x.text) {
                         let what = if titleblock::is_auto(&k) { msg!("automatic") } else { msg!("not defined") };
@@ -349,7 +349,7 @@ fn size_tab(ui: &mut Ui, d: &mut TitleBlocksDialog) {
     ui.add_space(4.0);
     ui.row(|ui| {
         let l = ui.label(t("Papers"));
-        let r = ui.add_sized([260.0, 20.0], TextEdit::singleline(&mut d.papers).hint_text("A4, A3"));
+        let r = ui.add_sized([260.0, 20.0], crate::lang::field(&mut d.papers).hint_text("A4, A3"));
         let changed = r.changed();
         r.labelled_by(l.id);
         if changed {
@@ -533,7 +533,7 @@ fn selected_text(ui: &mut Ui, d: &mut TitleBlocksDialog) {
         let Some(x) = d.tb.texts.get_mut(i) else { return };
         ui.row(|ui| {
             ui.label(RichText::new(t("Text")).strong());
-            ui.add_sized([320.0, 20.0], TextEdit::singleline(&mut x.text));
+            ui.add_sized([320.0, 20.0], crate::lang::field(&mut x.text));
             ui.label(t("Size"));
             ui.add(mm(&mut x.size, titleblock::MIN_LETTERING, titleblock::MAX_LETTERING));
             ui.label(t("Angle (°)"));
@@ -557,7 +557,7 @@ fn selected_text(ui: &mut Ui, d: &mut TitleBlocksDialog) {
         if !is_field {
             ui.row(|ui| {
                 ui.label(t("Field key"));
-                ui.add_sized([180.0, 20.0], TextEdit::singleline(&mut d.field_key));
+                ui.add_sized([180.0, 20.0], crate::lang::field(&mut d.field_key));
                 ComboBox::from_id_salt("title-picked-scope")
                     .selected_text(t(if d.field_scope == Scope::Project { msg!("Project") } else { msg!("Sheet") }))
                     .width(80.0)
@@ -660,7 +660,7 @@ impl BimApp {
                             }
                         });
                         ui.separator();
-                        ui.add(TextEdit::singleline(&mut d.new_name).hint_text(t("New title block's name")).desired_width(180.0));
+                        ui.add(crate::lang::field(&mut d.new_name).hint_text(t("New title block's name")).desired_width(180.0));
                         ui.row_wrapped(|ui| {
                             if ui.button(t("New")).clicked() {
                                 make = Some(d.new_name.trim().to_string());
@@ -698,7 +698,7 @@ impl BimApp {
                         }
                         ui.row(|ui| {
                             ui.label(t("Name"));
-                            ui.add_sized([240.0, 20.0], TextEdit::singleline(&mut d.rename));
+                            ui.add_sized([240.0, 20.0], crate::lang::field(&mut d.rename));
                         });
                         // What it looks like, filled in as the first sheet that names it would be, else with its defaults.
                         let sheet = model.elements.iter().find_map(|(id, e)| matches!(e, Element::Sheet(s) if model.title_block_of(s).is_some_and(|(n, _)| n == d.name)).then_some(*id));

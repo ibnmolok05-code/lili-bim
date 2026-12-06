@@ -1598,7 +1598,7 @@ pub(crate) fn options_bar(ui: &mut Ui, ed: &mut FamilyEditor, units: bimcraft_co
         let free = s.to.trim().parse::<f64>().is_ok_and(f64::is_finite);
         let key = UiId::new("family-sketch-depth");
         let mut text = ui.data(|d| d.get_temp::<String>(key)).unwrap_or(shown);
-        let r = ui.add_enabled(free, TextEdit::singleline(&mut text).desired_width(90.0)).labelled_by(l.id);
+        let r = ui.add_enabled(free, crate::lang::field(&mut text).desired_width(90.0)).labelled_by(l.id);
         if r.changed()
             && let (Some(start), Some(d)) = (from, units.parse(&text).filter(|d| d.is_finite() && d.abs() <= 1e7))
         {
@@ -1622,15 +1622,15 @@ pub(crate) fn options_bar(ui: &mut Ui, ed: &mut FamilyEditor, units: bimcraft_co
     }
     if matches!(s.tool, Some(Shape::Inscribed | Shape::Circumscribed)) {
         let l = ui.label(t("Sides"));
-        ui.add(TextEdit::singleline(&mut s.sides).desired_width(40.0)).labelled_by(l.id);
+        ui.add(crate::lang::field(&mut s.sides).desired_width(40.0)).labelled_by(l.id);
     }
     if matches!(s.tool, Some(Shape::Inscribed | Shape::Circumscribed | Shape::Circle | Shape::Fillet)) {
         ui.checkbox(&mut s.radius_on, t("Radius"));
-        ui.add_enabled(s.radius_on, TextEdit::singleline(&mut s.radius).desired_width(70.0));
+        ui.add_enabled(s.radius_on, crate::lang::field(&mut s.radius).desired_width(70.0));
     }
     if s.tool.is_some_and(|t| t.offsets() || t == Shape::PickLines) && !s.axis_tool {
         let l = ui.label(t("Offset"));
-        ui.add(TextEdit::singleline(&mut s.offset).desired_width(70.0)).labelled_by(l.id);
+        ui.add(crate::lang::field(&mut s.offset).desired_width(70.0)).labelled_by(l.id);
     }
     // Lock (F10a): a line picked from a reference plane, a reference line or a form's line locked to it, as Align's padlock
     // locks it; with no Offset, and in a plan or an elevation, where Align works too. Kept for the session.
@@ -1938,7 +1938,7 @@ impl BimApp {
                 };
                 for (label, text) in [(end, &mut s.to), (start, &mut s.from)] {
                     let l = ui.label(t(label));
-                    ui.add(TextEdit::singleline(text).desired_width(120.0)).labelled_by(l.id);
+                    ui.add(crate::lang::field(text).desired_width(120.0)).labelled_by(l.id);
                     ui.end_row();
                 }
             });

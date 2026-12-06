@@ -160,7 +160,7 @@ impl RangeForm {
                 ui.label(t("Offset"));
                 let unlimited = row.base == Base::Unlimited;
                 // Its list and its offset both go by the plane's name, a list and a field.
-                ui.add_enabled(!unlimited, TextEdit::singleline(&mut row.offset).desired_width(110.0))
+                ui.add_enabled(!unlimited, crate::lang::field(&mut row.offset).desired_width(110.0))
                     .labelled_by(name.id)
                     .on_hover_text(tf("{}: how far over the level it is measured from", &[t(label(p))]));
                 ui.end_row();

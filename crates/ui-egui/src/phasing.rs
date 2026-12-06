@@ -349,7 +349,7 @@ impl BimApp {
                 ui.add_space(6.0);
                 ui.row(|ui| {
                     let l = ui.label(t("Name:"));
-                    ui.add(TextEdit::singleline(&mut d.name).desired_width(220.0)).labelled_by(l.id);
+                    ui.add(crate::lang::field(&mut d.name).desired_width(220.0)).labelled_by(l.id);
                 });
                 let name = d.name.trim().to_string();
                 let typed = !name.is_empty();
@@ -535,7 +535,7 @@ fn project_phasing(ui: &mut Ui, d: &mut PhasingDialog, m: &Model, run: &mut Pend
     ui.add_space(6.0);
     ui.row(|ui| {
         let l = ui.label(t("Name:"));
-        ui.add(TextEdit::singleline(&mut d.name).desired_width(220.0)).labelled_by(l.id);
+        ui.add(crate::lang::field(&mut d.name).desired_width(220.0)).labelled_by(l.id);
     });
     let name = d.name.trim().to_string();
     let (typed, at) = (!name.is_empty() && !m.phases.contains(&name), m.phases.iter().position(|p| *p == d.phase));
@@ -592,7 +592,7 @@ fn phase_filters(ui: &mut Ui, d: &mut PhasingDialog, m: &Model, run: &mut Pendin
     });
     ui.row(|ui| {
         let l = ui.label(t("New filter:"));
-        ui.add(TextEdit::singleline(&mut d.filter_name).desired_width(220.0)).labelled_by(l.id);
+        ui.add(crate::lang::field(&mut d.filter_name).desired_width(220.0)).labelled_by(l.id);
         let name = d.filter_name.trim().to_string();
         if ui.add_enabled(!name.is_empty() && !m.phase_filters.contains_key(&name), Button::new(t("New Filter"))).clicked() {
             *run = Some(("phase_filter", json!({"name": name})));

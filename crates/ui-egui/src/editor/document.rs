@@ -1082,7 +1082,7 @@ impl BimApp {
                     if datum {
                         ui.label(t(&p.name)).labelled_by(l.id);
                     } else {
-                        ui.add(TextEdit::singleline(&mut p.name).desired_width(f32::INFINITY)).labelled_by(l.id);
+                        ui.add(crate::lang::field(&mut p.name).desired_width(f32::INFINITY)).labelled_by(l.id);
                     }
                     ui.end_row();
                 });
@@ -2147,14 +2147,14 @@ fn category_body(ed: &mut FamilyEditor, ui: &mut Ui, units: Units) {
     let h = ui.spacing().interact_size.y;
     Grid::new("family-category").num_columns(2).spacing(vec2(12.0, 6.0)).show(ui, |ui| {
         let l = ui.label(t("Family name"));
-        ui.add_sized([260.0, h], TextEdit::singleline(&mut ed.name)).labelled_by(l.id);
+        ui.add_sized([260.0, h], crate::lang::field(&mut ed.name)).labelled_by(l.id);
         ui.end_row();
     });
     ui.add_space(8.0);
     ui.label(RichText::new(t("Family Category")).strong());
     ui.row(|ui| {
         let l = ui.label(t("Filter"));
-        let field = TextEdit::singleline(&mut ed.document.category_filter).hint_text(t("Search…"));
+        let field = crate::lang::field(&mut ed.document.category_filter).hint_text(t("Search…"));
         ui.add_sized([260.0, h], field).labelled_by(l.id);
     });
     let filter = ed.document.category_filter.trim().to_lowercase();
@@ -2361,7 +2361,7 @@ fn views_work_plane_panel(ui: &mut Ui, ed: &mut FamilyEditor) {
 fn identity(ui: &mut Ui, name: &mut String, category: &str) {
     group(ui, msg!("Identity Data"), |ui| {
         let l = ui.label(t("Family name"));
-        ui.add(TextEdit::singleline(name).desired_width(f32::INFINITY)).labelled_by(l.id);
+        ui.add(crate::lang::field(name).desired_width(f32::INFINITY)).labelled_by(l.id);
         ui.end_row();
         ui.label(t("Category"));
         ui.label(category);

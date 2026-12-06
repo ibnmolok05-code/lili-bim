@@ -319,10 +319,10 @@ impl FamilyEditor {
                             Some(Val::Number(v)) => format!("{}°", number_text(*v)),
                             _ => name.clone(),
                         };
-                        ui.add_enabled(false, TextEdit::singleline(&mut shown).desired_width(width)).labelled_by(l.id);
+                        ui.add_enabled(false, crate::lang::field(&mut shown).desired_width(width)).labelled_by(l.id);
                     }
                     None => {
-                        let r = ui.add(TextEdit::singleline(&mut text.1).desired_width(width)).labelled_by(l.id);
+                        let r = ui.add(crate::lang::field(&mut text.1).desired_width(width)).labelled_by(l.id);
                         if r.lost_focus() {
                             commit = Some(0);
                         }
@@ -336,7 +336,7 @@ impl FamilyEditor {
             for (k, name) in [(1u8, msg!("Minimum Angle")), (2u8, msg!("Maximum Angle"))] {
                 let l = ui.label(t(name));
                 let slot = if k == 1 { &mut text.2 } else { &mut text.3 };
-                let r = ui.add(TextEdit::singleline(slot).desired_width(f32::INFINITY)).labelled_by(l.id);
+                let r = ui.add(crate::lang::field(slot).desired_width(f32::INFINITY)).labelled_by(l.id);
                 if r.lost_focus() {
                     commit = Some(k);
                 }
