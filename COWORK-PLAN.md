@@ -41,7 +41,7 @@ Still recommendations, which the rest of the plan assumes:
    whole model by `Model::check` and rolled back when it fails, which only works when one place decides. Slices 1 to 3.
 2. **The join code has 16 characters and doubles as the encryption key.** `7KQ2-M9XD-4TPA-R3HC` is 80 random bits, used as the
    pre-shared key of a Noise handshake (`Noise_NNpsk0_25519_ChaChaPoly_SHA256`) written on `ring`, which the workspace already
-   depends on (the assistant's `seal.rs`, the updater). Everything on the wire is encrypted, and a wrong code fails before the
+   depends on (the assistant's `seal.rs`). Everything on the wire is encrypted, and a wrong code fails before the
    host reads a byte of what the guest sent. The 80 bits are what make that safe: with a 6-digit code, someone in the middle
    could try every code offline against one captured message, so a short code would need a PAKE (`spake2`, a new dependency).
    The alternative to writing the Noise pattern ourselves is the `snow` crate, which brings several new crates

@@ -10,15 +10,6 @@ Moved from the root `CLAUDE.md`, word for word: the root keeps the rules and the
   `DUMP` to a folder for both as raw RGBA and the pixels that differ). To look at the window with the card's picture in it, render a
   Harness as above, with `Gpu::new(&state)` given the same fresh `RenderState` the Harness's `WgpuTestRenderer` was made from, and
   `app.card` set to `wanted`; look in the three looks, and at File > Settings > Performance.
-- Updates: the banner, the File menu's items and the status notes are drawn by tests that give a `BimApp` an `Updater` on a
-  `testing::Fake` network, made `.inline()` (its work on the calling thread) and `.target(Some(Target::Windows))` (a copy that can
-  update itself), with `.handing_over(..)` standing in for the install; `tests::updates` in `crates/ui-egui`. The Installing box
-  has a spinner, which asks for frame after frame, so a test that sees it uses real threads, a hand-over that waits at a gate, and
-  `step`, never `run`. Look at the banner and the box in the three looks by rendering a Harness (above): the offer, the Download
-  variant, the progress (it needs a real thread and a network that blocks), the ready state, the Installing box, and the File menu. A live check of the
-  real network code is a throwaway program in a scratch folder that calls `net::Ureq` and `check` against api.github.com; run it
-  after touching `net.rs`, since a fake can't show what ureq or GitHub do (ureq's body limit once failed a real 8.9 MB download at
-  its last byte, which only a real or a loopback server shows).
 - Guides and snapping: after touching `alignment.rs`, `snap.rs`, `guide_refs.rs` or the guide ink, run the galleries:
   `BIMCRAFT_GUIDES_DUMP=<folder> cargo test -p bimcraft-ui-egui --lib guides -- --test-threads=1` writes the
   Classic/Refined A/B pair, the twelve audit scenes and the 45° shaft; with the variable unset they write nothing.

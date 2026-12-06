@@ -1,6 +1,6 @@
 # The apps
 
-`bimcraft` is the desktop app: `main.rs` reads the arguments, builds the session, attaches the updater and the assistant's network and opens the window (the
+`bimcraft` is the desktop app: `main.rs` reads the arguments, builds the session, attaches the assistant's network and opens the window (the
 write-up of the start, its log and the graphics fallback is under Startup in [the desktop](../docs/areas/desktop.md)). `bimcraft-cli`
 is the same engine from a terminal: `run` (scripts and commands), `convert`, `info`, and `mcp`, the MCP server for agents, whose
 tools run the same commands. Neither adds behaviour of its own: a feature is a command in the core.
