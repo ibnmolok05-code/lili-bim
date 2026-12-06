@@ -11,10 +11,12 @@ workspace = true
 
 [features]
 default = []
-catalog = []
+catalog = ["dep:lili-ui-text"]
 tooling = ["catalog", "dep:syn", "dep:proc-macro2"]
 
 [dependencies]
+# The family's one implementation of interface bidi: a compiled interface catalog is in display order.
+lili-ui-text = { path = "../lili-interop/crates/lili-ui-text", optional = true }
 syn = { version = "2", features = ["full", "visit"], optional = true }
 proc-macro2 = { version = "1", features = ["span-locations"], optional = true }
 

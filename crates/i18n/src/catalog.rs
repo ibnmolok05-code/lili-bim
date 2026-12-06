@@ -277,7 +277,7 @@ fn append_obsolete(lines: &mut Vec<String>, entry: &Entry) {
 
 /// Validate catalogs and generate sorted static Rust tables for a domain. Only translated,
 /// non-fuzzy entries are embedded, so every other lookup falls back to its English source.
-pub fn compile(directory: &Path, output: &Path) -> Result<(), String> {
+pub fn compile(domain: &str, directory: &Path, output: &Path) -> Result<(), String> {
     println!("cargo:rerun-if-changed={}", directory.display());
     let mut paths = fs::read_dir(directory)
         .map_err(|e| format!("{}: {e}", directory.display()))?
@@ -291,7 +291,16 @@ pub fn compile(directory: &Path, output: &Path) -> Result<(), String> {
         let document = read(path)?;
         generated.push_str(&format!("({language:?}, &[\n"));
         for entry in document.entries.values().filter(|e| !e.fuzzy && !e.translation.trim().is_empty()) {
-            generated.push_str(&format!("({:?}, {:?}, {:?}),\n", entry.context, entry.id, entry.translation));
+            // The interface's strings reach egui in display order: the family's crate runs the Unicode bidi algorithm
+            // over each one, its placeholders kept in place, so Arabic reads right to left with its words where the
+            // screen puts them and egui's shaper (harfrust) joins the letters. The project's catalogs stay in reading
+            // order, because the core's own text path shapes and reorders what it draws (crates/core/src/text/shape.rs)
+            // and reordering them here would reverse them twice.
+            let translation = match domain {
+                "ui" => lili_ui_text::visual_template(&entry.translation).into_owned(),
+                _ => entry.translation.clone(),
+            };
+            generated.push_str(&format!("({:?}, {:?}, {:?}),\n", entry.context, entry.id, translation));
         }
         generated.push_str("]),\n");
     }
@@ -302,6 +311,29 @@ pub fn compile(directory: &Path, output: &Path) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The interface's catalog is compiled in display order, so a label that mixes Arabic with Latin or numbers
+    /// reaches egui with its runs where the screen puts them; the project's stays in reading order for the core's
+    /// own shaper. A purely Arabic label is one run either way: the shaper reverses it.
+    #[test]
+    fn an_interface_catalog_is_compiled_in_display_order_and_a_project_one_is_not() {
+        const MIXED: &str = "\u{645}\u{634}\u{631}\u{648}\u{639} Lili BIM \u{62c}\u{62f}\u{64a}\u{62f}";
+        let shown = lili_ui_text::visual(MIXED).into_owned();
+        assert_ne!(shown, MIXED, "the family crate has to reorder it for this test to mean anything");
+
+        let dir = tempfile::tempdir().unwrap();
+        fs::write(dir.path().join("ar.po"), format!("msgid \"Save\"\nmsgstr \"{MIXED}\"\n")).unwrap();
+
+        let ui = dir.path().join("ui.rs");
+        compile("ui", dir.path(), &ui).unwrap();
+        let generated = fs::read_to_string(&ui).unwrap();
+        assert!(generated.contains(&format!("{shown:?}")), "the interface is not in display order");
+
+        let project = dir.path().join("project.rs");
+        compile("project", dir.path(), &project).unwrap();
+        let generated = fs::read_to_string(&project).unwrap();
+        assert!(generated.contains(&format!("{MIXED:?}")), "a project catalog is in display order, which would reverse it twice");
+    }
 
     #[test]
     fn po_files_support_context_unicode_multiline_comments_and_fuzzy_entries() {
@@ -348,7 +380,7 @@ mod tests {
         .unwrap();
         fs::write(directory.path().join("es.po"), "msgid \"Save\"\nmsgstr \"Guardar\"\n").unwrap();
         let output = directory.path().join("catalogs.rs");
-        compile(directory.path(), &output).unwrap();
+        compile("ui", directory.path(), &output).unwrap();
         let generated = fs::read_to_string(output).unwrap();
         syn::parse_file(&generated).unwrap();
         assert!(generated.contains("Salvar") && generated.contains("Guardar"));
