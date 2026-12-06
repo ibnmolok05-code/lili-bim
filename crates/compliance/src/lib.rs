@@ -44,6 +44,7 @@ pub mod confirm;
 pub mod delta;
 pub mod engine;
 pub mod fixes;
+pub mod levels;
 pub mod rule;
 pub mod scope;
 pub mod snapshot;
