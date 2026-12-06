@@ -19,6 +19,7 @@ use serde_json::json;
 use crate::lang::{t, tf};
 use crate::style::pal;
 use crate::{BimApp, Status};
+use crate::lang::Rows;
 
 #[derive(Clone, Copy, PartialEq)]
 enum Tab {
@@ -114,7 +115,7 @@ impl BimApp {
             crate::popup::body(ui, |ui| {
                 ui.label(RichText::new(t("Kept for every project: add one to this project with a click.")).color(pal().muted));
                 ui.add_space(6.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (tab, label) in [(Tab::Materials, "Materials"), (Tab::Families, "Families"), (Tab::TitleBlocks, "Title Blocks")] {
                         if ui.selectable_label(d.tab == tab, t(label)).clicked() {
                             d.tab = tab;
@@ -131,7 +132,7 @@ impl BimApp {
                             ui.label(RichText::new(t("No favorite materials yet: save one from Manage > Materials.")).color(pal().muted));
                         }
                         for (name, e) in &f.materials {
-                            ui.horizontal(|ui| {
+                            ui.row(|ui| {
                                 paint_swatch(ui, 40.0, e.material.color, d.swatches.get(name));
                                 ui.vertical(|ui| {
                                     ui.label(RichText::new(name).strong());
@@ -158,7 +159,7 @@ impl BimApp {
                             );
                         }
                         for (name, e) in &f.title_blocks {
-                            ui.horizontal(|ui| {
+                            ui.row(|ui| {
                                 ui.vertical(|ui| {
                                     ui.label(RichText::new(name).strong());
                                     let b = &e.title_block;
@@ -185,7 +186,7 @@ impl BimApp {
                             ui.label(RichText::new(t("No favorite families yet: save one from the Family Editor.")).color(pal().muted));
                         }
                         for (name, e) in &f.families {
-                            ui.horizontal(|ui| {
+                            ui.row(|ui| {
                                 ui.vertical(|ui| {
                                     ui.label(RichText::new(name).strong());
                                     let types = e.family.types.keys().cloned().collect::<Vec<_>>().join(", ");

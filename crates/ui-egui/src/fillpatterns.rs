@@ -29,6 +29,7 @@ use crate::renames::{self, Row};
 use crate::style::{ERROR_HEIGHT, boxed_text, canvas_pal, dialog_room, dialog_row, pal};
 use crate::typeprops::{self, Head, Naming};
 use crate::{BimApp, Status, Tool};
+use crate::lang::Rows;
 
 /// A pattern as edited: the name it had (none, new), the name it has, what it is.
 struct PatternRow {
@@ -406,7 +407,7 @@ fn families(ui: &mut Ui, d: &mut FillPatternsDialog, room: f32) {
         r.pattern.lines.remove(k);
     }
     let mut done = false;
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         if ui.button(t("Add Line")).clicked() && r.pattern.lines.len() < fills::MAX_FAMILIES {
             r.pattern.lines.push(HatchLine::simple(0.0, if r.pattern.target == Target::Model { 100.0 } else { 2.0 }));
         }
@@ -603,7 +604,7 @@ fn patterns_tab(ui: &mut Ui, d: &mut FillPatternsDialog, below: f32) -> Option<F
     if redefine.is_some() {
         (d.redefine, ask) = (redefine, Some(FileAsk::Custom));
     }
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let mut simple = false;
         ui.menu_button(t("New Pattern"), |ui| {
             simple =

@@ -16,6 +16,7 @@ use serde_json::json;
 
 use crate::lang::{t, tf};
 use crate::{BimApp, Pending, Status};
+use crate::lang::Rows;
 
 pub(crate) struct State {
     worker: Option<Worker>,
@@ -303,7 +304,7 @@ impl BimApp {
             });
             crate::popup::footer(ui, |ui| {
                 ui.add_enabled_ui(self.autosave.deleting.is_none(), |ui| {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         for label in [msg!("Recover"), msg!("Discard"), msg!("Postpone")] {
                             if ui.button(t(label)).clicked() {
                                 choice = Some(label);

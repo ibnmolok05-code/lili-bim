@@ -7,10 +7,11 @@ use bimcraft_i18n::msg;
 use egui::{ComboBox, DragValue, RichText, TextEdit, Ui, WidgetInfo, WidgetType};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
+use crate::lang::Rows;
 
 /// Where a point is, mm.
 fn position(ui: &mut Ui, value: &mut Frame) {
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.label(t("Position (mm)"));
         for v in &mut value.origin {
             ui.add(DragValue::new(v).speed(5.));
@@ -18,14 +19,14 @@ fn position(ui: &mut Ui, value: &mut Frame) {
     });
 }
 fn frame(ui: &mut Ui, value: &mut Frame) {
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.label(t("Position (mm)"));
         for v in &mut value.origin {
             ui.add(DragValue::new(v).speed(5.));
         }
     });
     let mut delta = [0.; 3];
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.label(t("Rotate local X / Y / Z (degrees)"));
         for v in &mut delta {
             ui.add(DragValue::new(v).speed(0.5));
@@ -38,7 +39,7 @@ fn frame(ui: &mut Ui, value: &mut Frame) {
     }
     ui.collapsing(t("Exact frame axes"), |ui| {
         for (name, axis) in [("X", &mut value.x), ("Y", &mut value.y), ("Z", &mut value.z)] {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.label(name);
                 for v in axis {
                     ui.add(DragValue::new(v).speed(0.01));
@@ -65,7 +66,7 @@ fn properties(ui: &mut Ui, key: &str, value: &mut Value) {
                 if k == "type" {
                     continue;
                 }
-                ui.horizontal_top(|ui| {
+                ui.row_top(|ui| {
                     ui.label(k.as_str());
                     ui.vertical(|ui| properties(ui, k, v));
                 });
@@ -76,7 +77,7 @@ fn properties(ui: &mut Ui, key: &str, value: &mut Value) {
                 properties(ui, &format!("{key}[{index}]"), v);
             }
             if key == "points" || key == "profiles" {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     if ui.small_button(t("Add reference")).clicked() {
                         items.push(json!(""));
                     }
@@ -206,7 +207,7 @@ pub(crate) fn show(
     if let Some(i) = remove {
         d.nodes.remove(i);
     }
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         for kind in ["point", "line", "polyline", "patch", "extrude", "loft", "intersection"] {
             if ui.button(tf("Add {}", &[kind])).clicked() {
                 let mut index = d.nodes.len() + 1;
@@ -438,7 +439,7 @@ fn number_row(ui: &mut Ui, label: &str, value: &mut Expr, values: &BTreeMap<Stri
     let width = field_width(ui);
     let tied = matches!(value, Expr::Formula(_));
     let pressed = ui
-        .horizontal(|ui| {
+        .row(|ui| {
             if tied || !editable {
                 let mut shown = worth(value, values).map(crate::editor::number_text).unwrap_or_else(|| "?".into());
                 ui.add_enabled(false, TextEdit::singleline(&mut shown).desired_width(width)).labelled_by(l.id);
@@ -475,7 +476,7 @@ fn yes_no_row(ui: &mut Ui, label: &str, value: &mut Option<Expr>, shown: bool, v
     let l = ui.label(t(label));
     let tied = matches!(value, Some(Expr::Formula(_)));
     let pressed = ui
-        .horizontal(|ui| {
+        .row(|ui| {
             let mut on = value.as_ref().and_then(|e| worth(e, values)).map_or(shown, |x| x != 0.);
             let r = ui.add_enabled(!tied, egui::Checkbox::without_text(&mut on)).labelled_by(l.id);
             if r.changed() {
@@ -496,7 +497,7 @@ fn material_row(ui: &mut Ui, material: &mut String, values: &BTreeMap<String, Va
     let width = field_width(ui);
     let tied = params.iter().any(|(n, k)| *k == Holds::Material && n == material);
     let pressed = ui
-        .horizontal(|ui| {
+        .row(|ui| {
             if tied {
                 let mut shown = match values.get(material.as_str()) {
                     Some(Val::Text(m)) => m.clone(),
@@ -720,7 +721,7 @@ pub(crate) fn associate(
                     ui.add_sized([220.0, ui.spacing().interact_size.y], TextEdit::singleline(name)).labelled_by(l.id);
                     ui.end_row();
                     ui.label("");
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         ui.radio_value(instance, false, t("Type"));
                         ui.radio_value(instance, true, t("Instance"));
                     });
@@ -800,7 +801,7 @@ pub(crate) fn node_properties(
 ) -> (bool, Option<Associating>) {
     let mut delete = false;
     let mut asked = None;
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.label(t("Name"));
         ui.text_edit_singleline(&mut node.name);
         if ui.small_button(t("Delete")).clicked() {

@@ -20,6 +20,7 @@ use crate::BimApp;
 use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// The most requests a guest's key makes for a session in a minute: a host could otherwise run up its owner's bill.
 const MAX_LENT: usize = 30;
@@ -328,7 +329,7 @@ impl BimApp {
                 );
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     yes = ui.button(t("Lend it")).clicked();
                     no = ui.button(t("Don't")).clicked();
                 });

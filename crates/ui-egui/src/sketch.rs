@@ -22,6 +22,7 @@ use crate::lang::{t, tf};
 use crate::properties::number;
 use crate::style::{canvas_pal, pal};
 use crate::{BimApp, Sheet, Status, Tool, big_button, draw, inked_button, panel, ribbon, small_button};
+use crate::lang::Rows;
 
 /// What Finish Edit Mode makes of the lines.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -1335,7 +1336,7 @@ impl BimApp {
             ui.vertical(|ui| {
                 ui.spacing_mut().item_spacing.y = 2.0;
                 for row in tools.chunks(columns) {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         for (icon, label, tip, tool) in row {
                             let active = match (&self.tool, tool) {
                                 (Tool::TrimTo { many: a, .. }, Tool::TrimTo { many: b, .. }) => a == b,
@@ -1805,7 +1806,7 @@ impl BimApp {
         let mut flip = false;
         egui::Area::new(egui::Id::new("edge-palette")).order(egui::Order::Middle).fixed_pos(at).show(ctx, |ui| {
             egui::Frame::popup(ui.style()).fill(crate::style::pal().surface).show(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (icon, label, tool) in [
                         (crate::icons::Icon::AddVertex, bimcraft_i18n::msg!("Add Vertex"), Tool::Vertex { delete: false }),
                         (crate::icons::Icon::Split, bimcraft_i18n::msg!("Split Element"), Tool::Split),

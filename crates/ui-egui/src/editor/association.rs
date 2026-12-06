@@ -5,6 +5,7 @@
 use super::*;
 use crate::adaptive_editor::{Associating, Field, Slot, Tied, associating, equals, worth};
 use bimcraft_core::family::Val;
+use crate::lang::Rows;
 
 /// What a row of a form or a symbol comes to for `values`, as typed: a number worked out, a material a parameter holds, else
 /// as it is.
@@ -40,7 +41,7 @@ impl Controls {
     /// A row's field, `label` naming it, with Revit's "=" at its end: tied, it shows what the parameter comes to, greyed.
     /// `row` is which of its form's or symbol's fields it is, and that form's or symbol's place among them.
     pub(super) fn field(&mut self, ui: &mut Ui, label: String, text: &mut String, width: f32, kind: Holds, row: (Field, usize)) {
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             if self.bound(text, kind) {
                 let mut shown = worked_out(text, kind, &self.values);
                 ui.add_enabled_ui(false, |ui| super::field(ui, label.clone(), &mut shown, width));

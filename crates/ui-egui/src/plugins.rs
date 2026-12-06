@@ -18,6 +18,7 @@ use egui::{Align, Context, Id as UiId, Label, Layout, RichText, ScrollArea, Ui};
 use crate::markdown::{self, Document};
 use crate::popup::Modal;
 use crate::{
+use crate::lang::Rows;
     BimApp, Tab,
     lang::{t, tf},
     style::pal,
@@ -453,7 +454,7 @@ impl BimApp {
         let log = self.plugins.log();
         let r = Modal::new(UiId::new("plugins"), t("Plugins")).width(720.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.label(RichText::new(t("Folder")).strong());
                     ui.label(folder.clone());
                 });
@@ -552,7 +553,7 @@ impl PluginView {
 
 fn plugin_row(ui: &mut Ui, p: &PluginView, asked: &mut Option<Asked>) {
     ui.add_space(4.0);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.vertical(|ui| {
             ui.label(RichText::new(format!("{} {}", p.name, p.version)).strong().size(14.0));
             let author = if p.author.is_empty() { String::new() } else { format!(" · {}", p.author) };
@@ -583,14 +584,14 @@ fn plugin_row(ui: &mut Ui, p: &PluginView, asked: &mut Option<Asked>) {
     if !p.panels.is_empty() {
         // The palettes the plugin declares, and what became of each: a panel the manifest got wrong refuses the whole
         // plugin, so its reason is the row's own.
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.add_space(4.0);
             ui.label(RichText::new(tf("Panels: {}", &[&p.panels.join(", ")])).color(pal().muted).size(12.0));
         });
     }
     if p.asks_files {
         // The manifest's request, which only the user can answer: the plugin's own description says why it wants it.
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.add_space(4.0);
             ui.label(RichText::new(t("File access")).strong().size(12.0)).on_hover_text(t(
                 "This plugin asks to read and write files on your computer. Its commands reach the disk only while you allow it.",
@@ -612,7 +613,7 @@ fn plugin_row(ui: &mut Ui, p: &PluginView, asked: &mut Option<Asked>) {
             ui.label(RichText::new(if granted { t("Allowed") } else { t("Not allowed") }).color(pal().muted).size(12.0));
         });
         if !p.description.is_empty() {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.add_space(4.0);
                 ui.label(RichText::new(&p.description).color(pal().muted).size(12.0));
             });

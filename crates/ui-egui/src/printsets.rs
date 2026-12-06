@@ -17,6 +17,7 @@ use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::style::pal;
 use crate::{BimApp, Sheet};
+use crate::lang::Rows;
 
 /// How tall the list of views is.
 const LIST: f32 = 300.0;
@@ -119,7 +120,7 @@ impl BimApp {
         let mut then: Option<Option<String>> = None;
         let r = Modal::new(egui::Id::new("print-sets"), t("Print Sets")).width(620.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.label(t("Name"));
                     let shown = match &d.current {
                         Some(n) if changed => format!("{n} *"),
@@ -137,7 +138,7 @@ impl BimApp {
                 let (now, current) = (ordered(&d), d.current.clone());
                 let mut drop_naming = false;
                 if let Some((naming, name)) = &mut d.naming {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         let label = if *naming == Naming::New { t("New name") } else { t("Rename to") };
                         let l = ui.label(label);
                         let edit = egui::TextEdit::singleline(name).char_limit(bimcraft_core::printset::MAX_NAME).desired_width(240.0);
@@ -163,7 +164,7 @@ impl BimApp {
                     ui.label(RichText::new(e.as_str()).color(pal().error));
                 }
                 ui.add_space(4.0);
-                ui.horizontal_top(|ui| {
+                ui.row_top(|ui| {
                     ui.vertical(|ui| {
                         ui.set_width(440.0);
                         ui.add(egui::TextEdit::singleline(&mut d.find).hint_text(t("Search…")).desired_width(440.0));
@@ -192,7 +193,7 @@ impl BimApp {
                                 },
                             );
                         });
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             ui.label(t("Show"));
                             ui.checkbox(&mut d.sheets, t("Sheets"));
                             ui.checkbox(&mut d.views, t("Views"));
@@ -286,7 +287,7 @@ impl BimApp {
         let r = Modal::new(egui::Id::new("name-print-set"), t("Create Print Set")).width(360.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
                 ui.label(tf("A print set of the {} views and sheets picked.", &[&n.views.len().to_string()]));
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let l = ui.label(t("Name"));
                     let edit = egui::TextEdit::singleline(&mut n.name).char_limit(bimcraft_core::printset::MAX_NAME).desired_width(240.0);
                     let r = ui.add(edit).labelled_by(l.id);

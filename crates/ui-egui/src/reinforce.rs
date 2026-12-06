@@ -16,6 +16,7 @@ use crate::lang::{category, t, tf};
 use crate::popup::{self, Modal};
 use crate::style::pal;
 use crate::{BimApp, Status};
+use crate::lang::Rows;
 
 /// How a field's text is read: a whole number, a bar size in mm, a plain number (an angle, a slope, a strength) or a length in
 /// the project's units.
@@ -395,7 +396,7 @@ pub(crate) fn labelled(ui: &mut Ui, label: &str, text: &mut String, name: String
     if ui.available_size_before_wrap().x < wide + width + 3.0 * ui.spacing().item_spacing.x + 12.0 {
         ui.end_row();
     }
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.label(label);
         edit(ui, text, name, width, hint);
     });
@@ -465,7 +466,7 @@ impl BimApp {
             ui.add_space(4.0);
             ui.label(t("How many bars, how thick and how far apart is yours to say; a field left empty is not used. A spacing is the most between bars."));
             ui.separator();
-            ui.horizontal_wrapped(|ui| {
+            ui.row_wrapped(|ui| {
                 let l = ui.label(t("Preset:"));
                 let c = ComboBox::from_id_salt("reinforce-preset").selected_text(d.preset.as_str()).width(180.0).show_ui(ui, |ui| {
                     for n in &names {
@@ -484,7 +485,7 @@ impl BimApp {
             });
             ui.separator();
             {
-                ui.horizontal_wrapped(|ui| {
+                ui.row_wrapped(|ui| {
                     for (key, label) in COVER {
                         // The first field is the cover, the others its faces; its label has a colon so no two nodes carry its name.
                         let name = if key == "cover" { t(label).to_string() } else { format!("{}: {}", t("Cover"), t(label)) };
@@ -494,7 +495,7 @@ impl BimApp {
                 });
                 for g in d.form.groups() {
                     ui.add_space(4.0);
-                    ui.horizontal_wrapped(|ui| {
+                    ui.row_wrapped(|ui| {
                         ui.label(RichText::new(t(g.name)).strong());
                         for f in g.fields {
                             let h = if matches!(f.kind, Kind::Length) { hint } else { "" };
@@ -503,14 +504,14 @@ impl BimApp {
                     });
                 }
                 ui.add_space(4.0);
-                ui.horizontal_wrapped(|ui| {
+                ui.row_wrapped(|ui| {
                     ui.label(RichText::new(t("Steel")).strong());
                     labelled(ui, t("Grade"), d.values.entry("grade").or_default(), t("Steel: Grade").to_string(), 64.0, "CA-50");
                     labelled(ui, t("Stirrup grade"), d.values.entry("grade_stirrup").or_default(), t("Steel: Stirrup grade").to_string(), 64.0, "");
                     labelled(ui, t("Clearance"), d.values.entry("clearance").or_default(), t("Steel: Clearance").to_string(), 56.0, hint);
                 });
                 ui.add_space(4.0);
-                ui.horizontal_wrapped(|ui| {
+                ui.row_wrapped(|ui| {
                     ui.label(RichText::new(t("Check")).strong());
                     let l = ui.label(t("Standard"));
                     let now = d.values.get("check").cloned().unwrap_or_default();
@@ -550,7 +551,7 @@ impl BimApp {
             }
           });
           popup::footer(ui, |ui| {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 if !d.made.is_empty() {
                     remove = ui.button(t("Remove Bars")).on_hover_text(t("Take away the bars this command made for the element: bars drawn by hand stay")).clicked();
                 }

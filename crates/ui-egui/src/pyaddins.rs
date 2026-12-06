@@ -24,6 +24,7 @@ use crate::popup::Modal;
 use crate::ribbon::panel;
 use crate::style::pal;
 use crate::{BimApp, Status, big_button, stacked, stacked_button};
+use crate::lang::Rows;
 
 /// How often the folder is looked at while the tab or the palette shows it.
 const LOOK: Duration = Duration::from_millis(800);
@@ -492,7 +493,7 @@ impl BimApp {
                 );
                 return;
             }
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 // Exactly what is left beside the button: a field asked for more (its margin comes on top of the width it is
                 // given) would widen the docked palette a little every frame.
                 let w = (ui.available_width() - 26.0 - ui.spacing().item_spacing.x).max(40.0);
@@ -530,7 +531,7 @@ impl BimApp {
         Frame::new().stroke(Stroke::new(1.0, border)).corner_radius(4.0).inner_margin(6.0).fill(pal().surface).show(ui, |ui| {
             ui.set_width(ui.available_width());
             let mut toggle = false;
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 toggle |= disclosure(ui, open, if open { msg!("Close") } else { msg!("Open") }).clicked();
                 let title = match self.pyaddins.described.get(name) {
                     Some((_, _, Ok(d))) => d.title.clone().unwrap_or_else(|| name.to_string()),
@@ -730,7 +731,7 @@ impl BimApp {
     /// Advanced Settings: make a ribbon button of the script, open it in an editor, delete it.
     fn advanced(&mut self, ui: &mut Ui, name: &str) {
         let open = self.pyaddins.advanced;
-        let r = ui.horizontal(|ui| {
+        let r = ui.row(|ui| {
             let a = disclosure(ui, open, msg!("Advanced Settings")).clicked();
             a | ui.add(egui::Label::new(RichText::new(t("Advanced Settings")).color(pal().accent_ink)).sense(Sense::click())).clicked()
         });
@@ -760,7 +761,7 @@ impl BimApp {
             };
             self.pyaddins.reload();
         }
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             if ui.button(t("Edit")).on_hover_text(t("Open the script in your editor")).clicked()
                 && let Err(e) = store.edit(name)
             {
@@ -870,7 +871,7 @@ impl BimApp {
                     }
                 });
                 crate::popup::footer(ui, |ui| {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         save = ui.button(t("OK")).clicked();
                         find = ui.button(t("Find Again")).clicked();
                         close = ui.button(t("Cancel")).clicked();
@@ -905,7 +906,7 @@ impl BimApp {
                     make |= r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
                 });
                 crate::popup::footer(ui, |ui| {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         make |= ui.button(t("Create")).clicked();
                         close = ui.button(t("Cancel")).clicked();
                     });

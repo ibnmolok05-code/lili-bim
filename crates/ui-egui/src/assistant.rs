@@ -23,6 +23,7 @@ use crate::BimApp;
 use crate::lang::{t, tf};
 use crate::settings::{Page, heading};
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// What the palette and a refused send say of a key that is saved under a passphrase and not yet opened.
 const LOCKED: &str = msg!("The saved API key is locked: unlock it in the Assistant settings.");
@@ -160,7 +161,7 @@ impl State {
     fn unlock_ui(&mut self, ui: &mut Ui) {
         ui.label(t("A saved key is locked. Type its passphrase to use it in this session."));
         let mut go = false;
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let l = ui.label(t("Passphrase:"));
             // From the right, so the field takes what the button leaves and the row never outgrows its page.
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -189,7 +190,7 @@ impl State {
     /// The key box, Remember, and the passphrase that may go with it: Remember keeps the key in `settings.json`, scrambled and coming back
     /// at the next start; the passphrase makes that encryption, which the user opens once a session.
     fn key_ui(&mut self, ui: &mut Ui) {
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let l = ui.label(t("API key:"));
             let width = ui.available_width();
             let edit = TextEdit::singleline(&mut self.key.0).password(true).hint_text(self.provider.env());
@@ -221,7 +222,7 @@ impl State {
         );
         ui.label(RichText::new(t(said)).small().color(pal().muted));
         let mut save = false;
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let l = ui.label(t("Passphrase:"));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 let ready = key_ok(self.key.0.trim()) && self.passphrase.0.chars().count() >= seal::PASSPHRASE_MIN;
@@ -269,7 +270,7 @@ impl State {
         // The open project is offered even before it has used any, so the first look says none.
         let mut keys: BTreeSet<String> = self.usage.keys().cloned().collect();
         keys.extend(open.map(|p| p.to_string_lossy().into_owned()));
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(t("Show"));
             let shown = self.usage_filter.as_deref().map_or_else(|| t("All projects").to_string(), name_of);
             egui::ComboBox::from_id_salt("assistant-usage-project").selected_text(shown).show_ui(ui, |ui| {
@@ -431,7 +432,7 @@ impl BimApp {
         ScrollArea::vertical().id_salt("assistant").auto_shrink([false, false]).stick_to_bottom(talking).show(ui, |ui| {
             Frame::new().inner_margin(8.0).show(ui, |ui| {
                 ui.set_width(ui.available_width());
-                ui.horizontal_wrapped(|ui| {
+                ui.row_wrapped(|ui| {
                     ui.label(RichText::new(summary).small().color(pal().muted));
                     if ui.small_button(t("Assistant settings")).clicked() {
                         self.settings_page = Some(Page::Assistant);
@@ -457,7 +458,7 @@ impl BimApp {
                 }
                 if busy {
                     // Not a spinner: the reply wakes the window, so nothing needs a frame after frame meanwhile.
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         marker(ui, Marker::Active);
                         ui.label(RichText::new(t("Working…")).color(pal().muted));
                     });
@@ -474,7 +475,7 @@ impl BimApp {
         let chats = self.chats_dir();
         let a = &mut self.assistant;
         heading(ui, msg!("Provider and model"));
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(t("Provider"));
             let before = a.provider;
             egui::ComboBox::from_id_salt("assistant-provider").selected_text(a.provider.name()).show_ui(ui, |ui| {
@@ -488,7 +489,7 @@ impl BimApp {
         });
         // The model's id is typed (any the provider has), with a drop-down of the ones worth suggesting. Laid out from the right, so the
         // field takes exactly what the drop-down leaves: a row wider than its page would widen the window, frame after frame.
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let l = ui.label(t("Model"));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 egui::ComboBox::from_id_salt("assistant-models").selected_text("").width(0.0).show_ui(ui, |ui| {
@@ -558,7 +559,7 @@ impl BimApp {
             ui.set_width(ui.available_width());
             let mut gone = None;
             if let Some(chat) = &self.assistant.chat {
-                ui.horizontal_wrapped(|ui| {
+                ui.row_wrapped(|ui| {
                     for (i, f) in chat.attached.iter().enumerate() {
                         let chip = egui::Button::new(RichText::new(format!("{} ×", f.name)).small().monospace().color(pal().accent_ink));
                         if ui.add(chip).on_hover_text(t("Remove from the message")).clicked() {
@@ -592,7 +593,7 @@ impl BimApp {
                 .hint_text(hint)
                 .interactive(!busy);
             ui.add(edit);
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 attach = ui
                     .add_enabled(self.assistant.chat.is_some(), egui::Button::new(t("Attach")).small())
                     .on_hover_text(t("Pick text files or pictures, or drop them here"))
@@ -728,7 +729,7 @@ fn checklist(ui: &mut Ui, todos: &[Todo]) {
                 Status::InProgress => (Marker::Active, pal().text),
                 Status::Pending => (Marker::Pending, pal().text),
             };
-            ui.horizontal_top(|ui| {
+            ui.row_top(|ui| {
                 marker(ui, m);
                 ui.add(egui::Label::new(RichText::new(&todo.content).monospace().color(ink)).wrap());
             });
@@ -747,14 +748,14 @@ fn log_line(ui: &mut Ui, i: usize, line: &Line) {
         Line::You(text) => {
             Frame::new().fill(pal().bar).corner_radius(6.0).inner_margin(6.0).show(ui, |ui| {
                 ui.set_width(ui.available_width());
-                ui.horizontal_top(|ui| {
+                ui.row_top(|ui| {
                     ui.label(RichText::new("›").strong().color(pal().accent_ink));
                     wrap(ui, RichText::new(text));
                 });
             });
         }
         Line::Files(names) => {
-            ui.horizontal_wrapped(|ui| {
+            ui.row_wrapped(|ui| {
                 for name in names {
                     ui.label(RichText::new(format!("@{name}")).small().monospace().color(pal().accent_ink));
                 }
@@ -769,14 +770,14 @@ fn log_line(ui: &mut Ui, i: usize, line: &Line) {
                 });
         }
         Line::Says(text) => {
-            ui.horizontal_top(|ui| {
+            ui.row_top(|ui| {
                 marker(ui, Marker::Dot(pal().text));
                 wrap(ui, RichText::new(text));
             });
         }
         Line::Used { name, args, result, error } => {
             let (dot, ink) = if *error { (pal().error, pal().error) } else { (pal().context, pal().muted) };
-            ui.horizontal_top(|ui| {
+            ui.row_top(|ui| {
                 marker(ui, Marker::Dot(dot));
                 ui.add(egui::Label::new(RichText::new(name).strong()).wrap());
                 wrap(ui, RichText::new(clip(args, 120)).small().monospace().color(pal().muted));

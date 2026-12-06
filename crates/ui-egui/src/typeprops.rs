@@ -13,6 +13,7 @@ use egui::{
 use crate::lang::t;
 use crate::properties::{combo, group_header};
 use crate::style::{dialog_room, dialog_row, pal, semibold};
+use crate::lang::Rows;
 
 /// Every Type Properties dialog's width, so that each looks the same, and a layered type's layers fit.
 pub(crate) const WIDTH: f32 = 580.0;
@@ -104,7 +105,7 @@ pub(crate) fn head(
         ui.label(label);
         let done = match typed {
             Some(typed) => {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let id = UiId::new((salt, "naming"));
                     let r = ui.add(TextEdit::singleline(typed).id(id).desired_width(field - 80.0));
                     let name = t(accessible).to_string();

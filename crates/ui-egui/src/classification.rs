@@ -23,6 +23,7 @@ use serde_json::{Value, json};
 use crate::BimApp;
 use crate::lang::{t, tf};
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// How many rows of the brief one request asks about: an answer of a few thousand tokens, well inside a reply's length.
 const BATCH: usize = 25;
@@ -316,7 +317,7 @@ impl BimApp {
             .default_size(vec2(760.0, 560.0))
             .min_size(vec2(420.0, 300.0))
             .show(ctx, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (tab, label) in [(Tab::Setup, msg!("System")), (Tab::ByHand, msg!("By Hand")), (Tab::Agent, msg!("AI Agent"))] {
                         if ui.selectable_label(d.tab == tab, t(label)).clicked() {
                             d.tab = tab;
@@ -344,7 +345,7 @@ impl BimApp {
 
     fn setup_tab(&mut self, ui: &mut Ui, ctx: &Context, d: &mut ClassificationManager) {
         let model = Arc::clone(&self.session.model);
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(t("Classification system"));
             let shown = d.system_def().map_or(d.system.clone(), |s| s.name.to_string());
             ComboBox::from_id_salt("classification-system").selected_text(shown).width(220.0).show_ui(ui, |ui| {
@@ -408,7 +409,7 @@ impl BimApp {
             );
             let loaded: Vec<String> = model.classification.tables.keys().cloned().collect();
             for (label, slot) in [(msg!("Type Category from"), &mut d.cobie_type), (msg!("Space Category from"), &mut d.cobie_space)] {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.label(t(label));
                     ComboBox::from_id_salt(("cobie-table", label))
                         .selected_text(if slot.is_empty() { t("none").to_string() } else { slot.clone() })
@@ -433,7 +434,7 @@ impl BimApp {
         }
         ui.add_space(8.0);
         ui.label(RichText::new(t("2. Make its parameters in the project.")).strong());
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             if ui.button(t("Load Parameters")).clicked() {
                 self.classification_load_parameters(d);
             }
@@ -504,7 +505,7 @@ impl BimApp {
         if !tables.contains(&d.table) {
             d.table = tables[0].clone();
         }
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(t("Table"));
             ComboBox::from_id_salt("classification-hand-table").selected_text(&d.table).show_ui(ui, |ui| {
                 for n in &tables {
@@ -551,7 +552,7 @@ impl BimApp {
         if picked.rows.len() > 6 {
             ui.label(RichText::new(tf("and {} more", &[&(picked.rows.len() - 6).to_string()])).color(pal().muted));
         }
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(t("Search"));
             ui.add(TextEdit::singleline(&mut d.search).desired_width(240.0).hint_text(t("code or title")));
             ui.checkbox(&mut d.show_all, t("Whole table"));
@@ -641,7 +642,7 @@ impl BimApp {
             return;
         }
         // The assistant's provider and model, and where they're set: the AI chat's settings, its key included.
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let a = &self.assistant;
             ui.label(RichText::new(format!("{} · {}", a.provider.name(), a.model.trim())).color(pal().muted));
             if ui.button(t("Assistant settings")).clicked() {
@@ -651,13 +652,13 @@ impl BimApp {
         let unready = self.assistant.unready();
         let agreed = self.assistant.classify_agreed.contains(self.assistant.provider.key());
         if !d.busy() && d.review.is_empty() {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.label(t("Classify"));
                 ui.radio_value(&mut d.rows, Rows::Unclassified, t("what has no code"));
                 ui.radio_value(&mut d.rows, Rows::All, t("everything"));
                 ui.radio_value(&mut d.rows, Rows::Selection, t("the selection"));
             });
-            ui.horizontal_wrapped(|ui| {
+            ui.row_wrapped(|ui| {
                 ui.label(t("by"));
                 for n in &tables {
                     let mut on = d.tables_on.is_empty() || d.tables_on.contains(n);
@@ -685,7 +686,7 @@ impl BimApp {
                     .color(pal().muted),
                 );
             }
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 // With no key (or no network) the button isn't there: the line above says why, and Assistant settings is the way.
                 let label = if agreed { t("Ask the Agent") } else { t("Agree and Ask the Agent") };
                 if unready.is_none() && ui.add(Button::new(label)).clicked() {
@@ -730,7 +731,7 @@ impl BimApp {
                 }
                 None => tf("Batch {} of {} · handing it over…", &[&batch, &total.to_string()]),
             };
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.spinner();
                 ui.add(egui::ProgressBar::new(if total == 0 { 0.0 } else { done as f32 / total as f32 }).desired_width(380.0).text(text));
                 if ui.button(t("Cancel")).clicked() {
@@ -751,7 +752,7 @@ impl BimApp {
 
     fn classification_review(&mut self, ui: &mut Ui, d: &mut ClassificationManager) {
         let mut apply = false;
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(tf("{} proposals", &[&d.review.len().to_string()]));
             ui.label(t("Accept from confidence"));
             ui.add(egui::Slider::new(&mut d.threshold, 0.0..=1.0).fixed_decimals(2));

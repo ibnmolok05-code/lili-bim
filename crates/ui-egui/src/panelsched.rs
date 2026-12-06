@@ -11,6 +11,7 @@ use serde_json::{Value, json};
 use crate::lang::{t, tf};
 use crate::style::pal;
 use crate::{BimApp, Sheet, Status};
+use crate::lang::Rows;
 
 impl BimApp {
     /// The project's panel schedules: their ids and names, by name.
@@ -68,7 +69,7 @@ impl BimApp {
         let mut change: Option<Value> = None;
         ui.label(RichText::new(&ps.name).heading());
         ui.add_space(4.0);
-        ui.horizontal_wrapped(|ui| {
+        ui.row_wrapped(|ui| {
             ui.label(t("Template"));
             for name in TEMPLATES {
                 if ui.selectable_label(ps.template == *name, t(name_of(name))).clicked() && ps.template != *name {
@@ -86,7 +87,7 @@ impl BimApp {
             flag(ui, msg!("Show Spaces"), ps.show_space, "show_space");
             flag(ui, msg!("Phase Columns"), ps.phase_columns, "phase_columns");
         });
-        ui.horizontal_wrapped(|ui| {
+        ui.row_wrapped(|ui| {
             ui.label(match slot {
                 Some(s) => tf("Slot {}", &[&s.to_string()]),
                 None => t("Pick a slot").to_string(),
@@ -110,7 +111,7 @@ impl BimApp {
         ui.add_space(6.0);
         ScrollArea::both().show(ui, |ui| {
             for pair in layout.header.chunks(3) {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (label, value) in pair {
                         ui.label(RichText::new(format!("{label}:")).strong());
                         ui.label(value);

@@ -16,6 +16,7 @@ use crate::icons::{self, Icon};
 use crate::lang::{t, tf};
 use crate::style::pal;
 use crate::{BimApp, SCHEDULES, Sheet, Tool, icon_button};
+use crate::lang::Rows;
 
 /// How long a search may be, in characters.
 pub const MAX_FIND: usize = 64;
@@ -253,7 +254,7 @@ impl BimApp {
 
     /// One tab a kind, its icon, and the one in force named too, so they fit a narrow palette.
     fn browser_tabs(&mut self, ui: &mut Ui) {
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.spacing_mut().item_spacing.x = 2.0;
             for tab in Tab::ALL {
                 let on = self.browser_tab == tab;
@@ -308,7 +309,7 @@ impl BimApp {
             .corner_radius(4.0)
             .inner_margin(egui::Margin { left: 4, right: 2, top: 1, bottom: 1 });
         frame.show(ui, |ui| {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.spacing_mut().item_spacing.x = 2.0;
                 let (r, _) = ui.allocate_exact_size(vec2(18.0, 22.0), Sense::hover());
                 icons::paint(ui.painter(), Icon::Search, Rect::from_center_size(r.center(), vec2(15.0, 15.0)), pal().muted);

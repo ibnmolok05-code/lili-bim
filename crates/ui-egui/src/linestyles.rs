@@ -21,6 +21,7 @@ use crate::lang::{t, tf};
 use crate::renames::{self, Row};
 use crate::style::{ERROR_HEIGHT, boxed_text, dialog_room, dialog_row, pal};
 use crate::{BimApp, Status};
+use crate::lang::Rows;
 
 /// The dialog's tabs.
 mod creator;
@@ -160,7 +161,7 @@ pub(crate) fn style_row(ui: &mut Ui, m: &Model, style: Option<&LineStyle>, curre
 /// A row of any list that picks how a line is drawn (a style, a pattern, a dash): `sample`, the pattern's segments and its ink
 /// (a solid line where there are none; a blank where there is no sample), and its `name`. Whether a click picked it.
 pub(crate) fn sample_row(ui: &mut Ui, sample: Option<(&[Segment], egui::Color32)>, current: bool, name: &str) -> bool {
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let (rect, hit) = ui.allocate_exact_size(vec2(SAMPLE.0, SAMPLE.1), Sense::click());
         if let Some((segments, ink)) = sample {
             creator::paint_in(ui, segments, rect, 3.0, ink);
@@ -318,7 +319,7 @@ impl BimApp {
                     ui.disable();
                 }
                 ui.add_space(6.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (i, tab) in TABS.iter().enumerate() {
                         if ui.selectable_label(d.tab == i, t(tab)).clicked() {
                             d.tab = i;

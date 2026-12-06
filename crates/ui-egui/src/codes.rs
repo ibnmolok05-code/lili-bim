@@ -20,6 +20,7 @@ pub(crate) mod tree;
 use crate::lang::{t, tf};
 use crate::popup::{self, Modal};
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// The Electrical tab's first sections, the project's electrical settings (`electrical.rs`), as `Tab::section` names them.
 pub(crate) const SETTINGS: [&str; 3] = ["@voltages", "@systems", "@wires"];
@@ -582,7 +583,7 @@ fn about(ui: &mut Ui, rules: &Map<String, Value>) {
         if lines.is_empty() || (k == "name" && !rules.contains_key("id")) {
             continue;
         }
-        ui.horizontal_top(|ui| {
+        ui.row_top(|ui| {
             if !head.is_empty() {
                 ui.label(RichText::new(t(head)).strong().small());
             }
@@ -805,7 +806,7 @@ fn room_kinds(ui: &mut Ui, units: Units, v: &mut Value) {
                 number(ui, "height_min", tf("Kind {} least height", &[&n]));
                 // A share of the floor, typed as a percentage: 1/6 is 16.67 %.
                 let mut pc = o.get("light_min").and_then(Value::as_f64).unwrap_or(0.0) * 100.0;
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let r = ui.add(DragValue::new(&mut pc).range(0.0..=100.0).speed(0.1).max_decimals(2).suffix(" %"));
                     r.widget_info(|| WidgetInfo::labeled(WidgetType::DragValue, true, tf("Kind {} natural light", &[&n])));
                     if r.changed() {
@@ -859,7 +860,7 @@ fn stands_over(all: &[(BuildingCode, bool)], c: &BuildingCode, base: &str) -> bo
 fn amendments(ui: &mut Ui, m: &Model, d: &mut CodesDialog, tab: &mut Tab, all: &[(BuildingCode, bool)], actions: &mut Actions) {
     let disc = tab.discipline;
     let name_of = |a: &str| all.iter().find(|(c, _)| c.code == a).map_or((a.to_string(), false), |(c, own)| (c.name.clone(), *own));
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.label(RichText::new(t("Amendments:")).strong());
         let hint = if tab.amendments.len() > 1 {
             t("Applied on top of the code in this order. A lower one wins over a higher one. Drag to change the order.")
@@ -875,7 +876,7 @@ fn amendments(ui: &mut Ui, m: &Model, d: &mut CodesDialog, tab: &mut Tab, all: &
     for (k, a) in tab.amendments.iter().enumerate() {
         let (name, own) = name_of(a);
         let row = egui::Frame::group(ui.style()).inner_margin(egui::Margin::symmetric(6, 2)).show(ui, |ui| {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 // A grip of six dots, drawn: no letter of the interface's fonts is one.
                 let handle = ui.dnd_drag_source(UiId::new(("amendment-drag", disc.key(), k)), k, |ui| {
                     let (rect, r) = ui.allocate_exact_size(egui::vec2(10.0, 16.0), egui::Sense::hover());
@@ -930,7 +931,7 @@ fn amendments(ui: &mut Ui, m: &Model, d: &mut CodesDialog, tab: &mut Tab, all: &
         tab.cleared.clear();
         tab.reload(m);
     }
-    ui.horizontal_wrapped(|ui| {
+    ui.row_wrapped(|ui| {
         // Those that stand over the code, ticked on and off; one ticked whose own code isn't on brings it along.
         let open: Vec<&BuildingCode> =
             all.iter().map(|(c, _)| c).filter(|c| !c.amends.is_empty() && stands_over(all, c, &tab.code)).collect();
@@ -1001,7 +1002,7 @@ fn discipline_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Act
     let base = all.iter().find(|(c, _)| c.code == tab.code).map(|(c, _)| c.clone()).unwrap_or_default();
     let moved = tab.changes(m);
     let custom = !moved.is_empty() && tab.target.is_none();
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.label(RichText::new(t("Code:")).strong());
         let now = if custom { tf("Custom (based on {})", &[t(&base.name)]) } else { base.title() };
         let c = ComboBox::from_id_salt(("building-code-selector", disc.key())).selected_text(now).width(340.0).show_ui(ui, |ui| {
@@ -1025,7 +1026,7 @@ fn discipline_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Act
         }
     });
     amendments(ui, m, d, &mut tab, &all, actions);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         actions.import = ui.button(t("Import…")).on_hover_text(t("Load a building code from an XML file into this project")).clicked();
         actions.export =
             ui.button(t("Export…")).on_hover_text(t("Save this tab's rules to an XML file, to use in another project")).clicked();
@@ -1044,7 +1045,7 @@ fn discipline_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Act
     });
     // A custom code is saved under a name of the user's own, and is then a code like the others.
     if custom {
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let l = ui.label(t("Save as:"));
             ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(240.0).hint_text(t("Name"))).labelled_by(l.id);
             actions.save = ui.add_enabled(!d.name.trim().is_empty(), egui::Button::new(t("Save Code"))).clicked();
@@ -1066,7 +1067,7 @@ fn discipline_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Act
     // The sections on the left, the rules of the one shown on the right.
     let sections: Vec<&codes::SectionDef> = codes::sections().iter().filter(|s| s.discipline == disc).collect();
     let search = d.search.trim().to_lowercase();
-    ui.horizontal_top(|ui| {
+    ui.row_top(|ui| {
         ui.vertical(|ui| {
             ui.set_width(230.0);
             let r = ui.add(egui::TextEdit::singleline(&mut d.search).hint_text(t("🔍 find a rule…")).desired_width(220.0));
@@ -1130,7 +1131,7 @@ fn discipline_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Act
             }
             let Some(def) = codes::section_def(disc, &key) else { return };
             let layered = tab.layered(m, &key);
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.label(RichText::new(t(def.label)).strong().size(15.0));
                 if def.read_by.is_empty() {
                     ui.label(RichText::new(t("for reference only")).color(pal().muted).small());
@@ -1176,7 +1177,7 @@ fn discipline_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Act
                     if ui.selectable_label(d.card.as_ref().is_some_and(|(s, r)| *s == key && keys.contains(r)), &row_label).clicked() {
                         d.card = Some((key.clone(), keys[0].clone()));
                     }
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         for (n, k) in keys.iter().enumerate() {
                             if pair.is_some() {
                                 ui.label(RichText::new(t(if n == 0 { "min." } else { "max." })).color(pal().muted));
@@ -1201,7 +1202,7 @@ fn discipline_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Act
                     if moved.is_empty() {
                         let from = layered.from.get(&keys[0]);
                         let edited = base_holds && tab_target.as_ref().is_some_and(|t| from == Some(&Layer::Amendment(t.clone())));
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             ui.label(RichText::new(from_said(from)).color(pal().muted).small());
                             if edited
                                 && ui
@@ -1228,7 +1229,7 @@ fn discipline_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Act
                         }
                     } else {
                         ui.label(RichText::new(tab_target.as_deref().unwrap_or(t("project"))).color(OUTSIDE).small());
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             let was: Vec<String> = moved.iter().map(|(k, code)| said(units, k, named(&key, k).1, code)).collect();
                             let was = if pair.is_some() && moved.len() == 1 {
                                 let side = if moved.first().is_some_and(|(k, _)| k.ends_with("_min")) { t("min.") } else { t("max.") };
@@ -1270,7 +1271,7 @@ fn discipline_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Act
                     ui.add_space(6.0);
                     egui::Frame::group(ui.style()).show(ui, |ui| {
                         ui.set_width(ui.available_width());
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             ui.label(RichText::new(named(&key, &r).0).strong());
                             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                                 if ui.small_button(t("Close Table")).clicked() {
@@ -1314,7 +1315,7 @@ fn discipline_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Act
 
 /// The Overview: a region preset that sets every tab, the five tabs in short, and the site's numbers.
 fn overview_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Actions) {
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.label(RichText::new(t("Region preset:")).strong());
         let region = d.region();
         let shown =
@@ -1391,7 +1392,7 @@ fn overview_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Actio
         for (key, label) in numbers {
             let unit = codes::SITE_NUMBERS.iter().find(|(k, ..)| *k == key).map_or("", |(_, u, ..)| *u);
             ui.label(t(label));
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let mut on = d.site.contains_key(key);
                 if ui.checkbox(&mut on, "").on_hover_text(t("Set for this project")).changed() {
                     if on {
@@ -1522,7 +1523,7 @@ impl BimApp {
                     ui.label(RichText::new(t(head)).strong());
                     for (i, p) in proposals.iter().enumerate() {
                         ui.separator();
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             let label = tf("Apply {}", &[&(i + 1).to_string()]);
                             if ui.button(label).on_hover_text(t("Change the stair to this one. You can undo it.")).clicked() {
                                 apply = Some(i + 1);
@@ -1544,7 +1545,7 @@ impl BimApp {
                 });
             });
             popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     if low
                         && ui
                             .button(t("Cut Opening"))
@@ -1656,7 +1657,7 @@ impl BimApp {
                     "The building codes this project follows, one tab for each discipline. You can change any rule, for example to match a state or city rule. Elements that break a rule are still built, and they are marked.",
                 )).color(pal().muted));
                 ui.add_space(6.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     if ui.selectable_label(d.tab == 0, t("Overview")).clicked() {
                         d.tab = 0;
                     }
@@ -1681,7 +1682,7 @@ impl BimApp {
                 }
             });
             popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
                         a.apply = ui.button(t("Apply")).clicked();
                         a.cancel = ui.button(t("Cancel")).clicked();

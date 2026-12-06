@@ -13,6 +13,7 @@ use bimcraft_core::ids::Guid;
 use bimcraft_core::shared_parameters::SharedFile;
 use bimcraft_core::units::Units;
 use std::collections::BTreeSet;
+use crate::lang::Rows;
 
 /// The widths of the table's columns: a parameter's name, its value, its formula and its lock.
 const NAME_W: f32 = 230.0;
@@ -200,7 +201,7 @@ pub(super) fn body(ed: &mut FamilyEditor, ui: &mut Ui, base: &Arc<Model>, materi
     ed.picked = ed.picked.min(ed.types.len().saturating_sub(1));
     type_row(ed, ui);
     ui.add_space(4.0);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let l = ui.label(t("Search parameters"));
         let r = ui.add(TextEdit::singleline(&mut ed.types_dialog.search).hint_text(t("Search…")).desired_width(260.0));
         r.labelled_by(l.id);
@@ -225,7 +226,7 @@ pub(super) fn body(ed: &mut FamilyEditor, ui: &mut Ui, base: &Arc<Model>, materi
 
 /// Type name: the types in a drop-down, the one shown picked, with New Type, Rename Type and Delete Type beside it.
 fn type_row(ed: &mut FamilyEditor, ui: &mut Ui) {
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.label(t("Type name:"));
         let names: Vec<String> = ed.types.iter().map(|(n, _)| n.clone()).collect();
         let now = names.get(ed.picked).cloned().unwrap_or_default();
@@ -414,7 +415,7 @@ fn cell<R>(ui: &mut Ui, w: f32, add: impl FnOnce(&mut Ui) -> R) -> R {
 /// The buttons under the table: New, Edit and Delete Parameter, Move Up and Move Down within a group, and sorting.
 fn buttons(ed: &mut FamilyEditor, ui: &mut Ui, base: &Arc<Model>) {
     let chosen = ed.types_dialog.selected.clone().filter(|n| ed.param_at(n).is_some());
-    ui.horizontal_wrapped(|ui| {
+    ui.row_wrapped(|ui| {
         if ui.button(t("New Parameter")).clicked() {
             let editing = Editing {
                 was: None,
@@ -492,7 +493,7 @@ fn naming(ctx: &Context, ed: &mut FamilyEditor) {
     let (mut ok, mut cancel) = (false, false);
     let r = Modal::new(UiId::new("family-type-name"), t("Name")).width(360.0).show(ctx, |ui| {
         crate::popup::body(ui, |ui| {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let l = ui.label(t("Name:"));
                 let r = ui.add_sized([240.0, ui.spacing().interact_size.y], TextEdit::singleline(&mut n.name)).labelled_by(l.id);
                 ok |= r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
@@ -549,12 +550,12 @@ fn editing(ctx: &Context, ed: &mut FamilyEditor) {
     let title = t("Parameter Properties");
     let r = Modal::new(UiId::new("family-parameter-properties"), title).width(520.0).show(ctx, |ui| {
         crate::popup::body(ui, |ui| {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.radio_value(&mut e.is_shared, false, t("Family parameter"));
                 ui.radio_value(&mut e.is_shared, true, t("Shared parameter"));
             });
             if e.is_shared {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let l = ui.label(t("Shared parameters file:"));
                     ui.add_sized([300.0, ui.spacing().interact_size.y], TextEdit::singleline(&mut e.file)).labelled_by(l.id);
                 });
@@ -562,7 +563,7 @@ fn editing(ctx: &Context, ed: &mut FamilyEditor) {
                     Some((_, Ok(list))) => {
                         let names: Vec<String> = list.iter().map(|(_, n, _, _)| n.clone()).collect();
                         let now = list.iter().find(|(g, ..)| Some(*g) == e.shared).map(|(_, n, ..)| n.clone()).unwrap_or_default();
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             ui.label(t("Parameter:"));
                             if let Some(n) = pick(ui, t("Shared parameter").to_string(), &now, &names)
                                 && let Some((g, name, kind, of)) = list.iter().find(|(_, x, ..)| *x == n)
@@ -586,7 +587,7 @@ fn editing(ctx: &Context, ed: &mut FamilyEditor) {
                 });
                 ui.end_row();
                 ui.label("");
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.radio_value(&mut e.instance, false, t("Type"));
                     ui.radio_value(&mut e.instance, true, t("Instance"));
                     let can_report = matches!(e.kind, Holds::Length | Holds::Angle);

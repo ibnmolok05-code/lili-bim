@@ -158,6 +158,41 @@ impl From<Language> for Lang {
     }
 }
 
+/// Rows that follow the interface's direction. `ui.horizontal`, `horizontal_top` and
+/// `horizontal_wrapped` always run left to right; these run right to left when the
+/// language does, and are those same calls, unchanged, when it doesn't.
+pub trait Rows {
+    fn row<R>(&mut self, add: impl FnOnce(&mut egui::Ui) -> R) -> egui::InnerResponse<R>;
+    fn row_top<R>(&mut self, add: impl FnOnce(&mut egui::Ui) -> R) -> egui::InnerResponse<R>;
+    fn row_wrapped<R>(&mut self, add: impl FnOnce(&mut egui::Ui) -> R) -> egui::InnerResponse<R>;
+}
+
+impl Rows for egui::Ui {
+    fn row<R>(&mut self, add: impl FnOnce(&mut egui::Ui) -> R) -> egui::InnerResponse<R> {
+        if !get().is_rtl() {
+            return self.horizontal(add);
+        }
+        let size = egui::vec2(self.available_size_before_wrap().x, self.spacing().interact_size.y);
+        self.allocate_ui_with_layout(size, egui::Layout::right_to_left(egui::Align::Center), add)
+    }
+
+    fn row_top<R>(&mut self, add: impl FnOnce(&mut egui::Ui) -> R) -> egui::InnerResponse<R> {
+        if !get().is_rtl() {
+            return self.horizontal_top(add);
+        }
+        let size = egui::vec2(self.available_size_before_wrap().x, self.spacing().interact_size.y);
+        self.allocate_ui_with_layout(size, egui::Layout::right_to_left(egui::Align::Min), add)
+    }
+
+    fn row_wrapped<R>(&mut self, add: impl FnOnce(&mut egui::Ui) -> R) -> egui::InnerResponse<R> {
+        if !get().is_rtl() {
+            return self.horizontal_wrapped(add);
+        }
+        let size = egui::vec2(self.available_size_before_wrap().x, self.spacing().interact_size.y);
+        self.allocate_ui_with_layout(size, egui::Layout::right_to_left(egui::Align::Center), add)
+    }
+}
+
 thread_local! {
     /// The language this frame is drawn in: each window draws on its own thread.
     static LANG: Cell<Lang> = const { Cell::new(Lang::English) };

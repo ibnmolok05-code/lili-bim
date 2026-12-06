@@ -18,6 +18,7 @@ use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::{BimApp, Sheet, Status, Tool};
 use bimcraft_i18n::msg;
+use crate::lang::Rows;
 
 /// How long a paste the ribbon asked the system clipboard for waits for its text, seconds, before taking the window's own.
 const PASTE_WAIT: f64 = 0.3;
@@ -77,7 +78,7 @@ pub(crate) fn row(ui: &mut Ui, add: impl FnOnce(&mut Ui)) {
     if crate::ribbon::listing() {
         add(ui);
     } else {
-        ui.horizontal(add);
+        ui.row(add);
     }
 }
 

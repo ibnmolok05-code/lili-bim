@@ -18,6 +18,7 @@ use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::view_worker::{Cancel, Latest};
 use crate::{BimApp, Sheet, Status};
+use crate::lang::Rows;
 
 /// An underlay made: of which model, for which view, with which settings, through the view's framing then.
 pub(crate) struct Made {
@@ -390,7 +391,7 @@ impl BimApp {
                     ui.end_row();
                     let Some(u) = &u else { return };
                     ui.label(t("Color"));
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         for c in SWATCHES {
                             let (rect, r) = ui.allocate_exact_size(vec2(18.0, 18.0), egui::Sense::click());
                             ui.painter().rect_filled(rect, 3.0, Color32::from_rgb(c[0], c[1], c[2]));
@@ -427,7 +428,7 @@ impl BimApp {
                     }
                     ui.end_row();
                     ui.label(t("Draw"));
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         if ui.radio(!u.front, t("Behind the view")).clicked() && u.front {
                             set = Some(json!({"front": false}));
                         }
@@ -437,7 +438,7 @@ impl BimApp {
                     });
                     ui.end_row();
                     ui.label(t("Position"));
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         if ui.button(t("Move")).on_hover_text(t("Move the underlay by two points picked in the view")).clicked() {
                             pick = Some(Edit::Move { view, from: None });
                         }

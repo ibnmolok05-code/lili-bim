@@ -103,6 +103,7 @@ enum Kind {
 }
 
 use Kind::*;
+use crate::lang::Rows;
 
 /// A parameter: its group, its field as `elements` names it (a field of a field after a dot, as
 /// `view_range.cut`), its label, its editor.
@@ -1893,7 +1894,7 @@ impl BimApp {
             Subject::CeilingPlan | Subject::View3D | Subject::Schedule => (self.view_title(self.sheet), Vec::new(), &[][..]),
         };
         let categories = self.selection_categories();
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             if categories.len() < 2 {
                 ui.label(&filter);
             }
@@ -2133,7 +2134,7 @@ impl BimApp {
         let shared = now.first().copied().filter(|f| now.iter().all(|g| g == f));
         ui.label(RichText::new(t("Opens")).strong());
         let mut pick = None;
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let w = (ui.available_width() - 3.0 * ui.spacing().item_spacing.x) / 4.0;
             for (label, hand, facing) in [
                 (msg!("As placed"), false, false),
@@ -2215,7 +2216,7 @@ impl BimApp {
         }
         let sign = if slope < 0.0 { -1.0 } else { 1.0 };
         let mut pick = None;
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             for (label, percent) in [(msg!("Flat"), 0.0), ("1%", 1.0), ("2%", 2.0), ("5%", 5.0)] {
                 let degrees = sign * f64::atan(percent / 100.0).to_degrees();
                 if ui.selectable_label(shared && (slope - degrees).abs() < 1e-9, t(label)).clicked() {
@@ -2475,7 +2476,7 @@ impl BimApp {
                         ui.label(RichText::new(t(h)).small().strong().color(pal().muted));
                     }
                     for n in names {
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             let mut clicked = false;
                             if walls {
                                 let (swatch, sample) = ui.allocate_exact_size(LAYERS, Sense::click());
@@ -2763,7 +2764,7 @@ impl BimApp {
                             let options: Vec<String> = std::iter::once(none.clone()).chain(model.types.framing.keys().cloned()).collect();
                             let framed = val.as_str().filter(|n| model.types.framing.contains_key(*n));
                             let now = framed.map_or(none.clone(), str::to_string);
-                            ui.horizontal(|ui| {
+                            ui.row(|ui| {
                                 let tall = ui.spacing().interact_size.y;
                                 let wide = (ui.available_width() - tall - ui.spacing().item_spacing.x).max(40.0);
                                 let picked = ui.allocate_ui(vec2(wide, tall), |ui| combo(ui, (id, key), name.id, &now, &options)).inner;
@@ -2780,7 +2781,7 @@ impl BimApp {
                         }
                         // Revit's greyed checkbox: Attach Top/Base and Detach Top/Base change it. Beside it, what it's attached to.
                         Attached => {
-                            ui.horizontal(|ui| {
+                            ui.row(|ui| {
                                 let mut on = !val.is_null();
                                 let r = ui.add_enabled(false, Checkbox::new(&mut on, ""));
                                 r.widget_info(|| WidgetInfo::selected(WidgetType::Checkbox, false, on, label));
@@ -3706,7 +3707,7 @@ impl BimApp {
         if let Some(p) = change {
             self.run("modify", p);
         }
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let name = model.title_block_of(sheet).map(|(n, _)| n.to_string());
             if ui.button(t("Edit Title Blocks…")).clicked() {
                 self.open_title_blocks(name.as_deref());
@@ -4053,7 +4054,7 @@ fn layer_editor(ui: &mut Ui, layers: &mut Vec<LayerRow>, units: Units, materials
             {
                 varied = Some(k);
             }
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 if ui.add_enabled(k > 0, Button::new(t(out)).small()).clicked() {
                     action = Some((k, -1));
                 }
@@ -4296,7 +4297,7 @@ impl BimApp {
                     ui.checkbox(on, t(kind.name())).on_hover_text(t(tip));
                 }
                 ui.add_space(8.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let label = ui.label(t("Angle steps"));
                     let now = if s.angle >= 1.0 { format!("{}°", s.angle) } else { t("Off").to_string() };
                     let c = ComboBox::from_id_salt("snap-angle").selected_text(now).width(110.0).show_ui(ui, |ui| {
@@ -4316,11 +4317,11 @@ impl BimApp {
                 "Show temporary alignment guides (smart snapping) when drawing",
             ));
             if s.alignment_guides {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.label(t("Snap tolerance"));
                     ui.add(egui::Slider::new(&mut s.alignment_tolerance, 2.0..=32.0).suffix(" px"));
                 });
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let label = ui.label(t("Guide style"));
                     ComboBox::from_id_salt("guide-style").selected_text(t(self.guide_style.name())).width(110.0).show_ui(ui, |ui| {
                         for style in GuideStyle::ALL {
@@ -4623,7 +4624,7 @@ impl BimApp {
         let r = Modal::new(UiId::new("schedule-properties"), tf("Schedule Properties: {}", &[&sc.name])).width(620.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
                 ui.add_space(6.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (i, label) in SCHEDULE_TABS.iter().enumerate() {
                         if ui.selectable_label(d.tab == i, t(label)).clicked() {
                             d.tab = i;
@@ -4635,7 +4636,7 @@ impl BimApp {
                     0 => {
                         let shown: Vec<String> = fields.iter().map(|f| f.name.clone()).collect();
                         // Revit's three columns: the fields there are, what moves them, the fields shown.
-                        ui.horizontal_top(|ui| {
+                        ui.row_top(|ui| {
                             ui.vertical(|ui| {
                                 ui.set_width(220.0);
                                 ui.label(RichText::new(t("Available fields:")).strong());
@@ -4689,7 +4690,7 @@ impl BimApp {
                                         }
                                     });
                                 });
-                                ui.horizontal(|ui| {
+                                ui.row(|ui| {
                                     let picked = d.scheduled.filter(|i| *i < fields.len());
                                     if ui.add_enabled(picked.is_some_and(|i| i > 0), Button::new(t("Move Up"))).clicked()
                                         && let Some(i) = picked
@@ -4764,7 +4765,7 @@ impl BimApp {
                                 ui.add(TextEdit::singleline(formula).desired_width(240.0).hint_text("Area * 120")).labelled_by(l.id);
                                 ui.end_row();
                             });
-                            ui.horizontal(|ui| {
+                            ui.row(|ui| {
                                 add = ui.add_enabled(!name.trim().is_empty() && !formula.trim().is_empty(), Button::new(t("OK"))).clicked();
                                 drop = ui.button(t("Cancel")).clicked();
                             });

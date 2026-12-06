@@ -12,6 +12,7 @@ use serde_json::json;
 use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::{BimApp, Sheet};
+use crate::lang::Rows;
 
 pub(crate) enum Target {
     View(Id),
@@ -144,7 +145,7 @@ fn grid_fields(ui: &mut Ui, units: Units, grid: &mut BackgroundGrid) {
     ui.separator();
     ui.checkbox(&mut grid.main.enabled, t("Main grid"));
     for (axis, label) in [msg!("Main spacing X"), msg!("Main spacing Y")].into_iter().enumerate() {
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let l = ui.label(t(label));
             ui.add(
                 DragValue::new(&mut grid.spacing[axis])
@@ -160,21 +161,21 @@ fn grid_fields(ui: &mut Ui, units: Units, grid: &mut BackgroundGrid) {
     ui.separator();
     ui.checkbox(&mut grid.sub.enabled, t("Subgrid"));
     for (axis, label) in [msg!("Subgrid divisions X"), msg!("Subgrid divisions Y")].into_iter().enumerate() {
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let l = ui.label(t(label));
             ui.add(DragValue::new(&mut grid.divisions[axis]).range(1..=1000)).labelled_by(l.id);
         });
     }
     style(ui, &mut grid.sub, msg!("Subgrid colour"), msg!("Subgrid pen"));
     ui.separator();
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let l = ui.label(t("Grid rotation"));
         ui.add(DragValue::new(&mut grid.rotation).range(-360.0..=360.0).suffix("°").speed(1.0)).labelled_by(l.id);
     });
 }
 
 fn style(ui: &mut Ui, style: &mut GridStyle, colour: &str, pen: &str) {
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let l = ui.label(t(colour));
         ui.color_edit_button_srgb(&mut style.color).labelled_by(l.id);
         let l = ui.label(t(pen));

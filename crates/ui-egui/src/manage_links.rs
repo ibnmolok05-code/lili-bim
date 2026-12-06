@@ -10,6 +10,7 @@ use crate::BimApp;
 use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// The tabs: the kind `links` names each, and what the dialog calls it.
 pub(crate) const TABS: [(&str, &str); 7] = [
@@ -115,7 +116,7 @@ impl BimApp {
         // Of one size whatever its tab lists, so changing tabs never moves it.
         let r = Modal::new(UiId::new("manage-links"), t("Manage Links")).width(760.0).min_height(LIST + 120.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
-                ui.horizontal_wrapped(|ui| {
+                ui.row_wrapped(|ui| {
                     for (i, (kind, label)) in TABS.iter().enumerate() {
                         let n = d.listed[*kind].as_array().map_or(0, Vec::len);
                         let text = if n > 0 { format!("{} ({n})", t(label)) } else { t(label).to_string() };
@@ -170,7 +171,7 @@ impl BimApp {
             crate::popup::footer(ui, |ui| {
                 let kind = TABS[d.tab].0;
                 let (reloads, froms, unloads) = d.row().map_or((false, false, false), |row| can(kind, &row));
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     reload = ui.add_enabled(reloads, Button::new(t("Reload"))).clicked();
                     from = ui.add_enabled(froms, Button::new(t("Reload From…"))).clicked();
                     unload = ui.add_enabled(unloads, Button::new(t("Unload"))).clicked();

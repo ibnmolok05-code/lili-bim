@@ -18,6 +18,7 @@
 use super::*;
 use crate::{Pending, Sheet};
 use std::path::PathBuf;
+use crate::lang::Rows;
 
 /// Which family document a tab is of.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -299,7 +300,7 @@ impl BimApp {
                 ui.label(t("The family has changes that are not loaded. If you close it without loading, they are lost."));
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (label, c) in [(load, Choice::Load), (msg!("Close Without Loading"), Choice::Discard), ("Cancel", Choice::Cancel)] {
                         if ui.button(t(label)).clicked() {
                             choice = Some(c);

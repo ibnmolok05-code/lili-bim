@@ -31,6 +31,7 @@ use crate::ribbon;
 use bimcraft_core::family::select;
 use bimcraft_core::ids::{Guid, Id};
 use egui::{Button, Label};
+use crate::lang::Rows;
 
 /// What the selection's commands keep of a family document: their dialogs while they are open, and how a click picks.
 #[derive(Default)]
@@ -301,7 +302,7 @@ impl FamilyEditor {
             });
             crate::popup::footer(ui, |ui| {
                 let count = d.rows.len().to_string();
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     // What has none yet is left out of a copy: a dash names nothing.
                     let ids: Vec<String> =
                         d.rows.iter().filter(|(_, id, _)| !bimcraft_core::ids::unset(id)).map(|(_, id, _)| id.to_string()).collect();

@@ -27,6 +27,7 @@ use crate::lang::{t, tf};
 use crate::sketch::Of;
 use crate::style::pal;
 use crate::{BimApp, Sheet, Status, Tool};
+use crate::lang::Rows;
 
 /// How the Work Plane dialog's Specify a new Work Plane takes it.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -267,12 +268,12 @@ impl BimApp {
         let r = crate::popup::Modal::new(UiId::new("work-plane"), t("Work Plane")).width(480.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
                 ui.label(RichText::new(t("Current Work Plane")).strong());
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.add_space(12.0);
                     let l = ui.label(t("Name:"));
                     ui.label(RichText::new(&current).strong()).labelled_by(l.id);
                 });
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.add_space(12.0);
                     let tip = msg!("Show: the work plane drawn as a grid in the 3D view, on or off");
                     show = ui.add(egui::Button::new(t("Show")).selected(show_on)).on_hover_text(t(tip)).clicked();
@@ -290,7 +291,7 @@ impl BimApp {
                 });
                 ui.add_space(8.0);
                 ui.label(RichText::new(t("Specify a new Work Plane")).strong());
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.add_space(12.0);
                     ui.radio_value(&mut d.by, By::Name, t("Name"));
                     let mut picked = None;
@@ -328,7 +329,7 @@ impl BimApp {
                     if by == By::Points && !view {
                         continue;
                     }
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         ui.add_space(12.0);
                         ui.radio_value(&mut d.by, by, t(label)).on_hover_text(t(tip));
                     });
@@ -336,7 +337,7 @@ impl BimApp {
                 ui.add_space(6.0);
                 // A component keeps its Offset from Host.
                 if view {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         ui.add_space(12.0);
                         let label = ui.label(t("Offset"));
                         ui.add(TextEdit::singleline(&mut d.offset).desired_width(90.0)).labelled_by(label.id);

@@ -13,6 +13,7 @@ use crate::ribbon;
 use bimcraft_core::family::nested::{self, Nesting};
 use bimcraft_core::family::{Keep, NestedInstance, Under, Val};
 use bimcraft_core::units::Units;
+use crate::lang::Rows;
 
 /// The largest number a row takes, mm or degrees.
 const LIMIT: f64 = 1e7;
@@ -197,7 +198,7 @@ impl Rows<'_> {
         let units = self.units;
         let length = kind == Holds::Length;
         let show = move |x: f64| if length { units.length(x) } else { number_text(x) };
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             match e {
                 Expr::Number(x) => {
                     let parse = move |s: &str| if length { units.parse(s) } else { s.trim().parse().ok() };
@@ -226,7 +227,7 @@ impl Rows<'_> {
     fn words(&mut self, ui: &mut Ui, label: &str, e: &mut Expr, kind: Holds, id: String) {
         let l = ui.label(label);
         let w = width(ui);
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let mut text = match e {
                 Expr::Formula(s) => s.clone(),
                 Expr::Number(x) => number_text(*x),
@@ -304,7 +305,7 @@ impl BimApp {
         group(ui, msg!("Graphics"), |ui| {
             let label = t("Visible");
             let l = ui.label(label);
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let tied = inst.visible.as_ref().is_some_and(|e| rows.bound(e, Holds::YesNo));
                 let mut on = inst.visible.as_ref().is_none_or(|e| worth(e, &values) != Some(0.0));
                 let free = matches!(inst.visible, None | Some(Expr::Number(_)));

@@ -34,6 +34,7 @@ use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::style::pal;
 use crate::{BimApp, Sheet, Status, Tool};
+use crate::lang::Rows;
 
 /// The papers the dialog lists, by the names `model::paper` knows.
 const PAPERS: [&str; 12] = ["A4", "A3", "A2", "A1", "A0", "Letter", "Tabloid", "ARCH A", "ARCH B", "ARCH C", "ARCH D", "ARCH E"];
@@ -331,7 +332,7 @@ impl BimApp {
         let (mut close, mut go) = (false, false);
         let r = Modal::new(egui::Id::new("export-dialog"), t("Export")).width(780.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
-                ui.horizontal_top(|ui| {
+                ui.row_top(|ui| {
                     ui.vertical(|ui| {
                         ui.set_width(400.0);
                         self.export_options(ui, &mut d, &registry, format.as_ref(), kind, given, &model, sheets.len(), many.as_deref());
@@ -496,7 +497,7 @@ impl BimApp {
         let mut lines = Vec::new();
         egui::Grid::new("export-what").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
             ui.label(t("Destination"));
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let shown = match &d.destination {
                     Destination::File => t("File").to_string(),
                     Destination::Printer(p) => p.clone(),
@@ -560,7 +561,7 @@ impl BimApp {
                     ui.radio_value(&mut d.of, Of::AllSheets, tf(msg!("All sheets ({}), in one file"), &[&sheets.to_string()]));
                 }
                 // A print set: its views and sheets, one file of them where the format combines them.
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let names: Vec<&String> = model.print_sets.keys().collect();
                     let on = matches!(d.of, Of::Set(_));
                     let first = names.first().map(|n| n.to_string());
@@ -598,7 +599,7 @@ impl BimApp {
                 ui.label(t("Extents"));
                 ui.vertical(|ui| {
                     ui.radio_value(&mut d.custom, false, t("All elements in view"));
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         ui.radio_value(&mut d.custom, true, t("Custom region"));
                         if d.custom {
                             let label = if d.region.is_some() { t("Redraw region…") } else { t("Draw region…") };
@@ -663,7 +664,7 @@ impl BimApp {
         }
         if format.id() == "pdf" {
             ui.add_space(4.0);
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 if ui.button(t("PDF Settings…")).on_hover_text(t("Archive (PDF/A), version, and the document's title")).clicked() {
                     d.pdf_open = true;
                 }
@@ -689,7 +690,7 @@ pub(crate) fn format_options(
 ) {
     if format.id().starts_with("ifc") {
         ui.add_space(6.0);
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(t("Coordinates from"));
             let name = |o: Origin| match o {
                 Origin::Internal => t("Internal origin"),
@@ -706,7 +707,7 @@ pub(crate) fn format_options(
     }
     if format.id() == "jpeg" {
         let mut quality = o.quality.unwrap_or(90);
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(t("Quality"));
             ui.add(egui::Slider::new(&mut quality, 1..=100));
         });
@@ -746,7 +747,7 @@ fn ratio_text(n: f64) -> String {
 /// The colour and hairline rows, in a two-column grid.
 fn colour_rows(ui: &mut Ui, p: &mut PageSetup, lines: &mut Vec<f32>) {
     ui.label(t("Colour"));
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.radio_value(&mut p.colour, Colour::Colour, t("Colour"));
         ui.radio_value(&mut p.colour, Colour::Grey, t("Greyscale"));
         ui.radio_value(&mut p.colour, Colour::Black, t("Black and white"));
@@ -776,7 +777,7 @@ fn page_setup(
     let mut lines = Vec::new();
     egui::Grid::new("export-page").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
         ui.label(t("Paper"));
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let own_name = t("The drawing's own").to_string();
             let custom_name = t("Custom size").to_string();
             let shown = match (&p.size, &p.paper) {
@@ -806,14 +807,14 @@ fn page_setup(
         });
         line_after_row(ui, &mut lines);
         ui.label(t("Orientation"));
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.radio_value(&mut p.orientation, Orientation::Auto, t("Auto"));
             ui.radio_value(&mut p.orientation, Orientation::Portrait, t("Portrait"));
             ui.radio_value(&mut p.orientation, Orientation::Landscape, t("Landscape"));
         });
         line_after_row(ui, &mut lines);
         ui.label(t("Scale"));
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let custom = matches!(p.scale, Scale::Custom(_));
             if ui.radio(p.scale == Scale::Original, t("Original")).clicked() {
                 p.scale = Scale::Original;
@@ -839,7 +840,7 @@ fn page_setup(
         colour_rows(ui, p, &mut lines);
         if let Some(s) = pdf {
             ui.label(t("Content"));
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.radio_value(&mut s.raster, false, t("Vector"));
                 ui.radio_value(&mut s.raster, true, t("Raster"));
             });
@@ -860,7 +861,7 @@ fn page_setup(
         lines.push(ui.cursor().top() - 3.0);
         ui.label(t("Pages"));
         ui.vertical(|ui| {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 if ui.radio(p.pages.is_none(), t("All")).clicked() {
                     p.pages = None;
                 }
@@ -874,7 +875,7 @@ fn page_setup(
                     ui.add(DragValue::new(last).range(*first..=page::MAX_PAGES));
                 }
             });
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let custom = matches!(p.pages, Some(Pages::List(_)));
                 if ui.radio(custom, t("Custom")).clicked() && !custom {
                     p.pages = Some(Pages::List(if list.trim().is_empty() { "1".to_string() } else { list.clone() }));
@@ -1183,7 +1184,7 @@ impl Preview {
 fn pdf_tool_row(ui: &mut Ui, label: &str, default_label: &str, value: &mut Option<String>, default: &str, id: &str) {
     let label = ui.label(t(label));
     ui.push_id(id, |ui| {
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let mut use_default = value.is_none();
             let mut text = value.clone().unwrap_or_else(|| default.to_string());
             let response = ui.add_enabled_ui(!use_default, |ui| {

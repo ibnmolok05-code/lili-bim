@@ -15,6 +15,7 @@ use crate::BimApp;
 use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::style::pal;
+use crate::lang::Rows;
 
 impl BimApp {
     /// Ask to Join: knocks at the address typed (or the session picked in the list) on a thread, shows the digits once the host has
@@ -71,7 +72,7 @@ impl BimApp {
                 ui.label(RichText::new(said).color(pal().muted));
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     yes = ui.button(t("Let In")).clicked();
                     no = ui.button(t("Turn Away")).clicked();
                 });

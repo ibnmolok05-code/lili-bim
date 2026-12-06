@@ -14,6 +14,7 @@ use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::style::pal;
 use crate::{BimApp, Pending, Status};
+use crate::lang::Rows;
 
 /// How many templates New lists. More are kept, and Settings > Templates moves one up to list it.
 pub const MAX_SHOWN: usize = 10;
@@ -215,7 +216,7 @@ impl BimApp {
                 }
                 ui.add_space(6.0);
                 ui.separator();
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     if ui.button(t("Empty Project")).on_hover_text(t("An empty project to model in.")).clicked() {
                         choice = Some(Choice::Empty);
                     }
@@ -285,7 +286,7 @@ impl BimApp {
         });
         self.template_picked = pick;
         ui.add_space(4.0);
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             if ui.button(t("Add…")).clicked() {
                 let dialog = rfd::AsyncFileDialog::new().add_filter(t("BIMCraft template"), &[files::TEMPLATE]);
                 self.ask_file(ctx, dialog, false, |app, path| {

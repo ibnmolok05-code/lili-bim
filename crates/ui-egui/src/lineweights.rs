@@ -13,6 +13,7 @@ use serde_json::json;
 
 use crate::BimApp;
 use crate::lang::{t, tf};
+use crate::lang::Rows;
 
 /// The dialog's tabs.
 const TABS: [&str; 2] = [msg!("Model Line Weights"), msg!("Annotation Line Weights")];
@@ -76,7 +77,7 @@ fn model_tab(ui: &mut Ui, d: &mut LineWeightsDialog, units: Units) {
         d.draft.model.remove(i);
     }
     ui.add_space(6.0);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let l = ui.label(t("Add Scale:"));
         let free: Vec<f64> = units.scales().iter().copied().filter(|n| d.draft.column(*n).is_none()).collect();
         let full = d.draft.model.len() >= MAX_SCALES;
@@ -128,7 +129,7 @@ impl BimApp {
         let r = Modal::new(UiId::new("line-weights"), t("Line Weights")).width(760.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
                 ui.add_space(6.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (i, label) in TABS.iter().enumerate() {
                         if ui.selectable_label(d.tab == i, t(label)).clicked() {
                             d.tab = i;
@@ -142,7 +143,7 @@ impl BimApp {
                 }
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     if ui.button(t("Reset")).on_hover_text(t("Back to the line weights a project in these units starts with")).clicked() {
                         d.draft = LineWeights::default_for(units);
                     }

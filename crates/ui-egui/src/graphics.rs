@@ -30,6 +30,7 @@ use serde_json::{Value, json};
 use crate::lang::{self, t, tf};
 use crate::style::pal;
 use crate::{BimApp, Sheet, Status};
+use crate::lang::Rows;
 
 /// Visibility/Graphics' tabs.
 const TABS: [&str; 6] =
@@ -376,7 +377,7 @@ impl BimApp {
                         }
                     }
                     ui.add_space(6.0);
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         for (i, label) in TABS.iter().enumerate().filter(|(i, _)| d.template.is_none() || *i != ELEMENTS_TAB) {
                             if ui.selectable_label(d.tab == i, t(label)).clicked() {
                                 d.tab = i;
@@ -463,7 +464,7 @@ impl BimApp {
         let r = Modal::new(UiId::new("view-filters"), t("Filters")).width(660.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
                 ui.add_space(6.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let l = ui.label(t("Filter:"));
                     let c = ComboBox::from_id_salt("view-filter-name").selected_text(&d.picked).width(220.0).show_ui(ui, |ui| {
                         for name in model.view_filters.keys() {
@@ -1102,7 +1103,7 @@ fn cell_window(ctx: &Context, d: &mut VgDialog, model: &Model) {
                 }
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     if ui.button(t("Clear Overrides")).clicked() {
                         match e.cell {
                             Cell::ProjectionLines | Cell::CutLines => {
@@ -1150,7 +1151,7 @@ fn visibility_buttons(ui: &mut Ui, d: &mut VgDialog, model: &Model, rows: &[Row]
 /// The Model Categories and Annotation Categories tabs: a row for each category the search finds, by its name. A model
 /// category's row has every column; an annotation's, its lines and halftone. Whether Object Styles… was pressed.
 fn categories(ui: &mut Ui, d: &mut VgDialog, model: &Model, shown: &Graphics, names: &[&str], enabled: bool) -> bool {
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let l = ui.label(t("Category name search:"));
         ui.add(TextEdit::singleline(&mut d.search).desired_width(200.0)).labelled_by(l.id);
     });
@@ -1197,7 +1198,7 @@ fn categories(ui: &mut Ui, d: &mut VgDialog, model: &Model, shown: &Graphics, na
     }
     ui.add_space(6.0);
     let mut styles = false;
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         visibility_buttons(ui, d, model, &rows, enabled);
         if model_tab {
             ui.add_space(16.0);
@@ -1225,7 +1226,7 @@ fn filters(ui: &mut Ui, d: &mut VgDialog, model: &Model, shown: &Graphics, enabl
         ui.label(RichText::new(t("No filters applied.")).color(pal().muted));
     }
     ui.add_space(6.0);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let applied: BTreeSet<&String> = d.draft.filters.iter().map(|a| &a.filter).collect();
         let others: Vec<String> = model.view_filters.keys().filter(|n| !applied.contains(n)).cloned().collect();
         let label = ui.label(t("Add filter:"));
@@ -1290,7 +1291,7 @@ fn elements(ui: &mut Ui, d: &mut VgDialog, model: &Model, selection: &[Id]) {
         ui.label(RichText::new(t("No element is hidden or overridden here: select some and Add Selected.")).color(pal().muted));
     }
     ui.add_space(6.0);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let drawn: Vec<Id> = selection
             .iter()
             .copied()
@@ -1403,7 +1404,7 @@ pub(crate) fn editor(ui: &mut Ui, o: &mut Override, enabled: bool, see_through: 
             style_rows(&mut cols[0], "Projection", &mut o.projection, Pen::PROJECTION);
             style_rows(&mut cols[1], "Cut", &mut o.cut, Pen::CUT);
         });
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.checkbox(&mut o.halftone, t("Halftone"));
             if see_through {
                 let l = ui.label(t("Transparency"));
@@ -1528,7 +1529,7 @@ fn pattern_rows(ui: &mut Ui, section: &str, s: &mut Style, model: &Model) {
         let mut fallback = PatternFill::default();
         let layer = value.as_mut().unwrap_or(&mut fallback);
         ui.add_enabled_ui(on, |ui| {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let name = format!("{}: {}", t(section), t(pattern_label));
                 let shown = layer.pattern.as_deref().unwrap_or(t("<None>"));
                 let c = ComboBox::from_id_salt(&name).selected_text(shown).width(170.0).show_ui(ui, |ui| {

@@ -7,6 +7,7 @@ use bimcraft_core::{
     render::{Prim, Rgb},
 };
 use egui::{DragValue, Rect, Stroke, pos2};
+use crate::lang::Rows;
 
 pub(in crate::linestyles) struct PatternEditor {
     row: Option<usize>,
@@ -108,7 +109,7 @@ pub(super) fn window(ctx: &Context, d: &mut LineStylesDialog) {
     let (mut save, mut cancel) = (false, false);
     let response = Modal::new(UiId::new("line-pattern-creator"), t("Line Pattern Creator")).width(680.0).show(ctx, |ui| {
         crate::popup::body(ui, |ui| {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let label = ui.label(t("Pattern Name"));
                 let r = ui.add_sized([320.0, 24.0], TextEdit::singleline(&mut editor.name));
                 r.labelled_by(label.id);
@@ -118,7 +119,7 @@ pub(super) fn window(ctx: &Context, d: &mut LineStylesDialog) {
             let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 110.0), Sense::hover());
             ui.painter().rect_filled(rect, 4.0, ui.visuals().extreme_bg_color);
             paint(ui, &editor.segments, rect.shrink(10.0), editor.zoom, editor.curved);
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.checkbox(&mut editor.curved, t("Curve preview"));
                 ui.label(t("Zoom"));
                 ui.add(egui::Slider::new(&mut editor.zoom, 2.0..=20.0).show_value(false));
@@ -132,7 +133,7 @@ pub(super) fn window(ctx: &Context, d: &mut LineStylesDialog) {
                 for (i, s) in editor.segments.iter_mut().enumerate() {
                     ui.push_id(i, |ui| {
                         ui.separator();
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             ui.label(format!("{}.", i + 1));
                             let old = kind(s);
                             let mut next = old;
@@ -184,7 +185,7 @@ pub(super) fn window(ctx: &Context, d: &mut LineStylesDialog) {
                                 remove = Some(i);
                             }
                         });
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             let n = (i + 1).to_string();
                             match s {
                                 Segment::Offset { count, distance, .. } => {

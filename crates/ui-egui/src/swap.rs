@@ -10,6 +10,7 @@ use egui::{Frame, RichText, Stroke, Ui, vec2};
 use crate::BimApp;
 use crate::lang::{t, tf};
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// How often the machine's memory is looked at.
 const EVERY: Duration = Duration::from_secs(2);
@@ -50,7 +51,7 @@ impl BimApp {
         let frame = Frame::new().fill(pal().hover_fill).inner_margin(vec2(8.0, 4.0)).stroke(Stroke::new(1.0, pal().error));
         frame.show(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.label(RichText::new("⚠").color(pal().error).strong());
                 ui.label(
                     RichText::new(tf(

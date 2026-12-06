@@ -6,6 +6,7 @@
 use super::*;
 use bimcraft_core::family::OmniClass;
 use bimcraft_core::units::Units;
+use crate::lang::Rows;
 
 /// Where Room Calculation Point starts when it is turned on: the insertion point, raised 300 mm so it is seen apart from it
 /// in the family's views. Which room a component is in is decided in plan, so the room is the insertion point's until the
@@ -98,7 +99,7 @@ pub(crate) fn rows(ui: &mut Ui, o: &mut OptionsText, category: Category, units: 
     }
     if let Some(point) = o.room_calculation_point.as_mut() {
         for (axis, e) in [msg!("X"), msg!("Y"), msg!("Z")].into_iter().zip(point.iter_mut()) {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.add_space(16.0);
                 ui.label(t(axis));
             });
@@ -143,7 +144,7 @@ fn tick(ui: &mut Ui, label: &str, on: &mut bool, enabled: bool) -> egui::Respons
 /// shows that rule, greyed). Untick By Category and the tick is the family's own.
 fn cut_in_views(ui: &mut Ui, o: &mut OptionsText, category: Category) {
     let l = ui.label(t(CUT_IN_VIEWS));
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let mut on = o.cut_in_views.unwrap_or_else(|| category.cut());
         let own = o.cut_in_views.is_some();
         let r = ui.add_enabled(own, egui::Checkbox::without_text(&mut on)).labelled_by(l.id);

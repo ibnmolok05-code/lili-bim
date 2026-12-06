@@ -14,6 +14,7 @@ use crate::BimApp;
 use crate::dock::{Docking, Palette, Policy};
 use crate::lang::t;
 use crate::style::{Profile, pal};
+use crate::lang::Rows;
 
 /// The most presets kept, and the longest name one has.
 pub const MOST: usize = 32;
@@ -270,7 +271,7 @@ impl BimApp {
                 ui.label(RichText::new(t("Presets")).strong());
                 for p in self.presets.clone() {
                     let active = self.active_preset.as_deref() == Some(p.name.as_str());
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         ui.spacing_mut().item_spacing.x = 4.0;
                         // The preset applied is ticked; the others keep the tick's room.
                         ui.label(if active { RichText::new("✓").color(pal().accent) } else { RichText::new(" ") });
@@ -297,7 +298,7 @@ impl BimApp {
     /// Settings > User Interface's presets: the project's scale, each preset to use, edit or delete, the layout now kept under a
     /// name, and every tool and panel back.
     pub(crate) fn presets_section(&mut self, ui: &mut Ui) {
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(t("Project scale:"));
             for s in Scale::ALL {
                 ui.radio_value(&mut self.scale, s, t(s.name()));
@@ -317,7 +318,7 @@ impl BimApp {
         let mut gone = None;
         let mut opening = None;
         for (i, p) in self.presets.clone().iter().enumerate() {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let active = self.active_preset.as_deref() == Some(p.name.as_str());
                 ui.label(if active { RichText::new("●").color(pal().accent) } else { RichText::new("○").color(pal().muted) });
                 ui.label(&p.name);
@@ -342,7 +343,7 @@ impl BimApp {
             }
             self.presets.remove(i);
         }
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let label = ui.label(t("Preset name:"));
             ui.add(TextEdit::singleline(&mut self.preset_name).desired_width(180.0)).labelled_by(label.id);
             if ui
@@ -363,7 +364,7 @@ impl BimApp {
         if let Some(note) = &self.preset_note {
             ui.label(RichText::new(note).color(pal().error));
         }
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             if !self.tools_hidden.is_empty() && ui.button(t("Show Every Tool")).clicked() {
                 self.tools_hidden.clear();
             }
@@ -388,7 +389,7 @@ impl BimApp {
                 ui.label(RichText::new(t("This preset keeps its own palettes, panels and profile")).color(pal().muted));
                 ui.add_space(4.0);
                 crate::settings::heading(ui, msg!("Profile"));
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for profile in Profile::ALL {
                         // A preset from before profiles were kept in them has none: neither is picked until the user picks one.
                         if ui.radio(draft.profile == Some(profile), profile.name()).clicked() {
@@ -397,7 +398,7 @@ impl BimApp {
                     }
                 });
                 crate::settings::heading(ui, msg!("Project scale"));
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for scale in Scale::ALL {
                         ui.radio_value(&mut draft.scale, scale, t(scale.name()));
                     }

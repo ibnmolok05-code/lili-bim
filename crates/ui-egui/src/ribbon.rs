@@ -10,6 +10,7 @@ use egui::{
 use crate::lang::t;
 use crate::presets::Scale;
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// How wide a folded panel is.
 const FOLDED: f32 = 72.0;
@@ -476,7 +477,7 @@ pub(crate) fn panel(ui: &mut Ui, title: &str, mut add: impl FnMut(&mut Ui)) {
                     if !on {
                         ui.set_opacity(0.45);
                     }
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         ui.spacing_mut().item_spacing.x = GAP;
                         row_at.0 = ui.min_rect().left();
                         add(ui);
@@ -484,7 +485,7 @@ pub(crate) fn panel(ui: &mut Ui, title: &str, mut add: impl FnMut(&mut Ui)) {
                 });
                 r
             } else {
-                let row = ui.horizontal(|ui| {
+                let row = ui.row(|ui| {
                     ui.spacing_mut().item_spacing.x = GAP;
                     row_at.0 = ui.min_rect().left();
                     add(ui);
@@ -709,7 +710,7 @@ mod tests {
         let input = egui::RawInput { screen_rect: Some(Rect::from_min_size(pos2(0.0, 0.0), vec2(4000.0, 400.0))), ..Default::default() };
         let mut out = ctx.run_ui(input, |ui| {
             tab(ui, key, room, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (name, tools) in panels {
                         panel(ui, name, |ui| {
                             for w in tools.iter() {

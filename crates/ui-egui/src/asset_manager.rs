@@ -12,6 +12,7 @@ use crate::BimApp;
 use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// The tabs: the kind `assets` names each, and what the window calls it.
 pub(crate) const TABS: [(&str, &str); 6] = [
@@ -151,7 +152,7 @@ impl BimApp {
         // Of one size whatever it lists or shows of the asset picked, so nothing it shows moves it on the screen.
         let r = Modal::new(UiId::new("asset-manager"), t("Asset Manager")).width(760.0).min_height(LIST + 220.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
-                ui.horizontal_wrapped(|ui| {
+                ui.row_wrapped(|ui| {
                     for (i, (kind, label)) in TABS.iter().enumerate() {
                         let n = d.listed[*kind].as_array().map_or(0, Vec::len);
                         if ui.selectable_label(d.tab == i, format!("{} ({n})", t(label))).clicked() && d.tab != i {
@@ -177,7 +178,7 @@ impl BimApp {
                             ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
                             for row in &rows {
                                 let name = row["name"].as_str().unwrap_or_default().to_string();
-                                ui.horizontal(|ui| {
+                                ui.row(|ui| {
                                     let key = (kind.to_string(), name.clone());
                                     let mut on = d.checked.contains(&key);
                                     if ui.checkbox(&mut on, "").on_hover_text(t("Check it to export or delete it")).changed() {
@@ -245,7 +246,7 @@ impl BimApp {
                 ui.add_space(6.0);
                 ui.separator();
                 import = ui.button(t("Import…")).clicked();
-                ui.horizontal_wrapped(|ui| {
+                ui.row_wrapped(|ui| {
                     ui.label(t("When importing duplicates:"));
                     for (i, (_, label)) in EXISTING.iter().enumerate() {
                         ui.radio_value(&mut d.existing, i, t(label));
@@ -253,7 +254,7 @@ impl BimApp {
                 });
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let n = d.checked.len();
                     export_some = ui.add_enabled(n > 0, Button::new(tf("Export {} Checked…", &[&n.to_string()]))).clicked();
                     export_all = ui.button(t("Export All…")).clicked();

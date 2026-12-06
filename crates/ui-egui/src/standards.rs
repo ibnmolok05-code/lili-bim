@@ -10,6 +10,7 @@ use serde_json::json;
 
 use crate::BimApp;
 use crate::lang::{category, t, tf};
+use crate::lang::Rows;
 
 const TABS: [&str; 5] = ["Overview", "Line Weights", "Sheets & Margins", "Object Styles", "Dimensions & Annotations"];
 
@@ -61,7 +62,7 @@ fn overview_tab(ui: &mut Ui, std: TechnicalStandard) {
     ui.label(RichText::new(t("Standards Included in this Preset:")).strong());
     ui.add_space(3.0);
     for r in std.reference_standards() {
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label("•");
             ui.label(*r);
         });
@@ -277,7 +278,7 @@ impl BimApp {
             ui.add_space(8.0);
 
             // Standard selector:
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.label(RichText::new(t("Standard Preset:")).strong());
                 let cur = d.selected;
                 let c = ComboBox::from_id_salt("standards-selector")
@@ -294,7 +295,7 @@ impl BimApp {
             });
 
             ui.add_space(8.0);
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 for (i, label) in TABS.iter().enumerate() {
                     if ui.selectable_label(d.tab == i, t(label)).clicked() {
                         d.tab = i;
@@ -313,7 +314,7 @@ impl BimApp {
 
             ui.separator();
             ui.add_space(4.0);
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.checkbox(&mut d.adapt_line_weights, t("Adapt Line Weights"));
                 ui.checkbox(&mut d.adapt_object_styles, t("Adapt Object Styles"));
                 ui.checkbox(&mut d.adapt_units, t("Adapt Project Units"));
@@ -321,7 +322,7 @@ impl BimApp {
 
           });
           popup::footer(ui, |ui| {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 if ui.button(t("Reset to NBR Defaults")).clicked() {
                     d.selected = TechnicalStandard::Nbr;
                     d.adapt_line_weights = true;

@@ -28,6 +28,7 @@ use crate::popup::Modal;
 use crate::renames;
 use crate::style::{ERROR_HEIGHT, boxed_text, pal};
 use crate::{BimApp, Status};
+use crate::lang::Rows;
 
 /// The window's tabs.
 const TABS: [&str; 5] = [msg!("Locations"), msg!("Points"), msg!("Map System"), msg!("Manage"), msg!("Convert")];
@@ -545,11 +546,11 @@ fn summary(ui: &mut Ui, d: &mut CoordinatesDialog) {
     let at = d.site().to_shared(d.survey);
     crate::style::card([false; 4]).inner_margin(Margin::same(10)).show(ui, |ui| {
         ui.set_width(ui.available_width());
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             dial(ui, l.angle);
             ui.add_space(10.0);
             ui.vertical(|ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let label = ui.label(RichText::new(t("Active location")).color(pal().muted));
                     let names: Vec<String> = d.rows.iter().map(|r| r.name.clone()).collect();
                     let shown = names.get(d.active).cloned().unwrap_or_default();
@@ -572,7 +573,7 @@ fn summary(ui: &mut Ui, d: &mut CoordinatesDialog) {
                     }
                 });
                 ui.add_space(4.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (label, v) in [(msg!("East"), at[0]), (msg!("North"), at[1]), (msg!("Elevation"), at[2])] {
                         ui.vertical(|ui| {
                             ui.label(RichText::new(t(label)).color(pal().muted).size(11.0));
@@ -729,7 +730,7 @@ fn points_tab(ui: &mut Ui, d: &mut CoordinatesDialog, units: Units) {
             ),
         ];
         for (how, label, says) in choices {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 if ui.radio(d.survey_moves == how, t(label)).clicked() {
                     d.survey_moves = how;
                 }
@@ -759,7 +760,7 @@ fn manage_tab(ui: &mut Ui, d: &mut CoordinatesDialog, units: Units) {
             ui.end_row();
             ui.label(t("Angle to true north"));
             let mut turn = d.specify_angle.is_some();
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.checkbox(&mut turn, t("Set it too"));
                 let mut a = d.specify_angle.unwrap_or(d.active_location().angle);
                 if turn {
@@ -770,7 +771,7 @@ fn manage_tab(ui: &mut Ui, d: &mut CoordinatesDialog, units: Units) {
             ui.end_row();
         });
         ui.add_space(4.0);
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             if ui.button(t("Pick Point and Specify")).clicked() {
                 d.picking = true;
             }
@@ -788,7 +789,7 @@ fn manage_tab(ui: &mut Ui, d: &mut CoordinatesDialog, units: Units) {
                 "Did the surveyor's numbers change by a fixed amount? Type the change here and every location moves by it in one go, for example 5 m more elevation."
             ),
         );
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let [e, n, z] = &mut d.shift;
             for (label, v) in [(msg!("East"), e), (msg!("North"), n), (msg!("Elevation"), z)] {
                 ui.label(t(label));
@@ -811,7 +812,7 @@ fn manage_tab(ui: &mut Ui, d: &mut CoordinatesDialog, units: Units) {
             ui.label(RichText::new(t("The project has no linked model or CAD drawing.")).color(pal().muted));
         }
         for (id, name) in &d.sources {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let b = ui.button(t("Acquire"));
                 b.widget_info(|| WidgetInfo::labeled(WidgetType::Button, true, tf("Acquire from {}", &[name])));
                 if b.clicked() {
@@ -831,7 +832,7 @@ fn manage_tab(ui: &mut Ui, d: &mut CoordinatesDialog, units: Units) {
                 "Turn the whole model on the plan, say to square the building up with the screen, without changing where it is in the world: true north turns back by the same amount. The window closes and you pick the angle on the plan, as with Rotate; you can also type it."
             ),
         );
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let (rect, _) = ui.allocate_exact_size(vec2(20.0, 20.0), Sense::hover());
             crate::icons::paint(ui.painter(), crate::icons::Icon::ProjectNorth, rect, pal().text);
             if ui.button(t("Rotate Project North")).clicked() {
@@ -868,7 +869,7 @@ fn map_tab(ui: &mut Ui, d: &mut CoordinatesDialog) {
         );
         world_map(ui, d);
         ui.add_space(6.0);
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             for (k, label, range) in [(0, msg!("Latitude"), 90.0), (1, msg!("Longitude"), 180.0)] {
                 let l = ui.label(t(label));
                 let r = ui.add(DragValue::new(&mut d.lat_lon[k]).speed(0.0001).range(-range..=range).fixed_decimals(7).suffix("°"));
@@ -944,7 +945,7 @@ fn place_row(ui: &mut Ui, p: &Place) {
 fn system_picker(ui: &mut Ui, d: &mut CoordinatesDialog) {
     let info = d.info();
     let mut button = egui::Rect::NOTHING;
-    let r = ui.horizontal(|ui| {
+    let r = ui.row(|ui| {
         let clear = 70.0;
         let (rect, r) = ui.allocate_exact_size(vec2((ui.available_width() - clear).max(200.0), 40.0), Sense::click());
         button = rect;
@@ -1178,7 +1179,7 @@ fn convert_tab(ui: &mut Ui, d: &mut CoordinatesDialog) {
         });
         c.response.labelled_by(l.id);
     };
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         combo(ui, "coordinates-from", msg!("From"), &mut d.from);
         ui.add_space(12.0);
         if ui.button("⇄").on_hover_text(t("Swap")).clicked() {
@@ -1193,7 +1194,7 @@ fn convert_tab(ui: &mut Ui, d: &mut CoordinatesDialog) {
     } else {
         [msg!("X / East"), msg!("Y / North"), msg!("Z / Elevation")]
     };
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         for (k, label) in axes.iter().enumerate() {
             let l = ui.label(t(label));
             let r = ui.add(DragValue::new(&mut d.point[k]).speed(1.0).max_decimals(7));
@@ -1213,7 +1214,7 @@ fn convert_tab(ui: &mut Ui, d: &mut CoordinatesDialog) {
                 } else {
                     format!("{:.3}, {:.3}, {:.3}", q[0], q[1], q[2])
                 };
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.label(RichText::new(&text).monospace().size(16.0));
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         if ui.button(t("Copy")).clicked() {
@@ -1248,7 +1249,7 @@ impl BimApp {
                 ui.add_space(6.0);
                 summary(ui, &mut d);
                 ui.add_space(8.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (i, label) in TABS.iter().enumerate() {
                         if ui.selectable_label(d.tab == i, t(label)).clicked() {
                             d.tab = i;
@@ -1474,7 +1475,7 @@ impl BimApp {
         let co = &m.coordinates;
         let units = m.units;
         let at = p.at(co);
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let (rect, _) = ui.allocate_exact_size(vec2(20.0, 20.0), Sense::hover());
             crate::icons::paint(ui.painter(), crate::icons::Icon::Coordinates, rect, pal().icon);
             ui.label(RichText::new(t(p.name())).strong().size(14.0));

@@ -22,6 +22,7 @@ use crate::graphics::{controls, editor, merge_patch};
 use crate::lang::{category, t, tf};
 use crate::properties::{combo, group_header};
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// The Phasing dialog's tabs.
 const TABS: [&str; 3] = [msg!("Project Phasing"), "Phase Filters", msg!("Graphic Overrides")];
@@ -259,7 +260,7 @@ impl BimApp {
             crate::popup::body(ui, |ui| {
                 // As large on every tab, so the dialog doesn't move about as the tabs change.
                 ui.add_space(6.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (i, label) in TABS.iter().enumerate() {
                         if ui.selectable_label(d.tab == i, t(label)).clicked() {
                             d.tab = i;
@@ -318,7 +319,7 @@ impl BimApp {
         let r = Modal::new(UiId::new("design-options"), t("Design Options")).width(640.0).min_height(300.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
                 ui.add_space(6.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let l = ui.label(t("Option set:"));
                     let c = ComboBox::from_id_salt("option-set").selected_text(&d.set).width(220.0).show_ui(ui, |ui| {
                         for n in model.option_sets.keys() {
@@ -346,7 +347,7 @@ impl BimApp {
                     }
                 }
                 ui.add_space(6.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let l = ui.label(t("Name:"));
                     ui.add(TextEdit::singleline(&mut d.name).desired_width(220.0)).labelled_by(l.id);
                 });
@@ -354,7 +355,7 @@ impl BimApp {
                 let typed = !name.is_empty();
                 let options: Vec<String> = set.as_ref().map(|s| s.options.clone()).unwrap_or_default();
                 let (has_set, has_option) = (set.is_some(), set.is_some() && options.contains(&d.option));
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     if ui.add_enabled(typed && !model.option_sets.contains_key(&name), Button::new(t("New Set"))).clicked() {
                         run = Some(json!({"set": name, "options": [format!("{} 1", t("Option"))]}));
                         pick = Some((name.clone(), String::new()));
@@ -372,7 +373,7 @@ impl BimApp {
                         run = Some(json!({"set": d.set, "accept": true}));
                     }
                 });
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let add = typed && has_set && !options.contains(&name);
                     if ui.add_enabled(add, Button::new(t("Add Option"))).clicked() {
                         let list: Vec<&String> = options.iter().chain(std::iter::once(&name)).collect();
@@ -532,13 +533,13 @@ fn project_phasing(ui: &mut Ui, d: &mut PhasingDialog, m: &Model, run: &mut Pend
         }
     });
     ui.add_space(6.0);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let l = ui.label(t("Name:"));
         ui.add(TextEdit::singleline(&mut d.name).desired_width(220.0)).labelled_by(l.id);
     });
     let name = d.name.trim().to_string();
     let (typed, at) = (!name.is_empty() && !m.phases.contains(&name), m.phases.iter().position(|p| *p == d.phase));
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         if ui.add_enabled(typed, Button::new(t("Add at End"))).clicked() {
             *run = Some(("phase", json!({"name": name})));
             *pick = Some(name.clone());
@@ -559,7 +560,7 @@ fn project_phasing(ui: &mut Ui, d: &mut PhasingDialog, m: &Model, run: &mut Pend
     // Combining takes the phase out: what was made, taken down and shown in it is the neighbour's.
     let before = at.and_then(|i| i.checked_sub(1)).and_then(|i| m.phases.get(i));
     let after = at.and_then(|i| m.phases.get(i + 1));
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let tip = t("Combine: what was made, taken down and shown in this phase goes to the neighbouring one, and this one goes");
         for (label, into) in [(msg!("Combine with Previous"), before), (msg!("Combine with Next"), after)] {
             if ui.add_enabled(into.is_some(), Button::new(t(label))).on_hover_text(tip).clicked()
@@ -574,7 +575,7 @@ fn project_phasing(ui: &mut Ui, d: &mut PhasingDialog, m: &Model, run: &mut Pend
 
 /// Phase Filters: the filters, one picked, and how it shows each status.
 fn phase_filters(ui: &mut Ui, d: &mut PhasingDialog, m: &Model, run: &mut Pending, pick: &mut Option<String>) {
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let l = ui.label(t("Phase filter:"));
         let c = ComboBox::from_id_salt("phase-filter-name").selected_text(&d.filter).width(260.0).show_ui(ui, |ui| {
             for n in m.phase_filters.keys() {
@@ -589,7 +590,7 @@ fn phase_filters(ui: &mut Ui, d: &mut PhasingDialog, m: &Model, run: &mut Pendin
             *pick = m.phase_filters.keys().find(|n| **n != d.filter).cloned();
         }
     });
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let l = ui.label(t("New filter:"));
         ui.add(TextEdit::singleline(&mut d.filter_name).desired_width(220.0)).labelled_by(l.id);
         let name = d.filter_name.trim().to_string();
@@ -622,7 +623,7 @@ fn phase_filters(ui: &mut Ui, d: &mut PhasingDialog, m: &Model, run: &mut Pendin
 /// Graphic Overrides: how each status draws where a phase filter says Overridden. The status shown
 /// is edited as a draft that Apply Overrides sends as one command.
 fn graphic_overrides(ui: &mut Ui, d: &mut PhasingDialog, m: &Model, run: &mut Pending) {
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         for (i, s) in Status::ALL.into_iter().enumerate() {
             if ui.selectable_label(d.status == i, t(status_name(s))).clicked() {
                 (d.status, d.draft) = (i, None);

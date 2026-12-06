@@ -11,6 +11,7 @@ use egui::{Align, Button, Context, Grid, Id as UiId, Label, Layout, RichText, Sc
 
 use crate::lang::{category, t, tf};
 use crate::{BimApp, Sheet, Status};
+use crate::lang::Rows;
 
 /// Select by ID: what's typed or pasted, whether it adds to the selection, and whether the plan that shows it opens.
 pub(crate) struct SelectById {
@@ -189,7 +190,7 @@ impl BimApp {
             });
             crate::popup::footer(ui, |ui| {
                 let count = d.rows.len().to_string();
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (label, column, what) in [
                         (msg!("Copy IDs"), Some(Column::Id), msg!("Copied {} IDs.")),
                         (msg!("Copy GUIDs"), Some(Column::Guid), msg!("Copied {} GUIDs.")),

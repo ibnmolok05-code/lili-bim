@@ -156,6 +156,7 @@ use icons::Icon;
 use lang::{Lang, t, tf};
 use ribbon::panel;
 use style::pal;
+use crate::lang::Rows;
 
 /// A view: what the middle of the window shows.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -3778,7 +3779,7 @@ impl BimApp {
     fn shape_tools(&mut self, ui: &mut egui::Ui, id: Id) {
         ui.vertical(|ui| {
             ui.spacing_mut().item_spacing.y = 2.0;
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let tip =
                     msg!("Modify Sub Elements: select a point, a corner or an edge of the top, then type its height on the Options Bar or its label");
                 let active = self.tool == Tool::ModifySubElements;
@@ -3796,7 +3797,7 @@ impl BimApp {
                     self.shape_convert_lines();
                 }
             });
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let tip = msg!("Add Split Line: click two points; the top folds along the line between them");
                 let active = matches!(self.tool, Tool::AddSplitLine(_));
                 if small_button(ui, Icon::AddSplitLine, "Add Split Line", active, tip).clicked() {
@@ -4744,7 +4745,7 @@ impl BimApp {
     fn quick_access(&mut self, ui: &mut Ui, view: &str) {
         let ctx = ui.ctx().clone();
         let row = ui
-            .horizontal(|ui| {
+            .row(|ui| {
                 if icon_button(ui, Icon::Home, "Home").clicked() {
                     self.toggle_home();
                 }
@@ -4903,7 +4904,7 @@ impl BimApp {
     fn ribbon(&mut self, ui: &mut Ui) {
         Frame::new().inner_margin(Margin::symmetric(6, 5)).show(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 // The tabs, scrolling sideways (with the wheel) in a window too narrow for them; the fold button at the end.
                 let room = ui.available_width() - 32.0;
                 // The tab that has just been picked (or a contextual tab that has just come) is brought into view: the row
@@ -4918,7 +4919,7 @@ impl BimApp {
                     .max_width(room)
                     .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
                     .show(ui, |ui| {
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             ui.spacing_mut().item_spacing.x = 2.0;
                             for (tab, label, _) in TABS {
                                 let r = tab_button(ui, label, self.tab == tab, false);
@@ -5145,7 +5146,7 @@ impl BimApp {
             let room = ui.available_width();
             egui::ScrollArea::horizontal().id_salt(tab_key(self.tab)).auto_shrink([false, true]).show(ui, |ui| {
                 ribbon::tab(ui, key, room, |ui| {
-                    ui.horizontal(|ui| self.tab_content(ui, self.tab));
+                    ui.row(|ui| self.tab_content(ui, self.tab));
                 });
             });
         });
@@ -5538,7 +5539,7 @@ impl BimApp {
             ui.vertical(|ui| {
                 ui.spacing_mut().item_spacing.y = 2.0;
                 for row in small.chunks(4) {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         ui.spacing_mut().item_spacing.x = 1.0;
                         for (icon, label, tip, tool) in row {
                             if small_button(ui, *icon, label, structure::same_tool(&self.tool, tool), tip).clicked() {
@@ -6614,7 +6615,7 @@ impl BimApp {
             ui.vertical(|ui| {
                 ui.spacing_mut().item_spacing.y = 2.0;
                 for row in rows {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         let taken = |tool: &Option<Tool>| {
                             !images || matches!(tool, None | Some(Tool::Move(_) | Tool::Copy(_) | Tool::Scale(_) | Tool::Mirror { .. }))
                         };
@@ -6705,7 +6706,7 @@ impl BimApp {
 
     fn options(&mut self, ui: &mut Ui) {
         // Wrapped: in a narrow view (the window's least) the bar takes a second line rather than run over the zoom buttons.
-        ui.horizontal_wrapped(|ui| {
+        ui.row_wrapped(|ui| {
             ui.set_min_height(24.0);
             if let Some(name) = self.context() {
                 // Painted: the tab already names it for screen readers.
@@ -7517,7 +7518,7 @@ impl BimApp {
     }
 
     fn status_bar(&mut self, ui: &mut Ui) {
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             // The indicators at the right first, then the prompt in what is left, cut short with an ellipsis rather than
             // run under them.
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
@@ -7592,7 +7593,7 @@ impl BimApp {
         Area::new(UiId::new("warning")).order(Order::Middle).fixed_pos(at).pivot(Align2::RIGHT_BOTTOM).show(ctx, |ui| {
             Frame::popup(ui.style()).fill(pal().surface).stroke(Stroke::new(1.0, color)).show(ui, |ui| {
                 ui.set_max_width(380.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.label(RichText::new(title).strong().color(color));
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         if icon_button(ui, Icon::Close, "Dismiss").clicked() {
@@ -7645,7 +7646,7 @@ impl BimApp {
         // A family opened from the start page with no project behind it: the blank project's tabs aren't shown, until something
         // is loaded into it.
         let alone = self.family_from_home && !self.families.is_empty() && !self.dirty();
-        let bar = ui.horizontal(|ui| {
+        let bar = ui.row(|ui| {
             ui.spacing_mut().item_spacing.x = 0.0;
             for sheet in self.views.clone().into_iter().filter(|s| !alone || matches!(s, Sheet::Family(..))) {
                 // A ceiling plan's tab says so: its level's plan has the level's name too.
@@ -7935,7 +7936,7 @@ impl BimApp {
                 ui.label(t("If you don't, the changes since it was last saved are lost."));
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (label, c) in [("Save", Choice::Save), (msg!("Don't Save"), Choice::Discard), ("Cancel", Choice::Cancel)] {
                         if ui.button(t(label)).clicked() {
                             choice = Some(c);

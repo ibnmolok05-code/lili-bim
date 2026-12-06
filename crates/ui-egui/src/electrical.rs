@@ -16,6 +16,7 @@ use crate::lang::{t, tf};
 use crate::renames;
 use crate::style::{ERROR_HEIGHT, boxed_text, pal};
 use crate::{BimApp, Status};
+use crate::lang::Rows;
 
 /// The settings' tables, as the Electrical tab lists them.
 pub(crate) const TABS: [&str; 3] = [msg!("Voltages"), msg!("Distribution Systems"), msg!("Wire Types")];
@@ -397,7 +398,7 @@ pub(crate) fn wires_tab(ui: &mut Ui, d: &mut ElectricalDialog) {
     ui.label(t("A conductor's material, insulation and working temperature, and the ampacity of each section, in mm²."));
     ui.add_space(4.0);
     d.wire = d.wire.min(d.wires.len().saturating_sub(1));
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let l = ui.label(t("Wire type:"));
         let shown = d.wires.get(d.wire).map(|r| r.name.clone()).unwrap_or_default();
         let wires: Vec<(usize, String)> = d.wires.iter().enumerate().map(|(i, r)| (i, r.name.clone())).collect();

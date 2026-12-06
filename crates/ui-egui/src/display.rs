@@ -13,6 +13,7 @@ use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::style::pal;
 use crate::{BimApp, Sheet, Status};
+use crate::lang::Rows;
 
 /// The options as the dialog has them, until OK, Apply or Cancel; and why the last Apply was refused.
 pub(crate) struct DisplayDialog {
@@ -57,7 +58,7 @@ impl BimApp {
                 ui.add_enabled(shaded, Checkbox::new(&mut d.options.edges, t("Show Edges")))
                     .on_hover_text(t("The lines where the surfaces meet"))
                     .on_disabled_hover_text(t("Hidden Line and Wireframe always draw their edges"));
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let l = ui.label(t("Silhouettes"));
                     let c = ComboBox::from_id_salt("silhouettes").selected_text(width(d.options.silhouette)).show_ui(ui, |ui| {
                         for px in 0..=MAX_SILHOUETTE {

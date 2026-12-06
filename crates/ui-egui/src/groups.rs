@@ -14,6 +14,7 @@ use crate::icons::Icon;
 use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::{BimApp, Status, big_button, panel};
+use crate::lang::Rows;
 
 /// What Flexible means, said where it is set: on Place Model Group's Options Bar and in a model group's Properties.
 pub(crate) const FLEXIBLE_TIP: &str = msg!(
@@ -545,7 +546,7 @@ impl BimApp {
                 ui.label(egui::RichText::new(&c.message).small().weak());
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     if ui.button(t(msg!("Ungroup"))).on_hover_text(t(msg!("Ungroup the changed groups and keep the change"))).clicked() {
                         fix = Some("ungroup");
                     }

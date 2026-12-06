@@ -24,6 +24,7 @@ use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::style::{pal, semibold};
 use crate::{BimApp, Sheet, Status};
+use crate::lang::Rows;
 
 /// The dialog's width, and its list's.
 const WIDTH: f32 = 860.0;
@@ -220,7 +221,7 @@ impl BimApp {
                 }
             }
             ui.separator();
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 // A menu draws its widgets bare: the field gets its box back.
                 ui.visuals_mut().extreme_bg_color = pal().surface;
                 ui.visuals_mut().widgets.inactive.bg_stroke = Stroke::new(1.0, pal().border);
@@ -306,7 +307,7 @@ impl BimApp {
         let r = Modal::new(UiId::new("view-templates"), title).width(WIDTH).closable(!over).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
                 ui.add_space(4.0);
-                ui.horizontal_top(|ui| {
+                ui.row_top(|ui| {
                     ui.vertical(|ui| {
                         ui.set_width(LIST);
                         ask = list(ui, &mut d, &model, here, view.is_some());
@@ -416,7 +417,7 @@ impl BimApp {
 /// rename and delete them. `here` is the active view's kind; `has_view`, whether there is a view to make one from.
 fn list(ui: &mut Ui, d: &mut TemplatesDialog, m: &Model, here: Option<ViewKind>, has_view: bool) -> Option<Ask> {
     let mut ask = None;
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         for k in ViewKind::ALL {
             if ui.selectable_label(d.kind == k, t(kind_name(k))).clicked() && d.kind != k {
                 d.kind = k;
@@ -461,7 +462,7 @@ fn list(ui: &mut Ui, d: &mut TemplatesDialog, m: &Model, here: Option<ViewKind>,
     let picked = d.picked.clone().filter(|n| m.view_templates.contains_key(n));
     let width = (LIST - 2.0 * ui.spacing().item_spacing.x) / 3.0;
     let size = vec2(width, 0.0);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let can = picked.is_some();
         let on = |n: &Option<Naming>, f: fn(&Naming) -> bool| n.as_ref().is_some_and(f);
         let duplicating = on(&d.naming, |n| matches!(n, Naming::Duplicate(_)));
@@ -499,7 +500,7 @@ fn list(ui: &mut Ui, d: &mut TemplatesDialog, m: &Model, here: Option<ViewKind>,
         };
         let mut done = None;
         ui.add_space(2.0);
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let l = ui.label(t("Name:"));
             let id = UiId::new("view-template-naming");
             let r = ui.add(TextEdit::singleline(typed).id(id).desired_width(LIST - 130.0)).labelled_by(l.id);
@@ -547,7 +548,7 @@ fn settings(ui: &mut Ui, d: &mut TemplatesDialog, m: &Model) -> Option<Ask> {
         .values()
         .filter(|e| bimcraft_core::graphics::graphics_of_element(e).is_some_and(|g| g.template.as_ref() == Some(&name)))
         .count();
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.label(RichText::new(t("View Properties")).font(semibold(13.0)));
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             ui.label(RichText::new(tf("Views following it: {}", &[&views.to_string()])).color(pal().muted));

@@ -26,6 +26,7 @@ use crate::popup::Modal;
 use crate::properties::{number, parameter_text, parameter_value};
 use crate::style::pal;
 use crate::{BimApp, Status};
+use crate::lang::Rows;
 
 /// The widths of the window and of its outer columns, points.
 const WIDTH: f32 = 1080.0;
@@ -355,7 +356,7 @@ fn colour_button(ui: &mut Ui, d: &mut MaterialsDialog, asked: &mut Asked, (key, 
 
 /// The left column: what can be done to the library, and its materials.
 fn library(ui: &mut Ui, d: &mut MaterialsDialog, model: &Model, asked: &mut Asked) {
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.menu_button(t("New"), |ui| {
             if ui.button(t("Custom")).clicked() {
                 let fresh = (1..).map(|n| format!("{} {n}", t("Material"))).find(|n| !model.materials.contains_key(n)).unwrap_or_default();
@@ -380,7 +381,7 @@ fn library(ui: &mut Ui, d: &mut MaterialsDialog, model: &Model, asked: &mut Aske
         }
     });
     ui.add_space(4.0);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let (rect, r) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::click());
         r.widget_info(|| WidgetInfo::selected(WidgetType::Checkbox, true, d.starred_only, t("Favorites only")));
         if r.clicked() {
@@ -528,7 +529,7 @@ fn settings(ui: &mut Ui, d: &mut MaterialsDialog, model: &Model, m: &Material, a
 
 /// Its texture: a pattern drawn in code or a picture, over its colour in the 3D view; a tile of it this big, turned and moved.
 fn texture(ui: &mut Ui, d: &mut MaterialsDialog, model: &Model, m: &Material, asked: &mut Asked) {
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.spacing_mut().item_spacing.x = 12.0;
         let l = row_label(ui, t("Texture"), LABEL);
         let now = m.texture.as_ref().map(|x| x.kind);
@@ -564,7 +565,7 @@ fn fill_switch(ui: &mut Ui, d: &MaterialsDialog, asked: &mut Asked, cut: bool, i
     } else {
         ("surface_image", [msg!("Surface Pattern Fill"), msg!("Surface Image Fill")])
     };
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.spacing_mut().item_spacing.x = 8.0;
         row_label(ui, t("Fill"), 86.0);
         for (on, text, label, hover) in [
@@ -610,7 +611,7 @@ fn paint_tile(ui: &Ui, rect: Rect, tile: Option<egui::TextureId>) {
 /// An image fill: its picture, another to load in its place, and how big a tile of it is, how turned and moved.
 fn image_fill(ui: &mut Ui, d: &mut MaterialsDialog, model: &Model, m: &Material, x: &Texture, cut: bool, asked: &mut Asked) {
     let tile = fill_tile(ui.ctx(), d, model, m, x, cut);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.spacing_mut().item_spacing.x = 8.0;
         row_label(ui, t("Image"), 86.0);
         let (rect, _) = ui.allocate_exact_size(vec2(44.0, 44.0), Sense::hover());
@@ -743,7 +744,7 @@ fn preview(ui: &mut Ui, d: &mut MaterialsDialog, model: &Model, m: &Material) {
     r.on_hover_text(t("Drag to turn it; double-click to set it straight"));
     ui.add_space(6.0);
     let tile = vec2((width - 8.0) / 2.0, 34.0);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.spacing_mut().item_spacing.x = 8.0;
         for (cut, label) in [(false, msg!("Surface")), (true, msg!("Cut"))] {
             ui.vertical(|ui| {
@@ -827,7 +828,7 @@ fn parameters(ui: &mut Ui, d: &mut MaterialsDialog, model: &Model, m: &Material,
         Some((name, kind)) => {
             let l = ui.label(t("Parameter Name"));
             ui.add(TextEdit::singleline(name).desired_width(f32::INFINITY)).labelled_by(l.id);
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let kinds = [
                     (ParameterKind::Text, msg!("Text")),
                     (ParameterKind::Number, msg!("Number")),
@@ -887,7 +888,7 @@ impl BimApp {
         let Some(mut c) = d.colors.take() else { return };
         let (mut close, mut make, mut ask_file, mut import, mut remove) = (false, None, false, None, None);
         let r = Modal::new(UiId::new("standard-colors"), t("Standard Colors")).width(520.0).show(ctx, |ui| {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let l = ui.label(t("Collection"));
                 let shown = c.collections.get(c.shown).map_or("", |x| x.id.as_str()).to_string();
                 let combo = ComboBox::from_id_salt("standard-collection").selected_text(shown).width(170.0).show_ui(ui, |ui| {
@@ -1076,7 +1077,7 @@ impl BimApp {
                 });
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     asked.favorites = ui.button(t("Favorites…")).clicked();
                     if let Some(e) = &d.error {
                         ui.colored_label(pal().error, e);

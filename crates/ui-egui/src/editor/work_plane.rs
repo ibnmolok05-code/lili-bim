@@ -12,6 +12,7 @@
 use super::*;
 use bimcraft_core::family::views::{self as fv, Which};
 use bimcraft_core::ids::Guid;
+use crate::lang::Rows;
 
 /// What the dialog sets the work plane of.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -191,12 +192,12 @@ impl FamilyEditor {
         let r = Modal::new(UiId::new("family-work-plane"), title).width(460.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
                 ui.label(RichText::new(t("Current Work Plane")).strong());
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.add_space(12.0);
                     let l = ui.label(t("Name:"));
                     ui.label(RichText::new(&current).strong()).labelled_by(l.id);
                 });
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.add_space(12.0);
                     let on = self.views.show_work_plane;
                     let tip = msg!("Show: the work plane tinted in the view, on or off");
@@ -206,7 +207,7 @@ impl FamilyEditor {
                 });
                 ui.add_space(8.0);
                 ui.label(RichText::new(t("Specify a new Work Plane")).strong());
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.add_space(12.0);
                     ui.radio_value(&mut d.by, By::Name, t("Name"));
                     let shown = listed.iter().find(|(p, _)| *p == d.chosen).map(|(_, l)| t(l).to_string()).unwrap_or_default();
@@ -226,7 +227,7 @@ impl FamilyEditor {
                 for (by, label) in
                     [(By::Plane, msg!("Pick a plane")), (By::Line, msg!("Pick a line and use the work plane it was sketched in"))]
                 {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         ui.add_space(12.0);
                         ui.add_enabled_ui(pickable, |ui| ui.radio_value(&mut d.by, by, t(label))).response.on_disabled_hover_text(t(off));
                     });

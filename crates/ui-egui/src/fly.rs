@@ -17,6 +17,7 @@ use serde_json::json;
 use crate::lang::t;
 use crate::style::pal;
 use crate::{BimApp, Sheet, Status};
+use crate::lang::Rows;
 
 /// How far the view turns for a point the mouse moves, degrees.
 const LOOK_DEGREES: f64 = 0.15;
@@ -124,7 +125,7 @@ pub(crate) fn banner(ctx: &Context, rect: Rect, speed: &str) {
                 .corner_radius(8.0)
                 .inner_margin(Margin::symmetric(10, 5))
                 .show(ui, |ui| {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         let (icon, _) = ui.allocate_exact_size(vec2(18.0, 18.0), egui::Sense::hover());
                         crate::icons::paint(ui.painter(), crate::icons::Icon::Fly, icon, p.accent_ink);
                         ui.label(RichText::new(t("Fly mode")).strong().color(p.accent_ink));

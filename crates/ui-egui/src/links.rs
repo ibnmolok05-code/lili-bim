@@ -10,6 +10,7 @@ use crate::BimApp;
 use crate::lang::t;
 use crate::popup::Modal;
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// The ways a link can be positioned, as Revit's Link dialog names them, and what each does.
 const POSITIONS: [(&str, &str, &str); 3] = [
@@ -97,7 +98,7 @@ impl BimApp {
                 }
                 ui.add_space(4.0);
                 ui.add_enabled_ui(b.by == "shared", |ui| {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         let l = ui.label(t("Its location"));
                         ui.add(TextEdit::singleline(&mut b.location).hint_text(t("its active one")).desired_width(200.0)).labelled_by(l.id);
                     });

@@ -12,6 +12,7 @@ use serde_json::json;
 use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::{BimApp, Sheet, Status, Tool};
+use crate::lang::Rows;
 
 /// Where Scale is.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -95,7 +96,7 @@ impl BimApp {
         let r = Modal::new(egui::Id::new("scale-how"), t("Scale")).width(380.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
                 ui.radio_value(&mut o.by_length, false, t(msg!("By percentage")));
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.add_space(24.0);
                     let l = ui.label(t(msg!("Percentage:")));
                     let field = ui
@@ -175,7 +176,7 @@ impl BimApp {
             |ui| {
                 egui::Frame::popup(ui.style()).show(ui, |ui| {
                     ui.set_max_width(260.0);
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         let l = ui.label(t(msg!("New length:")));
                         let field = ui
                             .add(TextEdit::singleline(&mut o.length).id(egui::Id::new("scale-length")).desired_width(96.0))
@@ -192,7 +193,7 @@ impl BimApp {
                     if let Some(e) = &o.error {
                         ui.colored_label(crate::style::pal().error, e);
                     }
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         ok |= ui.button(t("OK")).clicked();
                         cancel = ui.button(t("Cancel")).clicked();
                     });

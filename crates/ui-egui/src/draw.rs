@@ -19,6 +19,7 @@ use crate::lang::{t, tf};
 use crate::sketch::picked_face;
 use crate::style::{canvas_pal, pal};
 use crate::{BimApp, Status, Tool, panel, small_button};
+use crate::lang::Rows;
 
 /// What a Draw panel draws for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -338,7 +339,7 @@ impl BimApp {
                 ui.spacing_mut().item_spacing.y = 2.0;
                 let half = shapes.len().div_ceil(2).max(1);
                 for (k, row) in shapes.chunks(half).enumerate() {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         ui.spacing_mut().item_spacing.x = 1.0;
                         for &s in row {
                             let on = s == now && !picking_walls && drawing;

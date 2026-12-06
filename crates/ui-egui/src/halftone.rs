@@ -9,6 +9,7 @@ use crate::BimApp;
 use crate::lang::t;
 use crate::popup::Modal;
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// The fade as the slider has it, until OK, Apply or Cancel; and why the last Apply was refused.
 pub(crate) struct HalftoneDialog {
@@ -28,7 +29,7 @@ impl BimApp {
             crate::popup::body(ui, |ui| {
                 ui.add_space(4.0);
                 ui.label(RichText::new(t("Halftone")).strong());
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let l = ui.label(t("Fade"));
                     ui.spacing_mut().slider_width = 220.0;
                     ui.add(Slider::new(&mut d.fade, 1..=100).suffix(" %")).labelled_by(l.id);

@@ -12,6 +12,7 @@ use serde_json::{Map, Value};
 use super::{as_tsv, cell_text, cell_value, from_tsv};
 use crate::lang::t;
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// What a rule's tables are shown with: the meanings of its columns, by name, where the code explains them.
 #[derive(Default)]
@@ -357,7 +358,7 @@ fn object(ui: &mut Ui, id: &str, o: &mut Map<String, Value>, hints: &Hints, past
         });
     }
     if let Some(Value::String(s)) = o.get_mut("source") {
-        ui.horizontal_top(|ui| {
+        ui.row_top(|ui| {
             ui.label(RichText::new(t("Source:")).color(pal().muted).small());
             text_field(ui, s);
         });
@@ -367,7 +368,7 @@ fn object(ui: &mut Ui, id: &str, o: &mut Map<String, Value>, hints: &Hints, past
 /// A list of plain values: a field each, taken away by its ×, and one added.
 fn values(ui: &mut Ui, id: &str, rows: &mut Vec<Value>) {
     let mut gone = None;
-    ui.horizontal_wrapped(|ui| {
+    ui.row_wrapped(|ui| {
         for (i, v) in rows.iter_mut().enumerate() {
             ui.push_id((id, i), |ui| {
                 scalar_field(ui, v);
@@ -393,7 +394,7 @@ fn values(ui: &mut Ui, id: &str, rows: &mut Vec<Value>) {
 
 /// The buttons under a table: a row added, the table copied for a spreadsheet, rows pasted from one.
 fn table_tools(ui: &mut Ui, rows: &mut Vec<Value>, pasted: &mut String) {
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         if ui.small_button(t("Add Row")).clicked() {
             let blank = match rows.last() {
                 Some(Value::Object(o)) => {
@@ -423,7 +424,7 @@ fn table_tools(ui: &mut Ui, rows: &mut Vec<Value>, pasted: &mut String) {
     // Rows pasted replace the table, where its rows are plain.
     if rows.iter().all(|r| r.as_array().is_some_and(|a| a.iter().all(scalar)) || r.as_object().is_some_and(|o| o.values().all(scalar))) {
         let mut take = false;
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.add(egui::TextEdit::multiline(pasted).desired_rows(1).desired_width(360.0).hint_text(t("Paste rows here")));
             take = ui.add_enabled(!pasted.trim().is_empty(), egui::Button::new(t("Use Pasted Rows"))).clicked();
         });
@@ -730,7 +731,7 @@ fn cards(ui: &mut Ui, id: &str, key: &str, rows: &mut Vec<Value>, hints: &Hints,
         let title = title_of(row, i);
         egui::Frame::group(ui.style()).show(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.label(RichText::new(&title).strong());
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     if ui.small_button("×").on_hover_text(t("Delete this row")).clicked() {

@@ -15,6 +15,7 @@ use crate::popup::{self, Modal};
 use crate::reinforce::labelled;
 use crate::style::pal;
 use crate::{BimApp, Sheet, Status};
+use crate::lang::Rows;
 
 /// The most rows of the list the dialog draws: the rest are in the file.
 const SHOWN: usize = 300;
@@ -390,7 +391,7 @@ impl BimApp {
         let r = Modal::new(UiId::new("steel"), t("Quantities")).width(780.0).min_height(420.0).show(ctx, |ui| {
             popup::body(ui, |ui| {
                 ui.add_space(4.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     for (page, label) in [(Page::Materials, t("Materials")), (Page::List, t("Steel List")), (Page::Plan, t("Cut Plan"))] {
                         if ui.selectable_label(d.page == page, label).clicked() {
                             d.page = page;
@@ -399,7 +400,7 @@ impl BimApp {
                     }
                 });
                 ui.add_space(4.0);
-                ui.horizontal_wrapped(|ui| {
+                ui.row_wrapped(|ui| {
                     let l = ui.label(t("Level:"));
                     let shown = if d.level.is_empty() { t("Whole project").to_string() } else { d.level.clone() };
                     let c = ComboBox::from_id_salt("steel-level").selected_text(shown).width(160.0).show_ui(ui, |ui| {
@@ -415,7 +416,7 @@ impl BimApp {
                     c.response.labelled_by(l.id);
                     ui.add_enabled(has_selection, Checkbox::new(&mut d.selected, t("Only the selected elements")));
                 });
-                ui.horizontal_wrapped(|ui| {
+                ui.row_wrapped(|ui| {
                     if d.page == Page::Materials {
                         let l = ui.label(t("Split by:"));
                         let shown = if d.by.is_empty() { t("None").to_string() } else { d.by.clone() };
@@ -456,7 +457,7 @@ impl BimApp {
                 }
             });
             popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     calculate = ui.button(t("Calculate")).clicked();
                     export = ui.add_enabled(d.reply(d.page).is_some(), egui::Button::new(t("Export…"))).clicked();
                     match d.page {

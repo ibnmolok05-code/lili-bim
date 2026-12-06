@@ -28,6 +28,7 @@ use crate::lang::{Lang, t, tf};
 use crate::presets::{Preset, Scale, hidden_from_json, panels_from_json, presets_from_json};
 use crate::style::{GuideStyle, Profile, Scheme, pal};
 use crate::updates::failed;
+use crate::lang::Rows;
 
 /// The settings file's name, in the folder of the favorites.
 pub const FILE: &str = "settings.json";
@@ -610,7 +611,7 @@ impl BimApp {
 
     fn interface_page(&mut self, ui: &mut Ui, ctx: &Context) {
         heading(ui, msg!("Profile"));
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             for (profile, tip) in [
                 (Profile::BimCraft, msg!("BIMCraft's own: the tools in a palette, the Inspector and the Navigator on the right")),
                 (Profile::Rev, msg!("The ribbon over the view, Properties and the Project Browser on the left")),
@@ -657,7 +658,7 @@ impl BimApp {
                 now.text,
             ),
         ] {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let label = ui.label(t(label));
                 let mut picked = kept.unwrap_or(rgb(shown));
                 if ui.color_edit_button_srgb(&mut picked).labelled_by(label.id).on_hover_text(t(tip)).changed() {
@@ -673,7 +674,7 @@ impl BimApp {
             ui.label(RichText::new(why).color(now.muted));
         }
         heading(ui, msg!("Layout"));
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let tip = msg!("The ribbon, the palettes and the bars as cards floating over the view");
             ui.radio_value(&mut self.compact, false, t("Floating")).on_hover_text(t(tip));
             let tip = msg!("The ribbon, the palettes and the bars flush to the window's edges");
@@ -710,7 +711,7 @@ impl BimApp {
         ));
         later(ui, |ui| {
             let (mut scale, mut keys, mut reopen, mut views) = (100.0, true, false, false);
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.label(t("Interface scale"));
                 ui.add(egui::Slider::new(&mut scale, 75.0..=200.0).suffix(" %"));
             });
@@ -747,7 +748,7 @@ impl BimApp {
             crate::pacing::Limit::Auto => t("Automatic").to_string(),
             crate::pacing::Limit::Hz(hz) => crate::lang::tf("{} frames a second", &[&hz.to_string()]),
         };
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let l = ui.label(t("Frame rate limit"));
             ComboBox::from_id_salt("settings-frame-limit")
                 .selected_text(name(self.frame_limit))
@@ -772,11 +773,11 @@ impl BimApp {
         ));
         later(ui, |ui| {
             let (mut undo, mut quality, mut smooth, mut background) = (100, 0, true, false);
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.label(t("Undo steps kept"));
                 ui.add(egui::DragValue::new(&mut undo).range(10..=1000));
             });
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.label(t("3D view resolution"));
                 ComboBox::from_id_salt("settings-3d")
                     .selected_text(t("Full"))
@@ -791,7 +792,7 @@ impl BimApp {
 impl BimApp {
     fn graphics_page(&mut self, ui: &mut Ui) {
         heading(ui, "Point clouds");
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let l = ui.label(t("High contrast colour"));
             ui.color_edit_button_srgb(&mut self.scan_contrast)
                 .labelled_by(l.id)
@@ -807,12 +808,12 @@ impl BimApp {
 /// The Graphics page's settings still to come.
 fn graphics_later(ui: &mut Ui) {
     let (mut color, mut hover, mut ground) = (pal().accent, true, 0);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.label(t("Selection colour"));
         ui.color_edit_button_srgba(&mut color);
     });
     ui.checkbox(&mut hover, t("Highlight what's under the cursor"));
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.label(t("Background of the 3D view"));
         ComboBox::from_id_salt("settings-ground")
             .selected_text(t("Plain"))
@@ -831,7 +832,7 @@ impl BimApp {
             self.autosave.interval_minutes = if enabled { 2 } else { 0 };
         }
         if enabled {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.label(t("Save a recovery copy every"));
                 if ui.add(egui::DragValue::new(&mut self.autosave.interval_minutes).range(1..=120).suffix(" min")).changed() {
                     self.autosave.next_due =
@@ -842,7 +843,7 @@ impl BimApp {
         ui.label(t("Recovery copies are kept beside saved projects; untitled projects use the temporary folder."));
         later(ui, |ui| {
             let mut folder = String::new();
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.label(t("Folder for new projects"));
                 ui.add(egui::TextEdit::singleline(&mut folder).desired_width(220.0));
             });
@@ -874,7 +875,7 @@ impl BimApp {
         if ui.checkbox(&mut on, t("Let agents work on this project")).on_hover_text(tip).changed() {
             self.set_agents(on);
         }
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let l = ui.label(t("Port"));
             let r = ui
                 .add(egui::DragValue::new(&mut self.agents.port).range(0..=u16::MAX).update_while_editing(false))

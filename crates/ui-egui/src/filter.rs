@@ -12,6 +12,7 @@ use egui::{Align, Button, ComboBox, Context, Grid, Id as UiId, Layout, RichText,
 
 use crate::BimApp;
 use crate::lang::{category, t, tf};
+use crate::lang::Rows;
 
 /// The Filter dialog: the selection it opened on, the parameter it goes by, that parameter's values, and those cleared.
 pub(crate) struct SelectionFilter {
@@ -26,7 +27,7 @@ pub(crate) struct SelectionFilter {
 /// (translated) and Count, each of `rows` (what it is called, how many are of it) with its check box, `on`; Check All and
 /// Check None; and how many are checked in all. `salt` names its grid.
 pub(crate) fn checklist(ui: &mut Ui, salt: &str, heading: &str, rows: &[(String, usize)], on: &mut [bool]) {
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.label(RichText::new(heading).strong());
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| ui.label(RichText::new(t("Count")).strong()));
     });
@@ -40,7 +41,7 @@ pub(crate) fn checklist(ui: &mut Ui, salt: &str, heading: &str, rows: &[(String,
         });
     });
     ui.add_space(4.0);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         if ui.button(t("Check All")).clicked() {
             on.fill(true);
         }
@@ -91,7 +92,7 @@ impl BimApp {
         let r = Modal::new(UiId::new("selection-filter"), t("Filter")).width(380.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
                 ui.add_space(6.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.label(t("Filter by:"));
                     ComboBox::from_id_salt("selection-filter-by").selected_text(t(&d.by)).width(220.0).show_ui(ui, |ui| {
                         for f in &d.fields {

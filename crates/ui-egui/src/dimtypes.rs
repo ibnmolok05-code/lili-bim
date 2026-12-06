@@ -15,6 +15,7 @@ use serde_json::{Value, json};
 use crate::BimApp;
 use crate::lang::{t, tf};
 use crate::typeprops::{self, Head, Naming, Table};
+use crate::lang::Rows;
 
 /// Dimension Type Properties: one dimension type's values, and the dimensions it opened for, which OK puts on the type shown.
 #[derive(Clone, Debug, PartialEq)]
@@ -314,7 +315,7 @@ impl BimApp {
                 }
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ok = ui.button(t("OK")).clicked();
                     cancel = ui.button(t("Cancel")).clicked();
                 });

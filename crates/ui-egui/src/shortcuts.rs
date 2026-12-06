@@ -21,6 +21,7 @@ use crate::graphics;
 use crate::lang::{Lang, t, tf, translated_in};
 use crate::pal;
 use crate::{BimApp, Once, Pending, Tab, Tool, phasing};
+use crate::lang::Rows;
 
 /// The largest shortcuts file read: 4096 bindings of a line of prose each still fit.
 const MAX_FILE: u64 = 256 << 10;
@@ -3050,7 +3051,7 @@ impl BimApp {
                     RichText::new(t("Two- and three-key shortcuts are typed plainly, W then A for Wall. A combination runs only as it is assigned here: Ctrl+D does nothing until it is.")).color(pal().muted),
                 );
                 ui.add_space(4.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.add(TextEdit::singleline(&mut self.shortcuts_dialog.search).hint_text(t("Search…")).desired_width(170.0));
                     ComboBox::from_id_salt("shortcut-filter").selected_text(t(self.shortcuts_dialog.filter.name())).show_ui(ui, |ui| {
                         for f in Filter::ALL {
@@ -3074,7 +3075,7 @@ impl BimApp {
                 ui.add_space(4.0);
                 ui.separator();
                 ui.add_space(2.0);
-                ui.horizontal_wrapped(|ui| {
+                ui.row_wrapped(|ui| {
                     ui.label(RichText::new(t("Keyboard presets")).strong());
                     ComboBox::from_id_salt("shortcut-preset")
                         .selected_text(self.shortcuts_dialog.preset_pick.label().to_string())
@@ -3152,7 +3153,7 @@ impl BimApp {
                         ui.label(RichText::new(tf("Based on: {}", &[base.name()])).color(pal().muted));
                         let enter = field.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
                         let escape = ui.input(|i| i.key_pressed(Key::Escape));
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             let save = ui.button(t("Save Preset")).clicked() || enter;
                             let cancel = ui.button(t("Cancel")).clicked() || escape;
                             if save {
@@ -3177,7 +3178,7 @@ impl BimApp {
                 if let Some(choice) = self.shortcuts_dialog.confirm_preset_apply.clone() {
                     ui.group(|ui| {
                         ui.label(tf("Replace the set being edited with “{}”?", &[choice.label()]));
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             if ui.button(t("Replace")).clicked() {
                                 self.apply_preset_choice(choice.clone());
                             }
@@ -3190,7 +3191,7 @@ impl BimApp {
                 if let Some(name) = self.shortcuts_dialog.confirm_preset_delete.clone() {
                     ui.group(|ui| {
                         ui.label(tf("Delete the preset “{}”?", &[name.as_str()]));
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             if ui.button(t("Delete")).clicked() {
                                 self.delete_preset(&name);
                             }
@@ -3203,7 +3204,7 @@ impl BimApp {
                 if let Some(name) = self.shortcuts_dialog.confirm_preset_overwrite.clone() {
                     ui.group(|ui| {
                         ui.label(tf("A preset named “{}” already exists. Replace it?", &[name.as_str()]));
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             if ui.button(t("Replace")).clicked() {
                                 self.save_preset_named(&name, true);
                             }
@@ -3219,7 +3220,7 @@ impl BimApp {
                 }
                 ui.add_space(2.0);
                 ui.separator();
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     if ui.button(t("Import…")).clicked() {
                         import_asked = true;
                     }
@@ -3241,7 +3242,7 @@ impl BimApp {
                     ui.add_space(4.0);
                     ui.label(RichText::new(msg).color(pal().accent_ink));
                     if let Some(path) = self.shortcuts_dialog.saved_path.clone() {
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             let link = ui.link(path.display().to_string()).on_hover_text(t("Open the saved file"));
                             if link.clicked()
                                 && let Err(e) = open_path(&path)
@@ -3255,7 +3256,7 @@ impl BimApp {
                 if self.shortcuts_dialog.confirm_reset_all {
                     ui.group(|ui| {
                         ui.label(t("Return every action to the starting profile?"));
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             if ui.button(t("Reset")).clicked() {
                                 let profile = self.shortcuts_dialog.pending.profile;
                                 self.shortcuts_dialog.pending = Shortcuts::defaults(profile);
@@ -3273,7 +3274,7 @@ impl BimApp {
                 if self.shortcuts_dialog.confirm_discard {
                     ui.group(|ui| {
                         ui.label(t("Discard the changes made here?"));
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             if ui.button(t("Discard")).clicked() {
                                 discard = true;
                             }
@@ -3306,7 +3307,7 @@ impl BimApp {
                 let bindings_w = (full - command_w - category_w - source_w - actions_w - gap * 4.0).max(220.0);
                 let mut picked_sort: Option<SortColumn> = None;
                 let mut edges: Vec<f32> = Vec::new();
-                let header = ui.horizontal(|ui| {
+                let header = ui.row(|ui| {
                     ui.spacing_mut().item_spacing.x = gap;
                     let (clicked, rect) = sort_header(
                         ui,
@@ -3446,7 +3447,7 @@ impl BimApp {
                         for def in rows {
                             let keys = self.shortcuts_dialog.pending.bindings(&def.id).to_vec();
                             let enabled = def.kind.bindable();
-                            ui.horizontal_top(|ui| {
+                            ui.row_top(|ui| {
                                 ui.spacing_mut().item_spacing.x = gap;
                                 // The name wraps inside its fixed column: a long command never widens the row.
                                 ui.allocate_ui_with_layout(vec2(command_w, 0.0), Layout::top_down(Align::Min), |ui| {
@@ -3460,7 +3461,7 @@ impl BimApp {
                                 });
                                 ui.allocate_ui_with_layout(vec2(bindings_w, 0.0), Layout::top_down(Align::Min), |ui| {
                                     ui.set_width(bindings_w);
-                                    ui.horizontal_wrapped(|ui| {
+                                    ui.row_wrapped(|ui| {
                                         for b in &keys {
                                             let text = display_binding_localized(*b, self.lang);
                                             let (edit, remove) = binding_chip(ui, &text, &display_binding(*b), enabled);
@@ -3490,7 +3491,7 @@ impl BimApp {
                                 });
                                 ui.allocate_ui_with_layout(vec2(actions_w, 0.0), Layout::top_down(Align::Min), |ui| {
                                     ui.set_width(actions_w);
-                                    ui.horizontal_wrapped(|ui| {
+                                    ui.row_wrapped(|ui| {
                                         if enabled && ui.small_button(t("Reset")).clicked() {
                                             reset_action = Some(def.id.clone());
                                         }
@@ -3694,7 +3695,7 @@ impl BimApp {
                         ))
                         .color(pal().error),
                     );
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         if ui.button(t("Replace")).clicked() {
                             self.shortcuts_dialog.pending.remove_binding(owner, *binding);
                             if let Some(current) = capture.current {
@@ -3708,7 +3709,7 @@ impl BimApp {
                         }
                     });
                 } else {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         if ui.button(t("Cancel")).clicked() {
                             self.shortcuts_dialog.capture = None;
                         }
@@ -3750,7 +3751,7 @@ impl BimApp {
                 "{} bindings read; {} errors.",
                 &[&preview.parsed.bindings.len().to_string(), &preview.parsed.errors.len().to_string()],
             ));
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let mut replace = preview.replace;
                 ui.radio_value(&mut replace, true, t("Replace everything"));
                 ui.radio_value(&mut replace, false, t("Add to the current set"));
@@ -3766,7 +3767,7 @@ impl BimApp {
             if preview.parsed.errors.len() > 50 {
                 ui.label(RichText::new(tf("…and {} more", &[&(preview.parsed.errors.len() - 50).to_string()])).small());
             }
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 if ui.button(t("Apply Import")).clicked() {
                     let preview = self.shortcuts_dialog.import.clone();
                     if let Some(preview) = preview {

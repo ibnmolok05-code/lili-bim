@@ -21,6 +21,7 @@ use egui::Pos2;
 use crate::icons::Icon;
 use crate::ribbon;
 use crate::sketch::{Drag, Of, Sketch};
+use crate::lang::Rows;
 
 /// What marks a sketch line as a revolve's Axis Line while it is drawn: never kept, the form's axis line is marked its own way.
 pub(crate) const AXIS: &str = "\u{0}axis";
@@ -1769,7 +1770,7 @@ impl BimApp {
                 let mut shapes: Vec<Shape> = if s.axis_tool { vec![Shape::Line] } else { GALLERY.to_vec() };
                 shapes.push(Shape::PickLines);
                 for row in shapes.chunks(4) {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         for shape in row {
                             if crate::small_button(
                                 ui,

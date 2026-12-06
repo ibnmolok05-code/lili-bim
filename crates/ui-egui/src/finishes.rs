@@ -11,6 +11,7 @@ use crate::lang::t;
 use crate::popup::Modal;
 use crate::properties::{grid, group_header, link};
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// The group a room's floor and ceiling are under, and the one a floor or a ceiling names its room under.
 const OF_ROOM: &str = msg!("Connected Floor and Ceiling");
@@ -145,7 +146,7 @@ impl BimApp {
                 )));
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     if ui.button(t(msg!("Delete Them Too"))).clicked() {
                         keep = Some(false);
                     }

@@ -8,6 +8,7 @@ use crate::lang::t;
 use crate::popup::Modal;
 use crate::style::pal;
 use bimcraft_core::family::purge::Unused;
+use crate::lang::Rows;
 
 /// Purge Unused, open: each parameter and nested family offered, and whether it is ticked.
 #[derive(Clone, Debug, Default)]
@@ -57,7 +58,7 @@ impl FamilyEditor {
                     }
                     ui.label(RichText::new(title).strong());
                     for (name, ticked) in list.iter_mut() {
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             ui.add_space(12.0);
                             ui.checkbox(ticked, name.as_str());
                         });

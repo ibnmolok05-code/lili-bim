@@ -16,6 +16,7 @@ use egui::{Button, Color32, Context, Frame, Id, OpenUrl, ProgressBar, RichText, 
 use crate::lang::{t, tf};
 use crate::style::pal;
 use crate::{BimApp, Pending, Status};
+use crate::lang::Rows;
 
 /// What a click on the banner asks for, done once it's drawn.
 enum Click {
@@ -71,7 +72,7 @@ impl BimApp {
         let text = tf("Installing BIMCraft {}…", &[&release.version.to_string()]);
         Modal::new(Id::new("installing"), t("Updates")).width(580.0).closable(false).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.spinner();
                     ui.label(RichText::new(text).strong());
                 });
@@ -87,7 +88,7 @@ impl BimApp {
         let frame = Frame::new().fill(pal().hover_fill).inner_margin(vec2(8.0, 4.0)).stroke(Stroke::new(1.0, pal().border));
         frame.show(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.horizontal(|ui| match updates.state() {
+            ui.row(|ui| match updates.state() {
                 State::Idle | State::Installing { .. } => {}
                 State::Available(release) => {
                     ui.label(

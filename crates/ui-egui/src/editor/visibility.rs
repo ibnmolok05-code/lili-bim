@@ -7,6 +7,7 @@
 use super::*;
 use bimcraft_core::family::Visibility;
 use bimcraft_core::family::visibility::SYMBOL_DEFAULT;
+use crate::lang::Rows;
 
 /// What the dialog sets the Visibility Settings of.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -80,12 +81,12 @@ impl FamilyEditor {
                     for (b, label) in
                         [(&mut v.plan, msg!("Plan/RCP")), (&mut v.front_back, msg!("Front/Back")), (&mut v.left_right, msg!("Left/Right"))]
                     {
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             ui.add_space(12.0);
                             ui.checkbox(b, t(label));
                         });
                     }
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         ui.add_space(12.0);
                         ui.checkbox(&mut v.only_when_cut, t("Only shown when cut"));
                     });
@@ -94,7 +95,7 @@ impl FamilyEditor {
                 .on_disabled_hover_text(t(off));
                 ui.add_space(8.0);
                 ui.label(RichText::new(t("Detail Levels")).strong());
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.add_space(12.0);
                     ui.checkbox(&mut v.coarse, t("Coarse"));
                     ui.checkbox(&mut v.medium, t("Medium"));

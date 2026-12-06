@@ -19,6 +19,7 @@ use bimcraft_core::model::Lock;
 use bimcraft_core::render::View;
 use bimcraft_core::units::Units;
 use egui::{Painter, Pos2, Vec2};
+use crate::lang::Rows;
 
 /// What T19 says of a label, lock or EQ that adds nothing to the constraints there are.
 pub(crate) const OVER: &str = msg!("The dimension is over-constrained");
@@ -1045,7 +1046,7 @@ impl FamilyEditor {
                     ui.add(TextEdit::singleline(&mut c.name).desired_width(220.0)).labelled_by(l.id);
                     ui.end_row();
                     ui.label("");
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         ui.radio_value(&mut c.instance, false, t("Type"));
                         ui.radio_value(&mut c.instance, true, t("Instance"));
                     });

@@ -19,6 +19,7 @@ use crate::canvas::{Place, paint};
 use crate::lang::{t, tf};
 use crate::popup::{self, Modal};
 use bimcraft_i18n::msg;
+use crate::lang::Rows;
 
 const TABS: [&str; 5] = [msg!("Fields"), msg!("Texts"), msg!("Lines"), msg!("Size"), msg!("Logos")];
 
@@ -183,7 +184,7 @@ fn fields_tab(ui: &mut Ui, d: &mut TitleBlocksDialog) {
     if let Some(i) = gone {
         d.tb.fields.remove(i);
     }
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         if ui.button(t("Add Field")).clicked() {
             let key = (1..).map(|n| format!("FIELD_{n}")).find(|k| d.tb.field(k).is_none()).unwrap_or_default();
             d.tb.fields.push(Field { key, label: String::new(), scope: Scope::Sheet, default: String::new() });
@@ -219,7 +220,7 @@ fn texts_tab(ui: &mut Ui, d: &mut TitleBlocksDialog) {
                 Some(f) => {
                     let tip = tf("What field {} says until a sheet or the project gives it a value", &[&f.key]);
                     ui.add_sized([200.0, 20.0], TextEdit::singleline(&mut f.default)).on_hover_text(tip);
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         ui.label(RichText::new(format!("{{{}}}", f.key)).monospace().small());
                         let tip = t("It says this again, as plain text, and the field goes when no other text names it");
                         if ui.small_button(t("Make Text")).on_hover_text(tip).clicked() {
@@ -318,7 +319,7 @@ fn lines_tab(ui: &mut Ui, d: &mut TitleBlocksDialog) {
     if let Some(i) = gone {
         d.tb.lines.remove(i);
     }
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         if ui.button(t("Add Line")).clicked() {
             d.tb.lines.push(Stroke { points: vec![P2(0.0, h / 2.0), P2(w, h / 2.0)], closed: false, pen: Pen::FINE, color: None });
         }
@@ -338,7 +339,7 @@ fn size_tab(ui: &mut Ui, d: &mut TitleBlocksDialog) {
     }
     if let Some([lo, hi]) = &mut d.tb.drawing_area {
         for (label, point) in [(msg!("Bottom left"), lo), (msg!("Top right"), hi)] {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.label(t(label));
                 ui.add(mm(&mut point.0, 0.0, bimcraft_core::model::MAX_PAPER).prefix("X "));
                 ui.add(mm(&mut point.1, 0.0, bimcraft_core::model::MAX_PAPER).prefix("Y "));
@@ -346,7 +347,7 @@ fn size_tab(ui: &mut Ui, d: &mut TitleBlocksDialog) {
         }
     }
     ui.add_space(4.0);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let l = ui.label(t("Papers"));
         let r = ui.add_sized([260.0, 20.0], TextEdit::singleline(&mut d.papers).hint_text("A4, A3"));
         let changed = r.changed();
@@ -377,7 +378,7 @@ fn size_tab(ui: &mut Ui, d: &mut TitleBlocksDialog) {
         });
         ui.end_row();
         ui.label(t("Fills"));
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(d.tb.fills.len().to_string());
             if !d.tb.fills.is_empty() && ui.small_button(t("Remove the fills")).clicked() {
                 d.tb.fills.clear();
@@ -436,7 +437,7 @@ fn canvas(ui: &mut Ui, model: &Model, d: &mut TitleBlocksDialog, values: &BTreeM
     let drawing = titleblock::preview(model, &d.tb, values);
     let (dw, dh) = (drawing.view.width as f32, drawing.view.height as f32);
     let (room_w, room_h) = (860.0, 480.0);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         ui.label(t("Zoom"));
         ui.add(egui::Slider::new(&mut d.zoom, 1.0..=6.0).show_value(false));
         if ui.small_button(t("Fit")).clicked() {
@@ -530,7 +531,7 @@ fn selected_text(ui: &mut Ui, d: &mut TitleBlocksDialog) {
     let (mut make, mut remove) = (false, false);
     egui::Frame::group(ui.style()).show(ui, |ui| {
         let Some(x) = d.tb.texts.get_mut(i) else { return };
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(RichText::new(t("Text")).strong());
             ui.add_sized([320.0, 20.0], TextEdit::singleline(&mut x.text));
             ui.label(t("Size"));
@@ -554,7 +555,7 @@ fn selected_text(ui: &mut Ui, d: &mut TitleBlocksDialog) {
         let trimmed = x.text.trim();
         let is_field = trimmed.starts_with('{') && trimmed.ends_with('}') && titleblock::keys_in(trimmed).len() == 1;
         if !is_field {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.label(t("Field key"));
                 ui.add_sized([180.0, 20.0], TextEdit::singleline(&mut d.field_key));
                 ComboBox::from_id_salt("title-picked-scope")
@@ -644,7 +645,7 @@ impl BimApp {
         let mut favorite = false;
         let r = Modal::new(UiId::new("title-blocks-dialog"), t("Title Blocks")).width(1120.0).show(ctx, |ui| {
             popup::body(ui, |ui| {
-                ui.horizontal_top(|ui| {
+                ui.row_top(|ui| {
                     // The project's title blocks, and what makes and takes them.
                     ui.vertical(|ui| {
                         ui.set_width(190.0);
@@ -660,7 +661,7 @@ impl BimApp {
                         });
                         ui.separator();
                         ui.add(TextEdit::singleline(&mut d.new_name).hint_text(t("New title block's name")).desired_width(180.0));
-                        ui.horizontal_wrapped(|ui| {
+                        ui.row_wrapped(|ui| {
                             if ui.button(t("New")).clicked() {
                                 make = Some(d.new_name.trim().to_string());
                             }
@@ -695,7 +696,7 @@ impl BimApp {
                             ui.label(t("Make one with New, or read one from a DXF with Import DXF…."));
                             return;
                         }
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             ui.label(t("Name"));
                             ui.add_sized([240.0, 20.0], TextEdit::singleline(&mut d.rename));
                         });
@@ -729,7 +730,7 @@ impl BimApp {
                         canvas(ui, &model, &mut d, &values);
                         selected_text(ui, &mut d);
                         ui.add_space(6.0);
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             for (i, label) in TABS.iter().enumerate() {
                                 if ui.selectable_label(d.tab == i, t(label)).clicked() {
                                     d.tab = i;

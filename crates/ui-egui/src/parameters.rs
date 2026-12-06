@@ -22,6 +22,7 @@ use crate::BimApp;
 use crate::lang::{self, t, tf};
 use crate::popup::{self, Modal};
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// What a project parameter holds, as the window names it.
 const KINDS: [(ParameterKind, &str); 8] = [
@@ -691,7 +692,7 @@ impl BimApp {
                 if d.review.is_some() {
                     self.review_view(ui, ctx, &mut d, &model);
                 } else {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         for (tab, label) in [
                             (Tab::Parameters, msg!("Parameters")),
                             (Tab::Categories, msg!("Categories")),
@@ -764,7 +765,7 @@ impl BimApp {
     }
 
     fn parameters_tab(&mut self, ui: &mut Ui, ctx: &Context, d: &mut ParameterManager, model: &Arc<Model>) {
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             if ui.button(t("Add Parameter")).clicked() {
                 let name = (1..)
                     .map(|n| format!("{} {n}", t("Parameter")))
@@ -812,7 +813,7 @@ impl BimApp {
             });
         });
         ui.collapsing(t("Rename Checked"), |ui| {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.label(t("Prefix:"));
                 field(ui, &mut d.prefix, 90.0, t("Prefix"));
                 ui.label(t("Suffix:"));
@@ -888,7 +889,7 @@ impl BimApp {
                     ui.add_enabled_ui(r.scope == Scope::Instance, |ui| {
                         group_values_combo(ui, ("parameter-group-values", i), &mut r.vary_by_group, &tf("Group values of {}", &[&label]));
                     });
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         field(ui, &mut r.group, 100.0, &tf("Group of {}", &[&label]));
                         if !groups.is_empty() {
                             ui.menu_button("...", |ui| {
@@ -1068,13 +1069,13 @@ impl BimApp {
                 }
             });
         });
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             again |= ui.checkbox(&mut review.replace, t("Take off categories the file doesn't list")).changed();
             ui.checkbox(&mut review.skip_conflicts, t("Skip rows that need a decision"));
         });
         ui.add_space(4.0);
         let rows: Vec<Value> = r["rows"].as_array().cloned().unwrap_or_default();
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(t("Make All:"));
             for s in [Scope::Instance, Scope::Type] {
                 if ui.button(t(scope_name(s))).clicked() {
@@ -1153,7 +1154,7 @@ impl BimApp {
         ui.add_space(6.0);
         let conflicts = r["conflict"].as_u64().unwrap_or(0);
         let work = r["create"].as_u64().unwrap_or(0) + r["modify"].as_u64().unwrap_or(0) + r["existing"].as_u64().unwrap_or(0);
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             cancel = ui.button(t("Cancel Import")).clicked();
             apply = ui.add_enabled(work > 0 && (conflicts == 0 || review.skip_conflicts), Button::new(t("Import"))).clicked();
         });
@@ -1200,7 +1201,7 @@ impl BimApp {
             ui.label(RichText::new(t("The project has no families.")).color(pal().muted));
             return;
         }
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.menu_button(t("Add Parameter"), |ui| {
                 if ui.button(t("Family Parameter")).clicked() {
                     ui.close();
@@ -1412,7 +1413,7 @@ impl BimApp {
         }
         ui.columns(2, |cols| {
             let [left, right] = cols else { return };
-            left.horizontal(|ui| {
+            left.row(|ui| {
                 ui.label(t("Family:"));
                 let combo = ComboBox::from_id_salt("family-source").selected_text(d.family.clone()).width(240.0).show_ui(ui, |ui| {
                     for name in model.families.keys() {
@@ -1469,7 +1470,7 @@ impl BimApp {
                     }
                 });
             });
-            right.horizontal(|ui| {
+            right.row(|ui| {
                 ui.label(t("Prefix:"));
                 field(ui, &mut d.prefix, 70.0, t("Prefix"));
                 ui.label(t("Suffix:"));
@@ -1480,7 +1481,7 @@ impl BimApp {
                 field(ui, &mut d.replace, 70.0, t("Replace"));
             });
             let ready = !d.family_checked.is_empty() && !d.family_to.is_empty();
-            let transfer = right.horizontal(|ui| ui.add_enabled(ready, Button::new(t("Transfer Checked"))).clicked()).inner;
+            let transfer = right.row(|ui| ui.add_enabled(ready, Button::new(t("Transfer Checked"))).clicked()).inner;
             if transfer {
                 let p = json!({
                     "from": d.family,
@@ -1564,7 +1565,7 @@ impl BimApp {
         // Unsaved edits would be lost by showing another: Save Dictionary first.
         let dirty = d.open.as_ref().is_some_and(Open::dirty);
         let mut remove: Option<String> = None;
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(t("Dictionary:"));
             let names: Vec<&String> = model.dictionaries.iter().filter(|(_, r)| is_dictionary_file(&r.path)).map(|(n, _)| n).collect();
             ui.add_enabled_ui(!dirty && !names.is_empty(), |ui| {
@@ -1623,7 +1624,7 @@ impl BimApp {
             return;
         };
         ui.add_space(4.0);
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(tf("Revision {}, changed {}", &[&open.dictionary.revision.to_string(), &open.dictionary.changed]))
                 .on_hover_text(t("Counts up by itself each time the file is saved, so a project can tell it is behind."));
             ui.label(t("Label:")).on_hover_text(t("A name of your own for this state, such as 2026 standard. Nothing compares it."));
@@ -1632,7 +1633,7 @@ impl BimApp {
         let path = open.path.clone();
         let mut change: Option<Value> = None;
         let mut take: Option<(Vec<String>, bool)> = None;
-        ui.horizontal_wrapped(|ui| {
+        ui.row_wrapped(|ui| {
             let any = open.rows.iter().any(|r| r.checked);
             check_menu(ui, t("Edit"), |ui| {
                 if ui.button(t("Add Parameter")).clicked() {
@@ -1778,7 +1779,7 @@ fn dictionary_row(ui: &mut Ui, i: usize, r: &mut DictionaryRow) {
     if tick(ui, &mut editable, &tf("{} editable", &[&label])) {
         q.read_only = Some(!editable);
     }
-    ui.horizontal_top(|ui| {
+    ui.row_top(|ui| {
         let categories_label = tf("Categories of {}", &[&label]);
         let menu = check_menu(ui, "...", |ui| {
             ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
@@ -1848,7 +1849,7 @@ fn category_table(left: &mut Ui, d: &mut ParameterManager) {
 
 /// The Categories tab's right side: what the parameters checked are for.
 fn category_picker(right: &mut Ui, d: &mut ParameterManager) {
-    right.horizontal(|ui| {
+    right.row(|ui| {
         ui.label(t("Filter:"));
         field(ui, &mut d.category_filter, 150.0, t("Filter"));
         ui.checkbox(&mut d.hide_unselected, t("Hide Unselected"));
@@ -1861,7 +1862,7 @@ fn category_picker(right: &mut Ui, d: &mut ParameterManager) {
     // Copy another's.
     let names: Vec<String> = d.rows.iter().filter(|r| !r.deleted).map(|r| r.name.clone()).collect();
     let mut copy_from: Option<String> = None;
-    right.horizontal(|ui| {
+    right.row(|ui| {
         ui.menu_button(t("Copy Categories From"), |ui| {
             for n in &names {
                 if ui.button(n).clicked() {

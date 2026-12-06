@@ -15,6 +15,7 @@ use crate::{big_button, icon_button, tab_button};
 use bimcraft_core::adaptive::{Definition, Evaluated, Plane, PointType, WorkPlane};
 use bimcraft_core::units::Units;
 use egui::{Align2, Event, FontId, Frame, Margin, UiBuilder};
+use crate::lang::Rows;
 
 /// What the family document keeps of its own: its history.
 #[derive(Default)]
@@ -476,7 +477,7 @@ impl BimApp {
         ui.ctx().data_mut(|d| d.insert_temp(seen, now));
         Frame::new().inner_margin(Margin { left: 6, right: 6, top: 5, bottom: 5 }).show(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.spacing_mut().item_spacing.x = 2.0;
                 for (tab, label) in [
                     (DocTab::Create, msg!("Create")),
@@ -508,7 +509,7 @@ impl BimApp {
             ribbon::begin_tab();
             ScrollArea::horizontal().id_salt(("family-ribbon", ed.doc_tab as u8)).auto_shrink([false, true]).show(ui, |ui| {
                 ribbon::tab(ui, key, room, |ui| {
-                    ui.horizontal(|ui| self.family_panels(ui, &mut ed));
+                    ui.row(|ui| self.family_panels(ui, &mut ed));
                 });
             });
             if ribbon::drawn_panels() == 0 && ribbon::hidden_panels() > 0 {
@@ -1433,7 +1434,7 @@ impl BimApp {
         // The view control bar, at the view's bottom left.
         let mut bar = ui.new_child(UiBuilder::new().id_salt("family-view-bar").max_rect(pane).layout(Layout::bottom_up(Align::Min)));
         crate::style::card([true, true, true, true]).inner_margin(Margin::symmetric(6, 2)).show(&mut bar, |ui| {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 // F8: the document's Detail Level, which each of its views draws its forms and symbols at.
                 if ed.adaptive.is_none() {
                     let now = ed.views.detail;
@@ -1511,7 +1512,7 @@ impl BimApp {
         let Some(ed) = super::tabs::active_in(&mut self.families, self.sheet) else { return false };
         let Some(name) = context(ed) else { return false };
         if ed.sketching() {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.set_min_height(24.0);
                 // A dimension selected while sketching: its Label and Value.
                 if let Some(g) = ed.sketch.as_ref().and_then(|s| s.selected_dim) {
@@ -1530,7 +1531,7 @@ impl BimApp {
         let lines = ed.adaptive.as_ref().is_some_and(|d| !adaptive_view::selected(d, &ed.modeller, &values).1.is_empty());
         let drawing = !matches!(ed.modeller.tool, Draw::Modify);
         let planes = ed.adaptive.as_ref().map(|d| work_planes(d, ed.plane_set())).unwrap_or_default();
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.set_min_height(24.0);
             ui.label(t(name));
             // A Modify tool's options.
@@ -2151,7 +2152,7 @@ fn category_body(ed: &mut FamilyEditor, ui: &mut Ui, units: Units) {
     });
     ui.add_space(8.0);
     ui.label(RichText::new(t("Family Category")).strong());
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let l = ui.label(t("Filter"));
         let field = TextEdit::singleline(&mut ed.document.category_filter).hint_text(t("Search…"));
         ui.add_sized([260.0, h], field).labelled_by(l.id);
@@ -2293,7 +2294,7 @@ fn draw_panel(ui: &mut Ui, ed: &mut FamilyEditor) {
             ui.add_enabled_ui(false, |ui| crate::stacked_button(ui, Icon::Level, msg!("Plane"), false, msg!("Not in BIMCraft yet")));
         });
         ui.vertical(|ui| {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let line = matches!(ed.modeller.tool, Draw::Line(_));
                 let tip = msg!("Line (LI): click points, or the work plane, in turn; the first again closes a profile");
                 if crate::small_button(ui, Icon::Line, "Line", line, tip).clicked() {
@@ -2303,13 +2304,13 @@ fn draw_panel(ui: &mut Ui, ed: &mut FamilyEditor) {
                 later_small(ui, Icon::Inscribed, msg!("Inscribed Polygon"));
                 later_small(ui, Icon::Circle, "Circle");
             });
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 later_small(ui, Icon::CentreArc, msg!("Center-ends Arc"));
                 later_small(ui, Icon::Spline, "Spline");
                 later_small(ui, Icon::Ellipse, "Ellipse");
                 later_small(ui, Icon::FitSpline, msg!("Spline Through Points"));
             });
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let tip = msg!("Point Element: click the work plane for a reference point, or a line for one hosted on it");
                 if crate::small_button(ui, Icon::PointElement, msg!("Point Element"), ed.modeller.tool == Draw::Point, tip).clicked() {
                     ed.modeller.tool = Draw::Point;

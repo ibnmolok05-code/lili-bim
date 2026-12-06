@@ -11,6 +11,7 @@ use bimcraft_core::family::{Pivot, PivotMark, PivotPoint, Spot, Val};
 use bimcraft_core::geom::P2;
 use bimcraft_core::ids::Guid;
 use egui::{Painter, Pos2};
+use crate::lang::Rows;
 
 /// What a grip of the family's views drags: a pivot's rotate grip (its element's GUID), or a reference line's end.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -310,7 +311,7 @@ impl FamilyEditor {
             ui.end_row();
             let label = t("Swing Angle").to_string();
             let l = ui.label(&label);
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let width = (ui.available_width() - 34.0).max(40.0);
                 match &p.parameter {
                     Some(name) => {

@@ -15,6 +15,7 @@ use serde_json::{Value, json};
 use crate::BimApp;
 use crate::graphics::pen_name;
 use crate::lang::{category, t};
+use crate::lang::Rows;
 
 /// The Object Styles dialog: every model category's pens as edited and not yet applied.
 pub(crate) struct ObjectStylesDialog {
@@ -95,7 +96,7 @@ impl BimApp {
                 });
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     if ui.button(t("Reset")).on_hover_text(t("Back to the pens a project starts with")).clicked() {
                         for (c, s) in &mut d.draft {
                             // As a project starts: a subcategory as its category does, a curtain wall's part with its own.

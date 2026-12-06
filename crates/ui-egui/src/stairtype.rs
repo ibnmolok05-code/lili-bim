@@ -13,6 +13,7 @@ use crate::lang::{t, tf};
 use crate::properties::number;
 use crate::style::pal;
 use crate::typeprops::Table;
+use crate::lang::Rows;
 
 /// What a rule's numbers are: a length, a plain number, or degrees.
 #[derive(Clone, Copy, PartialEq)]
@@ -404,7 +405,7 @@ fn choose_construction(tb: &mut Table, key: &mut &'static str) {
             .width(ui.available_width())
             .show_ui(ui, |ui| {
                 for (k, l, about) in CONSTRUCTIONS {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         construction_icon(ui, k);
                         if ui.selectable_label(*key == k, t(l)).on_hover_text(t(about)).clicked() {
                             *key = k;
@@ -476,7 +477,7 @@ fn usual_style(m: &Model, name: String, usual: &str) -> String {
 fn way_pick(ui: &mut Ui, label: &str, named: egui::Id, current: &str, ways: &[String]) -> Option<String> {
     let mut picked = None;
     let look_of = |shown: &str| ways.iter().position(|w| w == shown).and_then(|i| PlanShow::ALL.get(i)).and_then(|w| w.look());
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         way_icon(ui, look_of(current));
         let c = egui::ComboBox::from_id_salt(("stair-plan-way", label))
             .selected_text(current)
@@ -484,7 +485,7 @@ fn way_pick(ui: &mut Ui, label: &str, named: egui::Id, current: &str, ways: &[St
             .truncate()
             .show_ui(ui, |ui| {
                 for (w, way) in ways.iter().zip(PlanShow::ALL) {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         way_icon(ui, way.look());
                         if ui.selectable_label(w == current, w).clicked() && w != current {
                             picked = Some(w.clone());

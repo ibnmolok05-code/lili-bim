@@ -33,6 +33,23 @@ Start with the panels that carry the most words (ribbon, properties, project
 browser, dialogs), then the canvas overlays. Each step is checked in the running app
 with Arabic on and English on, to keep English unchanged.
 
+## Done
+
+- `Lang::is_rtl()` and `Language::is_rtl()`.
+- `lang::Rows`: `row`, `row_top` and `row_wrapped` on `egui::Ui`. When the language is not
+  right to left they call `ui.horizontal`, `horizontal_top` and `horizontal_wrapped`
+  themselves, so the English interface is built exactly as before; when it is, they build
+  the same row with `Layout::right_to_left`.
+- All 460 call sites converted: no `ui.horizontal`, `horizontal_top` or
+  `horizontal_wrapped` is left in `crates/ui-egui/src` (86 files changed, 85 of them with
+  `use crate::lang::Rows;` added).
+
 ## Not done
 
-Nothing beyond step 1. No file under `crates/ui-egui/src` mirrors yet.
+- Text alignment inside a mirrored row: a label still sits at the start of the row, which is
+  now the right; a number beside it keeps its own order. That needs the same flag at the
+  widget level.
+- Panels laid out in absolute rectangles (`dock.rs`, `footer.rs`, the ribbon) are not
+  mirrored: their x positions still run left to right.
+- Nothing has been run: this tree cannot be compiled on the machine it was written on
+  (bimcraft-core dies for want of memory).

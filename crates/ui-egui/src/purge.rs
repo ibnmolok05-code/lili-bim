@@ -12,6 +12,7 @@ use serde_json::{Value, json};
 use crate::BimApp;
 use crate::lang::{t, tf};
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// What the window names each kind it can purge.
 const LABELS: [&str; 7] = ["Types", "Families", "Materials", "Pictures", msg!("View Filters"), "View Templates", msg!("Title Blocks")];
@@ -53,7 +54,7 @@ impl BimApp {
                         .color(pal().muted),
                 );
                 ui.add_space(6.0);
-                ui.horizontal_wrapped(|ui| {
+                ui.row_wrapped(|ui| {
                     for (on, label) in d.kinds.iter_mut().zip(LABELS) {
                         changed |= ui.checkbox(on, t(label)).changed();
                     }
@@ -69,7 +70,7 @@ impl BimApp {
                 });
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let count = d.listed.len();
                     if ui.add_enabled(count > 0, egui::Button::new(tf("Purge {}", &[&count.to_string()]))).clicked() {
                         purge = true;

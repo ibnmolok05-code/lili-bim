@@ -10,6 +10,7 @@ use crate::icons::Icon;
 use crate::ribbon;
 use bimcraft_core::family::Val;
 use bimcraft_core::units::Units;
+use crate::lang::Rows;
 
 /// The largest length or angle a row takes, mm or degrees.
 const LIMIT: f64 = 1e7;
@@ -130,7 +131,7 @@ fn number_row(
     let w = width(ui);
     let show = move |x: f64| units.map_or_else(|| number_text(x), |u| u.length(x));
     let free = text.trim().parse::<f64>().is_ok_and(f64::is_finite);
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         // Set by a dimension it is locked or measured to (F7): what that comes to, greyed.
         if let Some(x) = driven {
             let mut shown = show(x);
@@ -234,7 +235,7 @@ impl BimApp {
             let label = msg!("Material");
             let l = ui.label(t(label));
             let w = width(ui);
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 if links.bound(&f.material, Holds::Material) {
                     let mut shown = match values.get(f.material.trim()) {
                         Some(Val::Text(m)) => m.clone(),

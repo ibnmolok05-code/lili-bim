@@ -9,6 +9,7 @@ use serde_json::{Value, json};
 
 use crate::BimApp;
 use crate::lang::{t, tf};
+use crate::lang::Rows;
 
 impl BimApp {
     /// Insert > Import 3D Model: the file the user picks, brought in.
@@ -177,7 +178,7 @@ impl BimApp {
                 ui.label(tf("It has {} pages. Pick the one to place:", &[&b.pages.len().to_string()]));
                 ui.add_space(4.0);
                 egui::ScrollArea::vertical().max_height(380.0).auto_shrink([false, false]).show(ui, |ui| {
-                    ui.horizontal_wrapped(|ui| {
+                    ui.row_wrapped(|ui| {
                         for (n, size) in &b.pages {
                             let r = page_card(ui, *n, *size, b.thumbs.get(n), b.page == *n);
                             if r.clicked() {

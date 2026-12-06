@@ -21,6 +21,7 @@ use crate::export::{family_name, format_name, format_options, pdf_settings};
 use crate::lang::{t, tf};
 use crate::popup::Modal;
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// How wide the list of sets is.
 const SETS: f32 = 200.0;
@@ -391,7 +392,7 @@ impl BimApp {
         let mut new_set: Option<(usize, usize)> = None;
         let r = Modal::new(egui::Id::new("publisher"), t("Publisher")).width(940.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
-                ui.horizontal_top(|ui| {
+                ui.row_top(|ui| {
                     ui.vertical(|ui| {
                         ui.set_width(SETS);
                         Self::publisher_sets(ui, &mut d, &model, changed, &mut run, &mut then, &mut transfer);
@@ -403,7 +404,7 @@ impl BimApp {
                             ui.label(RichText::new(t("Make a publishing set with New… to choose what it writes.")).color(pal().muted));
                             return;
                         }
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             let l = ui.label(t("Destination"));
                             let hint = t("Asked when published");
                             let edit = TextEdit::singleline(&mut d.draft.folder).char_limit(publish::MAX_PATH).hint_text(hint);
@@ -421,7 +422,7 @@ impl BimApp {
                             .auto_shrink([false, false])
                             .show(ui, |ui| Self::publisher_folders(ui, &mut d, &model, &registry, &mut new_set));
                         ui.separator();
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             let room = d.draft.folders.len() < publish::MAX_FOLDERS;
                             if ui.add_enabled(room, egui::Button::new(t("Add Folder"))).clicked() {
                                 // A name no folder has: PDF first, as most sets start.
@@ -461,7 +462,7 @@ impl BimApp {
                 }
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     edit_sets = ui.button(t("Print Sets…")).on_hover_text(t("Make and change the sets of views and sheets")).clicked();
                     ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
                         let ready = d.current.is_some() && !d.draft.is_empty() && !busy;
@@ -611,7 +612,7 @@ impl BimApp {
             let r = ui.add(edit).labelled_by(l.id);
             r.request_focus();
             let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let go = match naming {
                     Naming::New => t("Create"),
                     Naming::Duplicate => t("Duplicate"),
@@ -634,7 +635,7 @@ impl BimApp {
                 ui.add_enabled(enabled, egui::Button::new(t(text)).min_size(egui::vec2((SETS - 8.0) / 2.0, 0.0))).clicked()
             };
             let one = current.is_some();
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 if half(ui, "New…", true) {
                     d.naming = Some((Naming::New, String::new()));
                 }
@@ -642,7 +643,7 @@ impl BimApp {
                     d.naming = Some((Naming::Duplicate, tf("{} copy", &[current.as_deref().unwrap_or_default()])));
                 }
             });
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 if half(ui, "Rename…", one) {
                     d.naming = Some((Naming::Rename, current.clone().unwrap_or_default()));
                 }
@@ -656,7 +657,7 @@ impl BimApp {
             if ui.add_enabled(changed, egui::Button::new(t("Revert changes")).min_size(egui::vec2(SETS - 2.0, 0.0))).clicked() {
                 *then = Some(current);
             }
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 if half(ui, "Import…", true) {
                     *transfer = Some(TransferChoice::Import);
                 }
@@ -689,7 +690,7 @@ impl BimApp {
                     .outer_margin(egui::Margin::symmetric(0, 4))
                     .show(ui, |ui| {
                         ui.set_min_width(ui.available_width());
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             let l = ui.label(RichText::new(t("Folder")).strong());
                             let edit =
                                 TextEdit::singleline(&mut folder.name).char_limit(publish::MAX_NAME).hint_text(t("The destination itself"));
@@ -789,7 +790,7 @@ impl BimApp {
                                     Err(why) => (why, pal().error),
                                 };
                                 ui.vertical(|ui| {
-                                    ui.horizontal(|ui| {
+                                    ui.row(|ui| {
                                         if ui.button(t("File Names…")).clicked() {
                                             rule = Some(Rule {
                                                 at: (fi, ei),
@@ -859,7 +860,7 @@ impl BimApp {
                     ui.checkbox(&mut rule.combine, t("Combine into one file")).on_hover_text(t("Every view of the print set, a page each"));
                 }
                 let combined = combines && rule.combine;
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let l = ui.label(if combined { t("File name") } else { t("Name of each file") });
                     let (text, hint) = if combined {
                         (&mut rule.combined, "{PrintSet}".to_string())
@@ -879,7 +880,7 @@ impl BimApp {
                     Err(why) => ui.label(RichText::new(why).color(pal().error)),
                 };
                 ui.add_space(6.0);
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.label(t("Add a parameter"));
                     ui.add(TextEdit::singleline(&mut rule.find).hint_text(t("Search…")).desired_width(200.0));
                     let l = ui.label(t("Separator"));
@@ -903,7 +904,7 @@ impl BimApp {
                                 continue;
                             }
                             ui.label(RichText::new(t(group)).color(pal().muted));
-                            ui.horizontal_wrapped(|ui| {
+                            ui.row_wrapped(|ui| {
                                 for name in shown {
                                     if ui.button(name.as_str()).clicked() {
                                         let text = if combined { &mut rule.combined } else { &mut rule.template };

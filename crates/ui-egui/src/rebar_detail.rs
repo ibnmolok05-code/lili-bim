@@ -19,6 +19,7 @@ use crate::popup::{self, Modal};
 use crate::reinforce::labelled;
 use crate::style::pal;
 use crate::{BimApp, Sheet, Status};
+use crate::lang::Rows;
 
 /// Where the details go when they are made.
 #[derive(Clone, Default, PartialEq, Eq)]
@@ -141,7 +142,7 @@ impl BimApp {
                 ui.add_space(4.0);
                 ui.label(tf("Members: {}", &[&names.join(", ")]));
                 ui.add_space(4.0);
-                ui.horizontal_wrapped(|ui| {
+                ui.row_wrapped(|ui| {
                     labelled(ui, &tf("{}:", &[t("Stations")]), &mut d.stations, t("Stations").to_string(), 160.0, hint);
                     labelled(ui, &tf("{}:", &[t("Scale 1 :")]), &mut d.scale, t("Scale 1 :").to_string(), 56.0, "");
                 });
@@ -153,7 +154,7 @@ impl BimApp {
                 );
                 ui.add_space(4.0);
                 ui.add(Checkbox::new(&mut d.list, t("Include the steel list")));
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let l = ui.label(t("Place on:"));
                     let shown = match &d.onto {
                         Onto::Nothing => t("No sheet").to_string(),
@@ -181,7 +182,7 @@ impl BimApp {
                 }
             });
             popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     make = ui.button(t("Make")).clicked();
                     ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
                         close = ui.button(t("Close")).clicked();

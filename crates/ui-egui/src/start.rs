@@ -22,6 +22,7 @@ use crate::icons::{self, Icon};
 use crate::lang::{t, tf};
 use crate::style::{self, pal};
 use crate::{BimApp, Pending};
+use crate::lang::Rows;
 
 /// Where the source code is.
 pub const SOURCE: &str = "https://github.com/IPedrax/BIMCraft";
@@ -227,7 +228,7 @@ impl BimApp {
                 let left = ((full - width) / 2.0).max(16.0);
                 ui.add_space(36.0);
                 if self.home.over {
-                    ui.horizontal(|ui| {
+                    ui.row(|ui| {
                         ui.add_space(left);
                         if back(ui).clicked() {
                             click = Some(Click::Back);
@@ -235,7 +236,7 @@ impl BimApp {
                     });
                     ui.add_space(14.0);
                 }
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.add_space(left);
                     ui.vertical(|ui| {
                         ui.set_width(width);
@@ -243,7 +244,7 @@ impl BimApp {
                         ui.add_space(30.0);
                         let wide = width >= 760.0;
                         if wide {
-                            ui.horizontal_top(|ui| {
+                            ui.row_top(|ui| {
                                 ui.vertical(|ui| {
                                     ui.set_width(260.0);
                                     self.start_actions(ui, &mut click);
@@ -295,7 +296,7 @@ impl BimApp {
 
     /// The logo, the name and what it is.
     fn start_hero(&self, ui: &mut Ui) {
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let (rect, _) = ui.allocate_exact_size(vec2(64.0, 64.0), Sense::hover());
             logo(ui, rect);
             ui.add_space(14.0);
@@ -370,7 +371,7 @@ impl BimApp {
         let width = ui.available_width();
         let per_row = (((width + GAP) / (TILE + GAP)).floor() as usize).max(1);
         for row in files.chunks(per_row) {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 ui.spacing_mut().item_spacing.x = GAP;
                 for (label, path) in row {
                     let r = self.tile(ui, label, path);
@@ -458,7 +459,7 @@ impl BimApp {
 
     /// The footer: the source code, the version, what the status box would say, and the update.
     fn start_footer(&self, ui: &mut Ui, click: &mut Option<Click>) {
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             let (rect, _) = ui.allocate_exact_size(vec2(18.0, 18.0), Sense::hover());
             icons::paint(ui.painter(), Icon::Code, rect, pal().muted);
             if ui.link(t("Source code on GitHub")).on_hover_text(SOURCE).clicked() {

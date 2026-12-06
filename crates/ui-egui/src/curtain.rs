@@ -22,6 +22,7 @@ use crate::popup::Modal;
 use crate::style::{canvas_pal, pal};
 use crate::typeprops;
 use crate::{BimApp, Status, Tool};
+use crate::lang::Rows;
 
 /// A place on the pattern that holds a type or nothing: `row` and `column` of its segments.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -51,7 +52,7 @@ fn letter(i: usize) -> String {
 
 /// A combo box in a row of its own, named `label`: what was picked.
 fn row(ui: &mut Ui, label: &str, current: &str, options: &[String]) -> Option<String> {
-    ui.horizontal(|ui| {
+    ui.row(|ui| {
         let name = ui.add_sized(vec2(130.0, 20.0), egui::Label::new(label));
         crate::properties::combo(ui, (0, label), name.id, current, options)
     })
@@ -327,7 +328,7 @@ impl CurtainEditor {
             (t("Row"), t("Row Fit"), t("Row Justification"))
         };
         for (i, text) in typed.iter_mut().enumerate() {
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 let id = if columns { letter(i) } else { (i + 1).to_string() };
                 let name = ui.add_sized(vec2(90.0, 20.0), egui::Label::new(format!("{one} {id}")));
                 ui.add(TextEdit::singleline(text).desired_width(90.0)).labelled_by(name.id);
@@ -335,7 +336,7 @@ impl CurtainEditor {
             });
         }
         let (add, remove) = ui
-            .horizontal(|ui| {
+            .row(|ui| {
                 let (add, remove) = if columns { (t("Add Column"), t("Remove Column")) } else { (t("Add Row"), t("Remove Row")) };
                 (ui.add(Button::new(add)).clicked(), ui.add_enabled(typed.len() > 1, Button::new(remove)).clicked())
             })
@@ -894,7 +895,7 @@ impl BimApp {
         let (mut ok, mut cancel, mut apply) = (false, false, false);
         let r = Modal::new(UiId::new("curtain-pattern"), t("Edit Pattern")).width(860.0).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
-                ui.horizontal_top(|ui| {
+                ui.row_top(|ui| {
                     ui.vertical(|ui| {
                         ui.set_width(330.0);
                         ui.strong(t("Vertical Grid"));
@@ -927,7 +928,7 @@ impl BimApp {
                             &[(Continuous::Vertical, msg!("Vertical Mullions")), (Continuous::Horizontal, msg!("Horizontal Mullions"))],
                         );
                         ui.checkbox(&mut d.l.anchor_rows, t("Restart pattern at levels crossing"));
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             let name = ui.add_sized(vec2(130.0, 20.0), egui::Label::new(t("Smallest Panel")));
                             ui.add(TextEdit::singleline(&mut d.smallest).desired_width(90.0)).labelled_by(name.id);
                             ui.label(model.units.name());
@@ -1001,7 +1002,7 @@ impl BimApp {
                 ui.label(tf("{} walls", &[&self.curtain_asking.len().to_string()]));
             }
             ui.add_space(8.0);
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 remove = ui.button(t("Remove last interior grid")).clicked();
                 myself = ui.button(t("I will fix it myself")).clicked();
             });

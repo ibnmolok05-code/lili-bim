@@ -21,6 +21,7 @@ use egui::{Align, Context, Id, Label, Layout, RichText, ScrollArea};
 use crate::lang::{category, t, tf};
 use crate::style::pal;
 use crate::{BimApp, Status};
+use crate::lang::Rows;
 
 /// Reads a Revit project into a model, or says why not. It runs on a thread of its own, and may take minutes on a big file.
 pub type Importer = Arc<dyn Fn(&Path) -> Result<Imported, String> + Send + Sync>;
@@ -212,7 +213,7 @@ impl BimApp {
         let Some(job) = &self.revit_job else { return };
         Modal::new(Id::new("revit-import"), t("Opening")).width(580.0).closable(false).show(ctx, |ui| {
             crate::popup::body(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     ui.spinner();
                     ui.label(RichText::new(tf("Opening a Revit file: {}", &[&job.file])).strong());
                 });

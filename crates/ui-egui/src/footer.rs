@@ -23,6 +23,7 @@ use crate::icons::Icon;
 use crate::lang::{t, tf};
 use crate::style::pal;
 use crate::{BimApp, Sheet, Status, small_button};
+use crate::lang::Rows;
 
 /// What Revit draws round a view that is hiding or isolating for now.
 pub(crate) const FRAME: Color32 = Color32::from_rgb(0, 190, 220);
@@ -298,7 +299,7 @@ impl BimApp {
                 }
             }
             ui.separator();
-            ui.horizontal(|ui| {
+            ui.row(|ui| {
                 // A menu draws its widgets bare: the field gets its box back.
                 ui.visuals_mut().extreme_bg_color = pal().surface;
                 ui.visuals_mut().widgets.inactive.bg_stroke = Stroke::new(1.0, pal().border);
@@ -359,7 +360,7 @@ impl BimApp {
         let mut controls = |ui: &mut Ui| {
             card.show(ui, |ui| {
                 // Onto a second row where the view is narrower than the bar, never under the palettes beside it.
-                ui.horizontal_wrapped(|ui| {
+                ui.row_wrapped(|ui| {
                     ui.spacing_mut().item_spacing.x = 2.0;
                     match (self.graphic_view(), self.sheet == Sheet::View3D) {
                         (Some(view), false) => self.scale_and_detail(ui, &view),

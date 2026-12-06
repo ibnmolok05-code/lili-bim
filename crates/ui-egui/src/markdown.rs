@@ -17,6 +17,7 @@ use egui::{
 };
 
 use crate::style::pal;
+use crate::lang::Rows;
 
 /// The most text a report may hold: a longer one is cut at a character boundary and the window says so.
 pub(crate) const MAX_REPORT_TEXT: usize = 256 * 1024;
@@ -707,7 +708,7 @@ fn show_block(ui: &mut Ui, block: &Block, nth: &mut u64) {
 
 fn show_list(ui: &mut Ui, list: &List) {
     for item in &list.items {
-        ui.horizontal_top(|ui| {
+        ui.row_top(|ui| {
             ui.add_space(8.0 + item.indent as f32 * 14.0);
             let marker = if item.ordered { format!("{}.", item.number) } else { "•".to_string() };
             ui.add(Label::new(RichText::new(marker).color(pal().muted)).selectable(false));
@@ -781,7 +782,7 @@ fn show_table(ui: &mut Ui, table: &Table, nth: &mut u64) {
 }
 
 fn table_row(ui: &mut Ui, widths: &[f32], aligns: &[Column], cells: &[Vec<Span>], head: bool) {
-    ui.horizontal_top(|ui| {
+    ui.row_top(|ui| {
         ui.spacing_mut().item_spacing.x = 0.0;
         for (i, width) in widths.iter().enumerate() {
             let cell = cells.get(i).map_or(&[][..], |spans| spans.as_slice());
@@ -835,9 +836,9 @@ fn inline_width(ui: &Ui, spans: &[Span]) -> f32 {
 
 fn inline_ui(ui: &mut Ui, spans: &[Span], size: Option<f32>, strong: bool, lead: f32, wrap: bool) {
     if wrap {
-        ui.horizontal_wrapped(|ui| inline_row(ui, spans, size, strong, lead, true));
+        ui.row_wrapped(|ui| inline_row(ui, spans, size, strong, lead, true));
     } else {
-        ui.horizontal(|ui| inline_row(ui, spans, size, strong, lead, false));
+        ui.row(|ui| inline_row(ui, spans, size, strong, lead, false));
     }
 }
 

@@ -31,6 +31,7 @@ mod chat;
 mod door;
 use crate::style::pal;
 use crate::{BimApp, Sheet};
+use crate::lang::Rows;
 pub use chat::{Ai, Lending};
 
 /// What a guest's copy says when something would change it in this window: the host makes every change.
@@ -396,7 +397,7 @@ impl BimApp {
                 ));
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     let tip = t("The first guest hosts the session; the others move there");
                     hand = ui.button(t("Hand Over and Close")).on_hover_text(tip).clicked();
                     quit = ui.button(t("End and Close")).clicked();
@@ -594,7 +595,7 @@ impl BimApp {
                         ui.label(t("You host this project. Others join with this code; on another network they need this machine's address and port too."));
                         ui.add_space(6.0);
                         let code = h.host().code().to_string();
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             ui.label(t("Code:"));
                             ui.label(RichText::new(&code).monospace().size(16.0).strong());
                             if ui.button(t("Copy")).clicked() {
@@ -622,7 +623,7 @@ impl BimApp {
                             ui.label(RichText::new(t("Nobody has joined yet.")).color(pal().muted));
                         }
                         for (id, name) in people {
-                            ui.horizontal(|ui| {
+                            ui.row(|ui| {
                                 ui.label(&name);
                                 if ui.small_button(t("Kick")).clicked() {
                                     kick = Some(id);
@@ -654,11 +655,11 @@ impl BimApp {
                                 d.address = f.addr.to_string();
                             }
                         }
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             ui.label(t("Code:"));
                             ui.add_sized([220.0, 22.0], egui::TextEdit::singleline(&mut d.code).hint_text("XXXX-XXXX-XXXX-XXXX"));
                         });
-                        ui.horizontal(|ui| {
+                        ui.row(|ui| {
                             ui.label(t("Address:"));
                             let hint = t("on this network, none");
                             ui.add_sized([220.0, 22.0], egui::TextEdit::singleline(&mut d.address).hint_text(hint));
@@ -669,7 +670,7 @@ impl BimApp {
                         } else if d.joining.is_some() {
                             ui.label(RichText::new(t("Joining…")).color(pal().muted));
                         } else {
-                            ui.horizontal(|ui| {
+                            ui.row(|ui| {
                                 join = ui.button(t("Join")).clicked();
                                 ask = ui.button(t("Ask to Join")).on_hover_text(t("Without the code: the host lets you in")).clicked();
                             });
@@ -682,7 +683,7 @@ impl BimApp {
                 }
             });
             crate::popup::footer(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.row(|ui| {
                     match &self.cowork {
                         Some(Live::Host(_)) => end = ui.button(t("End Session")).clicked(),
                         Some(Live::Guest(_)) => end = ui.button(t("Leave")).clicked(),
@@ -734,11 +735,11 @@ impl BimApp {
         let p = &mut self.cowork_prefs;
         ui.label(t("Co-Work lets others on BIMCraft work on this project with you, live (Collaborate > Co-Work, CW)."));
         ui.add_space(6.0);
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(t("Your name:"));
             ui.add_sized([200.0, 22.0], egui::TextEdit::singleline(&mut p.name).char_limit(bimcraft_cowork::MAX_NAME));
         });
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(t("Listen on:"));
             ui.add_sized([140.0, 22.0], egui::TextEdit::singleline(&mut p.addr));
             ui.label(t("port"));
@@ -761,7 +762,7 @@ impl BimApp {
         ui.add_space(6.0);
         ui.label(t("The shared AI chat: whoever has an AI key of their own uses it; one who has none is lent one."));
         ui.checkbox(&mut p.lend_key, t("Guests without an AI key may use mine"));
-        ui.horizontal(|ui| {
+        ui.row(|ui| {
             ui.label(t("As a guest, lend my AI key to those without one:"));
             for l in Lending::ALL {
                 ui.radio_value(&mut p.lending, l, t(l.label()));

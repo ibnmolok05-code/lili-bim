@@ -58,6 +58,7 @@ use serde_json::{Value, json};
 use crate::lang::{t, tf};
 use crate::style::pal;
 use crate::{BimApp, Status, Tool};
+use crate::lang::Rows;
 
 /// A number, as the editor writes it: whole, or to a millionth.
 pub(crate) fn number_text(x: f64) -> String {
@@ -1101,7 +1102,7 @@ fn visible_row(ui: &mut Ui, visible: &mut String, name: String, values: &BTreeMa
     let typed = visible.trim().to_string();
     let tied = !typed.is_empty() && typed.parse::<f64>().is_err();
     let pressed = ui
-        .horizontal(|ui| {
+        .row(|ui| {
             let mut on = shows(visible, values);
             let r = ui.add_enabled(!tied, egui::Checkbox::without_text(&mut on)).labelled_by(l.id);
             r.widget_info(|| WidgetInfo::selected(WidgetType::Checkbox, !tied, on, name.as_str()));
@@ -1200,7 +1201,7 @@ fn symbol_properties(ed: &mut FamilyEditor, ui: &mut Ui, i: usize) {
             field(ui, format!("{} {n}", t("Symbol Text")), &mut y.value, w);
             ui.end_row();
             ui.label(t("Align"));
-            ui.horizontal_wrapped(|ui| {
+            ui.row_wrapped(|ui| {
                 for (a, label) in
                     [(LabelAlign::Left, msg!("Left")), (LabelAlign::Center, msg!("Centre")), (LabelAlign::Right, msg!("Right"))]
                 {
