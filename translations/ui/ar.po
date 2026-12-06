@@ -26,7 +26,7 @@ msgstr ""
 
 #: crates/ui-egui/src/editor/types_dialog.rs:322
 msgid "(default)"
-msgstr ""
+msgstr "(افتراضي)"
 
 #: crates/ui-egui/src/editor/connectors.rs:261
 #: crates/ui-egui/src/editor/connectors.rs:264
@@ -43,19 +43,19 @@ msgstr ""
 #: crates/ui-egui/src/filter.rs:58
 #: crates/ui-egui/src/properties.rs:4036
 msgid "(none)"
-msgstr ""
+msgstr "(بدون)"
 
 #: crates/ui-egui/src/codes.rs:1103
 msgid "(ref.)"
-msgstr ""
+msgstr "(مرجع)"
 
 #: crates/ui-egui/src/codes.rs:1113
 msgid "(ref.) for reference only: no check uses these yet"
-msgstr ""
+msgstr "(مرجع) للاستدلال فقط: لا يستخدمها أي فحص بعد"
 
 #: crates/ui-egui/src/settings.rs:882
 msgid "0 for any port that is free; an open port moves to a new one"
-msgstr ""
+msgstr "0 لأي منفذ متاح؛ والمنفذ المشغول ينتقل إلى منفذ جديد"
 
 #: crates/ui-egui/src/cowork.rs:751
 msgid "0.0.0.0 listens on every address of this machine's. From outside this network, guests need the port forwarded to it, which is for you to set up."
@@ -63,31 +63,31 @@ msgstr ""
 
 #: crates/ui-egui/src/standards.rs:138
 msgid "0.75 in (19.05 mm) binding margin"
-msgstr ""
+msgstr "هامش تجليد 0.75 بوصة (19.05 مم)"
 
 #: crates/ui-egui/src/settings.rs:886
 msgid "0: any free port"
-msgstr ""
+msgstr "0: أي منفذ متاح"
 
 #: crates/ui-egui/src/export/mod.rs:824
 msgid "1 :"
-msgstr ""
+msgstr "1 :"
 
 #: crates/ui-egui/src/codes.rs:1357
 msgid "1 change"
-msgstr ""
+msgstr "تغيير واحد"
 
 #: crates/ui-egui/src/revit.rs:205
 msgid "1 element"
-msgstr ""
+msgstr "عنصر واحد"
 
 #: crates/ui-egui/src/plugins.rs:559
 msgid "1 function"
-msgstr ""
+msgstr "دالة واحدة"
 
 #: crates/ui-egui/src/export/mod.rs:651
 msgid "1 page"
-msgstr ""
+msgstr "صفحة واحدة"
 
 #: crates/ui-egui/src/classification.rs:366
 msgid "1. Load the tables you hold, from their .csv or .xlsx. BIMCraft ships none."
@@ -95,25 +95,25 @@ msgstr ""
 
 #: crates/ui-egui/src/classification.rs:435
 msgid "2. Make its parameters in the project."
-msgstr ""
+msgstr "2. أنشئ معاملاته في المشروع."
 
 #: crates/ui-egui/src/classification.rs:451
 msgid "3. Classify: by hand, or with your AI agent."
-msgstr ""
+msgstr "3. صنّفه: يدويًا أو بمساعدة وكيل الذكاء الاصطناعي."
 
 #: crates/ui-egui/src/templates.rs:47
 msgid "3D"
-msgstr ""
+msgstr "ثلاثي الأبعاد"
 
 #: crates/ui-egui/src/manage_links.rs:22
 msgid "3D Models"
-msgstr ""
+msgstr "نماذج ثلاثية الأبعاد"
 
 #: crates/ui-egui/src/browser.rs:552
 #: crates/ui-egui/src/lib.rs:5687
 #: crates/ui-egui/src/properties.rs:2439
 msgid "3D View"
-msgstr ""
+msgstr "منظر ثلاثي الأبعاد"
 
 #: crates/ui-egui/src/lib.rs:4379
 msgid "3D View: {3D}"
@@ -127,23 +127,23 @@ msgstr ""
 #: crates/ui-egui/src/editor/document.rs:1280
 #: crates/ui-egui/src/properties.rs:2024
 msgid "3D Views"
-msgstr ""
+msgstr "مناظر ثلاثية الأبعاد"
 
 #: crates/ui-egui/src/mesh.rs:16
 msgid "3D models (OBJ, glTF)"
-msgstr ""
+msgstr "نماذج ثلاثية الأبعاد (OBJ، glTF)"
 
 #: crates/ui-egui/src/settings.rs:769
 msgid "3D view"
-msgstr ""
+msgstr "منظر ثلاثي الأبعاد"
 
 #: crates/ui-egui/src/settings.rs:780
 msgid "3D view resolution"
-msgstr ""
+msgstr "دقة المنظر الثلاثي الأبعاد"
 
 #: crates/ui-egui/src/standards.rs:218
 msgid "45° Oblique Stroke (Tick)"
-msgstr ""
+msgstr "شرطة مائلة 45° (علامة)"
 
 #: crates/ui-egui/src/lib.rs:654
 msgid "; and {} more"
@@ -151,21 +151,21 @@ msgstr ""
 
 #: crates/ui-egui/src/linestyles.rs:390
 msgid "<By Category>"
-msgstr ""
+msgstr "<بالفئة>"
 
 #: crates/ui-egui/src/editor/sketch.rs:1717
 msgid "<By Sketch>"
-msgstr ""
+msgstr "<بالرسم>"
 
 #: crates/ui-egui/src/properties.rs:2734
 #: crates/ui-egui/src/sketch.rs:1623
 msgid "<Invisible lines>"
-msgstr ""
+msgstr "<خطوط غير مرئية>"
 
 #: crates/ui-egui/src/underlay.rs:313
 #: crates/ui-egui/src/underlay.rs:372
 msgid "<Missing>"
-msgstr ""
+msgstr "<مفقود>"
 
 #: crates/ui-egui/src/adaptive_editor.rs:743
 #: crates/ui-egui/src/display.rs:25
@@ -183,7 +183,7 @@ msgstr ""
 #: crates/ui-egui/src/underlay.rs:374
 #: crates/ui-egui/src/viewrange.rs:93
 msgid "<None>"
-msgstr ""
+msgstr "<بدون>"
 
 #: crates/ui-egui/src/templates.rs:537
 msgid "<None>: the view follows no template, and its settings are its own."
@@ -191,11 +191,11 @@ msgstr ""
 
 #: crates/ui-egui/src/graphics.rs:1233
 msgid "<Pick>"
-msgstr ""
+msgstr "<اختيار>"
 
 #: crates/ui-egui/src/printsets.rs:127
 msgid "<in-session>"
-msgstr ""
+msgstr "<داخل الجلسة>"
 
 #: crates/ui-egui/src/publisher.rs:874
 msgid "A / makes a folder; {{ and }} are braces"
@@ -203,15 +203,15 @@ msgstr ""
 
 #: crates/ui-egui/src/publisher.rs:696
 msgid "A / puts it inside another: Issue/PDF"
-msgstr ""
+msgstr "شرطة مائلة / تضعه داخل آخر: إصدار/PDF"
 
 #: crates/ui-egui/src/start.rs:321
 msgid "A BIMCraft project or an IFC file."
-msgstr ""
+msgstr "مشروع BIMCraft أو ملف IFC."
 
 #: crates/ui-egui/src/start.rs:319
 msgid "A BIMCraft project, an IFC or a Revit file."
-msgstr ""
+msgstr "مشروع BIMCraft أو ملف IFC أو Revit."
 
 #: crates/ui-egui/src/materials.rs:627
 msgid "A JPG or PNG of up to {} MB, kept at up to {} px a side"
@@ -219,11 +219,11 @@ msgstr ""
 
 #: crates/ui-egui/src/materials.rs:572
 msgid "A JPG or PNG picture in place of the patterns"
-msgstr ""
+msgstr "صورة JPG أو PNG بدلًا من الأنماط"
 
 #: crates/ui-egui/src/materials.rs:547
 msgid "A JPG or PNG picture, taken into the project"
-msgstr ""
+msgstr "صورة JPG أو PNG مضمّنة في المشروع"
 
 #: crates/ui-egui/src/pyaddins.rs:749
 msgid "A button on the PyAddins tab that runs this script with the values in the form now"
@@ -275,15 +275,15 @@ msgstr ""
 
 #: crates/ui-egui/src/canvas.rs:5734
 msgid "A dimension has two references at least."
-msgstr ""
+msgstr "البُعد له مرجعان على الأقل."
 
 #: crates/ui-egui/src/editor/extrusion.rs:139
 msgid "A dimension sets it: unlock it to change it here."
-msgstr ""
+msgstr "قياسه محدَّد ببُعد: افتح القفل لتغييره هنا."
 
 #: crates/ui-egui/src/editor/sketch_dims.rs:282
 msgid "A dimension's value is more than 0."
-msgstr ""
+msgstr "قيمة البُعد أكبر من 0."
 
 #: crates/ui-egui/src/properties.rs:4309
 msgid "A direction from the last point sticks to multiples of this angle, from east and from the line before; a dashed guide shows it"
@@ -299,7 +299,7 @@ msgstr ""
 
 #: crates/ui-egui/src/start.rs:351
 msgid "A family file, to edit."
-msgstr ""
+msgstr "ملف عائلة، للتعديل."
 
 #: crates/ui-egui/src/editor/clipboard.rs:156
 msgid "A family has one level, Ref. Level, which what is copied is on already: use Aligned to Same Place."
@@ -311,7 +311,7 @@ msgstr ""
 
 #: crates/ui-egui/src/graphics.rs:1240
 msgid "A filter is made in View > Filters"
-msgstr ""
+msgstr "الفلتر يُعمل من عرض > الفلاتر"
 
 #: crates/ui-egui/src/stairtype.rs:349
 msgid "A finish laid over the treads and risers, such as stone or timber. Risers are measured from finish to finish."
@@ -323,7 +323,7 @@ msgstr ""
 
 #: crates/ui-egui/src/materials.rs:571
 msgid "A foreground and a background pattern"
-msgstr ""
+msgstr "نمط أمامي ونمط خلفي"
 
 #: crates/ui-egui/src/editor/views.rs:1522
 msgid "A form made of a mesh has no faces Align can take: pick a reference plane, an extrusion's end or a line of a form."
@@ -331,7 +331,7 @@ msgstr ""
 
 #: crates/ui-egui/src/editor/measure.rs:97
 msgid "A form of a file's triangles has no tool that makes another."
-msgstr ""
+msgstr "شكل من مثلثات الملف لا توجد أداة تصنع غيره."
 
 #: crates/ui-egui/src/groups.rs:135
 msgid "A group holds model elements, or one view's detail lines, regions, notes and dimensions: not both, and nothing that is in a group already or that no group holds (levels, grids, views, tags, links). Which do you want to group?"
@@ -347,23 +347,23 @@ msgstr ""
 
 #: crates/ui-egui/src/codes.rs:128
 msgid "A landing is too short. Make it longer."
-msgstr ""
+msgstr "بسطة السلم قصيرة. أطِلها."
 
 #: crates/ui-egui/src/codes.rs:107
 msgid "A landing of the ramp is too short. Make it longer."
-msgstr ""
+msgstr "بسطة المنحدر قصيرة. أطِلها."
 
 #: crates/ui-egui/src/shortcuts.rs:1467
 msgid "A letter or digit needs a modifier or a second key"
-msgstr ""
+msgstr "الحرف أو الرقم يحتاج مفتاح تعديل أو مفتاحًا ثانيًا"
 
 #: crates/ui-egui/src/sketch.rs:567
 msgid "A line has a point too far out to draw."
-msgstr ""
+msgstr "في الخط نقطة أبعد من أن تُرسم."
 
 #: crates/ui-egui/src/sketch.rs:568
 msgid "A line is too short: its ends are 1 mm apart or less."
-msgstr ""
+msgstr "الخط قصير جدًا: طرفاه على 1 مم أو أقل."
 
 #: crates/ui-egui/src/sketch.rs:569
 msgid "A line isn't one that can be drawn: two of its points lie on each other."
@@ -371,11 +371,11 @@ msgstr ""
 
 #: crates/ui-egui/src/coordinates.rs:351
 msgid "A location needs a name."
-msgstr ""
+msgstr "الموقع يحتاج اسمًا."
 
 #: crates/ui-egui/src/sketch.rs:574
 msgid "A loop encloses no area."
-msgstr ""
+msgstr "الحلقة لا تحيط بأي مساحة."
 
 #: crates/ui-egui/src/sketch.rs:1101
 msgid "A loop needs three lines: click a point that isn't the start."
@@ -387,7 +387,7 @@ msgstr ""
 
 #: crates/ui-egui/src/editor/sketch.rs:677
 msgid "A mesh from a file has no sketch to edit."
-msgstr ""
+msgstr "الشبكة القادمة من ملف ليس لها رسم للتعديل."
 
 #: crates/ui-egui/src/groups.rs:143
 msgid "A model group of the walls, floors, doors, components and the like selected; the rest is left out"
@@ -396,7 +396,7 @@ msgstr ""
 #: crates/ui-egui/src/shortcuts.rs:1390
 #: crates/ui-egui/src/shortcuts.rs:1424
 msgid "A modifier alone is not a binding"
-msgstr ""
+msgstr "مفتاح التعديل وحده ليس اختصارًا"
 
 #: crates/ui-egui/src/parameters.rs:1629
 msgid "A name of your own for this state, such as 2026 standard. Nothing compares it."
@@ -404,11 +404,11 @@ msgstr ""
 
 #: crates/ui-egui/src/coordinates.rs:661
 msgid "A new location, a copy of the active one"
-msgstr ""
+msgstr "موقع جديد، نسخة من الموقع النشط"
 
 #: crates/ui-egui/src/presets.rs:362
 msgid "A new name makes a new preset; the same name replaces it"
-msgstr ""
+msgstr "الاسم الجديد ينشئ إعدادًا جديدًا؛ والاسم نفسه يستبدله"
 
 #: crates/ui-egui/src/lib.rs:4559
 msgid "A new project from the template {}: Save asks where to put it."
@@ -417,15 +417,15 @@ msgstr ""
 #: crates/ui-egui/src/rebar_detail.rs:160
 #: crates/ui-egui/src/rebar_detail.rs:167
 msgid "A new sheet"
-msgstr ""
+msgstr "لوحة جديدة"
 
 #: crates/ui-egui/src/lib.rs:5752
 msgid "A new sheet, with a title block"
-msgstr ""
+msgstr "لوحة جديدة، مع إطار لوحة"
 
 #: crates/ui-egui/src/editor/types_dialog.rs:238
 msgid "A new type, a copy of the type shown"
-msgstr ""
+msgstr "نوع جديد، نسخة من النوع المعروض"
 
 #: crates/ui-egui/src/editor/modify.rs:555
 msgid "A number of {} it would change is worked out by a formula: change it in Family Types."
@@ -438,7 +438,7 @@ msgstr ""
 
 #: crates/ui-egui/src/editor/types_dialog.rs:675
 msgid "A parameter needs a name."
-msgstr ""
+msgstr "المعامل يحتاج اسمًا."
 
 #: crates/ui-egui/src/codes.rs:106
 msgid "A part of the ramp rises too high without a landing. Add a landing."
@@ -469,7 +469,7 @@ msgstr ""
 #: crates/ui-egui/src/shortcuts.rs:2607
 #: crates/ui-egui/src/shortcuts.rs:2642
 msgid "A preset needs a name, of at most 64 letters"
-msgstr ""
+msgstr "الإعداد يحتاج اسمًا من 64 حرفًا على الأكثر"
 
 #: crates/ui-egui/src/printsets.rs:288
 msgid "A print set of the {} views and sheets picked."
@@ -477,7 +477,7 @@ msgstr ""
 
 #: crates/ui-egui/src/editor/sketch.rs:847
 msgid "A revolve needs an axis line: draw one with Axis Line."
-msgstr ""
+msgstr "الجسم الدوراني يحتاج خط محور: ارسمه بأداة خط المحور."
 
 #: crates/ui-egui/src/codes.rs:742
 msgid "A room gets the first kind whose room names appear in the room's name. A value of 0 means no limit. Natural light is the window area divided by the floor area."
@@ -497,7 +497,7 @@ msgstr ""
 
 #: crates/ui-egui/src/pyaddins.rs:314
 msgid "A script is running: stop it first."
-msgstr ""
+msgstr "يوجد سكربت يعمل: أوقفه أولًا."
 
 #: crates/ui-egui/src/titleblocks.rs:359
 msgid "A sheet that names no title block is drawn with the first one, by name, that lists its paper."
@@ -505,11 +505,11 @@ msgstr ""
 
 #: crates/ui-egui/src/start.rs:327
 msgid "A small house to look around in."
-msgstr ""
+msgstr "بيت صغير للتجول فيه."
 
 #: crates/ui-egui/src/rebar_detail.rs:55
 msgid "A station"
-msgstr ""
+msgstr "محطة"
 
 #: crates/ui-egui/src/properties.rs:4335
 msgid "A structural grid near the cursor lends its own line and direction; off, grids cast nothing"
@@ -517,7 +517,7 @@ msgstr ""
 
 #: crates/ui-egui/src/editor/sketch.rs:872
 msgid "A swept blend's path is one line or one arc."
-msgstr ""
+msgstr "مسار الدمج المسحوب خط واحد أو قوس واحد."
 
 #: crates/ui-egui/src/editor/visibility.rs:77
 msgid "A symbol is drawn only in plan: only its detail levels change"
@@ -525,7 +525,7 @@ msgstr ""
 
 #: crates/ui-egui/src/materials.rs:901
 msgid "A table of your own: code, name, #rrggbb"
-msgstr ""
+msgstr "جدول خاص بك: كود، اسم، #rrggbb"
 
 #: crates/ui-egui/src/titleblocks.rs:148
 msgid "A text names a field as {KEY}. A project field has one value for every sheet; a sheet field, each sheet's own, filled in under Properties. The automatic fields need no definition:"
@@ -533,11 +533,11 @@ msgstr ""
 
 #: crates/ui-egui/src/editor/types_dialog.rs:518
 msgid "A type needs a name."
-msgstr ""
+msgstr "النوع يحتاج اسمًا."
 
 #: crates/ui-egui/src/graphics.rs:600
 msgid "A view always has a scale"
-msgstr ""
+msgstr "المنظر له مقياس دائمًا"
 
 #: crates/ui-egui/src/templates.rs:252
 msgid "A view template is named {} already: give the set another name"
@@ -549,7 +549,7 @@ msgstr ""
 
 #: crates/ui-egui/src/sketch.rs:1560
 msgid "A wall has no core: the outline follows its finish face."
-msgstr ""
+msgstr "الحائط بدون قلب: الحدود تتبع وجه التشطيب."
 
 #: crates/ui-egui/src/curtain.rs:580
 msgid "A wall stands here: select it, or delete it to have the panel back."
@@ -557,11 +557,11 @@ msgstr ""
 
 #: crates/ui-egui/src/properties.rs:4291
 msgid "A wall's centre line, so a wall drawn on it meets it"
-msgstr ""
+msgstr "خط منتصف الحائط، فالحائط المرسوم عليه يلتقي به"
 
 #: crates/ui-egui/src/underlay.rs:463
 msgid "A working aid: an underlay is not printed or exported."
-msgstr ""
+msgstr "عون للعمل: الطبقة السفلية لا تُطبع ولا تُصدَّر."
 
 #: crates/ui-egui/src/electrical.rs:179
 msgid "A {} needs a name."
@@ -569,46 +569,46 @@ msgstr ""
 
 #: crates/ui-egui/src/classification.rs:320
 msgid "AI Agent"
-msgstr ""
+msgstr "وكيل الذكاء الاصطناعي"
 
 #: crates/ui-egui/src/control.rs:349
 #: crates/ui-egui/src/pyaddins.rs:846
 msgid "AI agents"
-msgstr ""
+msgstr "وكلاء الذكاء الاصطناعي"
 
 #: crates/ui-egui/src/assistant.rs:505
 msgid "API key"
-msgstr ""
+msgstr "مفتاح API"
 
 #: crates/ui-egui/src/assistant.rs:193
 msgid "API key:"
-msgstr ""
+msgstr "مفتاح API:"
 
 #: crates/core/src/sheet.rs:525
 msgid "AS INDICATED"
-msgstr ""
+msgstr "كما هو مبين"
 
 #: crates/ui-egui/src/standards.rs:162
 msgid "ASME / AIA: 180 mm"
-msgstr ""
+msgstr "ASME / AIA: 180 مم"
 
 #: crates/ui-egui/src/standards.rs:93
 msgid "ASME Y14.2 & AIA CAD National CAD Standard (NCS):"
-msgstr ""
+msgstr "ASME Y14.2 و AIA CAD (NCS):"
 
 #: crates/ui-egui/src/properties.rs:277
 #: crates/ui-egui/src/reinforce.rs:121
 #: crates/ui-egui/src/reinforce.rs:145
 msgid "Above"
-msgstr ""
+msgstr "أعلى"
 
 #: crates/ui-egui/src/spots.rs:299
 msgid "Above Leader"
-msgstr ""
+msgstr "أعلى خط الإشارة"
 
 #: crates/ui-egui/src/standards.rs:225
 msgid "Above dimension line (continuous)"
-msgstr ""
+msgstr "أعلى خط البُعد (متصل)"
 
 #: crates/ui-egui/src/dock.rs:1396
 msgid "Above {}"
@@ -616,20 +616,20 @@ msgstr ""
 
 #: crates/ui-egui/src/dimtypes.rs:257
 msgid "Above:"
-msgstr ""
+msgstr "أعلى:"
 
 #: crates/ui-egui/src/lib.rs:6791
 #: crates/ui-egui/src/manage_links.rs:160
 msgid "Absolute"
-msgstr ""
+msgstr "مطلق"
 
 #: crates/ui-egui/src/settings.rs:630
 msgid "Accent colour"
-msgstr ""
+msgstr "لون التمييز"
 
 #: crates/ui-egui/src/phasing.rs:371
 msgid "Accept Primary"
-msgstr ""
+msgstr "قبول الأساسي"
 
 #: crates/ui-egui/src/phasing.rs:370
 msgid "Accept Primary: the primary option's elements stay in the model; the others' elements and the set go"
@@ -637,11 +637,11 @@ msgstr ""
 
 #: crates/ui-egui/src/classification.rs:756
 msgid "Accept from confidence"
-msgstr ""
+msgstr "قبول حسب الثقة"
 
 #: crates/core/src/codes.rs:284
 msgid "Accessibility"
-msgstr ""
+msgstr "سهولة الوصول"
 
 #: crates/core/src/codes.rs:285
 msgid "Accessible routes, turning spaces, reach ranges and accessible toilets."
@@ -649,16 +649,16 @@ msgstr ""
 
 #: crates/ui-egui/src/coordinates.rs:815
 msgid "Acquire"
-msgstr ""
+msgstr "اكتساب"
 
 #: crates/ui-egui/src/coordinates.rs:803
 msgid "Acquire Coordinates"
-msgstr ""
+msgstr "اكتساب الإحداثيات"
 
 #: crates/ui-egui/src/cad.rs:128
 #: crates/ui-egui/src/clouds.rs:86
 msgid "Acquire coordinates from it"
-msgstr ""
+msgstr "اكتساب الإحداثيات منه"
 
 #: crates/ui-egui/src/coordinates.rs:816
 msgid "Acquire from {}"
@@ -666,61 +666,61 @@ msgstr ""
 
 #: crates/ui-egui/src/shortcuts.rs:3358
 msgid "Actions"
-msgstr ""
+msgstr "الإجراءات"
 
 #: crates/ui-egui/src/coordinates.rs:619
 msgid "Active"
-msgstr ""
+msgstr "نشط"
 
 #: crates/ui-egui/src/standards.rs:169
 msgid "Active (NBR 17067: A4 module folding with ear)"
-msgstr ""
+msgstr "نشط (NBR 17067: طي وحدة A4 مع لسان)"
 
 #: crates/ui-egui/src/phasing.rs:235
 msgid "Active design option:"
-msgstr ""
+msgstr "خيار التصميم النشط:"
 
 #: crates/ui-egui/src/coordinates.rs:553
 msgid "Active location"
-msgstr ""
+msgstr "الموقع النشط"
 
 #: crates/ui-egui/src/properties.rs:456
 msgid "Actual Number of Risers"
-msgstr ""
+msgstr "العدد الفعلي للدرجات"
 
 #: crates/ui-egui/src/properties.rs:457
 msgid "Actual Riser Height"
-msgstr ""
+msgstr "ارتفاع الدرجة الفعلي"
 
 #: crates/ui-egui/src/properties.rs:452
 msgid "Actual Run Width"
-msgstr ""
+msgstr "عرض النائمة الفعلي"
 
 #: crates/ui-egui/src/properties.rs:455
 msgid "Actual Tread Depth"
-msgstr ""
+msgstr "عمق النائمة الفعلي"
 
 #: crates/ui-egui/src/standards.rs:317
 msgid "Adapt Line Weights"
-msgstr ""
+msgstr "تكييف أوزان الخطوط"
 
 #: crates/ui-egui/src/standards.rs:318
 msgid "Adapt Object Styles"
-msgstr ""
+msgstr "تكييف أنماط العناصر"
 
 #: crates/ui-egui/src/standards.rs:319
 msgid "Adapt Project Units"
-msgstr ""
+msgstr "تكييف وحدات المشروع"
 
 #: crates/ui-egui/src/adaptive_editor.rs:612
 #: crates/ui-egui/src/editor/document.rs:732
 #: crates/ui-egui/src/editor/document.rs:907
 msgid "Adaptive Component"
-msgstr ""
+msgstr "مكوّن تكيّفي"
 
 #: crates/ui-egui/src/editor/document.rs:1165
 msgid "Adaptive Point"
-msgstr ""
+msgstr "نقطة تكيّفية"
 
 #: crates/ui-egui/src/adaptive_place.rs:63
 msgid "Adaptive point {} placed: click point {} of {}."
@@ -730,43 +730,43 @@ msgstr ""
 #: crates/ui-egui/src/materials.rs:845
 #: crates/ui-egui/src/properties.rs:4657
 msgid "Add"
-msgstr ""
+msgstr "إضافة"
 
 #: crates/ui-egui/src/parameters.rs:1651
 msgid "Add Checked Project Parameters"
-msgstr ""
+msgstr "إضافة معاملات المشروع المحددة"
 
 #: crates/ui-egui/src/parameters.rs:1693
 msgid "Add Checked to Project"
-msgstr ""
+msgstr "إضافة المحدد إلى المشروع"
 
 #: crates/ui-egui/src/curtain.rs:339
 msgid "Add Column"
-msgstr ""
+msgstr "إضافة عمود"
 
 #: crates/ui-egui/src/electrical.rs:390
 msgid "Add Distribution System"
-msgstr ""
+msgstr "إضافة نظام توزيع"
 
 #: crates/core/src/commands.rs:2097
 msgid "Add Family Parameters"
-msgstr ""
+msgstr "إضافة معاملات العائلة"
 
 #: crates/ui-egui/src/titleblocks.rs:187
 msgid "Add Field"
-msgstr ""
+msgstr "إضافة حقل"
 
 #: crates/ui-egui/src/properties.rs:4451
 msgid "Add Filter"
-msgstr ""
+msgstr "إضافة فلتر"
 
 #: crates/ui-egui/src/publisher.rs:426
 msgid "Add Folder"
-msgstr ""
+msgstr "إضافة مجلد"
 
 #: crates/ui-egui/src/curtain.rs:725
 msgid "Add Horizontal Grid"
-msgstr ""
+msgstr "إضافة شبكة أفقية"
 
 #: crates/ui-egui/src/curtain.rs:723
 msgid "Add Horizontal Grid: in a section, an elevation or the 3D view, hover over the curtain wall to see where, click to place it with its mullions. A grid added stays when the pattern changes"
@@ -774,35 +774,35 @@ msgstr ""
 
 #: crates/ui-egui/src/properties.rs:3216
 msgid "Add Landing"
-msgstr ""
+msgstr "إضافة بسطة"
 
 #: crates/ui-egui/src/properties.rs:3233
 msgid "Add Landings Due"
-msgstr ""
+msgstr "إضافة البسطات المطلوبة"
 
 #: crates/ui-egui/src/fillpatterns.rs:410
 #: crates/ui-egui/src/titleblocks.rs:322
 msgid "Add Line"
-msgstr ""
+msgstr "إضافة خط"
 
 #: crates/ui-egui/src/coordinates.rs:660
 msgid "Add Location"
-msgstr ""
+msgstr "إضافة موقع"
 
 #: crates/ui-egui/src/titleblocks.rs:396
 msgid "Add Logo…"
-msgstr ""
+msgstr "إضافة شعار…"
 
 #: crates/ui-egui/src/phasing.rs:377
 msgid "Add Option"
-msgstr ""
+msgstr "إضافة خيار"
 
 #: crates/ui-egui/src/materials.rs:823
 #: crates/ui-egui/src/parameters.rs:768
 #: crates/ui-egui/src/parameters.rs:1204
 #: crates/ui-egui/src/parameters.rs:1638
 msgid "Add Parameter"
-msgstr ""
+msgstr "إضافة معامل"
 
 #: crates/ui-egui/src/parameters.rs:1400
 msgid "Add Parameter makes one for the families checked. A type parameter's value goes on all their types; each type can then change it in Type Properties."
@@ -811,7 +811,7 @@ msgstr ""
 #: crates/core/src/commands.rs:670
 #: crates/ui-egui/src/lib.rs:3789
 msgid "Add Point"
-msgstr ""
+msgstr "إضافة نقطة"
 
 #: crates/ui-egui/src/lib.rs:3788
 msgid "Add Point: click on the top to raise or lower it there to the Options Bar's elevation"
@@ -819,11 +819,11 @@ msgstr ""
 
 #: crates/ui-egui/src/publisher.rs:698
 msgid "Add Print Set"
-msgstr ""
+msgstr "إضافة مجموعة طباعة"
 
 #: crates/ui-egui/src/titleblocks.rs:325
 msgid "Add Rectangle"
-msgstr ""
+msgstr "إضافة مستطيل"
 
 #: crates/ui-egui/src/codes/tree.rs:380
 #: crates/ui-egui/src/codes/tree.rs:397
@@ -831,32 +831,32 @@ msgstr ""
 #: crates/ui-egui/src/codes.rs:827
 #: crates/ui-egui/src/curtain.rs:339
 msgid "Add Row"
-msgstr ""
+msgstr "إضافة صف"
 
 #: crates/ui-egui/src/lineweights.rs:80
 msgid "Add Scale:"
-msgstr ""
+msgstr "إضافة مقياس:"
 
 #: crates/ui-egui/src/linestyles/creator.rs:221
 msgid "Add Segment"
-msgstr ""
+msgstr "إضافة قطعة"
 
 #: crates/ui-egui/src/graphics.rs:1299
 msgid "Add Selected"
-msgstr ""
+msgstr "إضافة المحدد"
 
 #: crates/ui-egui/src/electrical.rs:465
 msgid "Add Size"
-msgstr ""
+msgstr "إضافة مقاس"
 
 #: crates/ui-egui/src/properties.rs:4829
 msgid "Add Sort"
-msgstr ""
+msgstr "إضافة ترتيب"
 
 #: crates/core/src/commands.rs:680
 #: crates/ui-egui/src/lib.rs:3802
 msgid "Add Split Line"
-msgstr ""
+msgstr "إضافة خط تقسيم"
 
 #: crates/ui-egui/src/lib.rs:3800
 msgid "Add Split Line: click two points; the top folds along the line between them"
@@ -864,12 +864,12 @@ msgstr ""
 
 #: crates/ui-egui/src/titleblocks.rs:273
 msgid "Add Text"
-msgstr ""
+msgstr "إضافة نص"
 
 #: crates/ui-egui/src/draw.rs:1122
 #: crates/ui-egui/src/sketch.rs:1810
 msgid "Add Vertex"
-msgstr ""
+msgstr "إضافة رأس"
 
 #: crates/ui-egui/src/draw.rs:1123
 msgid "Add Vertex: click a polyline or a spline where a vertex goes; a spline keeps its shape"
@@ -877,7 +877,7 @@ msgstr ""
 
 #: crates/ui-egui/src/curtain.rs:719
 msgid "Add Vertical Grid"
-msgstr ""
+msgstr "إضافة شبكة رأسية"
 
 #: crates/ui-egui/src/curtain.rs:717
 msgid "Add Vertical Grid: hover over the curtain wall to see where, click to place it with its mullions. A grid added stays when the pattern changes"
@@ -885,55 +885,55 @@ msgstr ""
 
 #: crates/ui-egui/src/electrical.rs:318
 msgid "Add Voltage"
-msgstr ""
+msgstr "إضافة جهد"
 
 #: crates/ui-egui/src/electrical.rs:410
 msgid "Add Wire Type"
-msgstr ""
+msgstr "إضافة نوع سلك"
 
 #: crates/ui-egui/src/shortcuts.rs:3474
 msgid "Add a binding"
-msgstr ""
+msgstr "إضافة اختصار"
 
 #: crates/ui-egui/src/publisher.rs:472
 msgid "Add a folder and a print set first"
-msgstr ""
+msgstr "أضف مجلدًا ومجموعة طباعة أولًا"
 
 #: crates/ui-egui/src/codes.rs:827
 msgid "Add a kind of room"
-msgstr ""
+msgstr "إضافة نوع غرفة"
 
 #: crates/ui-egui/src/publisher.rs:883
 msgid "Add a parameter"
-msgstr ""
+msgstr "إضافة معامل"
 
 #: crates/ui-egui/src/phasing.rs:542
 msgid "Add at End"
-msgstr ""
+msgstr "إضافة في النهاية"
 
 #: crates/ui-egui/src/graphics.rs:1231
 msgid "Add filter:"
-msgstr ""
+msgstr "إضافة فلتر:"
 
 #: crates/ui-egui/src/adaptive_editor.rs:80
 msgid "Add reference"
-msgstr ""
+msgstr "إضافة مرجع"
 
 #: crates/ui-egui/src/titleblocks.rs:195
 msgid "Add the Fields the Texts Name"
-msgstr ""
+msgstr "إضافة الحقول التي تسميها النصوص"
 
 #: crates/ui-egui/src/editor/document.rs:677
 msgid "Add to Favorites"
-msgstr ""
+msgstr "إضافة إلى المفضلة"
 
 #: crates/ui-egui/src/editor/document.rs:676
 msgid "Add to Favorites: the family to your Favorites"
-msgstr ""
+msgstr "إضافة إلى المفضلة: العائلة إلى مفضلتك"
 
 #: crates/core/src/commands.rs:2893
 msgid "Add to Group"
-msgstr ""
+msgstr "إضافة إلى المجموعة"
 
 #: crates/ui-egui/src/lib.rs:7235
 msgid "Add to Group: click a greyed element, or drag a box, to add it to the group. Esc or Add again stops."
@@ -943,16 +943,16 @@ msgstr ""
 #: crates/ui-egui/src/favorites.rs:175
 #: crates/ui-egui/src/favorites.rs:198
 msgid "Add to Project"
-msgstr ""
+msgstr "إضافة إلى المشروع"
 
 #: crates/ui-egui/src/shortcuts.rs:3756
 msgid "Add to the current set"
-msgstr ""
+msgstr "إضافة إلى المجموعة الحالية"
 
 #: crates/ui-egui/src/editor/selection.rs:241
 #: crates/ui-egui/src/inquiry.rs:138
 msgid "Add to the selection"
-msgstr ""
+msgstr "إضافة إلى التحديد"
 
 #: crates/ui-egui/src/adaptive_editor.rs:211
 msgid "Add {}"
@@ -960,13 +960,13 @@ msgstr ""
 
 #: crates/core/src/commands.rs:2635
 msgid "Add/Delete Vertex"
-msgstr ""
+msgstr "إضافة/حذف رأس"
 
 #: crates/core/src/commands.rs:765
 #: crates/ui-egui/src/curtain.rs:732
 #: crates/ui-egui/src/lib.rs:2384
 msgid "Add/Remove Segments"
-msgstr ""
+msgstr "إضافة/إزالة قطع"
 
 #: crates/ui-egui/src/curtain.rs:729
 msgid "Add/Remove Segments: in a section, an elevation or the 3D view, click a stretch of a grid line to take it off and merge the panels either side, or click where one was to put it back"
@@ -982,15 +982,15 @@ msgstr ""
 
 #: crates/ui-egui/src/groups.rs:248
 msgid "Adding: click greyed elements to add them"
-msgstr ""
+msgstr "الإضافة: اضغط العناصر الباهتة لإضافتها"
 
 #: crates/core/src/title_starters.rs:76
 msgid "Address"
-msgstr ""
+msgstr "العنوان"
 
 #: crates/ui-egui/src/cowork.rs:662
 msgid "Address:"
-msgstr ""
+msgstr "العنوان:"
 
 #: crates/ui-egui/src/cowork.rs:607
 msgid "Address: {}, port {}"
@@ -1003,16 +1003,16 @@ msgstr ""
 #: crates/ui-egui/src/manage_links.rs:178
 #: crates/ui-egui/src/project_templates.rs:289
 msgid "Add…"
-msgstr ""
+msgstr "إضافة…"
 
 #: crates/ui-egui/src/pyaddins.rs:734
 #: crates/ui-egui/src/pyaddins.rs:735
 msgid "Advanced Settings"
-msgstr ""
+msgstr "إعدادات متقدمة"
 
 #: crates/ui-egui/src/properties.rs:3111
 msgid "After Risers"
-msgstr ""
+msgstr "بعد الدرجات"
 
 #: crates/ui-egui/src/lib.rs:6866
 msgid "Against {}"
@@ -1020,7 +1020,7 @@ msgstr ""
 
 #: crates/ui-egui/src/settings.rs:361
 msgid "Agents"
-msgstr ""
+msgstr "الوكلاء"
 
 #: crates/ui-egui/src/settings.rs:898
 msgid "Agents connected: {}"
@@ -1028,11 +1028,11 @@ msgstr ""
 
 #: crates/ui-egui/src/settings.rs:907
 msgid "Agents may only read this project."
-msgstr ""
+msgstr "الوكلاء يقرأون هذا المشروع فقط."
 
 #: crates/ui-egui/src/control.rs:384
 msgid "Agents: off"
-msgstr ""
+msgstr "الوكلاء: متوقف"
 
 #: crates/ui-egui/src/control.rs:387
 msgid "Agents: port {}"
@@ -1052,19 +1052,19 @@ msgstr ""
 
 #: crates/ui-egui/src/reinforce.rs:532
 msgid "Aggressiveness class"
-msgstr ""
+msgstr "فئة الحدة"
 
 #: crates/ui-egui/src/classification.rs:690
 msgid "Agree and Ask the Agent"
-msgstr ""
+msgstr "موافقة واسأل الوكيل"
 
 #: crates/ui-egui/src/assistant.rs:604
 msgid "Agree and send"
-msgstr ""
+msgstr "موافقة وإرسال"
 
 #: crates/core/src/fixtures.rs:410
 msgid "Air Terminal"
-msgstr ""
+msgstr "مخرج هواء"
 
 #: crates/ui-egui/src/mep.rs:89
 msgid "Air Terminal (AT): a captor, where you click on the roof; Space turns it"
@@ -1072,7 +1072,7 @@ msgstr ""
 
 #: crates/ui-egui/src/editor.rs:1038
 msgid "Air Terminals"
-msgstr ""
+msgstr "مخارج الهواء"
 
 #: crates/core/src/commands.rs:2458
 #: crates/ui-egui/src/editor/document.rs:773
@@ -1081,7 +1081,7 @@ msgstr ""
 #: crates/ui-egui/src/lib.rs:472
 #: crates/ui-egui/src/sketch.rs:1309
 msgid "Align"
-msgstr ""
+msgstr "محاذاة"
 
 #: crates/ui-egui/src/lib.rs:6221
 #: crates/ui-egui/src/sketch.rs:1309
@@ -1115,12 +1115,12 @@ msgstr ""
 #: crates/ui-egui/src/lib.rs:5469
 #: crates/ui-egui/src/lib.rs:6984
 msgid "Aligned"
-msgstr ""
+msgstr "محاذى"
 
 #: crates/core/src/commands.rs:1410
 #: crates/ui-egui/src/editor/document.rs:299
 msgid "Aligned Dimension"
-msgstr ""
+msgstr "بُعد محاذى"
 
 #: crates/ui-egui/src/editor/document.rs:295
 msgid "Aligned Dimension (DI): pick parallel reference planes, extrusion ends or lines of forms, then click where it goes"
@@ -1132,7 +1132,7 @@ msgstr ""
 
 #: crates/core/src/commands.rs:1448
 msgid "Aligned Dimension in 3D"
-msgstr ""
+msgstr "بُعد محاذى في ثلاثي الأبعاد"
 
 #: crates/ui-egui/src/orbit.rs:1590
 msgid "Aligned dimension: {}"
@@ -1140,7 +1140,7 @@ msgstr ""
 
 #: crates/ui-egui/src/parameters.rs:76
 msgid "Aligned per group type"
-msgstr ""
+msgstr "محاذى حسب نوع المجموعة"
 
 #: crates/ui-egui/src/parameters.rs:81
 msgid "Aligned per group type: a grouped element's value is its group type's, the same in every group of it, and changes in Edit Group. Vary by group instance: each group's element holds its own, set in Properties with the element Tab-selected, without Edit Group."
@@ -1148,11 +1148,11 @@ msgstr ""
 
 #: crates/ui-egui/src/properties.rs:3605
 msgid "Aligned per group type: change it in Edit Group."
-msgstr ""
+msgstr "محاذى حسب نوع المجموعة: غيّره من تعديل المجموعة."
 
 #: crates/ui-egui/src/clipboard.rs:53
 msgid "Aligned to Current View"
-msgstr ""
+msgstr "محاذى للمنظر الحالي"
 
 #: crates/ui-egui/src/editor/clipboard.rs:185
 msgid "Aligned to Current View and to Selected Views paste dimensions copied alone; forms, planes and lines go Aligned to Same Place."
@@ -1160,65 +1160,65 @@ msgstr ""
 
 #: crates/ui-egui/src/clipboard.rs:55
 msgid "Aligned to Picked Level"
-msgstr ""
+msgstr "محاذى للمنسوب المختار"
 
 #: crates/ui-egui/src/clipboard.rs:54
 msgid "Aligned to Same Place"
-msgstr ""
+msgstr "محاذى للموضع نفسه"
 
 #: crates/ui-egui/src/clipboard.rs:51
 msgid "Aligned to Selected Levels"
-msgstr ""
+msgstr "محاذى للمناسيب المختارة"
 
 #: crates/ui-egui/src/clipboard.rs:52
 msgid "Aligned to Selected Views"
-msgstr ""
+msgstr "محاذى للمناظر المختارة"
 
 #: crates/ui-egui/src/editor/handles3d.rs:265
 msgid "Aligned."
-msgstr ""
+msgstr "تمت المحاذاة."
 
 #: crates/ui-egui/src/editor/views.rs:1767
 msgid "Aligned: let go, then click the padlock to lock it there."
-msgstr ""
+msgstr "تمت المحاذاة: اترك، ثم اضغط القفل لتثبيتها هناك."
 
 #: crates/ui-egui/src/lib.rs:484
 #: crates/ui-egui/src/properties.rs:4315
 msgid "Alignment Guides"
-msgstr ""
+msgstr "أدلة المحاذاة"
 
 #: crates/ui-egui/src/lib.rs:2803
 msgid "Alignment guides off"
-msgstr ""
+msgstr "أدلة المحاذاة متوقفة"
 
 #: crates/ui-egui/src/lib.rs:2803
 msgid "Alignment guides on"
-msgstr ""
+msgstr "أدلة المحاذاة مفعّلة"
 
 #: crates/ui-egui/src/browser.rs:41
 #: crates/ui-egui/src/cad.rs:105
 #: crates/ui-egui/src/export/mod.rs:864
 #: crates/ui-egui/src/phasing.rs:72
 msgid "All"
-msgstr ""
+msgstr "الكل"
 
 #: crates/ui-egui/src/shortcuts.rs:3061
 #: crates/ui-egui/src/shortcuts.rs:3063
 msgid "All categories"
-msgstr ""
+msgstr "كل الفئات"
 
 #: crates/ui-egui/src/editor/document.rs:1224
 msgid "All elements and the test placement"
-msgstr ""
+msgstr "كل العناصر وموضع الاختبار"
 
 #: crates/ui-egui/src/export/mod.rs:600
 msgid "All elements in view"
-msgstr ""
+msgstr "كل عناصر المنظر"
 
 #: crates/ui-egui/src/assistant.rs:274
 #: crates/ui-egui/src/assistant.rs:276
 msgid "All projects"
-msgstr ""
+msgstr "كل المشاريع"
 
 #: crates/ui-egui/src/export/mod.rs:560
 msgid "All sheets ({}), in one file"
@@ -1226,31 +1226,31 @@ msgstr ""
 
 #: crates/ui-egui/src/context.rs:123
 msgid "Allow Join"
-msgstr ""
+msgstr "السماح بالوصل"
 
 #: crates/ui-egui/src/settings.rs:901
 msgid "Allow agents to edit this project"
-msgstr ""
+msgstr "السماح للوكلاء بتعديل هذا المشروع"
 
 #: crates/ui-egui/src/plugins.rs:602
 msgid "Allow file access"
-msgstr ""
+msgstr "السماح بالوصول للملفات"
 
 #: crates/ui-egui/src/plugins.rs:612
 msgid "Allowed"
-msgstr ""
+msgstr "مسموح"
 
 #: crates/ui-egui/src/lib.rs:6790
 msgid "Along Surface"
-msgstr ""
+msgstr "على السطح"
 
 #: crates/ui-egui/src/reinforce.rs:102
 msgid "Along depth"
-msgstr ""
+msgstr "على العمق"
 
 #: crates/ui-egui/src/properties.rs:2237
 msgid "Along the reference line; height above the roof base."
-msgstr ""
+msgstr "على خط المرجع؛ والارتفاع فوق قاعدة السطح."
 
 #: crates/ui-egui/src/properties.rs:3198
 msgid "Along the run that climbs onto it; empty for as deep as the stair is wide"
@@ -1258,65 +1258,65 @@ msgstr ""
 
 #: crates/ui-egui/src/reinforce.rs:84
 msgid "Along the top"
-msgstr ""
+msgstr "على القمة"
 
 #: crates/ui-egui/src/reinforce.rs:101
 msgid "Along width"
-msgstr ""
+msgstr "على العرض"
 
 #: crates/ui-egui/src/publisher.rs:744
 #: crates/ui-egui/src/publisher.rs:767
 msgid "Already in this folder as this format"
-msgstr ""
+msgstr "موجود بالفعل في هذا المجلد بهذه الصيغة"
 
 #: crates/ui-egui/src/assistant.rs:208
 msgid "Also protect it with a passphrase"
-msgstr ""
+msgstr "احمِه أيضًا بعبارة مرور"
 
 #: crates/ui-egui/src/spots.rs:359
 msgid "Alternate Decimal Places"
-msgstr ""
+msgstr "خانات عشرية بديلة"
 
 #: crates/ui-egui/src/spots.rs:353
 msgid "Alternate Units"
-msgstr ""
+msgstr "وحدات بديلة"
 
 #: crates/ui-egui/src/spots.rs:358
 msgid "Alternate Units Format"
-msgstr ""
+msgstr "صيغة الوحدات البديلة"
 
 #: crates/ui-egui/src/spots.rs:360
 msgid "Alternate Units Prefix"
-msgstr ""
+msgstr "بادئة الوحدات البديلة"
 
 #: crates/ui-egui/src/spots.rs:361
 msgid "Alternate Units Suffix"
-msgstr ""
+msgstr "لاحقة الوحدات البديلة"
 
 #: crates/ui-egui/src/codes.rs:1387
 msgid "Altitude"
-msgstr ""
+msgstr "الارتفاع"
 
 #: crates/ui-egui/src/adaptive_editor.rs:269
 #: crates/ui-egui/src/cowork/chat.rs:55
 msgid "Always"
-msgstr ""
+msgstr "دائمًا"
 
 #: crates/ui-egui/src/editor/options.rs:17
 msgid "Always Vertical"
-msgstr ""
+msgstr "رأسي دائمًا"
 
 #: crates/ui-egui/src/codes.rs:863
 msgid "Amendments:"
-msgstr ""
+msgstr "التعديلات:"
 
 #: crates/ui-egui/src/electrical.rs:447
 msgid "Ampacity"
-msgstr ""
+msgstr "سعة التيار"
 
 #: crates/ui-egui/src/linestyles/creator.rs:200
 msgid "Amplitude"
-msgstr ""
+msgstr "السعة"
 
 #: crates/ui-egui/src/editor/modify.rs:588
 msgid "An adaptive family is modified in {3D}."
@@ -1324,7 +1324,7 @@ msgstr ""
 
 #: crates/ui-egui/src/editor/clipboard.rs:135
 msgid "An adaptive family's clipboard isn't there yet."
-msgstr ""
+msgstr "حافظة العائلة التكيّفية غير جاهزة بعد."
 
 #: crates/ui-egui/src/editor/document.rs:1634
 msgid "An adaptive family's plans and elevations show its test placement; model it in {3D}."
@@ -1340,30 +1340,30 @@ msgstr ""
 
 #: crates/ui-egui/src/export/mod.rs:933
 msgid "An archive has its standard's version"
-msgstr ""
+msgstr "الأرشيف له إصدار معياره"
 
 #: crates/ui-egui/src/shortcuts.rs:1359
 #: crates/ui-egui/src/shortcuts.rs:1366
 msgid "An empty binding"
-msgstr ""
+msgstr "اختصار فارغ"
 
 #: crates/ui-egui/src/project_templates.rs:219
 #: crates/ui-egui/src/start.rs:314
 msgid "An empty project to model in."
-msgstr ""
+msgstr "مشروع فارغ للنمذجة."
 
 #: crates/ui-egui/src/editor/shape_handles.rs:115
 msgid "An equality (EQ) holds this edge: take it off to drag it."
-msgstr ""
+msgstr "تساوٍ (EQ) يثبّت هذه الحافة: أزله للسحب."
 
 #: crates/ui-egui/src/editor/shape_handles.rs:116
 msgid "An equality (EQ) holds this end: take it off to drag it."
-msgstr ""
+msgstr "تساوٍ (EQ) يثبّت هذا الطرف: أزله للسحب."
 
 #: crates/ui-egui/src/export/mod.rs:368
 #: crates/ui-egui/src/publisher.rs:470
 msgid "An export is being written"
-msgstr ""
+msgstr "يجري كتابة تصدير"
 
 #: crates/ui-egui/src/draw.rs:216
 #: crates/ui-egui/src/sketch.rs:1047
@@ -1372,17 +1372,17 @@ msgstr ""
 
 #: crates/ui-egui/src/display.rs:67
 msgid "An outline round what stands in front of what is behind it"
-msgstr ""
+msgstr "حد حول ما هو أمام ما هو خلفه"
 
 #: crates/ui-egui/src/reinforce.rs:92
 #: crates/ui-egui/src/reinforce.rs:120
 #: crates/ui-egui/src/reinforce.rs:144
 msgid "Anchor"
-msgstr ""
+msgstr "مرساة"
 
 #: crates/ui-egui/src/properties.rs:4375
 msgid "And:"
-msgstr ""
+msgstr "و:"
 
 #: crates/core/src/snap.rs:72
 #: crates/ui-egui/src/adaptive_editor.rs:531
@@ -1392,40 +1392,40 @@ msgstr ""
 #: crates/ui-egui/src/parameters.rs:47
 #: crates/ui-egui/src/reinforce.rs:83
 msgid "Angle"
-msgstr ""
+msgstr "الزاوية"
 
 #: crates/ui-egui/src/titleblocks.rs:212
 #: crates/ui-egui/src/titleblocks.rs:538
 msgid "Angle (°)"
-msgstr ""
+msgstr "الزاوية (°)"
 
 #: crates/ui-egui/src/properties.rs:167
 msgid "Angle From Vertical (°)"
-msgstr ""
+msgstr "الزاوية من الرأسي (°)"
 
 #: crates/ui-egui/src/properties.rs:4300
 msgid "Angle steps"
-msgstr ""
+msgstr "خطوات الزاوية"
 
 #: crates/ui-egui/src/coordinates.rs:1521
 msgid "Angle to True North"
-msgstr ""
+msgstr "الزاوية عن الشمال الحقيقي"
 
 #: crates/ui-egui/src/coordinates.rs:584
 #: crates/ui-egui/src/coordinates.rs:760
 msgid "Angle to true north"
-msgstr ""
+msgstr "الزاوية عن الشمال الحقيقي"
 
 #: crates/ui-egui/src/editor/modify.rs:499
 #: crates/ui-egui/src/lib.rs:7161
 #: crates/ui-egui/src/lib.rs:7180
 msgid "Angle:"
-msgstr ""
+msgstr "الزاوية:"
 
 #: crates/ui-egui/src/editor/document.rs:312
 #: crates/ui-egui/src/lib.rs:5489
 msgid "Angular"
-msgstr ""
+msgstr "زاوي"
 
 #: crates/ui-egui/src/editor/document.rs:314
 msgid "Angular Dimension: pick reference lines, reference planes or lines of forms that cross, then click where its arc goes"
@@ -1437,31 +1437,31 @@ msgstr ""
 
 #: crates/ui-egui/src/lib.rs:1814
 msgid "Annotate"
-msgstr ""
+msgstr "توشيح"
 
 #: crates/ui-egui/src/underlay.rs:423
 msgid "Annotation"
-msgstr ""
+msgstr "توشيح"
 
 #: crates/core/src/snap.rs:71
 msgid "Annotation Anchor"
-msgstr ""
+msgstr "مرساة التوشيح"
 
 #: crates/ui-egui/src/graphics.rs:36
 msgid "Annotation Categories"
-msgstr ""
+msgstr "فئات التوشيح"
 
 #: crates/ui-egui/src/lineweights.rs:18
 msgid "Annotation Line Weights"
-msgstr ""
+msgstr "أوزان خطوط التوشيح"
 
 #: crates/ui-egui/src/standards.rs:106
 msgid "Annotation Pens (mm on paper):"
-msgstr ""
+msgstr "أقلام التوشيح (مم على الورق):"
 
 #: crates/ui-egui/src/lib.rs:5954
 msgid "Annotation Settings"
-msgstr ""
+msgstr "إعدادات التوشيح"
 
 #: crates/ui-egui/src/lib.rs:5953
 msgid "Annotation Settings: line weights, line styles, line patterns and fill patterns, halftone, and the Asset Manager"
@@ -1473,15 +1473,15 @@ msgstr ""
 
 #: crates/ui-egui/src/properties.rs:1235
 msgid "Another colour"
-msgstr ""
+msgstr "لون آخر"
 
 #: crates/ui-egui/src/project_templates.rs:222
 msgid "Another template, which New lists from then on."
-msgstr ""
+msgstr "قالب آخر، يظهر في «جديد» من بعدها."
 
 #: crates/ui-egui/src/editor/connectors.rs:313
 msgid "Apparent Load (VA)"
-msgstr ""
+msgstr "الحمل الظاهري (VA)"
 
 #: crates/ui-egui/src/codes.rs:865
 msgid "Applied on top of the code in this order. A lower one wins over a higher one. Drag to change the order."
@@ -1493,7 +1493,7 @@ msgstr ""
 
 #: crates/ui-egui/src/parameters.rs:752
 msgid "Applied."
-msgstr ""
+msgstr "تم التطبيق."
 
 #: crates/ui-egui/src/footer.rs:467
 #: crates/ui-egui/src/properties.rs:4343
@@ -1519,28 +1519,28 @@ msgstr ""
 #: crates/ui-egui/src/typeprops.rs:346
 #: crates/ui-egui/src/viewrange.rs:261
 msgid "Apply"
-msgstr ""
+msgstr "تطبيق"
 
 #: crates/ui-egui/src/shortcuts.rs:3531
 msgid "Apply Changes"
-msgstr ""
+msgstr "تطبيق التغييرات"
 
 #: crates/ui-egui/src/editor/temp_hide.rs:233
 #: crates/ui-egui/src/footer.rs:433
 msgid "Apply Hide/Isolate to View"
-msgstr ""
+msgstr "تطبيق الإخفاء/العزل على المنظر"
 
 #: crates/ui-egui/src/shortcuts.rs:3770
 msgid "Apply Import"
-msgstr ""
+msgstr "تطبيق الاستيراد"
 
 #: crates/ui-egui/src/phasing.rs:640
 msgid "Apply Overrides"
-msgstr ""
+msgstr "تطبيق التجاوزات"
 
 #: crates/ui-egui/src/shortcuts.rs:3100
 msgid "Apply Preset"
-msgstr ""
+msgstr "تطبيق الإعداد"
 
 #: crates/ui-egui/src/parameters.rs:519
 msgid "Apply copies each type's value of {} to its elements."
@@ -1548,7 +1548,7 @@ msgstr ""
 
 #: crates/ui-egui/src/editor/document.rs:1002
 msgid "Apply to Instance"
-msgstr ""
+msgstr "تطبيق على النسخة"
 
 #: crates/ui-egui/src/editor/document.rs:1001
 msgid "Apply to Instance: the instance the family was opened on takes the test placement"
@@ -1566,16 +1566,16 @@ msgstr ""
 #: crates/core/src/title_starters.rs:45
 #: crates/core/src/title_starters.rs:126
 msgid "Approved by"
-msgstr ""
+msgstr "معتمد من"
 
 #: crates/ui-egui/src/editor/document.rs:649
 msgid "Arc"
-msgstr ""
+msgstr "قوس"
 
 #: crates/ui-egui/src/lib.rs:5507
 #: crates/ui-egui/src/properties.rs:310
 msgid "Arc Length"
-msgstr ""
+msgstr "طول القوس"
 
 #: crates/ui-egui/src/lib.rs:5508
 msgid "Arc Length Dimension: pick a curved wall or an arc, then click where the dimension's arc goes"
@@ -1583,7 +1583,7 @@ msgstr ""
 
 #: crates/ui-egui/src/draw.rs:742
 msgid "Arc Length:"
-msgstr ""
+msgstr "طول القوس:"
 
 #: crates/ui-egui/src/lib.rs:6335
 #: crates/ui-egui/src/lib.rs:6396
@@ -1592,19 +1592,19 @@ msgstr ""
 
 #: crates/core/src/codes.rs:84
 msgid "Architectural"
-msgstr ""
+msgstr "معماري"
 
 #: crates/ui-egui/src/lib.rs:1807
 msgid "Architecture"
-msgstr ""
+msgstr "العمارة"
 
 #: crates/ui-egui/src/export/mod.rs:912
 msgid "Archive"
-msgstr ""
+msgstr "أرشيف"
 
 #: crates/ui-egui/src/export/mod.rs:667
 msgid "Archive (PDF/A), version, and the document's title"
-msgstr ""
+msgstr "أرشيف (PDF/A)، والإصدار، وعنوان المستند"
 
 #: crates/core/src/schedule.rs:207
 #: crates/core/src/schedule.rs:264
