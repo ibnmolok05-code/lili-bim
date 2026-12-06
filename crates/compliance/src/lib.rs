@@ -18,6 +18,10 @@
 //! - [`scope`]: whether a rule applies to this building at all. A rule can carry a condition (`height_m > 22.86`),
 //!   read by fixed code against numbers the model holds. A rule that leaves the scope is listed with its condition and
 //!   counted in nothing; a quantity nobody read makes it not checkable. Neither is ever a pass.
+//! - [`codes`]: standards as data. A code set carries the rules of one document edition and the metadata that names
+//!   it; a project profile says which approved sets this project is checked against; two sets that constrain the
+//!   same thing are reported as a conflict and never resolved. One function decides which rules run, so a check, a
+//!   re-check and a fix preview cannot see different rules.
 //! - [`snapshot`]: a model as plain data, and the one function that turns it into what the check reads. Filling a
 //!   snapshot from the app's own types is a thin layer in the app; the mapping is here and is tested.
 //!
@@ -31,6 +35,7 @@
 #![forbid(unsafe_code)]
 
 pub mod chat;
+pub mod codes;
 pub mod engine;
 pub mod fixes;
 pub mod rule;
