@@ -76,6 +76,12 @@ impl Lang {
         Lang::Arabic,
     ];
 
+    /// Whether the interface runs right to left: its layouts are mirrored, its labels sit to the
+    /// right of what they name, and its text is drawn in the order it is read.
+    pub fn is_rtl(self) -> bool {
+        matches!(self, Lang::Arabic)
+    }
+
     /// Whether it is drawn in hanzi, which the window's own fonts have none of.
     pub fn is_chinese(self) -> bool {
         matches!(self, Lang::Chinese | Lang::TraditionalChinese)

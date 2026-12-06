@@ -113,6 +113,11 @@ impl Language {
         })
     }
 
+    /// Whether this language is written right to left.
+    pub fn is_rtl(self) -> bool {
+        matches!(self, Language::Arabic)
+    }
+
     /// `english`, a word or a name the core writes, in this language.
     pub fn word(self, english: &str) -> &str {
         self.translated(english).unwrap_or(english)
