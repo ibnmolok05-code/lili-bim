@@ -197,9 +197,8 @@ msgstr "<اختيار>"
 msgid "<in-session>"
 msgstr "<داخل الجلسة>"
 
-#: crates/ui-egui/src/publisher.rs:874
 msgid "A / makes a folder; {{ and }} are braces"
-msgstr ""
+msgstr "الشرطة المائلة / تُنشئ مجلداً؛ و{{ and }} علامتا قوسين"
 
 #: crates/ui-egui/src/publisher.rs:696
 msgid "A / puts it inside another: Issue/PDF"
@@ -22357,248 +22356,248 @@ msgstr "{} / {}"
 
 #: crates/ui-egui/src/editor/document.rs:2242
 msgid "{} : {} plane"
-msgstr ""
+msgstr "{} : مستوى {}"
 
 #: crates/ui-egui/src/editor/handle_params.rs:533
 #: crates/ui-egui/src/editor/handle_params.rs:548
 #: crates/ui-egui/src/editor/handles3d.rs:260
 #: crates/ui-egui/src/editor/handles3d.rs:261
 msgid "{} = {}"
-msgstr ""
+msgstr "{} = {}"
 
 #: crates/ui-egui/src/properties.rs:4557
 msgid "{} Schedule"
-msgstr ""
+msgstr "جدول {}"
 
 #: crates/ui-egui/src/publisher.rs:945
 msgid "{} Settings"
-msgstr ""
+msgstr "إعدادات {}"
 
 #: crates/ui-egui/src/templates.rs:492
 msgid "{} Template"
-msgstr ""
+msgstr "قالب {}"
 
 #: crates/ui-egui/src/parameters.rs:1192
 #: crates/ui-egui/src/parameters.rs:1499
 msgid "{} added, {} skipped: their names are taken."
-msgstr ""
+msgstr "أُضيف {}، وتُخطّي {}: أسماءهم مأخوذة."
 
 #: crates/ui-egui/src/fillpatterns.rs:919
 msgid "{} already exists: save under a name ending in .pat to replace it."
-msgstr ""
+msgstr "{} موجود بالفعل: احفظ باسم ينتهي بـ.pat لاستبداله."
 
 #: crates/ui-egui/src/classification.rs:818
 #: crates/ui-egui/src/classification.rs:985
 msgid "{} answers left out"
-msgstr ""
+msgstr "{} جواباً مستبعداً"
 
 #: crates/ui-egui/src/cowork.rs:394
 msgid "{} are in your Co-Work session: closing BIMCraft ends it for them, and they keep a read-only copy."
-msgstr ""
+msgstr "{} في جلسة Co-Work الخاصة بك: إغلاق BIMCraft ينهيها لهم، ويحفظون نسخة للقراءة فقط."
 
 #: crates/ui-egui/src/cowork.rs:708
 msgid "{} asked you to leave"
-msgstr ""
+msgstr "{} طلب منك الخروج"
 
 #: crates/ui-egui/src/cowork/door.rs:66
 msgid "{} asks to join your Co-Work session without the code."
-msgstr ""
+msgstr "{} يطلب الانضمام إلى جلسة Co-Work الخاصة بك بلا الكود."
 
 #: crates/ui-egui/src/sketch.rs:554
 msgid "{} at x {}, y {}"
-msgstr ""
+msgstr "{} عند x {}, y {}"
 
 #: crates/ui-egui/src/steel.rs:164
 msgid "{} bars in {} rows: {} of steel, {} kg."
-msgstr ""
+msgstr "{} سيخاً في {} صفاً: {} من الحديد، {} كجم."
 
 #: crates/ui-egui/src/shortcuts.rs:3750
 msgid "{} bindings read; {} errors."
-msgstr ""
+msgstr "قُرئ {} اختصاراً؛ و{} خطأ."
 
 #: crates/ui-egui/src/editor/types_dialog.rs:464
 msgid "{} can't be deleted: {}"
-msgstr ""
+msgstr "لا يمكن حذف {}: {}"
 
 #: crates/ui-egui/src/editor/nested.rs:84
 msgid "{} can't be loaded into itself, nor into a family it nests"
-msgstr ""
+msgstr "لا يمكن تحميل {} في نفسه، ولا في عائلة يتضمنها"
 
 #: crates/ui-egui/src/parameters.rs:1619
 msgid "{} can't be read. Open Dictionary finds it again where it is now."
-msgstr ""
+msgstr "تعذّرت قراءة {}. وOpen Dictionary يجده مرة أخرى حيث هو الآن."
 
 #: crates/ui-egui/src/editor/sketch.rs:599
 msgid "{} can't be worked out"
-msgstr ""
+msgstr "لا يمكن حساب {}"
 
 #: crates/ui-egui/src/codes.rs:1358
 msgid "{} changes"
-msgstr ""
+msgstr "{} تغيير"
 
 #: crates/ui-egui/src/printsets.rs:212
 msgid "{} checked"
-msgstr ""
+msgstr "{} مفحوص"
 
 #: crates/ui-egui/src/classification.rs:261
 msgid "{} codes loaded into {}."
-msgstr ""
+msgstr "حُمّل {} كوداً في {}."
 
 #: crates/ui-egui/src/classification.rs:843
 msgid "{} codes written; Undo takes them back."
-msgstr ""
+msgstr "كُتب {} كوداً؛ وUndo يتراجع عنها."
 
 #: crates/ui-egui/src/classification.rs:388
 msgid "{} codes, {}"
-msgstr ""
+msgstr "{} كوداً، {}"
 
 #: crates/ui-egui/src/editor/clipboard.rs:121
 msgid "{} constraint(s) to what wasn't copied were dropped."
-msgstr ""
+msgstr "أُسقط {} قيداً إلى ما لم يُنسخ."
 
 #: crates/ui-egui/src/publisher.rs:642
 msgid "{} copy"
-msgstr ""
+msgstr "نسخة {}"
 
 #: crates/ui-egui/src/start.rs:123
 msgid "{} days ago"
-msgstr ""
+msgstr "قبل {} يوماً"
 
 #: crates/ui-egui/src/editor/drag_move.rs:118
 msgid "{} defines the origin: it isn't copied."
-msgstr ""
+msgstr "{} يحدد الأصل: لا يُنسخ."
 
 #: crates/ui-egui/src/editor/drag_move.rs:182
 #: crates/ui-egui/src/editor/modify.rs:553
 msgid "{} defines the origin: it stays where it is."
-msgstr ""
+msgstr "{} يحدد الأصل: يبقى مكانه."
 
 #: crates/ui-egui/src/cowork/chat.rs:261
 #: crates/ui-egui/src/cowork/chat.rs:345
 msgid "{} doesn't lend their AI key"
-msgstr ""
+msgstr "{} لا يعير مفتاح الذكاء الاصطناعي الخاص به"
 
 #: crates/ui-egui/src/parameters.rs:906
 #: crates/ui-egui/src/parameters.rs:1778
 msgid "{} editable"
-msgstr ""
+msgstr "{} قابلاً للتحرير"
 
 #: crates/ui-egui/src/editor/clipboard.rs:250
 msgid "{} element(s) on the clipboard."
-msgstr ""
+msgstr "{} عنصراً في الحافظة."
 
 #: crates/ui-egui/src/revit.rs:205
 msgid "{} elements"
-msgstr ""
+msgstr "{} عنصراً"
 
 #: crates/ui-egui/src/clipboard.rs:377
 msgid "{} elements to the clipboard; {} left out (levels, views and sheets aren't copied)."
-msgstr ""
+msgstr "{} عنصراً إلى الحافظة؛ و{} مستبعدة (المستويات والمناظر واللوحات لا تُنسخ)."
 
 #: crates/ui-egui/src/cowork.rs:713
 msgid "{} ended the session"
-msgstr ""
+msgstr "{} أنهى الجلسة"
 
 #: crates/ui-egui/src/export/worker.rs:243
 msgid "{} files"
-msgstr ""
+msgstr "{} ملفاً"
 
 #: crates/ui-egui/src/clouds.rs:57
 msgid "{} files, brought in as one scan's stations"
-msgstr ""
+msgstr "{} ملفاً، أُدخلت كمحطات مسح واحد"
 
 #: crates/ui-egui/src/structure.rs:208
 msgid "{} floors and {} roofs framed as {}: {} members."
-msgstr ""
+msgstr "{} أرضية و{} سطحاً مؤطّرة كـ{}: {} عضواً."
 
 #: crates/ui-egui/src/structure.rs:204
 msgid "{} floors framed as {}: {} members."
-msgstr ""
+msgstr "{} أرضية مؤطّرة كـ{}: {} عضواً."
 
 #: crates/ui-egui/src/graphics.rs:373
 msgid "{} follow view template {}: change them there."
-msgstr ""
+msgstr "{} تتبع قالب المنظر {}: غيّرها هناك."
 
 #: crates/ui-egui/src/phasing.rs:142
 msgid "{} follows its wall, which comes down in {}: take the wall back instead"
-msgstr ""
+msgstr "{} يتبع حائطه، الذي يُزال في {}: أعِد الحائط بدلاً من ذلك"
 
 #: crates/ui-egui/src/settings.rs:748
 msgid "{} frames a second"
-msgstr ""
+msgstr "{} إطاراً في الثانية"
 
 #: crates/ui-egui/src/fly.rs:224
 msgid "{} ft/s"
-msgstr ""
+msgstr "{} قدم/ث"
 
 #: crates/ui-egui/src/plugins.rs:559
 msgid "{} functions"
-msgstr ""
+msgstr "{} دالة"
 
 #: crates/ui-egui/src/classification.rs:631
 msgid "{} given {}."
-msgstr ""
+msgstr "{} أُعطي {}."
 
 #: crates/ui-egui/src/start.rs:121
 msgid "{} h ago"
-msgstr ""
+msgstr "قبل {} ساعة"
 
 #: crates/ui-egui/src/cowork.rs:358
 msgid "{} has this selected"
-msgstr ""
+msgstr "{} لديه هذا محدداً"
 
 #: crates/ui-egui/src/presets.rs:416
 msgid "{} hidden; edit them in Edit Tools after Use"
-msgstr ""
+msgstr "{} مخفية؛ حرّرها في Edit Tools بعد Use"
 
 #: crates/ui-egui/src/phasing.rs:135
 msgid "{} holds no parameters, so it has no phase to demolish"
-msgstr ""
+msgstr "{} لا يحمل معاملات، فليس له مرحلة تُزال فيها"
 
 #: crates/ui-egui/src/cowork/door.rs:105
 msgid "{} hosts the session now"
-msgstr ""
+msgstr "{} يستضيف الجلسة الآن"
 
 #: crates/ui-egui/src/cowork/door.rs:107
 msgid "{} hosts the session now: the others have moved there"
-msgstr ""
+msgstr "{} يستضيف الجلسة الآن: وقد انتقل الآخرون هناك"
 
 #: crates/ui-egui/src/assistant.rs:284
 msgid "{} in · {} out · {} total"
-msgstr ""
+msgstr "{} داخل · {} خارج · {} الإجمالي"
 
 #: crates/ui-egui/src/editor/drag_move.rs:117
 msgid "{} is a datum: it isn't copied."
-msgstr ""
+msgstr "{} مستند مرجعي: لا يُنسخ."
 
 #: crates/ui-egui/src/editor/drag_move.rs:181
 #: crates/ui-egui/src/editor/modify.rs:552
 msgid "{} is a datum: it stays where it is."
-msgstr ""
+msgstr "{} مستند مرجعي: يبقى مكانه."
 
 #: crates/ui-egui/src/editor/modify.rs:567
 msgid "{} is a file's triangles: it has no sketch to change."
-msgstr ""
+msgstr "{} مثلثات ملف: ليس له رسم يتغير."
 
 #: crates/ui-egui/src/editor/drag_move.rs:186
 msgid "{} is a file's triangles: it has no sketch to move."
-msgstr ""
+msgstr "{} مثلثات ملف: ليس له رسم يتحرك."
 
 #: crates/ui-egui/src/editor/handle_params.rs:176
 msgid "{} is a reporting parameter: it reads a dimension and never drives one."
-msgstr ""
+msgstr "{} معامل مُبلِّغ: يقرأ بُعداً ولا يقود بُعداً أبداً."
 
 #: crates/ui-egui/src/editor/modify.rs:575
 msgid "{} is a sweep: its profile would face the wrong way, so it isn't mirrored or turned over."
-msgstr ""
+msgstr "{} كسح: سيواجه ملفه الجانبي الاتجاه الخطأ، فلا يُعكس ولا يُقلب."
 
 #: crates/ui-egui/src/editor/modify.rs:559
 msgid "{} is drawn on {}, a datum, which stays: it would leave it. Do it in a view that sees {} flat."
-msgstr ""
+msgstr "{} مرسوم على {}، وهو مستند مرجعي يبقى: فسيتركه. افعل ذلك في منظر يرى {} مسطحاً."
 
 #: crates/ui-egui/src/cowork.rs:489
 msgid "{} is no address to listen on"
-msgstr ""
+msgstr "{} ليس عنواناً يُستمع عليه"
 
 #: crates/ui-egui/src/rebar_detail.rs:55
 #: crates/ui-egui/src/rebar_detail.rs:62
@@ -22606,493 +22605,492 @@ msgstr ""
 #: crates/ui-egui/src/steel.rs:67
 #: crates/ui-egui/src/steel.rs:89
 msgid "{} is not {}: `{}`"
-msgstr ""
+msgstr "{} ليس {}: `{}`"
 
 #: crates/ui-egui/src/pyaddins.rs:758
 msgid "{} is on the PyAddins tab."
-msgstr ""
+msgstr "{} في تبويب PyAddins."
 
 #: crates/ui-egui/src/editor/handle_params.rs:182
 msgid "{} is set by the family's types, and it has none: make one in Family Types."
-msgstr ""
+msgstr "{} يضبطه أنواع العائلة، وليس لها أنواع: أنشئ واحداً في Family Types."
 
 #: crates/ui-egui/src/editor/handle_params.rs:179
 msgid "{} is set by the instance previewed: change it there."
-msgstr ""
+msgstr "{} يضبطه النموذج المعروض: غيّره هناك."
 
 #: crates/ui-egui/src/cowork/chat.rs:263
 msgid "{} is still being asked to lend their key: ask again"
-msgstr ""
+msgstr "ما زال يُطلب من {} إعارة مفتاحه: اطلب مرة أخرى"
 
 #: crates/ui-egui/src/opening.rs:44
 msgid "{} is still being opened."
-msgstr ""
+msgstr "ما زال {} يُفتح."
 
 #: crates/ui-egui/src/editor/handle_params.rs:173
 msgid "{} is worked out by a formula: change the formula in Family Types."
-msgstr ""
+msgstr "{} محسوب بصيغة: غيّر الصيغة في Family Types."
 
 #: crates/ui-egui/src/publisher.rs:785
 msgid "{} isn't a format"
-msgstr ""
+msgstr "{} ليس صيغة"
 
 #: crates/ui-egui/src/editor/handle_params.rs:170
 msgid "{} isn't a parameter of the family: no drag sets it."
-msgstr ""
+msgstr "{} ليس معاملاً في العائلة: لا سحب يضبطه."
 
 #: crates/ui-egui/src/editor/work_plane.rs:273
 msgid "{} isn't parallel to this view. Open a view that shows it flat:"
-msgstr ""
+msgstr "{} ليس موازياً لهذا المنظر. افتح منظراً يعرضه مسطحاً:"
 
 #: crates/ui-egui/src/editor/modify.rs:571
 msgid "{} isn't scaled: Scale takes reference planes and reference lines; a form is sized by its dimensions and parameters."
-msgstr ""
+msgstr "{} لا يُحجَّم: Scale يأخذ مستويات مرجعية وخطوطاً مرجعية؛ ويُحجَّم الشكل بأبعاده ومعاملاته."
 
 #: crates/ui-egui/src/codes.rs:193
 msgid "{} items"
-msgstr ""
+msgstr "{} عنصراً"
 
 #: crates/ui-egui/src/cowork.rs:163
 msgid "{} joined the session"
-msgstr ""
+msgstr "{} انضم إلى الجلسة"
 
 #: crates/ui-egui/src/asset_manager.rs:121
 msgid "{} left out: this BIMCraft can't read them."
-msgstr ""
+msgstr "{} مستبعدة: لا يستطيع هذا BIMCraft قراءتها."
 
 #: crates/ui-egui/src/cowork.rs:164
 msgid "{} left the session: {}"
-msgstr ""
+msgstr "{} خرج من الجلسة: {}"
 
 #: crates/ui-egui/src/fillpatterns.rs:560
 msgid "{} line families"
-msgstr ""
+msgstr "{} عائلة خطوط"
 
 #: crates/ui-egui/src/fillpatterns.rs:947
 msgid "{} line families, repeating a tile {} × {} (outlined)."
-msgstr ""
+msgstr "{} عائلة خطوط، تكرر بلاطة {} × {} (محدّدة)."
 
 #: crates/ui-egui/src/fillpatterns.rs:387
 msgid "{} line {}: {}"
-msgstr ""
+msgstr "{} سطر {}: {}"
 
 #: crates/ui-egui/src/editor/clipboard.rs:227
 msgid "{} line(s) on the clipboard."
-msgstr ""
+msgstr "{} سطراً في الحافظة."
 
 #: crates/ui-egui/src/coordinates.rs:1348
 msgid "{} links placed by base points or shared coordinates are pinned by origin where they stand."
-msgstr ""
+msgstr "{} رابطاً موضوعاً بنقاط أساس أو إحداثيات مشتركة مثبّتة بالأصل حيث هي."
 
 #: crates/ui-egui/src/editor/modify.rs:1653
 msgid "{} lock(s) to what didn't move with the lines were released."
-msgstr ""
+msgstr "أُطلق {} قفلاً إلى ما لم يتحرك مع الخطوط."
 
 #: crates/ui-egui/src/fly.rs:225
 msgid "{} m/s"
-msgstr ""
+msgstr "{} م/ث"
 
 #: crates/ui-egui/src/steel.rs:299
 msgid "{} members: {} m³ of concrete, {} {} of formwork, {} kg of steel ({} kg/m³)."
-msgstr ""
+msgstr "{} عضواً: {} م³ خرسانة، {} {} شدة، {} كجم حديد ({} كجم/م³)."
 
 #: crates/ui-egui/src/start.rs:120
 msgid "{} min ago"
-msgstr ""
+msgstr "قبل {} دقيقة"
 
 #: crates/ui-egui/src/standards.rs:147
 msgid "{} mm for A0/A1"
-msgstr ""
+msgstr "{} مم لـA0/A1"
 
 #: crates/ui-egui/src/standards.rs:148
 msgid "{} mm for A2-A4"
-msgstr ""
+msgstr "{} مم لـA2-A4"
 
 #: crates/ui-egui/src/start.rs:124
 msgid "{} months ago"
-msgstr ""
+msgstr "قبل {} شهراً"
 
 #: crates/ui-egui/src/project_templates.rs:213
 msgid "{} more in Settings > Templates; move one up to list it here."
-msgstr ""
+msgstr "{} أخرى في Settings > Templates؛ حرّك واحداً للأعلى لعرضه هنا."
 
 #: crates/ui-egui/src/steel.rs:199
 msgid "{} more rows: write the file to see them all."
-msgstr ""
+msgstr "{} صفاً آخر: اكتب الملف لتراها كلها."
 
 #: crates/ui-egui/src/groups.rs:159
 msgid "{} of the selection left out"
-msgstr ""
+msgstr "{} من التحديد مستبعدة"
 
 #: crates/ui-egui/src/classification.rs:529
 msgid "{} of {} classified"
-msgstr ""
+msgstr "{} من {} مصنَّف"
 
 #: crates/ui-egui/src/classification.rs:448
 msgid "{} of {} in the project"
-msgstr ""
+msgstr "{} من {} في المشروع"
 
 #: crates/ui-egui/src/export/mod.rs:647
 msgid "{} of {} pages ({} × {})"
-msgstr ""
+msgstr "{} من {} صفحة ({} × {})"
 
 #: crates/ui-egui/src/canvas.rs:6192
 #: crates/ui-egui/src/stairgrips.rs:140
 msgid "{} of {} risers"
-msgstr ""
+msgstr "{} من {} قائمة"
 
 #: crates/ui-egui/src/canvas.rs:6204
 msgid "{} of {} up, at {}"
-msgstr ""
+msgstr "{} من {} صعوداً، عند {}"
 
 #: crates/ui-egui/src/canvas.rs:7198
 #: crates/ui-egui/src/orbit.rs:2429
 msgid "{} of {} {}"
-msgstr ""
+msgstr "{} من {} {}"
 
 #: crates/ui-egui/src/cowork/chat.rs:184
 msgid "{} on {}'s key"
-msgstr ""
+msgstr "{} على مفتاح {}"
 
 #: crates/ui-egui/src/cowork.rs:368
 msgid "{} opened another project"
-msgstr ""
+msgstr "{} فتح مشروعاً آخر"
 
-#: crates/ui-egui/src/lib.rs:4568
 msgid "{} opened with warnings:\n{}"
-msgstr ""
+msgstr "{} فُتح بتحذيرات:\n{}"
 
 #: crates/ui-egui/src/lib.rs:4576
 msgid "{} opened without {} fields this version doesn't know; saving it leaves them out."
-msgstr ""
+msgstr "{} فُتح بلا {} حقلاً لا يعرفها هذا الإصدار؛ وحفظه يستبعدها."
 
 #: crates/ui-egui/src/classification.rs:289
 msgid "{} parameters are in the project."
-msgstr ""
+msgstr "{} معاملاً في المشروع."
 
 #: crates/ui-egui/src/parameters.rs:594
 #: crates/ui-egui/src/parameters.rs:644
 msgid "{} parameters exported."
-msgstr ""
+msgstr "صُدّر {} معاملاً."
 
 #: crates/ui-egui/src/parameters.rs:973
 msgid "{} parameters purged."
-msgstr ""
+msgstr "نُظّف {} معاملاً."
 
 #: crates/ui-egui/src/parameters.rs:726
 msgid "{} parameters will be created in {} families"
-msgstr ""
+msgstr "سيُنشأ {} معاملاً في {} عائلة"
 
 #: crates/ui-egui/src/parameters.rs:742
 msgid "{} parameters | create {} | modify {} | existing {} | delete {}"
-msgstr ""
+msgstr "{} معاملاً | إنشاء {} | تعديل {} | موجود {} | حذف {}"
 
 #: crates/ui-egui/src/fillpatterns.rs:185
 msgid "{} pattern imported."
-msgstr ""
+msgstr "استُورد {} نقشاً."
 
 #: crates/ui-egui/src/fillpatterns.rs:191
 msgid "{} pattern imported; left out: {}"
-msgstr ""
+msgstr "استُورد {} نقشاً؛ واستُبعد: {}"
 
 #: crates/ui-egui/src/fillpatterns.rs:185
 msgid "{} patterns imported."
-msgstr ""
+msgstr "استُورد {} نقشاً."
 
 #: crates/ui-egui/src/fillpatterns.rs:191
 msgid "{} patterns imported; left out: {}"
-msgstr ""
+msgstr "استُورد {} نقشاً؛ واستُبعد: {}"
 
 #: crates/ui-egui/src/editor/modify.rs:602
 msgid "{} picks from the view, which {3D} can't do yet: use it in a plan or an elevation."
-msgstr ""
+msgstr "{} يختار من المنظر، وهو ما لا يستطيعه {3D} بعد: استخدمه في مخطط أو واجهة."
 
 #: crates/ui-egui/src/publisher.rs:436
 msgid "{} print sets · {} files"
-msgstr ""
+msgstr "{} مجموعة طباعة · {} ملفاً"
 
 #: crates/ui-egui/src/classification.rs:755
 msgid "{} proposals"
-msgstr ""
+msgstr "{} اقتراحاً"
 
 #: crates/ui-egui/src/display.rs:25
 msgid "{} px"
-msgstr ""
+msgstr "{} بكسل"
 
 #: crates/ui-egui/src/pyaddins.rs:305
 msgid "{} ran."
-msgstr ""
+msgstr "شُغّل {}."
 
 #: crates/ui-egui/src/fillpatterns.rs:943
 msgid "{} redefined from lines"
-msgstr ""
+msgstr "أُعيد تعريف {} من خطوط"
 
 #: crates/ui-egui/src/structure.rs:205
 msgid "{} roofs framed as {}: {} members."
-msgstr ""
+msgstr "{} سطحاً مؤطّراً كـ{}: {} عضواً."
 
 #: crates/ui-egui/src/codes/tree.rs:352
 #: crates/ui-egui/src/codes.rs:192
 msgid "{} rows"
-msgstr ""
+msgstr "{} صفاً"
 
 #: crates/ui-egui/src/classification.rs:862
 msgid "{} rows copied: paste them into your agent, and its answer here."
-msgstr ""
+msgstr "نُسخ {} صفاً: ألصقها في وكيلك، وجوابه هنا."
 
 #: crates/ui-egui/src/classification.rs:262
 msgid "{} rows left out."
-msgstr ""
+msgstr "{} صفاً مستبعداً."
 
 #: crates/ui-egui/src/codes.rs:1362
 msgid "{} rule problems in the project"
-msgstr ""
+msgstr "{} مشكلة قاعدة في المشروع"
 
 #: crates/ui-egui/src/pyaddins.rs:361
 msgid "{} scripts, {} buttons."
-msgstr ""
+msgstr "{} نصاً برمجياً، {} زراً."
 
 #: crates/ui-egui/src/plugin_form.rs:315
 #: crates/ui-egui/src/plugin_panels.rs:476
 #: crates/ui-egui/src/pyaddins.rs:660
 msgid "{} selected"
-msgstr ""
+msgstr "{} محدد"
 
 #: crates/ui-egui/src/editor/selection.rs:289
 #: crates/ui-egui/src/inquiry.rs:185
 msgid "{} selected."
-msgstr ""
+msgstr "{} محدد."
 
 #: crates/ui-egui/src/steel.rs:231
 msgid "{} stock bars: {} kg bought, {} kg used."
-msgstr ""
+msgstr "{} سيخ مخزون: {} كجم مشتراة، {} كجم مستخدمة."
 
 #: crates/ui-egui/src/cowork.rs:184
 msgid "{} stopped the assistant"
-msgstr ""
+msgstr "{} أوقف المساعد"
 
 #: crates/ui-egui/src/editor/modify.rs:956
 msgid "{} takes forms, reference planes and reference lines, and none selected is shown in this view."
-msgstr ""
+msgstr "{} يأخذ أشكالاً ومستويات مرجعية وخطوطاً مرجعية، ولا شيء من المحدد معروض في هذا المنظر."
 
 #: crates/ui-egui/src/editor/modify.rs:624
 msgid "{} takes forms, reference planes and reference lines: a dimension goes with what it measures."
-msgstr ""
+msgstr "{} يأخذ أشكالاً ومستويات مرجعية وخطوطاً مرجعية: والبُعد يسير مع ما يقيسه."
 
 #: crates/ui-egui/src/editor/modify.rs:618
 #: crates/ui-egui/src/editor/modify.rs:948
 msgid "{} takes forms, reference planes, reference lines and dimensions: take symbols, connectors and nested instances out of the selection, or move them."
-msgstr ""
+msgstr "{} يأخذ أشكالاً ومستويات مرجعية وخطوطاً مرجعية وأبعاداً: أخرج الرموز والوصلات والنماذج المتداخلة من التحديد، أو حرّكها."
 
 #: crates/ui-egui/src/editor/extrusion.rs:189
 msgid "{} triangles, from a file"
-msgstr ""
+msgstr "{} مثلثاً، من ملف"
 
 #: crates/ui-egui/src/editor/drag_move.rs:119
 msgid "{} turns about a pivot, or is drawn on what does: it isn't copied."
-msgstr ""
+msgstr "{} يدور حول محور، أو مرسوم على ما يدور: لا يُنسخ."
 
 #: crates/ui-egui/src/editor/drag_move.rs:183
 #: crates/ui-egui/src/editor/modify.rs:554
 msgid "{} turns about its pivot: turn it by its rotate grip."
-msgstr ""
+msgstr "{} يدور حول محوره: أدره من مقبض تدويره."
 
 #: crates/ui-egui/src/asset_manager.rs:72
 msgid "{} type {}"
-msgstr ""
+msgstr "{} نوع {}"
 
 #: crates/ui-egui/src/asset_manager.rs:74
 msgid "{} type {}, {}"
-msgstr ""
+msgstr "{} نوع {}، {}"
 
 #: crates/ui-egui/src/properties.rs:1443
 msgid "{} up to {}"
-msgstr ""
+msgstr "{} حتى {}"
 
 #: crates/ui-egui/src/parameters.rs:912
 msgid "{} values, {} schedules, {} filters, {} tags, {} formulas"
-msgstr ""
+msgstr "{} قيمة، {} جدول، {} مرشّح، {} وسم، {} صيغة"
 
 #: crates/ui-egui/src/export/mod.rs:589
 msgid "{} views and sheets, a file each"
-msgstr ""
+msgstr "{} منظراً ولوحة، ملف لكل منها"
 
 #: crates/ui-egui/src/export/mod.rs:587
 msgid "{} views and sheets, in one file"
-msgstr ""
+msgstr "{} منظراً ولوحة، في ملف واحد"
 
 #: crates/ui-egui/src/curtain.rs:1001
 msgid "{} walls"
-msgstr ""
+msgstr "{} حائطاً"
 
 #: crates/ui-egui/src/structure.rs:206
 msgid "{} walls and {} floors framed as {}: {} members."
-msgstr ""
+msgstr "{} حائطاً و{} أرضية مؤطّرة كـ{}: {} عضواً."
 
 #: crates/ui-egui/src/structure.rs:207
 msgid "{} walls and {} roofs framed as {}: {} members."
-msgstr ""
+msgstr "{} حائطاً و{} سطحاً مؤطّرة كـ{}: {} عضواً."
 
 #: crates/ui-egui/src/structure.rs:203
 msgid "{} walls framed as {}: {} members."
-msgstr ""
+msgstr "{} حائطاً مؤطّراً كـ{}: {} عضواً."
 
 #: crates/ui-egui/src/structure.rs:209
 msgid "{} walls, {} floors and {} roofs framed as {}: {} members."
-msgstr ""
+msgstr "{} حائطاً و{} أرضية و{} سطحاً مؤطّرة كـ{}: {} عضواً."
 
 #: crates/ui-egui/src/codes.rs:1058
 msgid "{} was chosen in edition {}, which this version of BIMCraft no longer has. Edition {} is used instead."
-msgstr ""
+msgstr "اختير {} في الإصدار {}، وهذا الإصدار من BIMCraft لم يعد فيه. ويُستخدم الإصدار {} بدلاً منه."
 
 #: crates/ui-egui/src/pyaddins.rs:307
 msgid "{} was stopped."
-msgstr ""
+msgstr "أُوقف {}."
 
 #: crates/ui-egui/src/editor/modify.rs:597
 msgid "{} works on a sketch's lines: edit a form's sketch (double-click the form) first."
-msgstr ""
+msgstr "{} يعمل على خطوط رسم: حرّر رسم شكل (نقرة مزدوجة على الشكل) أولاً."
 
 #: crates/ui-egui/src/editor/drag_move.rs:185
 msgid "{} would leave the plane it is drawn on: move that plane with it."
-msgstr ""
+msgstr "{} سيترك المستوى المرسوم عليه: حرّك ذلك المستوى معه."
 
 #: crates/ui-egui/src/editor/modify.rs:563
 msgid "{} would leave the plane it is drawn on: select that plane too, or do it in a view that sees the plane flat."
-msgstr ""
+msgstr "{} سيترك المستوى المرسوم عليه: حدد ذلك المستوى أيضاً، أو افعل ذلك في منظر يرى المستوى مسطحاً."
 
 #: crates/ui-egui/src/properties.rs:1438
 msgid "{} x {}"
-msgstr ""
+msgstr "{} x {}"
 
 #: crates/ui-egui/src/start.rs:125
 msgid "{} years ago"
-msgstr ""
+msgstr "قبل {} سنة"
 
 #: crates/ui-egui/src/classification.rs:547
 msgid "{} {} ({} elements): {}"
-msgstr ""
+msgstr "{} {} ({} عنصراً): {}"
 
 #: crates/ui-egui/src/presets.rs:144
 msgid "{} · {} palettes · {} panels hidden · {}"
-msgstr ""
+msgstr "{} · {} لوحة · {} لوحة مخفية · {}"
 
 #: crates/ui-egui/src/asset_manager.rs:220
 msgid "{} × {} px"
-msgstr ""
+msgstr "{} × {} بكسل"
 
 #: crates/ui-egui/src/export/mod.rs:615
 msgid "{} × {}, from {}, {}"
-msgstr ""
+msgstr "{} × {}، من {}، {}"
 
 #: crates/ui-egui/src/sketch.rs:538
 msgid "{} — {}, Offset {}"
-msgstr ""
+msgstr "{} — {}، الإزاحة {}"
 
 #: crates/ui-egui/src/cowork/chat.rs:256
 msgid "{}'s AI key is for another provider now: ask again"
-msgstr ""
+msgstr "مفتاح {} لمزوّد آخر الآن: اطلب مرة أخرى"
 
 #: crates/ui-egui/src/cowork.rs:477
 msgid "{}'s Co-Work"
-msgstr ""
+msgstr "Co-Work الخاص بـ{}"
 
 #: crates/ui-egui/src/cowork/chat.rs:282
 msgid "{}'s key has made {} requests this minute: ask again in a moment"
-msgstr ""
+msgstr "مفتاح {} أجرى {} طلباً في هذه الدقيقة: اطلب مرة أخرى بعد لحظة"
 
 #: crates/ui-egui/src/cowork/chat.rs:284
 msgid "{}'s window has no network for the assistant"
-msgstr ""
+msgstr "نافذة {} بلا شبكة للمساعد"
 
 #: crates/ui-egui/src/properties.rs:1440
 msgid "{}, flat"
-msgstr ""
+msgstr "{}، مستوٍ"
 
 #: crates/ui-egui/src/parameters.rs:1544
 msgid "{}, up to date"
-msgstr ""
+msgstr "{}، محدَّث"
 
 #: crates/ui-egui/src/rebar_detail.rs:145
 #: crates/ui-egui/src/rebar_detail.rs:146
 #: crates/ui-egui/src/reinforce.rs:491
 #: crates/ui-egui/src/steel.rs:435
 msgid "{}:"
-msgstr ""
+msgstr "{}:"
 
 #: crates/ui-egui/src/plugin_form.rs:139
 #: crates/ui-egui/src/plugin_form.rs:147
 #: crates/ui-egui/src/plugin_form.rs:156
 #: crates/ui-egui/src/plugin_panels.rs:320
 msgid "{}: A number is expected"
-msgstr ""
+msgstr "{}: يُتوقع رقم"
 
 #: crates/ui-egui/src/linestyles.rs:196
 msgid "{}: Colour"
-msgstr ""
+msgstr "{}: اللون"
 
 #: crates/ui-egui/src/fillpatterns.rs:581
 #: crates/ui-egui/src/linestyles.rs:213
 #: crates/ui-egui/src/linestyles.rs:248
 msgid "{}: Delete"
-msgstr ""
+msgstr "{}: حذف"
 
 #: crates/ui-egui/src/linestyles.rs:245
 msgid "{}: Edit"
-msgstr ""
+msgstr "{}: تحرير"
 
 #: crates/ui-egui/src/fillpatterns.rs:574
 msgid "{}: Edit Lines"
-msgstr ""
+msgstr "{}: تحرير الخطوط"
 
 #: crates/ui-egui/src/fillpatterns.rs:475
 msgid "{}: Edit Patterns"
-msgstr ""
+msgstr "{}: تحرير النقوش"
 
 #: crates/ui-egui/src/editor/pivot.rs:274
 msgid "{}: End"
-msgstr ""
+msgstr "{}: النهاية"
 
 #: crates/ui-egui/src/linestyles.rs:193
 msgid "{}: Line Weight"
-msgstr ""
+msgstr "{}: وزن الخط"
 
 #: crates/ui-egui/src/fillpatterns.rs:542
 #: crates/ui-egui/src/linestyles.rs:192
 #: crates/ui-egui/src/linestyles.rs:243
 msgid "{}: Name"
-msgstr ""
+msgstr "{}: الاسم"
 
 #: crates/ui-egui/src/plugin_form.rs:226
 #: crates/ui-egui/src/plugin_panels.rs:322
 msgid "{}: Out of range"
-msgstr ""
+msgstr "{}: خارج النطاق"
 
 #: crates/ui-egui/src/linestyles.rs:199
 msgid "{}: Pattern"
-msgstr ""
+msgstr "{}: النقش"
 
 #: crates/ui-egui/src/fillpatterns.rs:570
 msgid "{}: Redefine"
-msgstr ""
+msgstr "{}: إعادة تعريف"
 
 #: crates/ui-egui/src/editor/pivot.rs:275
 msgid "{}: Start"
-msgstr ""
+msgstr "{}: البداية"
 
 #: crates/ui-egui/src/plugin_form.rs:164
 #: crates/ui-egui/src/plugin_form.rs:169
 msgid "{}: This field is required"
-msgstr ""
+msgstr "{}: هذا الحقل مطلوب"
 
 #: crates/ui-egui/src/fillpatterns.rs:543
 msgid "{}: Type"
-msgstr ""
+msgstr "{}: النوع"
 
 #: crates/ui-egui/src/structure.rs:285
 #: crates/ui-egui/src/structure.rs:307
 msgid "{}: `{}` is not a height"
-msgstr ""
+msgstr "{}: `{}` ليس ارتفاعاً"
 
 #: crates/ui-egui/src/parameters.rs:345
 #: crates/ui-egui/src/properties.rs:1250
@@ -23101,7 +23099,7 @@ msgstr ""
 #: crates/ui-egui/src/properties.rs:1584
 #: crates/ui-egui/src/properties.rs:4148
 msgid "{}: `{}` is not a length"
-msgstr ""
+msgstr "{}: `{}` ليس طولاً"
 
 #: crates/ui-egui/src/panelsched.rs:176
 #: crates/ui-egui/src/parameters.rs:353
@@ -23109,102 +23107,102 @@ msgstr ""
 #: crates/ui-egui/src/properties.rs:4150
 #: crates/ui-egui/src/stairtype.rs:236
 msgid "{}: `{}` is not a number"
-msgstr ""
+msgstr "{}: `{}` ليس رقماً"
 
 #: crates/ui-egui/src/panelsched.rs:163
 #: crates/ui-egui/src/properties.rs:3412
 #: crates/ui-egui/src/properties.rs:3499
 msgid "{}: `{}` is not a number of amperes"
-msgstr ""
+msgstr "{}: `{}` ليس عدد أمبيرات"
 
 #: crates/ui-egui/src/properties.rs:1405
 #: crates/ui-egui/src/properties.rs:3425
 #: crates/ui-egui/src/properties.rs:3484
 #: crates/ui-egui/src/properties.rs:3510
 msgid "{}: `{}` is not a whole number"
-msgstr ""
+msgstr "{}: `{}` ليس عدداً صحيحاً"
 
 #: crates/ui-egui/src/editor.rs:330
 msgid "{}: `{}` isn't a number"
-msgstr ""
+msgstr "{}: `{}` ليس رقماً"
 
 #: crates/ui-egui/src/curtain.rs:576
 msgid "{}: column {}, row {}"
-msgstr ""
+msgstr "{}: العمود {}، الصف {}"
 
 #: crates/ui-egui/src/viewrange.rs:165
 msgid "{}: how far over the level it is measured from"
-msgstr ""
+msgstr "{}: مقدار ارتفاعه فوق المستوى المقيس منه"
 
 #: crates/ui-egui/src/orbit.rs:1622
 msgid "{}: in the 3D view it stands on a level face (the top of a floor, a flat roof or a level): point at one"
-msgstr ""
+msgstr "{}: في المنظر الثلاثي يقف على وجه أفقي (سطح أرضية أو سطح مستوٍ أو مستوى): أشر إلى واحد"
 
 #: crates/ui-egui/src/orbit.rs:1618
 msgid "{}: in the 3D view its points go on a level face (the top of a floor, a column, a flat roof or a level): point at one"
-msgstr ""
+msgstr "{}: في المنظر الثلاثي تذهب نقاطه على وجه أفقي (سطح أرضية أو عمود أو سطح مستوٍ أو مستوى): أشر إلى واحد"
 
 #: crates/ui-egui/src/viewrange.rs:118
 msgid "{}: the offset is a length"
-msgstr ""
+msgstr "{}: الإزاحة طول"
 
 #: crates/ui-egui/src/revit.rs:138
 msgid "{}: this build of BIMCraft was made without Revit support (`--no-default-features`); build with the default `rvt` feature to read Revit files"
-msgstr ""
+msgstr "{}: بُني هذا الإصدار من BIMCraft بلا دعم Revit (`--no-default-features`)؛ ابنِ مع ميزة `rvt` الافتراضية لقراءة ملفات Revit"
 
 #: crates/ui-egui/src/adaptive_editor.rs:231
 msgid "{}: valid"
-msgstr ""
+msgstr "{}: صالح"
 
 #: crates/ui-egui/src/favorites.rs:192
 #: crates/ui-egui/src/structure.rs:301
 msgid "{}: {}"
-msgstr ""
+msgstr "{}: {}"
 
 #: crates/ui-egui/src/curtain.rs:574
 msgid "{}: {} along the grid"
-msgstr ""
+msgstr "{}: {} على الشبكة"
 
 #: crates/ui-egui/src/classification.rs:431
 msgid "{}: {} fields, {}"
-msgstr ""
+msgstr "{}: {} حقلاً، {}"
 
 #: crates/ui-egui/src/cowork.rs:464
 msgid "{}: {}, {} selected. Click to follow"
-msgstr ""
+msgstr "{}: {}، {} محدد. انقر للاتباع"
 
 #: crates/ui-egui/src/fillpatterns.rs:188
 #: crates/ui-egui/src/sketch.rs:585
 msgid "{}; and {} more"
-msgstr ""
+msgstr "{}؛ و{} أخرى"
 
 #: crates/ui-egui/src/parameters.rs:1538
 msgid "{}; the file can't be read"
-msgstr ""
+msgstr "{}؛ تعذّرت قراءة الملف"
 
 #: crates/ui-egui/src/properties.rs:3123
 msgid "{}° to the Left"
-msgstr ""
+msgstr "{}° إلى اليسار"
 
 #: crates/ui-egui/src/properties.rs:3125
 msgid "{}° to the Right"
-msgstr ""
+msgstr "{}° إلى اليمين"
 
 #: crates/ui-egui/src/shortcuts.rs:3738
 msgid "“{}” assigned to “{}”."
-msgstr ""
+msgstr "“{}” معيّن إلى “{}”."
 
 #: crates/ui-egui/src/shortcuts.rs:2594
 msgid "“{}” is a built-in preset's name"
-msgstr ""
+msgstr "“{}” اسم إعداد مسبق مدمج"
 
 #: crates/ui-egui/src/shortcuts.rs:3692
 msgid "“{}” is already assigned to “{}”."
-msgstr ""
+msgstr "“{}” معيّن بالفعل إلى “{}”."
 
 #: crates/ui-egui/src/standards.rs:180
 msgid "• 25 mm left binding margin is preserved without punching through drawing contents."
-msgstr ""
+msgstr "• يُحفظ هامش تجليد 25 مم من اليسار دون أن يثقب محتوى الرسم."
 
 #: crates/ui-egui/src/standards.rs:90
 msgid "• Annotation and hatching: 0.18 mm (Pen 3 / 4)."
@@ -23216,27 +23214,27 @@ msgstr "• خطوط القطع: 0.50 مم (قلم 10) لعناصر المبنى
 
 #: crates/ui-egui/src/standards.rs:83
 msgid "• Extra fine line (0.13 mm — Pen 1): Material hatching and floor tile patterns."
-msgstr ""
+msgstr "• خط رفيع جداً (0.13 مم — القلم 1): تظليل المواد ونقوش بلاط الأرضيات."
 
 #: crates/ui-egui/src/standards.rs:178
 msgid "• Final folded format is A4 (210 mm x 297 mm) for vertical filing and binder archival."
-msgstr ""
+msgstr "• الصيغة المطوية النهائية A4 (210 مم × 297 مم) للحفظ الرأسي وأرشفة الملفات."
 
 #: crates/ui-egui/src/standards.rs:82
 msgid "• Fine line (0.18 mm — Pen 3 / 4): Projections, dimension lines, witness lines, grid lines, and axes."
-msgstr ""
+msgstr "• خط رفيع (0.18 مم — القلم 3 / 4): المساقط وخطوط الأبعاد وخطوط الشهود وخطوط الشبكة والمحاور."
 
 #: crates/ui-egui/src/standards.rs:181
 msgid "• Large formats (A0, A1, A2) include a 105 mm triangular ear fold on top-left."
-msgstr ""
+msgstr "• الصيغ الكبيرة (A0، A1، A2) تتضمن طية أذن مثلثة 105 مم أعلى اليسار."
 
 #: crates/ui-egui/src/standards.rs:95
 msgid "• Medium (0.35 mm): Secondary elements, fixtures, and door swings."
-msgstr ""
+msgstr "• متوسط (0.35 مم): العناصر الثانوية والتجهيزات وفتح الأبواب."
 
 #: crates/ui-egui/src/standards.rs:81
 msgid "• Medium line (0.35 mm — Pen 7): Doors, windows, millwork, and stair risers."
-msgstr ""
+msgstr "• خط متوسط (0.35 مم — القلم 7): الأبواب والشبابيك والأعمال الخشبية وقوائم السلالم."
 
 #: crates/ui-egui/src/standards.rs:89
 msgid "• Outlines in view: 0.25 mm (Pen 5) or 0.35 mm (Pen 7)."
@@ -23248,27 +23246,27 @@ msgstr "• مجموعات الخطوط القياسية: 0.18، 0.25، 0.35، 0
 
 #: crates/ui-egui/src/standards.rs:87
 msgid "• Standard line width ratio 1 : √2 (0.18, 0.25, 0.35, 0.50, 0.70, 1.00 mm)."
-msgstr ""
+msgstr "• نسبة عرض الخط القياسية 1 : √2 (0.18، 0.25، 0.35، 0.50، 0.70، 1.00 مم)."
 
 #: crates/ui-egui/src/standards.rs:79
 msgid "• Thick line (0.50 mm — Pen 10): Walls and structural elements cut in plan and section."
-msgstr ""
+msgstr "• خط سميك (0.50 مم — القلم 10): الحوائط والعناصر الإنشائية المقطوعة في المخطط والقطاع."
 
 #: crates/ui-egui/src/standards.rs:96
 msgid "• Thin / Fine (0.18 mm — 0.25 mm): Dimension lines, witness lines, text notes, and crosshatching."
-msgstr ""
+msgstr "• رفيع / ناعم (0.18 مم — 0.25 مم): خطوط الأبعاد وخطوط الشهود والملاحظات النصية والتشبيك."
 
 #: crates/ui-egui/src/standards.rs:179
 msgid "• Title block (legenda) is located at bottom right and remains visible on the folded cover."
-msgstr ""
+msgstr "• إطار العنوان (legenda) في أسفل اليمين ويبقى ظاهراً على الغلاف المطوي."
 
 #: crates/ui-egui/src/standards.rs:80
 msgid "• Very thick line (0.70 mm — Pen 12): Prominent structural reinforced concrete columns and beams cut."
-msgstr ""
+msgstr "• خط سميك جداً (0.70 مم — القلم 12): الأعمدة والكمرات الخرسانية المسلحة البارزة المقطوعة."
 
 #: crates/ui-egui/src/standards.rs:94
 msgid "• Wide / Heavy (0.50 mm — 0.70 mm): Cut walls and structural sections."
-msgstr ""
+msgstr "• عريض / ثقيل (0.50 مم — 0.70 مم): الحوائط المقطوعة والقطاعات الإنشائية."
 
 #: crates/ui-egui/src/codes.rs:1112
 msgid "• changed in this project"
@@ -23276,7 +23274,7 @@ msgstr "• تغيّر في هذا المشروع"
 
 #: crates/ui-egui/src/shortcuts.rs:3767
 msgid "…and {} more"
-msgstr ""
+msgstr "…و{} أخرى"
 
 #: crates/ui-egui/src/fillpatterns.rs:723
 msgid "‹ Back"
@@ -23285,7 +23283,7 @@ msgstr "‹ رجوع"
 #: crates/ui-egui/src/lib.rs:5207
 #: crates/ui-egui/src/settings.rs:861
 msgid "⚠ A compressed project is much smaller, but saving and opening it take longer."
-msgstr ""
+msgstr "⚠ المشروع المضغوط أصغر بكثير، لكن حفظه وفتحه يستغرقان وقتاً أطول."
 
 #: crates/ui-egui/src/codes.rs:1021
 #: crates/ui-egui/src/codes.rs:1354
@@ -23874,250 +23872,250 @@ msgstr "المناسيب"
 #: crates/ui-egui/src/lang.rs:278
 msgctxt "category-plural"
 msgid "Lighting Fixtures"
-msgstr ""
+msgstr "وحدات الإضاءة"
 
 #: crates/ui-egui/src/lang.rs:317
 msgctxt "category-plural"
 msgid "Lines"
-msgstr ""
+msgstr "الخطوط"
 
 #: crates/ui-egui/src/lang.rs:322
 msgctxt "category-plural"
 msgid "Linked Models"
-msgstr ""
+msgstr "النماذج المرتبطة"
 
 #: crates/ui-egui/src/lang.rs:293
 msgctxt "category-plural"
 msgid "Mass Floors"
-msgstr ""
+msgstr "بلاطات الكتل"
 
 #: crates/ui-egui/src/lang.rs:289
 msgctxt "category-plural"
 msgid "Masses"
-msgstr ""
+msgstr "الكتل"
 
 #: crates/ui-egui/src/lang.rs:290
 msgctxt "category-plural"
 msgid "Materials"
-msgstr ""
+msgstr "المواد"
 
 #: crates/ui-egui/src/lang.rs:328
 msgctxt "category-plural"
 msgid "Model Groups"
-msgstr ""
+msgstr "مجموعات النماذج"
 
 #: crates/ui-egui/src/lang.rs:301
 msgctxt "category-plural"
 msgid "Mullions"
-msgstr ""
+msgstr "القوائم"
 
 #: crates/ui-egui/src/lang.rs:325
 msgctxt "category-plural"
 msgid "Multi-Category"
-msgstr ""
+msgstr "متعدد الفئات"
 
 #: crates/ui-egui/src/lang.rs:273
 msgctxt "category-plural"
 msgid "Outlets"
-msgstr ""
+msgstr "المخارج"
 
 #: crates/ui-egui/src/lang.rs:282
 msgctxt "category-plural"
 msgid "Patch Panels"
-msgstr ""
+msgstr "لوحات التوصيل"
 
 #: crates/ui-egui/src/lang.rs:271
 msgctxt "category-plural"
 msgid "Pipe Accessories"
-msgstr ""
+msgstr "ملحقات المواسير"
 
 #: crates/ui-egui/src/lang.rs:270
 msgctxt "category-plural"
 msgid "Pipe Fittings"
-msgstr ""
+msgstr "وصلات المواسير"
 
 #: crates/ui-egui/src/lang.rs:308
 msgctxt "category-plural"
 msgid "Pipes"
-msgstr ""
+msgstr "المواسير"
 
 #: crates/ui-egui/src/lang.rs:268
 msgctxt "category-plural"
 msgid "Plumbing Fixtures"
-msgstr ""
+msgstr "التجهيزات الصحية"
 
 #: crates/ui-egui/src/lang.rs:323
 msgctxt "category-plural"
 msgid "Point Clouds"
-msgstr ""
+msgstr "سحابات النقاط"
 
 #: crates/ui-egui/src/lang.rs:327
 msgctxt "category-plural"
 msgid "Project Information"
-msgstr ""
+msgstr "معلومات المشروع"
 
 #: crates/ui-egui/src/lang.rs:299
 msgctxt "category-plural"
 msgid "Property Lines"
-msgstr ""
+msgstr "خطوط الملكية"
 
 #: crates/ui-egui/src/lang.rs:283
 msgctxt "category-plural"
 msgid "Racks"
-msgstr ""
+msgstr "الرفوف"
 
 #: crates/ui-egui/src/lang.rs:298
 msgctxt "category-plural"
 msgid "Railings"
-msgstr ""
+msgstr "الدرابزينات"
 
 #: crates/ui-egui/src/lang.rs:297
 msgctxt "category-plural"
 msgid "Ramps"
-msgstr ""
+msgstr "المنحدرات"
 
 #: crates/ui-egui/src/lang.rs:330
 msgctxt "category-plural"
 msgid "Repeating Details"
-msgstr ""
+msgstr "التفاصيل المتكررة"
 
 #: crates/ui-egui/src/lang.rs:286
 msgctxt "category-plural"
 msgid "Roofs"
-msgstr ""
+msgstr "الأسطح"
 
 #: crates/ui-egui/src/lang.rs:303
 msgctxt "category-plural"
 msgid "Room Separators"
-msgstr ""
+msgstr "فواصل الغرف"
 
 #: crates/ui-egui/src/lang.rs:255
 msgctxt "category-plural"
 msgid "Rooms"
-msgstr ""
+msgstr "الغرف"
 
 #: crates/ui-egui/src/lang.rs:320
 msgctxt "category-plural"
 msgid "Schedules"
-msgstr ""
+msgstr "الجداول"
 
 #: crates/ui-egui/src/lang.rs:260
 msgctxt "category-plural"
 msgid "Sections"
-msgstr ""
+msgstr "القطاعات"
 
 #: crates/ui-egui/src/lang.rs:288
 msgctxt "category-plural"
 msgid "Shaft Openings"
-msgstr ""
+msgstr "فتحات الصواعد"
 
 #: crates/ui-egui/src/lang.rs:262
 msgctxt "category-plural"
 msgid "Sheets"
-msgstr ""
+msgstr "اللوحات"
 
 #: crates/ui-egui/src/lang.rs:284
 msgctxt "category-plural"
 msgid "Site"
-msgstr ""
+msgstr "الموقع"
 
 #: crates/ui-egui/src/lang.rs:319
 msgctxt "category-plural"
 msgid "Spot Coordinates"
-msgstr ""
+msgstr "الإحداثيات النقطية"
 
 #: crates/ui-egui/src/lang.rs:318
 msgctxt "category-plural"
 msgid "Spot Elevations"
-msgstr ""
+msgstr "المناسيب النقطية"
 
 #: crates/ui-egui/src/lang.rs:285
 msgctxt "category-plural"
 msgid "Stairs"
-msgstr ""
+msgstr "السلالم"
 
 #: crates/ui-egui/src/lang.rs:307
 msgctxt "category-plural"
 msgid "Strip Footings"
-msgstr ""
+msgstr "القواعد الشريطية"
 
 #: crates/ui-egui/src/lang.rs:305
 msgctxt "category-plural"
 msgid "Structural Columns"
-msgstr ""
+msgstr "الأعمدة الإنشائية"
 
 #: crates/ui-egui/src/lang.rs:274
 msgctxt "category-plural"
 msgid "Switches"
-msgstr ""
+msgstr "المفاتيح"
 
 #: crates/ui-egui/src/lang.rs:259
 msgctxt "category-plural"
 msgid "Tags"
-msgstr ""
+msgstr "الوسوم"
 
 #: crates/ui-egui/src/lang.rs:316
 msgctxt "category-plural"
 msgid "Text Notes"
-msgstr ""
+msgstr "الملاحظات النصية"
 
 #: crates/ui-egui/src/lang.rs:291
 msgctxt "category-plural"
 msgid "Toposolids"
-msgstr ""
+msgstr "الصلب التضاريسي"
 
 #: crates/ui-egui/src/lang.rs:263
 msgctxt "category-plural"
 msgid "Viewports"
-msgstr ""
+msgstr "منافذ المناظر"
 
 #: crates/ui-egui/src/lang.rs:281
 msgctxt "category-plural"
 msgid "Voice Outlets"
-msgstr ""
+msgstr "مخارج الصوت"
 
 #: crates/ui-egui/src/lang.rs:251
 msgctxt "category-plural"
 msgid "Walls"
-msgstr ""
+msgstr "الحوائط"
 
 #: crates/ui-egui/src/lang.rs:253
 msgctxt "category-plural"
 msgid "Windows"
-msgstr ""
+msgstr "الشبابيك"
 
 #: crates/ui-egui/src/lang.rs:312
 msgctxt "category-plural"
 msgid "Wires"
-msgstr ""
+msgstr "الأسلاك"
 
 #: crates/core/src/triad.rs:114
 msgctxt "side"
 msgid "Back"
-msgstr ""
+msgstr "رجوع"
 
 #: crates/core/src/triad.rs:112
 msgctxt "side"
 msgid "Bottom"
-msgstr ""
+msgstr "أسفل"
 
 #: crates/core/src/triad.rs:113
 msgctxt "side"
 msgid "Front"
-msgstr ""
+msgstr "أمامي"
 
 #: crates/core/src/triad.rs:115
 msgctxt "side"
 msgid "Left"
-msgstr ""
+msgstr "يسار"
 
 #: crates/core/src/triad.rs:116
 msgctxt "side"
 msgid "Right"
-msgstr ""
+msgstr "يمين"
 
 #: crates/core/src/triad.rs:111
 msgctxt "side"
 msgid "Top"
-msgstr ""
+msgstr "أعلى"
 
