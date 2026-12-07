@@ -52,7 +52,8 @@ assembly; that is also what makes a question useful.
   right answer for a machine and the wrong one for a person holding a real document. Reading those is the extraction work
   Bunyan has, with a person approving what it proposes.
 - The snapshot: for each wall, the room on each side, its type name, thickness, level, room bounding, and the fire rating
-  read from the parameter the spec names; and the project's wall type names.
+  read from the parameter the spec names; and the project's wall type names. `SNAPSHOT-CONTRACT.md` is the contract for it,
+  field by field, with where each value comes from in the model, its unit, and what to do when it is missing.
 - The apply step: the `type` command, one wall at a time, for the walls a person approved, and nothing else.
 
 ## The rooms on both sides

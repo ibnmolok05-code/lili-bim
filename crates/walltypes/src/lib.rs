@@ -12,6 +12,9 @@
 //! reaches no network and opens no file: a document's bytes are handed to [`docx::text`]. Its only dependencies are serde
 //! and flate2, which inflates a Word document's part.
 //!
+//! What fills a snapshot is the app's work, and `SNAPSHOT-CONTRACT.md` is the contract for it: every field, where it comes
+//! from in the model, its unit, and what to do when it is missing.
+//!
 //! A snapshot says which room is on each side of each wall; [`geometry`] works that out from where the walls and the rooms
 //! are, for a model that does not keep room bounding, and refuses a wall of no length, a ring of no area, or a side two
 //! rooms share.
@@ -51,6 +54,8 @@ mod docx_tests;
 mod geometry_tests;
 #[cfg(test)]
 mod plan_tests;
+#[cfg(test)]
+mod snapshot_tests;
 #[cfg(test)]
 mod table_tests;
 
