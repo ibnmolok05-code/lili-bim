@@ -118,8 +118,8 @@ fn directory(b: &[u8]) -> Result<(usize, usize), Problem> {
     let mut at = last;
     loop {
         if b[at..].starts_with(&[0x50, 0x4b, 0x05, 0x06]) {
-            let count = u16::from(b[at + 10..at + 12].try_into().map_err(|_| Problem::Truncated)?) as usize;
-            let start = u32::from(b[at + 16..at + 20].try_into().map_err(|_| Problem::Truncated)?) as usize;
+            let count = u16le(b, at + 10)? as usize;
+            let start = u32le(b, at + 16)? as usize;
             if start > b.len() {
                 return Err(Problem::Truncated);
             }
@@ -137,13 +137,12 @@ fn central(b: &[u8], at: usize) -> Result<(String, u16, u16, usize, usize), Prob
     if at + 46 > b.len() || !b[at..].starts_with(&[0x50, 0x4b, 0x01, 0x02]) {
         return Err(Problem::ZipShape("a central directory entry is not where it says".into()));
     }
-    let flags = u16::from(b[at + 8..at + 10].try_into().map_err(|_| Problem::Truncated)?);
-    let method = u16::from(b[at + 10..at + 12].try_into().map_err(|_| Problem::Truncated)?);
-    let size = u32::from(b[at + 20..at + 24].try_into().map_err(|_| Problem::Truncated)?) as usize;
-    let name_len = u16::from(b[at + 28..at + 30].try_into().map_err(|_| Problem::Truncated)?) as usize;
-    let extra_len = u16::from(b[at + 30..at + 32].try_into().map_err(|_| Problem::Truncated)?) as usize;
-    let comment_len = u16::from(b[at + 32..at + 34].try_into().map_err(|_| Problem::Truncated)?) as usize;
-    let local = u32::from(b[at + 42..at + 46].try_into().map_err(|_| Problem::Truncated)?) as usize;
+    let flags = u16le(b, at + 8)?;
+    let method = u16le(b, at + 10)?;
+    let size = u32le(b, at + 20)? as usize;
+    let name_len = u16le(b, at + 28)? as usize;
+    let extra_len = u16le(b, at + 30)? as usize;
+    let local = u32le(b, at + 42)? as usize;
     let end = at + 46 + name_len;
     if end > b.len() {
         return Err(Problem::Truncated);
@@ -163,9 +162,9 @@ fn skip_entry(b: &[u8], at: usize) -> Result<usize, Problem> {
     if at + 46 > b.len() {
         return Err(Problem::Truncated);
     }
-    let name_len = u16::from(b[at + 28..at + 30].try_into().map_err(|_| Problem::Truncated)?) as usize;
-    let extra_len = u16::from(b[at + 30..at + 32].try_into().map_err(|_| Problem::Truncated)?) as usize;
-    let comment_len = u16::from(b[at + 32..at + 34].try_into().map_err(|_| Problem::Truncated)?) as usize;
+    let name_len = u16le(b, at + 28)? as usize;
+    let extra_len = u16le(b, at + 30)? as usize;
+    let comment_len = u16le(b, at + 32)? as usize;
     let next = at + 46 + name_len + extra_len + comment_len;
     if next > b.len() {
         return Err(Problem::Truncated);
@@ -177,8 +176,8 @@ fn skip_entry(b: &[u8], at: usize) -> Result<usize, Problem> {
 fn extra_has_zip64(extra: &[u8]) -> bool {
     let mut at = 0;
     while at + 4 <= extra.len() {
-        let id = u16::from([extra[at], extra[at + 1]]);
-        let size = u16::from([extra[at + 2], extra[at + 3]]) as usize;
+        let id = u16::from_le_bytes([extra[at], extra[at + 1]]);
+        let size = u16::from_le_bytes([extra[at + 2], extra[at + 3]]) as usize;
         if id == 0x0001 {
             return true;
         }
@@ -192,8 +191,8 @@ fn read_entry(b: &[u8], local: usize, method: u16, size: usize) -> Result<Vec<u8
     if local + 30 > b.len() || !b[local..].starts_with(&[0x50, 0x4b, 0x03, 0x04]) {
         return Err(Problem::ZipShape("a local header is not where its entry says".into()));
     }
-    let name_len = u16::from(b[local + 26..local + 28].try_into().map_err(|_| Problem::Truncated)?) as usize;
-    let extra_len = u16::from(b[local + 28..local + 30].try_into().map_err(|_| Problem::Truncated)?) as usize;
+    let name_len = u16le(b, local + 26)? as usize;
+    let extra_len = u16le(b, local + 28)? as usize;
     let start = local + 30 + name_len + extra_len;
     let end = start.checked_add(size).ok_or(Problem::Truncated)?;
     if end > b.len() {
@@ -234,7 +233,8 @@ fn lines(xml: &str) -> Result<Vec<String>, Problem> {
     while let Some(lt) = rest.find('<') {
         let before = &rest[..lt];
         if in_text {
-            push_escaped(&mut if in_cell { &mut cell } else { &mut line }, before);
+            let into = if in_cell { &mut cell } else { &mut line };
+            push_escaped(into, before);
         }
         let Some(gt) = rest[lt..].find('>') else {
             break;
@@ -255,7 +255,10 @@ fn lines(xml: &str) -> Result<Vec<String>, Problem> {
                 cells.push(cell.trim().to_string());
                 cell.clear();
             }
-            (false, "w:tab") => push_escaped(&mut if in_cell { &mut cell } else { &mut line }, " "),
+            (false, "w:tab") => {
+                let into = if in_cell { &mut cell } else { &mut line };
+                push_escaped(into, " ");
+            }
             (false, "w:br") => {
                 if in_cell {
                     cell.push(' ');
@@ -272,18 +275,27 @@ fn lines(xml: &str) -> Result<Vec<String>, Problem> {
                     take(&mut out, &mut line)?;
                 }
             }
-            (true, "w:tr") => {
-                if !cells.is_empty() {
-                    let row = cells.join("\t");
-                    cells.clear();
-                    out.push(row);
-                }
+            (true, "w:tr") if !cells.is_empty() => {
+                out.push(cells.join("\t"));
+                cells.clear();
             }
             _ => {}
         }
     }
     take(&mut out, &mut line)?;
     Ok(out)
+}
+
+/// Two little-endian bytes of a zip.
+fn u16le(b: &[u8], at: usize) -> Result<u16, Problem> {
+    let bytes: [u8; 2] = b.get(at..at + 2).and_then(|s| s.try_into().ok()).ok_or(Problem::Truncated)?;
+    Ok(u16::from_le_bytes(bytes))
+}
+
+/// Four little-endian bytes of a zip.
+fn u32le(b: &[u8], at: usize) -> Result<u32, Problem> {
+    let bytes: [u8; 4] = b.get(at..at + 4).and_then(|s| s.try_into().ok()).ok_or(Problem::Truncated)?;
+    Ok(u32::from_le_bytes(bytes))
 }
 
 /// A finished line, kept when it has anything in it.

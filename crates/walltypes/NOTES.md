@@ -44,9 +44,13 @@ assembly; that is also what makes a question useful.
 
 ## What the app owes this crate
 
-- The document reader: a specification arrives as a PDF or a DOCX, never as JSON. Bunyan already extracts a specification
-  document into proposed rules (its TXT, DOCX and PDF-text readers are tested; its Gemini path has never run against real
-  Gemini). Reuse that and hand this crate the typed spec. Until then a spec is written by hand.
+- The PDF: `docx` reads a Word document and `table` reads its assembly table, but a specification that arrives as a PDF
+  has no reader here. Bunyan extracts PDF text (its TXT, DOCX and PDF-text readers are tested; its Gemini path has never run
+  against real Gemini), so the route is to reuse that extraction and hand the lines to `table::read`.
+- The specification whose table is not the one `table` reads: the columns by name, the layers written
+  `<thickness> <material> <function>` separated by `;`. Anything else is refused with its line and its cell, which is the
+  right answer for a machine and the wrong one for a person holding a real document. Reading those is the extraction work
+  Bunyan has, with a person approving what it proposes.
 - The snapshot: for each wall, the room on each side, its type name, thickness, level, room bounding, and the fire rating
   read from the parameter the spec names; and the project's wall type names.
 - The apply step: the `type` command, one wall at a time, for the walls a person approved, and nothing else.
@@ -71,5 +75,7 @@ it compiles inside `bimcraft-ui-egui`, and no screen has shown it.
 ## Not run
 
 No workspace build and no workspace test: this crate is proven by its own tests on hand-built snapshots, and the card by the
-stand-alone check above. No app wiring, no window, no real project. Nothing here has been through a real specification
-document.
+stand-alone check above. No app wiring, no window, no real project.
+
+The document reader has been through two Word documents written for its tests (`tests/fixtures/make.py` writes them), not
+through a real specification. It has not read a PDF at all.

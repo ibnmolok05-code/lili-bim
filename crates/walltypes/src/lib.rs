@@ -9,13 +9,14 @@
 //! lives outside this crate on purpose.
 //!
 //! It is deterministic: the same spec and the same snapshot give the same plan, entry for entry, ordered by wall id. It
-//! reaches no network, reads no file, and depends on nothing of the workspace but serde.
+//! reaches no network and opens no file: a document's bytes are handed to [`docx::text`]. Its only dependencies are serde
+//! and flate2, which inflates a Word document's part.
 //!
-//! Owed, and not built here: a person hands the app a specification as a PDF or a DOCX, never as JSON. Reading that
-//! document is the app's work; this crate's edge is the typed [`Spec`] it produces. Bunyan already extracts a
-//! specification document into proposed rules, with tested TXT, DOCX and PDF-text readers and a Gemini path that has
-//! never run against real Gemini, so the route is to reuse that extraction and hand this crate its output. Until that
-//! exists a spec has to be written by hand.
+//! A specification arrives as a document, not as JSON. [`docx`] reads a Word document's text, its paragraphs and its table
+//! rows, and [`table`] reads an assembly table from that text into a [`Spec`]; both refuse rather than guess, naming the
+//! line and the cell they could not read. Still owed: a PDF, which this does not read (Bunyan extracts PDF text, with a
+//! reader that is tested, and a Gemini path that has never run against real Gemini), and the extraction of a
+//! specification whose table does not follow [`table`]'s grammar.
 //!
 //! The core's building codes carry a fire category with no architectural data behind it yet: `crates/core/src/codes.rs`
 //! names fire resistance by element, compartments and separation, and no section in
@@ -34,10 +35,17 @@ mod plan;
 mod snapshot;
 mod spec;
 
+pub mod docx;
+pub mod table;
+
 #[cfg(test)]
 mod card_tests;
 #[cfg(test)]
+mod docx_tests;
+#[cfg(test)]
 mod plan_tests;
+#[cfg(test)]
+mod table_tests;
 
 pub use assign::plan;
 pub use card::{Card, Group, GroupKey, Row, Summary};
