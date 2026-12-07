@@ -55,6 +55,18 @@ assembly; that is also what makes a question useful.
   read from the parameter the spec names; and the project's wall type names.
 - The apply step: the `type` command, one wall at a time, for the walls a person approved, and nothing else.
 
+## The rooms on both sides
+
+A snapshot says which room is on each side of each wall, and the app fills that from the model when the model keeps room
+bounding. `geometry` works it out from the plan instead: a room is on a side of a wall when the room's boundary has an edge
+along the wall, on that side, overlapping it for more than the tolerance. Left and right follow the wall's own direction,
+from its first point to its second, and do not depend on the order the rooms are given in or the direction their rings are
+written in. It refuses a wall of no length, a ring of fewer than three points or of no area, and a side that two rooms
+share, rather than choosing.
+
+Not connected yet: nothing turns a project's walls and room boundaries into `Segment`s and `Ring`s, and no test here runs
+it against a real project's geometry, only against squares written by hand.
+
 ## The fire rating
 
 The model has no fire rating field and this crate does not add one: the project file format stays as it is. A rating is a

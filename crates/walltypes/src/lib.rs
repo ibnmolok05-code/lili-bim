@@ -12,6 +12,10 @@
 //! reaches no network and opens no file: a document's bytes are handed to [`docx::text`]. Its only dependencies are serde
 //! and flate2, which inflates a Word document's part.
 //!
+//! A snapshot says which room is on each side of each wall; [`geometry`] works that out from where the walls and the rooms
+//! are, for a model that does not keep room bounding, and refuses a wall of no length, a ring of no area, or a side two
+//! rooms share.
+//!
 //! A specification arrives as a document, not as JSON. [`docx`] reads a Word document's text, its paragraphs and its table
 //! rows, and [`table`] reads an assembly table from that text into a [`Spec`]; both refuse rather than guess, naming the
 //! line and the cell they could not read. Still owed: a PDF, which this does not read (Bunyan extracts PDF text, with a
@@ -36,12 +40,15 @@ mod snapshot;
 mod spec;
 
 pub mod docx;
+pub mod geometry;
 pub mod table;
 
 #[cfg(test)]
 mod card_tests;
 #[cfg(test)]
 mod docx_tests;
+#[cfg(test)]
+mod geometry_tests;
 #[cfg(test)]
 mod plan_tests;
 #[cfg(test)]
