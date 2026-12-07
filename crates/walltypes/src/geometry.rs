@@ -101,9 +101,20 @@ impl fmt::Display for Problem {
 
 impl std::error::Error for Problem {}
 
-/// The room on each side of every wall, in wall id order. Several segments of one wall are its chords, and their rooms are
-/// gathered per wall; chords that disagree about a side are refused.
-pub fn sides(walls: &[Segment], rings: &[Ring], tolerance_mm: f64) -> Result<BTreeMap<WallId, Sides>, Problem> {
+/// What a plan's walls give: the sides of every wall it could read, and the walls it could not choose a side of, with the
+/// rooms that share it.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Read {
+    /// The room on each side of each wall it read, in wall id order.
+    pub sides: BTreeMap<WallId, Sides>,
+    /// The walls with two rooms on one side, by wall, and those rooms: a modelling mistake worth a person's eye, and not a
+    /// wall to drop.
+    pub disputed: BTreeMap<WallId, Vec<RoomId>>,
+}
+
+/// The room on each side of every wall, in wall id order, and the walls with two rooms on one side. Several segments of one
+/// wall are its chords, and their rooms are gathered per wall.
+pub fn read(walls: &[Segment], rings: &[Ring], tolerance_mm: f64) -> Result<Read, Problem> {
     let mut rings_of: Vec<(RoomId, Vec<Point>, bool)> = Vec::with_capacity(rings.len());
     for ring in rings {
         if ring.points.len() < 3 {
@@ -140,7 +151,7 @@ pub fn sides(walls: &[Segment], rings: &[Ring], tolerance_mm: f64) -> Result<BTr
         left.entry(wall.wall).or_default().extend(here_left);
         right.entry(wall.wall).or_default().extend(here_right);
     }
-    let mut out = BTreeMap::new();
+    let mut out = Read::default();
     for (wall, rooms_left) in &left {
         let empty: BTreeSet<RoomId> = BTreeSet::new();
         let rooms_right = right.get(wall).unwrap_or(&empty);
@@ -148,11 +159,22 @@ pub fn sides(walls: &[Segment], rings: &[Ring], tolerance_mm: f64) -> Result<BTr
             let mut rooms: Vec<RoomId> = rooms_left.iter().chain(rooms_right.iter()).copied().collect();
             rooms.sort();
             rooms.dedup();
-            return Err(Problem::TwoRooms { wall: *wall, rooms });
+            out.disputed.insert(*wall, rooms);
+            continue;
         }
-        out.insert(*wall, Sides { left: rooms_left.iter().next().copied(), right: rooms_right.iter().next().copied() });
+        out.sides.insert(*wall, Sides { left: rooms_left.iter().next().copied(), right: rooms_right.iter().next().copied() });
     }
     Ok(out)
+}
+
+/// The room on each side of every wall, in wall id order. A wall with two rooms on one side is refused: [`read`] is the
+/// same reading that names those walls instead, and the app asks about them.
+pub fn sides(walls: &[Segment], rings: &[Ring], tolerance_mm: f64) -> Result<BTreeMap<WallId, Sides>, Problem> {
+    let read = read(walls, rings, tolerance_mm)?;
+    if let Some((wall, rooms)) = read.disputed.iter().next() {
+        return Err(Problem::TwoRooms { wall: *wall, rooms: rooms.clone() });
+    }
+    Ok(read.sides)
 }
 
 /// The rooms whose ring cannot be read: fewer than three points, or no area. Named, not refused, so the app can leave those

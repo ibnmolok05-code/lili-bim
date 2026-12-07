@@ -1,6 +1,6 @@
 //! The geometry's tests: which room is on which side, and what it refuses to decide.
 
-use crate::geometry::{Problem, Ring, Segment, Sides, could_change, sides, unreadable_rings};
+use crate::geometry::{Problem, Ring, Segment, Sides, could_change, read, sides, unreadable_rings};
 
 const TOL: f64 = 1.0;
 
@@ -134,4 +134,16 @@ fn a_wall_with_a_room_on_both_sides_is_not_at_risk_from_a_missing_ring() {
     all.insert(2, Sides { left: None, right: Some(12) });
     all.insert(3, Sides { left: None, right: None });
     assert_eq!(could_change(&all), vec![2, 3], "only the walls with a side no room was found on");
+}
+
+#[test]
+fn a_wall_two_rooms_share_is_named_and_the_other_walls_are_still_read() {
+    let lower = Ring { room: 21, points: vec![[-500.0, 0.0], [0.0, 0.0], [0.0, 500.0], [-500.0, 500.0]] };
+    let upper = Ring { room: 22, points: vec![[-500.0, 500.0], [0.0, 500.0], [0.0, 1000.0], [-500.0, 1000.0]] };
+    let beside = Segment { wall: 8, a: [0.0, 0.0], b: [1000.0, 0.0] };
+    let below = Ring { room: 23, points: vec![[0.0, -500.0], [1000.0, -500.0], [1000.0, 0.0], [0.0, 0.0]] };
+    let all = read(&[wall(), beside], &[lower, upper, below], TOL).expect("a plan this reads");
+    assert_eq!(all.disputed.get(&7), Some(&vec![21, 22]), "the wall two rooms share, and both rooms");
+    assert_eq!(all.sides.get(&8), Some(&Sides { left: None, right: Some(23) }), "the wall beside it is read as usual");
+    assert_eq!(all.sides.get(&7), None, "the disputed wall has no sides claimed for it");
 }
