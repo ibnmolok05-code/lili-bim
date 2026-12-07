@@ -58,7 +58,18 @@ project parameter on walls, and the spec names the parameter (`fire_rating_param
 fire category with no architectural data behind it yet; when it is filled, an assembly's rating is what that section
 would ask for, and this crate is its consumer.
 
+## The card, checked without the app
+
+`bimcraft-core` cannot be built on the machine this was written on: its `rustc` is killed with SIGKILL at about 1.8 GB, so
+`cargo check -p bimcraft-ui-egui` never reaches the card. The card is checked instead by a stand-alone crate outside this
+repository that depends on `egui 0.36` and on `bimcraft-walltypes` by path, includes `crates/ui-egui/src/walltypes_card.rs`
+through `#[path]`, and stands in for the app's `lang` (`t` and `tf`, English in, English out). There the card compiles,
+`cargo clippy --all-targets -- -D warnings` is clean, and a test draws three real frames of a two-assembly house and checks
+that the card asks for nothing until a person presses something. That proves the file compiles and draws. It does not prove
+it compiles inside `bimcraft-ui-egui`, and no screen has shown it.
+
 ## Not run
 
-No workspace build and no workspace test: this crate is proven by its own tests on hand-built snapshots. No app wiring,
-no window, no real project. Nothing here has been through a real specification document.
+No workspace build and no workspace test: this crate is proven by its own tests on hand-built snapshots, and the card by the
+stand-alone check above. No app wiring, no window, no real project. Nothing here has been through a real specification
+document.

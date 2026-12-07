@@ -4,9 +4,12 @@
 //! The card changes nothing. A person ticks the walls they agree with and the card hands back what they ticked; the app
 //! gives those walls the type, one `type` command each, and nothing else. There is no path from this file to a model.
 //!
-//! **Written, not compiled.** `bimcraft-core` cannot be built on the machine this was written on (it runs out of memory at
-//! 1.8 GB), so this file has never been through rustc and the card has never been seen on a screen. It follows the idioms
-//! of `filter.rs` and `asset_manager.rs` for exactly that reason.
+//! **Compiled on its own, never inside the app.** `bimcraft-core` cannot be built on the machine this was written on: its
+//! `rustc` is killed with SIGKILL at about 1.8 GB. So this file is checked by a stand-alone harness that compiles it against
+//! the real `egui` and the real `bimcraft-walltypes`, with the app's `lang` stubbed out (`NOTES.md` records it): it compiles,
+//! clippy is clean under the repo's `-D warnings`, and it draws three real frames in a test. What has not happened is a build
+//! inside `bimcraft-ui-egui`, and the card has never been seen on a screen. It follows the idioms of `filter.rs` and
+//! `asset_manager.rs`.
 
 use std::collections::BTreeSet;
 
