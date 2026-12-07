@@ -29,14 +29,18 @@
 #![deny(missing_docs)]
 
 mod assign;
+mod card;
 mod plan;
 mod snapshot;
 mod spec;
 
 #[cfg(test)]
+mod card_tests;
+#[cfg(test)]
 mod plan_tests;
 
 pub use assign::plan;
+pub use card::{Card, Group, GroupKey, Row, Summary};
 pub use plan::{Assignment, Criterion, Entry, Evidence, Plan, Question, Reason, RoomRef, Totals};
 pub use snapshot::{Room, RoomId, Snapshot, Wall, WallId};
 pub use spec::{Assembly, Function, Layer, Spec};

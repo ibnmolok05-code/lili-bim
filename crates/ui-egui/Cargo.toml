@@ -12,6 +12,7 @@ workspace = true
 [dependencies]
 bimcraft-i18n = { workspace = true }
 bimcraft-core = { workspace = true }
+bimcraft-walltypes = { workspace = true }
 bimcraft-plugin = { workspace = true }
 bimcraft-update = { workspace = true }
 bimcraft-assistant = { workspace = true }

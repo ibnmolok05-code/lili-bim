@@ -125,6 +125,7 @@ mod typeprops;
 mod underlay;
 mod updates;
 mod view_worker;
+pub mod walltypes_card;
 pub mod window;
 mod workplane;
 mod zoom;

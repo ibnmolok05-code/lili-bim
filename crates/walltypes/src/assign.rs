@@ -6,7 +6,7 @@
 //! fits equally, the wall is a question and no assembly is picked.
 
 use crate::plan::{Assignment, Criterion, Entry, Evidence, Plan, Question, Reason, RoomRef, Totals};
-use crate::snapshot::{Room, Snapshot, Wall, WallId};
+use crate::snapshot::{Room, Snapshot, Wall};
 use crate::spec::{Assembly, Spec, norm};
 
 /// The plan of a spec and a snapshot: one entry per wall, by wall id, and nothing changed.
@@ -32,14 +32,14 @@ pub fn plan(spec: &Spec, snap: &Snapshot) -> Plan {
 
 /// What the plan would do with one wall.
 fn one(spec: &Spec, snap: &Snapshot, w: &Wall) -> Entry {
-    if snap.has_type(&w.type_name) == Some(false) {
-        return ask(w.id, Reason::UnknownType, Vec::new());
-    }
     let left = w.sides[0].and_then(|id| snap.room(id)).map(room_ref);
     let right = w.sides[1].and_then(|id| snap.room(id)).map(room_ref);
+    if snap.has_type(&w.type_name) == Some(false) {
+        return ask(w, Reason::UnknownType, Vec::new(), &left, &right);
+    }
     let exterior = match (&left, &right) {
         (Some(_), Some(_)) => false,
-        (None, None) => return ask(w.id, Reason::NoRooms, Vec::new()),
+        (None, None) => return ask(w, Reason::NoRooms, Vec::new(), &left, &right),
         _ => true,
     };
     let spaces = uses(&left, &right);
@@ -48,11 +48,11 @@ fn one(spec: &Spec, snap: &Snapshot, w: &Wall) -> Entry {
         && let Some(min) = spec.min_exterior_thickness_mm
         && w.thickness_mm < min
     {
-        return ask(w.id, Reason::ThinExterior, codes(&base));
+        return ask(w, Reason::ThinExterior, codes(&base), &left, &right);
     }
     let rating = w.fire_rating.as_deref().map(norm);
     if rating.is_none() && base.iter().any(|a| a.fire_rating.is_some()) {
-        return ask(w.id, Reason::RatingMissing, codes(&base));
+        return ask(w, Reason::RatingMissing, codes(&base), &left, &right);
     }
     let mut picked: Vec<&Assembly> = base
         .iter()
@@ -72,10 +72,10 @@ fn one(spec: &Spec, snap: &Snapshot, w: &Wall) -> Entry {
         picked.retain(|a| a.fire_rating.is_some());
     }
     let Some(only) = picked.first() else {
-        return ask(w.id, Reason::NoCandidate, Vec::new());
+        return ask(w, Reason::NoCandidate, Vec::new(), &left, &right);
     };
     if picked.len() > 1 {
-        return ask(w.id, Reason::Ambiguous, codes(&picked));
+        return ask(w, Reason::Ambiguous, codes(&picked), &left, &right);
     }
     let mut matched = vec![if exterior { Criterion::Exterior } else { Criterion::Interior }];
     if only.fire_rating.is_some() {
@@ -88,12 +88,13 @@ fn one(spec: &Spec, snap: &Snapshot, w: &Wall) -> Entry {
         wall: w.id,
         assembly: only.code.clone(),
         current: Some(w.type_name.clone()).filter(|t| !t.is_empty()),
+        level: w.level.clone(),
         evidence: Evidence { left, right, matched },
     })
 }
 
-fn ask(wall: WallId, reason: Reason, candidates: Vec<String>) -> Entry {
-    Entry::Question(Question { wall, reason, candidates })
+fn ask(wall: &Wall, reason: Reason, candidates: Vec<String>, left: &Option<RoomRef>, right: &Option<RoomRef>) -> Entry {
+    Entry::Question(Question { wall: wall.id, level: wall.level.clone(), reason, candidates, left: left.clone(), right: right.clone() })
 }
 
 fn codes(assemblies: &[&Assembly]) -> Vec<String> {

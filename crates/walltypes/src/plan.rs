@@ -66,6 +66,8 @@ pub struct Assignment {
     pub assembly: String,
     /// The name of the type the wall is now, when it has one.
     pub current: Option<String>,
+    /// The level it stands on, as the model names it.
+    pub level: String,
     /// What decided it.
     pub evidence: Evidence,
 }
@@ -107,11 +109,17 @@ impl Reason {
 pub struct Question {
     /// The wall.
     pub wall: WallId,
+    /// The level it stands on, as the model names it.
+    pub level: String,
     /// Why.
     pub reason: Reason,
     /// The assemblies that would fit, when the question is which of them, or which the wall would take had it the
     /// thickness the spec asks.
     pub candidates: Vec<String>,
+    /// The room on its left side, when the snapshot has one.
+    pub left: Option<RoomRef>,
+    /// The room on its right side, when the snapshot has one.
+    pub right: Option<RoomRef>,
 }
 
 /// What the plan would do with one wall.

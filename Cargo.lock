@@ -627,6 +627,7 @@ dependencies = [
  "bimcraft-plugin",
  "bimcraft-pyaddins",
  "bimcraft-update",
+ "bimcraft-walltypes",
  "bytemuck",
  "eframe",
  "egui",
