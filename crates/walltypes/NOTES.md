@@ -136,6 +136,16 @@ document does not say what it is and dropping it could drop the value that decid
 nothing costs nothing, which is the common case: `tests/fixtures/word-merged-header.docx`, written with python-docx, is
 that table, and it reads as two assemblies.
 
+## An export that writes its table in columns
+
+The refusal for a PDF tells a person to hand over the Word document or a text or Markdown export. That advice was wrong
+until it was tried: pandoc's Markdown export writes the table aligned in columns under a line of dashes, not separated by
+tabs, and LibreOffice's text export writes one cell per line, which nothing can put back together. `text` now turns the
+first into rows of tabs: the dashes say where the columns stand, the line above them is the header, and the lines below are
+cut there, so a cell that holds nothing stays a cell and a row keeps its width. A line that starts left of the first column
+is not part of the table and is left alone. `tests/fixtures/word-spec.md` is pandoc's export of `word-spec.docx`, and it
+reads as the same three assemblies. LibreOffice's text export is still not read, and the advice now says what does work.
+
 ## The card, checked without the app
 
 `bimcraft-core` cannot be built on the machine this was written on: its `rustc` is killed with SIGKILL at about 1.8 GB, so

@@ -53,7 +53,7 @@ impl Problem {
     pub fn advice(&self) -> &'static str {
         match self {
             Problem::PdfNotRead => {
-                "A PDF is not read yet. Hand over the Word document, or a text or Markdown export of it, and the table is read from that."
+                "A PDF is not read yet. Hand over the Word document, or a text or Markdown export whose table is tab-separated or aligned in columns under a line of dashes (pandoc's Markdown writes one), and the table is read from that."
             }
             Problem::UnknownKind(_) => "Only a Word document, text or Markdown can be read.",
             _ => "",
