@@ -7,6 +7,8 @@ const WORD: &[u8] = include_bytes!("../tests/fixtures/spec.docx");
 const TEXT: &[u8] = include_bytes!("../tests/fixtures/extracted.txt");
 /// A Word document whose table merges a cell down over two rows, as Word writes a real specification.
 const MERGED: &[u8] = include_bytes!("../tests/fixtures/merged.docx");
+/// A specification written by python-docx, a library that writes what Word writes, not XML typed by hand.
+const WORD_REAL: &[u8] = include_bytes!("../tests/fixtures/word-spec.docx");
 
 #[test]
 fn a_word_document_is_read_into_the_spec_it_names() {
@@ -54,4 +56,12 @@ fn a_word_document_with_merged_cells_is_read_into_the_spec_it_names() {
     assert_eq!(spec.assemblies[0].fire_rating.as_deref(), Some("EI 60"));
     assert_eq!(spec.assemblies[1].fire_rating.as_deref(), Some("EI 60"), "the rating written once over two rows is both rows'");
     assert_eq!(spec.assemblies[2].fire_rating.as_deref(), Some("EI 30"));
+}
+
+#[test]
+fn a_specification_written_by_a_word_library_is_read() {
+    let spec = document::spec(WORD_REAL, "word-spec.docx").expect("a document this reads");
+    assert_eq!(spec.assemblies.len(), 3);
+    assert_eq!(spec.assemblies[1].fire_rating.as_deref(), Some("EI 60"), "the rating merged over the two external walls");
+    assert_eq!(spec.min_exterior_thickness_mm, Some(200.0), "a paragraph after the table is read too");
 }

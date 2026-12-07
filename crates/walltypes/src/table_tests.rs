@@ -99,3 +99,21 @@ fn a_layer_cell_may_hold_one_layer() {
     assert_eq!(spec.assemblies[0].layers.len(), 1);
     assert_eq!(spec.assemblies[0].fire_rating, None, "a dash is no rating, not a rating of a dash");
 }
+
+#[test]
+fn a_line_that_ends_the_table_does_not_end_the_document() {
+    // A second table of another shape, then the limits a specification names after its tables: the assembly table is read,
+    // and so is the line below.
+    let lines: Vec<String> = [
+        "Code\tName\tExterior\tFire rating\tLayers",
+        "EXT-300\tExternal wall\tExterior\tEI 60\t15 plaster finish; 280 concrete structure; 15 plaster finish",
+        "Note\tMerged across two columns",
+        "Min exterior thickness: 200",
+    ]
+    .iter()
+    .map(|l| l.to_string())
+    .collect();
+    let spec = table::read(&lines).expect("a table this reads");
+    assert_eq!(spec.assemblies.len(), 1);
+    assert_eq!(spec.min_exterior_thickness_mm, Some(200.0), "read after the table ended");
+}

@@ -11,7 +11,8 @@
 //!
 //! Two lines outside the table may set the spec's own limits, each `name: value`:
 //! `min exterior thickness: 200` and `fire rating parameter: FireRating`. Absent, the spec names neither, and a wall
-//! without a rating is a question rather than a pass.
+//! without a rating is a question rather than a pass. They are read wherever they stand, before the table or after it: a
+//! line that ends the table (a second table of another shape, say) ends the rows, not the document.
 
 use std::fmt;
 
@@ -156,6 +157,9 @@ pub fn read(lines: &[String]) -> Result<Spec, Problem> {
     let mut fire_rating_parameter = None;
     let mut table: Option<(usize, Vec<&'static str>)> = None;
     let mut assemblies: Vec<Assembly> = Vec::new();
+    // A line that ends the table, once its rows have started: the table is read, and the lines after it are still read for
+    // the limits a specification names there.
+    let mut closed = false;
     for (index, line) in lines.iter().enumerate() {
         let number = index + 1;
         let cells: Vec<String> = line.split('\t').map(|c| c.trim().to_string()).collect();
@@ -169,6 +173,9 @@ pub fn read(lines: &[String]) -> Result<Spec, Problem> {
                     fire_rating_parameter = Some(text(number, value)?);
                 }
             }
+            continue;
+        }
+        if closed {
             continue;
         }
         match &table {
@@ -185,7 +192,8 @@ pub fn read(lines: &[String]) -> Result<Spec, Problem> {
                     if assemblies.is_empty() {
                         return Err(Problem::BadRow { line: number, cells: cells.len(), expected: *expected });
                     }
-                    break;
+                    closed = true;
+                    continue;
                 }
                 if assemblies.len() == MAX_ROWS {
                     return Err(Problem::TooManyRows(MAX_ROWS));

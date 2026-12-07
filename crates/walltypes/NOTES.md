@@ -116,6 +116,10 @@ same number of tabs whatever its cells span. A cell merged down (`w:vMerge`) car
 the rows it spans get that text again: a fire rating written once over three assemblies is those three assemblies' rating,
 which is what one cell over three rows means. `tests/fixtures/merged.docx` is that document, written by
 `tests/fixtures/make.py`, and the reader's tests read it and the specification it makes.
+`tests/fixtures/word-spec.docx` is written by `tests/fixtures/make_real.py` with python-docx, a library that writes what
+Word writes: a specification whose fire rating is one cell over two walls. Reading it found a real fault and fixed it: a
+line that ended the table (a second table of another shape) ended the reading too, so the limits a specification names
+below its tables were lost. The rows end, the document does not.
 
 ## The card, checked without the app
 
