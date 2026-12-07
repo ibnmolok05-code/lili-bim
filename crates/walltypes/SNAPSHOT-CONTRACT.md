@@ -61,6 +61,7 @@ assembly the project cannot make.
 
 1. **The model already knows.** If the app can name the room on each side directly, hand it. `left` is the wall's exterior
    side, which the model defines as the left of `start` → `end` (`model.rs:402`), and `right` is the other.
+   (`crates/ui-egui/src/walltypes.rs` reads the sides by route 2, from `walls::centre_line` and the rooms' regions.)
 2. **Work it out from the plan.** `geometry::sides` (`src/geometry.rs`) takes the walls as segments and the rooms as rings and
    returns the same `[left, right]`, in the same convention, with a tolerance in mm (1 mm is a reasonable default). The rings
    are what the model gives: `Model::room_bound(&room, at)` (`model.rs:9101`) returns a `Region` whose `outer` ring is
@@ -78,10 +79,16 @@ share is usually a modelling mistake and is worth a person's eye.
 `sides_unknown` is a different question from `no_rooms`: the first says the app could not read the wall, the second says it
 read it and found no room on either side. Both keep the wall in the plan.
 
-**Curved walls.** A wall with `arc != 0` is an arc, and `geometry::sides` reads straight segments only: its two points are a
-chord, and a room that meets the curve but not the chord would be missed, and one that meets the chord but not the curve
-would be invented. Split an arc wall into its chords before handing it over (the model's own tessellation is the honest
-source), or leave it out and report it, as in route 3. A straight wall (`arc == 0`) is handed as it is.
+**Curved walls.** A wall with `arc != 0` is an arc. Hand it as its chords, all with the wall's one id:
+`geometry::sides` gathers the rooms found along them into that wall's sides, and refuses (`two_rooms`) when the chords
+disagree about a side. The model's own tessellation is the honest source of the chords, never one invented here:
+`bimcraft_core::walls::centre_line` gives a wall's centre line, straight or curved, as the points the model draws it with.
+
+**A room with no boundary.** A room whose ring is too short or encloses nothing is named by `geometry::unreadable_rings`,
+not refused, and the app leaves that ring out. That does not make the level unreadable: `geometry::could_change` names the
+walls a missing room could still change, the ones with a side no room was found on, and only those are handed with
+`sides_known: false`. A wall with a room on both sides is known whatever the missing rooms are. A room with no region at
+all is missing in the same way.
 
 ## What the crate refuses
 

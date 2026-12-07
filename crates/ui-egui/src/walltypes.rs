@@ -14,7 +14,7 @@ use bimcraft_core::ids::Guid;
 use bimcraft_core::model::{Element, Model};
 use bimcraft_i18n::msg;
 use bimcraft_walltypes::document::{self, Problem};
-use bimcraft_walltypes::{Entry, Plan, Room as PlanRoom, Snapshot, Spec, Wall as PlanWall, WallId, geometry, plan as make_plan};
+use bimcraft_walltypes::{Entry, Plan, Room as PlanRoom, RoomId, Snapshot, Spec, Wall as PlanWall, WallId, geometry, plan as make_plan};
 use egui::{Context, Id as UiId, RichText};
 use serde_json::json;
 
@@ -211,14 +211,19 @@ fn missing_types(model: &Model, plan: &Plan) -> BTreeMap<String, usize> {
 /// The project as the plan reads it: every wall, every room, and the project's wall types.
 ///
 /// The sides are worked out a level at a time, because [`geometry::sides`] compares one flat plan and a project is not
-/// flat: a room on the level below would otherwise be the side of a wall on this one. A level whose rooms have no
-/// boundary, a curved wall, and a geometry the crate refuses leave their walls with `sides_known: false`, so the plan asks
-/// about them instead of guessing, and no wall is dropped from it.
+/// flat: a room on the level below would otherwise be the side of a wall on this one. A wall is handed as the model's own
+/// centre line, so a curved wall arrives as its chords and the crate gathers their rooms into one wall's sides.
+///
+/// A room with no boundary stops nothing by itself: its ring is left out, and only the walls whose side could have been
+/// that room (`geometry::could_change`) get `sides_known: false`. A wall with a room on both sides is known whatever the
+/// missing rooms are. A geometry the crate refuses leaves its level's walls with `sides_known: false`. Either way the plan
+/// asks about them instead of guessing, and no wall is dropped from it.
 fn snapshot_of(model: &Model, spec: &Spec) -> (Snapshot, Vec<String>) {
     let mut notes = Vec::new();
     let mut rooms = Vec::new();
     let mut rings: BTreeMap<Guid, Vec<geometry::Ring>> = BTreeMap::new();
-    let mut ringless: BTreeMap<Guid, usize> = BTreeMap::new();
+    // The rooms with no boundary to read: no region at all, or a ring the geometry cannot use.
+    let mut unbounded: BTreeMap<Guid, Vec<RoomId>> = BTreeMap::new();
     for (id, element) in model.elements.iter() {
         let Element::Room(room) = element else { continue };
         let named = room.type_name.trim();
@@ -229,7 +234,7 @@ fn snapshot_of(model: &Model, spec: &Spec) -> (Snapshot, Vec<String>) {
                 let points = region.outer.iter().map(|p| [p.0, p.1]).collect();
                 rings.entry(room.level).or_default().push(geometry::Ring { room: id, points });
             }
-            _ => *ringless.entry(room.level).or_default() += 1,
+            _ => unbounded.entry(room.level).or_default().push(id),
         }
     }
 
@@ -250,38 +255,49 @@ fn snapshot_of(model: &Model, spec: &Spec) -> (Snapshot, Vec<String>) {
             sides_known: true,
             sides: [None, None],
         };
-        if wall.arc != 0.0 {
-            // A curve is not a segment: its chord would miss a room that meets the curve and invent one that meets the
-            // chord. Its sides are not worked out here, and the plan asks about it.
+        // The model's own centre line: a straight wall is its two ends, and a curved one is the chords the model itself
+        // draws it with, so no chord of this is invented here.
+        let path = bimcraft_core::walls::centre_line(model, id);
+        if path.len() < 2 {
             read.sides_known = false;
-            *curved.entry(wall.level).or_default() += 1;
         } else {
-            let segment = geometry::Segment { wall: id, a: [wall.start.0, wall.start.1], b: [wall.end.0, wall.end.1] };
-            segments.entry(wall.level).or_default().push(segment);
+            for pair in path.windows(2) {
+                let segment = geometry::Segment { wall: id, a: [pair[0].0, pair[0].1], b: [pair[1].0, pair[1].1] };
+                segments.entry(wall.level).or_default().push(segment);
+            }
+            if wall.arc != 0.0 {
+                *curved.entry(wall.level).or_default() += 1;
+            }
         }
         walls.push(read);
     }
 
     let index: BTreeMap<WallId, usize> = walls.iter().enumerate().map(|(i, w)| (w.id, i)).collect();
     for (level, segs) in &segments {
-        if ringless.get(level).copied().unwrap_or(0) > 0 {
-            // A room on this level has no boundary, and it may be the room on a side of any wall here: that side is not
-            // known, so none of this level's walls has sides it can claim.
-            let count = ringless.get(level).copied().unwrap_or(0);
-            notes.push(tf(
-                "{} rooms on {} have no boundary, so the sides of the walls there are not known",
-                &[&count.to_string(), &level_name(model, *level)],
-            ));
-            forget_sides(&mut walls, &index, &level_of, *level);
-            continue;
-        }
         let empty = Vec::new();
         let rings_here = rings.get(level).unwrap_or(&empty);
-        match geometry::sides(segs, rings_here, SIDE_TOLERANCE_MM) {
+        // The rooms on this level whose boundary cannot be read: no region at all, a ring too short, or one enclosing
+        // nothing. They are left out of the rings, and the walls their missing side could belong to are asked about.
+        let mut missing: Vec<RoomId> = unbounded.get(level).cloned().unwrap_or_default();
+        missing.extend(geometry::unreadable_rings(rings_here, SIDE_TOLERANCE_MM));
+        let readable: Vec<geometry::Ring> = rings_here.iter().filter(|r| !missing.contains(&r.room)).cloned().collect();
+        match geometry::sides(segs, &readable, SIDE_TOLERANCE_MM) {
             Ok(sides) => {
-                for (id, side) in sides {
-                    if let Some(i) = index.get(&id) {
+                for (id, side) in &sides {
+                    if let Some(i) = index.get(id) {
                         walls[*i].sides = [side.left, side.right];
+                    }
+                }
+                if !missing.is_empty() {
+                    notes.push(tf(
+                        "{} rooms on {} have no boundary to read, so the walls whose side could be one of them are asked about",
+                        &[&missing.len().to_string(), &level_name(model, *level)],
+                    ));
+                    for wall in geometry::could_change(&sides) {
+                        if let Some(i) = index.get(&wall) {
+                            walls[*i].sides_known = false;
+                            walls[*i].sides = [None, None];
+                        }
                     }
                 }
             }
@@ -296,7 +312,7 @@ fn snapshot_of(model: &Model, spec: &Spec) -> (Snapshot, Vec<String>) {
     }
     for (level, count) in &curved {
         notes.push(tf(
-            "{} curved walls on {}: a curved wall's sides are not worked out, so they are asked about",
+            "{} curved walls on {}: read as the chords the model draws them with",
             &[&count.to_string(), &level_name(model, *level)],
         ));
     }

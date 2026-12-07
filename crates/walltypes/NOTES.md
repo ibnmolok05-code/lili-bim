@@ -100,6 +100,23 @@ project parameter on walls, and the spec names the parameter (`fire_rating_param
 fire category with no architectural data behind it yet; when it is filled, an assembly's rating is what that section
 would ask for, and this crate is its consumer.
 
+## A wall as several segments, and a room with no boundary
+
+`geometry::sides` takes a wall's segments as a list and gathers their rooms per wall, so a curved wall arrives as the chords
+`bimcraft_core::walls::centre_line` gives it and its sides are the sides of those chords; chords that name different rooms
+on one side are a refusal (`two_rooms`), not a choice. `geometry::unreadable_rings` names a room whose ring is too short or
+encloses nothing instead of refusing the whole level, and `geometry::could_change` says which walls a missing room could
+still change: the ones with a side no room was found on. A wall with a room on both sides is known either way.
+
+## A real Word document: merged cells
+
+`docx` keeps a table's grid when cells are merged. A cell spanning columns (`w:gridSpan`) is followed by the columns it
+covers, and a row that starts short (`w:gridBefore`) or ends short (`w:gridAfter`) is padded, so every row of a table has the
+same number of tabs whatever its cells span. A cell merged down (`w:vMerge`) carries its text on the row it starts at and
+the rows it spans get that text again: a fire rating written once over three assemblies is those three assemblies' rating,
+which is what one cell over three rows means. `tests/fixtures/merged.docx` is that document, written by
+`tests/fixtures/make.py`, and the reader's tests read it and the specification it makes.
+
 ## The card, checked without the app
 
 `bimcraft-core` cannot be built on the machine this was written on: its `rustc` is killed with SIGKILL at about 1.8 GB, so
