@@ -254,6 +254,7 @@ fn snapshot_of(model: &Model, spec: &Spec) -> (Snapshot, Vec<String>) {
             fire_rating: rating(wall, spec),
             sides_known: true,
             sides: [None, None],
+            sides_disputed: Vec::new(),
         };
         // The model's own centre line: a straight wall is its two ends, and a curved one is the chords the model itself
         // draws it with, so no chord of this is invented here.
@@ -281,11 +282,19 @@ fn snapshot_of(model: &Model, spec: &Spec) -> (Snapshot, Vec<String>) {
         let mut missing: Vec<RoomId> = unbounded.get(level).cloned().unwrap_or_default();
         missing.extend(geometry::unreadable_rings(rings_here, SIDE_TOLERANCE_MM));
         let readable: Vec<geometry::Ring> = rings_here.iter().filter(|r| !missing.contains(&r.room)).cloned().collect();
-        match geometry::sides(segs, &readable, SIDE_TOLERANCE_MM) {
-            Ok(sides) => {
-                for (id, side) in &sides {
+        match geometry::read(segs, &readable, SIDE_TOLERANCE_MM) {
+            Ok(read) => {
+                for (id, side) in &read.sides {
                     if let Some(i) = index.get(id) {
                         walls[*i].sides = [side.left, side.right];
+                    }
+                }
+                // Two rooms on one side of a wall: the plan asks about it and names both, so a person can see the mistake.
+                for (id, rooms) in &read.disputed {
+                    if let Some(i) = index.get(id) {
+                        walls[*i].sides_known = false;
+                        walls[*i].sides = [None, None];
+                        walls[*i].sides_disputed = rooms.clone();
                     }
                 }
                 if !missing.is_empty() {
@@ -293,7 +302,7 @@ fn snapshot_of(model: &Model, spec: &Spec) -> (Snapshot, Vec<String>) {
                         "{} rooms on {} have no boundary to read, so the walls whose side could be one of them are asked about",
                         &[&missing.len().to_string(), &level_name(model, *level)],
                     ));
-                    for wall in geometry::could_change(&sides) {
+                    for wall in geometry::could_change(&read.sides) {
                         if let Some(i) = index.get(&wall) {
                             walls[*i].sides_known = false;
                             walls[*i].sides = [None, None];
