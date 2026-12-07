@@ -1,0 +1,17 @@
+[package]
+name = "walltypes-card-harness"
+description = "The review card compiled on its own, without bimcraft-core: the app's lang stood in for, everything else the real files"
+version = "0.12.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+publish = false
+
+# Its own workspace: this is a check that runs beside the build, not a member of it. `cargo test` in the repository's root
+# does not build it, and `cargo test` here builds nothing of the core.
+[workspace]
+
+[dependencies]
+egui = "0.36"
+bimcraft-walltypes = { path = ".." }
+serde_json = "1"
