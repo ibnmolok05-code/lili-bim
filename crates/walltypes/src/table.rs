@@ -7,7 +7,8 @@
 //! The layer cell is the one place with a grammar, because a person has to be able to write it and this has to read it
 //! without guessing: layers separated by `;`, each `<thickness mm> <material> <function>`, the function one of
 //! `structure`, `substrate`, `thermal`, `membrane` or `finish`, and the layers written from the exterior side in. Anything
-//! else in that cell is refused with its line and its text.
+//! else in that cell is refused with its line and its text. A column the header does not name (a header merged across
+//! columns the rows below keep apart) may hold nothing; a value in it is refused, with its line and column.
 //!
 //! Two lines outside the table may set the spec's own limits, each `name: value`:
 //! `min exterior thickness: 200` and `fire rating parameter: FireRating`. Absent, the spec names neither, and a wall
@@ -38,6 +39,16 @@ pub enum Problem {
         cells: usize,
         /// The cells the header holds.
         expected: usize,
+    },
+    /// A cell with text under a header cell that names no column: a header merged across columns the rows below keep
+    /// apart. The document does not say what that cell is, and dropping it could drop the value that decides a wall.
+    UnnamedColumn {
+        /// The line, 1-based.
+        line: usize,
+        /// The column, 1-based.
+        column: usize,
+        /// The cell's text.
+        cell: String,
     },
     /// A row with no code in its code cell.
     EmptyCode {
@@ -85,6 +96,7 @@ impl Problem {
             Problem::NoTable => "no_table",
             Problem::MissingColumn(_) => "missing_column",
             Problem::BadRow { .. } => "bad_row",
+            Problem::UnnamedColumn { .. } => "unnamed_column",
             Problem::EmptyCode { .. } => "empty_code",
             Problem::BadExterior { .. } => "bad_exterior",
             Problem::BadNumber { .. } => "bad_number",
@@ -104,6 +116,9 @@ impl fmt::Display for Problem {
             Problem::MissingColumn(c) => write!(f, "the table has no {c} column"),
             Problem::BadRow { line, cells, expected } => {
                 write!(f, "line {line} has {cells} cells where the header has {expected}")
+            }
+            Problem::UnnamedColumn { line, column, cell } => {
+                write!(f, "line {line}: \"{cell}\" stands in column {column}, which the header does not name")
             }
             Problem::EmptyCode { line } => write!(f, "line {line} names no code"),
             Problem::BadExterior { line, cell } => {
@@ -194,6 +209,12 @@ pub fn read(lines: &[String]) -> Result<Spec, Problem> {
                     }
                     closed = true;
                     continue;
+                }
+                // A column the header does not name may hold nothing, as a merged header's spare column does; a value in it
+                // is a cell this cannot place, and guessing where it belongs is what this reader does not do.
+                let unnamed = columns.iter().enumerate().find(|(i, c)| c.is_empty() && cells.get(*i).is_some_and(|v| !v.trim().is_empty()));
+                if let Some((index, _)) = unnamed {
+                    return Err(Problem::UnnamedColumn { line: number, column: index + 1, cell: cells[index].trim().to_string() });
                 }
                 if assemblies.len() == MAX_ROWS {
                     return Err(Problem::TooManyRows(MAX_ROWS));

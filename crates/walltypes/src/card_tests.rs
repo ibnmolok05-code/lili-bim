@@ -138,3 +138,21 @@ fn a_wall_of_unknown_sides_has_its_own_group_and_is_not_in_the_assignments() {
     assert!(c.group(GroupKey::Assigned).is_none(), "nothing is assigned for a wall nobody can read");
     assert_eq!(c.summary.walls, 1, "and it is still counted");
 }
+
+#[test]
+fn a_wall_two_rooms_share_is_its_own_group_and_names_them() {
+    let s = snap(json!({
+        "wall_types": ["EXT-300", "INT-120"],
+        "rooms": [room(11, "Office 1"), room(21, "Store")],
+        "walls": [
+            {"id": 1, "type_name": "INT-120", "thickness_mm": 120.0, "level": "L1",
+             "sides": [null, null], "sides_disputed": [11, 21]}
+        ]
+    }));
+    let c = Card::of(&plan(&spec(two_assemblies()), &s));
+    let group = c.group(GroupKey::TwoRooms).expect("the group for a shared side");
+    assert_eq!(group.count, 1);
+    let names: Vec<&str> = group.rows[0].disputed.iter().map(|r| r.name.as_str()).collect();
+    assert_eq!(names, vec!["Office 1", "Store"], "the card shows the two rooms, so the mistake can be found");
+    assert!(group.rows[0].assembly.is_none(), "nothing is assigned to it");
+}

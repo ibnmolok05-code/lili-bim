@@ -126,6 +126,7 @@ fn group_label(key: GroupKey) -> &'static str {
         GroupKey::Assigned => t("Assign"),
         GroupKey::UnknownType => t("Type the project does not have"),
         GroupKey::SidesUnknown => t("Rooms on its sides unknown"),
+        GroupKey::TwoRooms => t("Two rooms share a side"),
         GroupKey::NoRooms => t("No room on either side"),
         GroupKey::ThinExterior => t("Exterior wall thinner than the specification"),
         GroupKey::RatingMissing => t("No fire rating"),
@@ -146,8 +147,12 @@ fn change(row: &Row) -> String {
     }
 }
 
-/// The rooms on the wall's two sides, the evidence a person reads first.
+/// The rooms on the wall's two sides, the evidence a person reads first; or, for a wall two rooms share a side of, those
+/// two rooms: the mistake a person can then find and fix.
 fn rooms(row: &Row) -> String {
+    if !row.disputed.is_empty() {
+        return row.disputed.iter().map(|r| room(Some(r))).collect::<Vec<_>>().join(" + ");
+    }
     format!("{} | {}", room(row.left.as_ref()), room(row.right.as_ref()))
 }
 

@@ -121,6 +121,21 @@ Word writes: a specification whose fire rating is one cell over two walls. Readi
 line that ended the table (a second table of another shape) ended the reading too, so the limits a specification names
 below its tables were lost. The rows end, the document does not.
 
+## Two rooms on one side of a wall
+
+`geometry::read` returns what it read and, separately, the walls with two rooms on a side, with both rooms. The snapshot
+carries them in `sides_disputed`, and the plan asks about that wall with `two_rooms`, naming both in `Question::disputed`;
+the card shows them where it shows the rooms. The wall is not assigned and not dropped. `geometry::sides` still refuses the
+whole reading for a caller that would rather stop, which is what its tests have always said.
+
+## A header merged across columns the rows keep apart
+
+A specification's header may merge one cell over two columns the rows below split. `docx` keeps the grid, so the header
+names the first and leaves the second unnamed; a value in an unnamed column is refused (`unnamed_column`) because the
+document does not say what it is and dropping it could drop the value that decides a wall. An unnamed column that holds
+nothing costs nothing, which is the common case: `tests/fixtures/word-merged-header.docx`, written with python-docx, is
+that table, and it reads as two assemblies.
+
 ## The card, checked without the app
 
 `bimcraft-core` cannot be built on the machine this was written on: its `rustc` is killed with SIGKILL at about 1.8 GB, so

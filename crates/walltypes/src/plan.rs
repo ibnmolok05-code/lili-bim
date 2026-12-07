@@ -84,6 +84,9 @@ pub enum Reason {
     /// The app could not work out the rooms on the wall's sides, so nothing here says what the wall is. The wall is
     /// asked about, never dropped: a person sees every wall the model has.
     SidesUnknown,
+    /// Two rooms share a side of the wall, so which one it serves is not this plan's to say. The question names both, in
+    /// [`Question::disputed`]: a person can see the modelling mistake and fix it.
+    TwoRooms,
     /// No room on either side, so nothing says what the wall is.
     NoRooms,
     /// An exterior wall thinner than the spec allows: the model may not be saying what it is.
@@ -102,6 +105,7 @@ impl Reason {
         match self {
             Reason::UnknownType => "unknown_type",
             Reason::SidesUnknown => "sides_unknown",
+            Reason::TwoRooms => "two_rooms",
             Reason::NoRooms => "no_rooms",
             Reason::ThinExterior => "thin_exterior",
             Reason::RatingMissing => "rating_missing",
@@ -127,6 +131,9 @@ pub struct Question {
     pub left: Option<RoomRef>,
     /// The room on its right side, when the snapshot has one.
     pub right: Option<RoomRef>,
+    /// The rooms that share a side of it, when that is the question: empty for every other reason.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub disputed: Vec<RoomRef>,
 }
 
 /// What the plan would do with one wall.

@@ -1,6 +1,6 @@
 //! The card drawn in a real frame: it compiles, it runs, and it asks for nothing until a person presses something.
 
-use bimcraft_walltypes::{plan, Card, Snapshot, Spec};
+use bimcraft_walltypes::{plan, Card, GroupKey, Snapshot, Spec};
 use serde_json::json;
 
 use crate::walltypes_card::{card, CardState, Request};
@@ -24,12 +24,15 @@ fn house() -> (Spec, Snapshot) {
             "wall_types": ["EXT-300", "INT-120"],
             "rooms": [
                 {"id": 11, "name": "Office 1", "number": "11", "level": "L1", "use_name": "office"},
-                {"id": 12, "name": "Office 2", "number": "12", "level": "L1", "use_name": "office"}
+                {"id": 12, "name": "Office 2", "number": "12", "level": "L1", "use_name": "office"},
+                {"id": 21, "name": "Store", "number": "21", "level": "L1", "use_name": "store"}
             ],
             "walls": [
                 {"id": 3, "type_name": "EXT-300", "thickness_mm": 300.0, "level": "L1", "sides": [null, 11]},
                 {"id": 1, "type_name": "INT-120", "thickness_mm": 120.0, "level": "L1", "sides": [11, 12]},
-                {"id": 2, "type_name": "INT-120", "thickness_mm": 150.0, "level": "L1", "sides": [null, 12]}
+                {"id": 2, "type_name": "INT-120", "thickness_mm": 150.0, "level": "L1", "sides": [null, 12]},
+                {"id": 4, "type_name": "INT-120", "thickness_mm": 120.0, "level": "L1", "sides": [null, null],
+                 "sides_disputed": [11, 21]}
             ]
         })
         .to_string(),
@@ -75,4 +78,24 @@ fn a_refused_document_draws_its_message_and_says_a_pdf_is_not_read_yet() {
         out.textures_delta.clear();
         assert!(shapes > 0, "the refusal drew something");
     }
+}
+
+#[test]
+fn a_wall_two_rooms_share_draws_and_names_both_rooms() {
+    let (spec, snap) = house();
+    let p = plan(&spec, &snap);
+    let group = Card::of(&p).group(GroupKey::TwoRooms).expect("the group for a side two rooms share").clone();
+    assert_eq!(group.rows.len(), 1);
+    let names: Vec<&str> = group.rows[0].disputed.iter().map(|r| r.name.as_str()).collect();
+    assert_eq!(names, vec!["Office 1", "Store"]);
+    let mut state = CardState::opened(&p);
+    let ctx = egui::Context::default();
+    let mut out = ctx.run_ui(egui::RawInput::default(), |ctx| {
+        egui::CentralPanel::default().show(ctx, |ui| {
+            assert!(card(ui, &p, &mut state).is_none(), "drawing asks for nothing");
+        });
+    });
+    let shapes = out.shapes.len();
+    out.textures_delta.clear();
+    assert!(shapes > 0, "the card with a shared-side row drew");
 }

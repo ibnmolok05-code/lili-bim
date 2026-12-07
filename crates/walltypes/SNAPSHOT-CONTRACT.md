@@ -34,6 +34,7 @@ contract leaves open becomes either a question in the plan or a refusal, and nev
 | `fire_rating` | `wall.params[spec.fire_rating_parameter]` | the parameter's value as text | `null`. The plan then asks `rating_missing` for a wall whose assembly carries a rating. It does not read the rating from anywhere else: the model has no fire-rating field and this crate adds none. |
 | `sides_known` | whether the app could work the sides out, see below | `bool`, `true` unless the app says otherwise | `true` is the default, so a snapshot that says nothing knows its sides. |
 | `sides` | see below | `[left, right]`, each a room id or `null` | `[null, null]` only when the wall truly has no room on either side, or when `sides_known` is `false`. |
+| `sides_disputed` | `geometry::read`'s `disputed` | room ids, in order | `[]`. Non-empty, the plan asks about the wall (`two_rooms`) and names those rooms; it does not pick one. |
 
 `Wall::start`, `Wall::end`, `Wall::arc` and `Wall::location` are not in the snapshot: they are only how the app works out
 `sides`, below.
@@ -78,6 +79,12 @@ share is usually a modelling mistake and is worth a person's eye.
 
 `sides_unknown` is a different question from `no_rooms`: the first says the app could not read the wall, the second says it
 read it and found no room on either side. Both keep the wall in the plan.
+
+**A side two rooms share.** `geometry::read` returns the walls it read and, separately, the walls with two rooms on one
+side: hand each of those with `"sides_known": false`, `"sides": [null, null]` and `"sides_disputed": [the rooms]`. The plan
+then asks about that wall with `two_rooms` and names both rooms in the question, which is what a person needs to find the
+modelling mistake. It does not choose one, and the wall is not dropped. `geometry::sides` is the same reading that refuses
+(`two_rooms`) instead, for a caller that would rather stop.
 
 **Curved walls.** A wall with `arc != 0` is an arc. Hand it as its chords, all with the wall's one id:
 `geometry::sides` gathers the rooms found along them into that wall's sides, and refuses (`two_rooms`) when the chords

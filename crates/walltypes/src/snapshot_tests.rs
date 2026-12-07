@@ -73,3 +73,15 @@ fn a_walls_sides_are_known_unless_the_app_says_otherwise() {
     let snap = Snapshot::read(json).expect("a snapshot that says it could not work them out");
     assert!(!snap.walls[0].sides_known);
 }
+
+#[test]
+fn a_wall_naming_a_disputed_room_the_snapshot_does_not_hold_is_refused() {
+    let json = r#"{"rooms": [{"id": 11}], "walls": [{"id": 1, "thickness_mm": 100.0, "sides_disputed": [11, 99]}]}"#;
+    assert_eq!(Snapshot::read(json), Err(Problem::UnknownRoom { wall: 1, room: 99 }));
+}
+
+#[test]
+fn a_disputed_room_twice_is_refused() {
+    let json = r#"{"rooms": [{"id": 11}], "walls": [{"id": 1, "thickness_mm": 100.0, "sides_disputed": [11, 11]}]}"#;
+    assert_eq!(Snapshot::read(json), Err(Problem::UnknownRoom { wall: 1, room: 11 }));
+}

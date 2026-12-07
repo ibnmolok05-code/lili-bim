@@ -300,3 +300,23 @@ fn a_wall_of_unknown_sides_is_asked_about_before_one_of_no_rooms() {
     assert_eq!(unknown.reason, Reason::SidesUnknown, "a wall we could not read is not a wall with no rooms");
     assert_eq!(none.reason, Reason::NoRooms);
 }
+
+#[test]
+fn two_rooms_that_share_a_side_are_a_question_naming_both() {
+    let s = snap(json!({
+        "wall_types": ["EXT-300", "INT-120", "WET-120"],
+        "rooms": [room(11, "Office 1", "office"), room(12, "Office 2", "office"), room(21, "Store", "store")],
+        "walls": [
+            {"id": 3001, "type_name": "INT-120", "thickness_mm": 120.0, "level": "L1",
+             "sides": [null, null], "sides_disputed": [11, 21]},
+            wall(3002, "INT-120", 120.0, [Some(11), Some(12)])
+        ]
+    }));
+    let p = plan(&spec(four_assemblies()), &s);
+    let Entry::Question(q) = entry_of(&p, 3001) else { panic!("a wall two rooms share is asked about, never assigned") };
+    assert_eq!(q.reason, Reason::TwoRooms);
+    let names: Vec<&str> = q.disputed.iter().map(|r| r.name.as_str()).collect();
+    assert_eq!(names, vec!["Office 1", "Store"], "the question says which two rooms, not only that it cannot choose");
+    assert_eq!(p.totals.by_reason.get(&Reason::TwoRooms), Some(&1));
+    assert_eq!(p.totals.assigned, 1, "the wall beside it is still assigned");
+}

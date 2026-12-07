@@ -117,3 +117,35 @@ fn a_line_that_ends_the_table_does_not_end_the_document() {
     assert_eq!(spec.assemblies.len(), 1);
     assert_eq!(spec.min_exterior_thickness_mm, Some(200.0), "read after the table ended");
 }
+
+#[test]
+fn a_value_under_a_header_that_names_no_column_is_refused() {
+    // A header merged across two columns the rows below keep apart: the first is the rating, the second is nothing the
+    // document names, and a value in it could be the one that decides the wall.
+    let lines: Vec<String> = [
+        "Code\tName\tExterior\tFire rating\t\tLayers",
+        "EXT-300\tExternal wall\tExterior\tEI 60\tboth faces\t15 plaster finish; 280 concrete structure",
+    ]
+    .iter()
+    .map(|l| l.to_string())
+    .collect();
+    assert_eq!(
+        table::read(&lines),
+        Err(Problem::UnnamedColumn { line: 2, column: 5, cell: "both faces".to_string() }),
+        "the column the header does not name holds a value"
+    );
+}
+
+#[test]
+fn an_empty_column_under_a_merged_header_costs_nothing() {
+    let lines: Vec<String> = [
+        "Code\tName\tExterior\tFire rating\t\tLayers",
+        "EXT-300\tExternal wall\tExterior\tEI 60\t\t15 plaster finish; 280 concrete structure",
+    ]
+    .iter()
+    .map(|l| l.to_string())
+    .collect();
+    let spec = table::read(&lines).expect("a table this reads");
+    assert_eq!(spec.assemblies.len(), 1);
+    assert_eq!(spec.assemblies[0].fire_rating.as_deref(), Some("EI 60"));
+}

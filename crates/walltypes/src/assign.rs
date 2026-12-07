@@ -40,6 +40,10 @@ fn one(spec: &Spec, snap: &Snapshot, w: &Wall) -> Entry {
     if !w.sides_known {
         return ask(w, Reason::SidesUnknown, Vec::new(), &left, &right);
     }
+    if !w.sides_disputed.is_empty() {
+        let disputed: Vec<RoomRef> = w.sides_disputed.iter().filter_map(|id| snap.room(*id)).map(room_ref).collect();
+        return ask_disputed(w, Reason::TwoRooms, Vec::new(), &left, &right, disputed);
+    }
     let exterior = match (&left, &right) {
         (Some(_), Some(_)) => false,
         (None, None) => return ask(w, Reason::NoRooms, Vec::new(), &left, &right),
@@ -111,7 +115,27 @@ fn one(spec: &Spec, snap: &Snapshot, w: &Wall) -> Entry {
 }
 
 fn ask(wall: &Wall, reason: Reason, candidates: Vec<String>, left: &Option<RoomRef>, right: &Option<RoomRef>) -> Entry {
-    Entry::Question(Question { wall: wall.id, level: wall.level.clone(), reason, candidates, left: left.clone(), right: right.clone() })
+    ask_disputed(wall, reason, candidates, left, right, Vec::new())
+}
+
+/// The same, for a question that names rooms: the ones that share a side of the wall.
+fn ask_disputed(
+    wall: &Wall,
+    reason: Reason,
+    candidates: Vec<String>,
+    left: &Option<RoomRef>,
+    right: &Option<RoomRef>,
+    disputed: Vec<RoomRef>,
+) -> Entry {
+    Entry::Question(Question {
+        wall: wall.id,
+        level: wall.level.clone(),
+        reason,
+        candidates,
+        left: left.clone(),
+        right: right.clone(),
+        disputed,
+    })
 }
 
 fn codes(assemblies: &[&Assembly]) -> Vec<String> {

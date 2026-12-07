@@ -21,6 +21,8 @@ pub enum GroupKey {
     UnknownType,
     /// The walls whose sides could not be worked out.
     SidesUnknown,
+    /// The walls with two rooms on one side.
+    TwoRooms,
     /// The walls with no room on either side.
     NoRooms,
     /// The exterior walls thinner than the spec allows.
@@ -36,10 +38,11 @@ pub enum GroupKey {
 impl GroupKey {
     /// Every key, in the order the card shows them: the assignments first, then the questions in the order the plan
     /// asks them.
-    pub const ORDER: [GroupKey; 8] = [
+    pub const ORDER: [GroupKey; 9] = [
         GroupKey::Assigned,
         GroupKey::UnknownType,
         GroupKey::SidesUnknown,
+        GroupKey::TwoRooms,
         GroupKey::NoRooms,
         GroupKey::ThinExterior,
         GroupKey::RatingMissing,
@@ -53,6 +56,7 @@ impl GroupKey {
             GroupKey::Assigned => "assigned",
             GroupKey::UnknownType => Reason::UnknownType.code(),
             GroupKey::SidesUnknown => Reason::SidesUnknown.code(),
+            GroupKey::TwoRooms => Reason::TwoRooms.code(),
             GroupKey::NoRooms => Reason::NoRooms.code(),
             GroupKey::ThinExterior => Reason::ThinExterior.code(),
             GroupKey::RatingMissing => Reason::RatingMissing.code(),
@@ -67,6 +71,7 @@ impl GroupKey {
             GroupKey::Assigned => None,
             GroupKey::UnknownType => Some(Reason::UnknownType),
             GroupKey::SidesUnknown => Some(Reason::SidesUnknown),
+            GroupKey::TwoRooms => Some(Reason::TwoRooms),
             GroupKey::NoRooms => Some(Reason::NoRooms),
             GroupKey::ThinExterior => Some(Reason::ThinExterior),
             GroupKey::RatingMissing => Some(Reason::RatingMissing),
@@ -104,6 +109,9 @@ pub struct Row {
     pub left: Option<RoomRef>,
     /// The room on its right side.
     pub right: Option<RoomRef>,
+    /// The rooms that share a side of it, when that is the question: empty for every other row.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub disputed: Vec<RoomRef>,
     /// What decided it, for a wall the plan assigns.
     pub matched: Vec<Criterion>,
 }
@@ -143,6 +151,7 @@ impl Card {
                         candidates: Vec::new(),
                         left: a.evidence.left.clone(),
                         right: a.evidence.right.clone(),
+                        disputed: Vec::new(),
                         matched: a.evidence.matched.clone(),
                     });
                 }
@@ -156,6 +165,7 @@ impl Card {
                         candidates: q.candidates.clone(),
                         left: q.left.clone(),
                         right: q.right.clone(),
+                        disputed: q.disputed.clone(),
                         matched: Vec::new(),
                     });
                 }
@@ -182,6 +192,7 @@ fn key_of(reason: Reason) -> GroupKey {
     match reason {
         Reason::UnknownType => GroupKey::UnknownType,
         Reason::SidesUnknown => GroupKey::SidesUnknown,
+        Reason::TwoRooms => GroupKey::TwoRooms,
         Reason::NoRooms => GroupKey::NoRooms,
         Reason::ThinExterior => GroupKey::ThinExterior,
         Reason::RatingMissing => GroupKey::RatingMissing,

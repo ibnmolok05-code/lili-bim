@@ -9,6 +9,8 @@ const TEXT: &[u8] = include_bytes!("../tests/fixtures/extracted.txt");
 const MERGED: &[u8] = include_bytes!("../tests/fixtures/merged.docx");
 /// A specification written by python-docx, a library that writes what Word writes, not XML typed by hand.
 const WORD_REAL: &[u8] = include_bytes!("../tests/fixtures/word-spec.docx");
+/// The same, its header merged across two columns the rows below keep apart.
+const WORD_MERGED_HEADER: &[u8] = include_bytes!("../tests/fixtures/word-merged-header.docx");
 
 #[test]
 fn a_word_document_is_read_into_the_spec_it_names() {
@@ -64,4 +66,13 @@ fn a_specification_written_by_a_word_library_is_read() {
     assert_eq!(spec.assemblies.len(), 3);
     assert_eq!(spec.assemblies[1].fire_rating.as_deref(), Some("EI 60"), "the rating merged over the two external walls");
     assert_eq!(spec.min_exterior_thickness_mm, Some(200.0), "a paragraph after the table is read too");
+}
+
+#[test]
+fn a_specification_whose_header_is_merged_across_two_columns_is_read() {
+    let spec = document::spec(WORD_MERGED_HEADER, "word-merged-header.docx").expect("a document this reads");
+    assert_eq!(spec.assemblies.len(), 2);
+    assert_eq!(spec.assemblies[0].fire_rating.as_deref(), Some("EI 60"));
+    assert_eq!(spec.assemblies[1].fire_rating.as_deref(), Some("EI 30"));
+    assert_eq!(spec.min_exterior_thickness_mm, Some(200.0));
 }

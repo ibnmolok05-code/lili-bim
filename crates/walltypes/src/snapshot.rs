@@ -51,6 +51,11 @@ pub struct Wall {
     /// `None` is no room: the outside, or a space no room was placed in.
     #[serde(default)]
     pub sides: [Option<RoomId>; 2],
+    /// The rooms on one side of it, when the app could not choose between them: two rooms that share the wall, which is
+    /// usually a modelling mistake. The plan asks about the wall and names them (`two_rooms`); it does not pick one and does
+    /// not drop the wall. Empty, the wall's sides are the ones `sides` names.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub sides_disputed: Vec<RoomId>,
 }
 
 /// One room, as the plan needs it.
@@ -132,6 +137,12 @@ impl Snapshot {
             for side in w.sides.iter().flatten() {
                 if !rooms.contains(side) {
                     return Err(Problem::UnknownRoom { wall: w.id, room: *side });
+                }
+            }
+            let mut disputed: BTreeSet<RoomId> = BTreeSet::new();
+            for room in &w.sides_disputed {
+                if !rooms.contains(room) || !disputed.insert(*room) {
+                    return Err(Problem::UnknownRoom { wall: w.id, room: *room });
                 }
             }
         }
