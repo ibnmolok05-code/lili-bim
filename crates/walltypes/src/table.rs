@@ -126,6 +126,7 @@ impl std::error::Error for Problem {}
 const COLUMNS: &[(&str, &[&str])] = &[
     ("code", &["code", "mark", "type", "type code", "assembly", "assembly code"]),
     ("name", &["name", "description", "title", "assembly name"]),
+    ("source", &["source", "reference", "ref", "clause", "section", "where from"]),
     ("exterior", &["exterior", "external", "side", "walls", "where"]),
     ("fire", &["fire", "fire rating", "rating", "fire resistance", "fr", "resistance"]),
     ("spaces", &["space", "spaces", "use", "uses", "room", "rooms"]),
@@ -208,6 +209,7 @@ pub fn read(lines: &[String]) -> Result<Spec, Problem> {
 fn row(number: usize, cells: &[String], columns: &[&'static str]) -> Result<Assembly, Problem> {
     let mut code = String::new();
     let mut name = String::new();
+    let mut source = None;
     let mut exterior = None;
     let mut fire_rating = None;
     let mut spaces: Vec<String> = Vec::new();
@@ -217,6 +219,11 @@ fn row(number: usize, cells: &[String], columns: &[&'static str]) -> Result<Asse
         match *column {
             "code" => code = text(number, cell)?,
             "name" => name = text(number, cell)?,
+            "source" => {
+                if !cell.trim().is_empty() {
+                    source = Some(text(number, cell)?);
+                }
+            }
             "exterior" => exterior = exterior_of(number, cell)?,
             "fire" => {
                 let rating = cell.trim();
@@ -244,7 +251,7 @@ fn row(number: usize, cells: &[String], columns: &[&'static str]) -> Result<Asse
     if code.is_empty() {
         return Err(Problem::EmptyCode { line: number });
     }
-    Ok(Assembly { code, name, exterior, fire_rating, spaces, layers, thickness_mm })
+    Ok(Assembly { code, name, source, exterior, fire_rating, spaces, layers, thickness_mm })
 }
 
 /// An exterior cell: `Some(true)`, `Some(false)`, or neither.

@@ -24,7 +24,9 @@ fn main() -> ExitCode {
             for assembly in &spec.assemblies {
                 let layers: Vec<String> =
                     assembly.layers.iter().map(|l| format!("{:?} {} {}mm", l.function, l.material, l.thickness_mm)).collect();
-                println!("{}  {}  {}mm  {}", assembly.code, assembly.name, assembly.thickness(), layers.join(" / "));
+                let source = assembly.source.as_deref().map(|s| format!("   [from {s}]")).unwrap_or_default();
+                let rating = assembly.fire_rating.as_deref().map(|r| format!("  {r}")).unwrap_or_default();
+                println!("{}  {}  {}mm{rating}  {}{source}", assembly.code, assembly.name, assembly.thickness(), layers.join(" / "));
             }
             println!("min exterior thickness: {:?}", spec.min_exterior_thickness_mm);
             println!("fire rating parameter: {:?}", spec.fire_rating_parameter);

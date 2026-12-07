@@ -65,6 +65,8 @@ mod plan_tests;
 #[cfg(test)]
 mod snapshot_tests;
 #[cfg(test)]
+mod spec_source_tests;
+#[cfg(test)]
 mod table_tests;
 #[cfg(test)]
 mod text_tests;

@@ -1,0 +1,11 @@
+Code	Name	Source	Fire rating	Layers
+CON-SIL-090	Concrete wall, siliceous aggregate, 90 mm	§12.4 Table 12.1 (p. 408)	1 hr	90 concrete siliceous structure
+CON-SIL-110	Concrete wall, siliceous aggregate, 110 mm	§12.4 Table 12.1 (p. 408)	1.5 hr	110 concrete siliceous structure
+CON-SIL-125	Concrete wall, siliceous aggregate, 125 mm	§12.4 Table 12.1 (p. 408)	2 hr	125 concrete siliceous structure
+CON-SIL-160	Concrete wall, siliceous aggregate, 160 mm	§12.4 Table 12.1 (p. 408)	3 hr	160 concrete siliceous structure
+CON-SIL-180	Concrete wall, siliceous aggregate, 180 mm	§12.4 Table 12.1 (p. 408)	4 hr	180 concrete siliceous structure
+CON-LGT-065	Concrete wall, lightweight aggregate, 65 mm	§12.4 Table 12.1 (p. 408)	1 hr	65 concrete lightweight structure
+CON-LGT-080	Concrete wall, lightweight aggregate, 80 mm	§12.4 Table 12.1 (p. 408)	1.5 hr	80 concrete lightweight structure
+CON-LGT-090	Concrete wall, lightweight aggregate, 90 mm	§12.4 Table 12.1 (p. 408)	2 hr	90 concrete lightweight structure
+CON-LGT-110	Concrete wall, lightweight aggregate, 110 mm	§12.4 Table 12.1 (p. 408)	3 hr	110 concrete lightweight structure
+CON-LGT-130	Concrete wall, lightweight aggregate, 130 mm	§12.4 Table 12.1 (p. 408)	4 hr	130 concrete lightweight structure

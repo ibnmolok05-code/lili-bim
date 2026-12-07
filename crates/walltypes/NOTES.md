@@ -75,6 +75,16 @@ asks about it (`sides_unknown`) instead of dropping it: every wall the model has
 Not connected yet: nothing turns a project's walls and room boundaries into `Segment`s and `Ring`s, and no test here runs
 it against a real project's geometry, only against squares written by hand.
 
+## The example spec, and where each rule comes from
+
+`specs/site-supervision.txt` is a spec this crate reads, and `SPEC-SOURCES.md` says where every assembly in it comes from:
+the Site Supervision handbook's §12.4, Table 12.1, page 408, which reproduces ACI 216.1-97's minimum equivalent thickness
+for singular-layer concrete walls by aggregate type and fire rating. An assembly now carries a `source`, read from a
+`Source` column, so the citation travels with it into the plan. Two rules the book gives are deliberately not encoded, and
+`SPEC-SOURCES.md` says why for each: §3.3.6's protection of a membrane names no criterion and would fit every wall, and
+§3.3.1's 4 to 5 mm membrane is a range, not a number a wall can be held to. Interior partitions are not in the book at all,
+so no interior assembly is invented.
+
 ## The fire rating
 
 The model has no fire rating field and this crate does not add one: the project file format stays as it is. A rating is a

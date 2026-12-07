@@ -62,6 +62,10 @@ pub struct Assembly {
     /// Its name as the spec writes it, for the person reading the plan.
     #[serde(default)]
     pub name: String,
+    /// Where the spec takes it from: a section, a table, a page, as the document writes them. The plan carries it so a
+    /// person can check an assembly against the rule it came from.
+    #[serde(default)]
+    pub source: Option<String>,
     /// `Some(true)` an exterior wall's, `Some(false)` an interior one's, `None` either.
     #[serde(default)]
     pub exterior: Option<bool>,
@@ -135,6 +139,9 @@ impl Spec {
             }
             text(&a.code, "an assembly's code")?;
             text(&a.name, "an assembly's name")?;
+            if let Some(source) = &a.source {
+                text(source, "an assembly's source")?;
+            }
             if !seen.insert(a.code.as_str()) {
                 return Err(Problem::DuplicateCode(a.code.clone()));
             }
