@@ -46,6 +46,7 @@ mod plan;
 mod snapshot;
 mod spec;
 
+pub mod document;
 pub mod docx;
 pub mod geometry;
 pub mod table;
@@ -53,6 +54,8 @@ pub mod text;
 
 #[cfg(test)]
 mod card_tests;
+#[cfg(test)]
+mod document_tests;
 #[cfg(test)]
 mod docx_tests;
 #[cfg(test)]

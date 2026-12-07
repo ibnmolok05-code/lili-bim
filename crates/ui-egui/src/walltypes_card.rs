@@ -18,6 +18,18 @@ use egui::{Align, Button, CollapsingHeader, Grid, Layout, RichText, ScrollArea, 
 
 use crate::lang::{t, tf};
 
+/// A document the crate would not read, drawn where a person chose the file: what happened, and what to hand over instead.
+/// The app shows this from the dialog that opens a specification, so a person learns a PDF is not read yet from the place
+/// they handed one over, not from a plan that never appeared.
+pub fn refusal(ui: &mut Ui, problem: &bimcraft_walltypes::document::Problem) {
+    ui.label(RichText::new(t("The specification was not read.")).strong());
+    let advice = problem.advice();
+    if !advice.is_empty() {
+        ui.label(t(advice));
+    }
+    ui.label(RichText::new(problem.to_string()).weak());
+}
+
 /// What a person asks for from the card.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Request {

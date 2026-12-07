@@ -44,6 +44,9 @@ assembly; that is also what makes a question useful.
 
 ## What the app owes this crate
 
+- What a person can hand over today: `document::spec` takes a file's bytes and its name and reads a `.docx`, a `.txt` or a
+  `.md`. A `.pdf` is refused with `pdf_not_read` and advice to hand over the Word document or a text export; the card's
+  `refusal` draws that where the file was chosen.
 - The PDF: `docx` reads a Word document, `text` reads plain text, and `table` reads the assembly table out of either. A PDF
   has no reader here. Bunyan's PDF reader (`src/Core/Extraction/DocumentReader.cs`, `PageText`) rebuilds each line from the
   words' bounding boxes with PdfPig and joins the words of a line with single spaces: right for prose, and it loses what a

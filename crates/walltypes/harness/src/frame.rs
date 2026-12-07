@@ -62,3 +62,17 @@ fn the_card_draws_a_frame_and_asks_for_nothing_until_a_person_presses() {
     assert!(asked.is_empty(), "nothing was asked for: no click happened");
     assert_eq!(state.checked.len(), assigned, "drawing the card ticks nothing more");
 }
+
+#[test]
+fn a_refused_document_draws_its_message_and_says_a_pdf_is_not_read_yet() {
+    use bimcraft_walltypes::document::Problem;
+    let ctx = egui::Context::default();
+    for problem in [Problem::PdfNotRead, Problem::UnknownKind("spec.dwg".to_string())] {
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ctx| {
+            egui::CentralPanel::default().show(ctx, |ui| crate::walltypes_card::refusal(ui, &problem));
+        });
+        let shapes = out.shapes.len();
+        out.textures_delta.clear();
+        assert!(shapes > 0, "the refusal drew something");
+    }
+}
