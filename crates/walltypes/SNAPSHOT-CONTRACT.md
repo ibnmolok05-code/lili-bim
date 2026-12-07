@@ -32,7 +32,8 @@ contract leaves open becomes either a question in the plan or a refusal, and nev
 | `level` | `Model::level(wall.level)` (`model.rs:6151`), `Level::name` | the level's name, not its `Guid` | `""`. The plan groups by it and never compares it to anything. |
 | `room_bounding` | `Wall::room_bounding` | `bool`, `true` unless the model turned it off | `true` is the model's own default, so an older file is right without it. |
 | `fire_rating` | `wall.params[spec.fire_rating_parameter]` | the parameter's value as text | `null`. The plan then asks `rating_missing` for a wall whose assembly carries a rating. It does not read the rating from anywhere else: the model has no fire-rating field and this crate adds none. |
-| `sides` | see below | `[left, right]`, each a room id or `null` | `[null, null]` only when the wall truly has no room on either side. |
+| `sides_known` | whether the app could work the sides out, see below | `bool`, `true` unless the app says otherwise | `true` is the default, so a snapshot that says nothing knows its sides. |
+| `sides` | see below | `[left, right]`, each a room id or `null` | `[null, null]` only when the wall truly has no room on either side, or when `sides_known` is `false`. |
 
 `Wall::start`, `Wall::end`, `Wall::arc` and `Wall::location` are not in the snapshot: they are only how the app works out
 `sides`, below.
@@ -65,13 +66,17 @@ assembly the project cannot make.
    are what the model gives: `Model::room_bound(&room, at)` (`model.rs:9101`) returns a `Region` whose `outer` ring is
    `Vec<P2>`, and `at` is `model.room_area` unless the project says otherwise. Pass `Region::outer`; the holes do not
    matter to a side. The winding of a ring does not matter: the function reads it.
-3. **Neither works.** Then do not write `[null, null]`: that says the wall has no room on either side, which is a fact, and
-   this is not one. Leave the wall out of the snapshot and tell the person which walls were left out and why. A wall the
-   snapshot never mentions is a wall the plan cannot get wrong.
+3. **Neither works.** Then hand the wall with `"sides_known": false` and `"sides": [null, null]`, and keep it in the
+   snapshot: the plan asks about that wall with the reason `sides_unknown`, naming it, and it is counted with the other
+   walls. Never drop the wall and never write `[null, null]` with `sides_known` left `true`: that would say the wall has no
+   room on either side, which is a fact, and this is not one.
 
 `geometry::sides` refuses, and the app must pass the refusal on rather than work around it: a wall of no length, a ring of
 fewer than three points or of no area, and a side that two rooms share (it names the wall and both rooms). A side two rooms
 share is usually a modelling mistake and is worth a person's eye.
+
+`sides_unknown` is a different question from `no_rooms`: the first says the app could not read the wall, the second says it
+read it and found no room on either side. Both keep the wall in the plan.
 
 **Curved walls.** A wall with `arc != 0` is an arc, and `geometry::sides` reads straight segments only: its two points are a
 chord, and a room that meets the curve but not the chord would be missed, and one that meets the chord but not the curve

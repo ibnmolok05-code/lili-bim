@@ -19,6 +19,8 @@ pub enum GroupKey {
     Assigned,
     /// The walls whose type the project lacks.
     UnknownType,
+    /// The walls whose sides could not be worked out.
+    SidesUnknown,
     /// The walls with no room on either side.
     NoRooms,
     /// The exterior walls thinner than the spec allows.
@@ -34,9 +36,10 @@ pub enum GroupKey {
 impl GroupKey {
     /// Every key, in the order the card shows them: the assignments first, then the questions in the order the plan
     /// asks them.
-    pub const ORDER: [GroupKey; 7] = [
+    pub const ORDER: [GroupKey; 8] = [
         GroupKey::Assigned,
         GroupKey::UnknownType,
+        GroupKey::SidesUnknown,
         GroupKey::NoRooms,
         GroupKey::ThinExterior,
         GroupKey::RatingMissing,
@@ -49,6 +52,7 @@ impl GroupKey {
         match self {
             GroupKey::Assigned => "assigned",
             GroupKey::UnknownType => Reason::UnknownType.code(),
+            GroupKey::SidesUnknown => Reason::SidesUnknown.code(),
             GroupKey::NoRooms => Reason::NoRooms.code(),
             GroupKey::ThinExterior => Reason::ThinExterior.code(),
             GroupKey::RatingMissing => Reason::RatingMissing.code(),
@@ -62,6 +66,7 @@ impl GroupKey {
         match self {
             GroupKey::Assigned => None,
             GroupKey::UnknownType => Some(Reason::UnknownType),
+            GroupKey::SidesUnknown => Some(Reason::SidesUnknown),
             GroupKey::NoRooms => Some(Reason::NoRooms),
             GroupKey::ThinExterior => Some(Reason::ThinExterior),
             GroupKey::RatingMissing => Some(Reason::RatingMissing),
@@ -176,6 +181,7 @@ impl Card {
 fn key_of(reason: Reason) -> GroupKey {
     match reason {
         Reason::UnknownType => GroupKey::UnknownType,
+        Reason::SidesUnknown => GroupKey::SidesUnknown,
         Reason::NoRooms => GroupKey::NoRooms,
         Reason::ThinExterior => GroupKey::ThinExterior,
         Reason::RatingMissing => GroupKey::RatingMissing,

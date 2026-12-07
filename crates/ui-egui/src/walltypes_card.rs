@@ -113,6 +113,7 @@ fn group_label(key: GroupKey) -> &'static str {
     match key {
         GroupKey::Assigned => t("Assign"),
         GroupKey::UnknownType => t("Type the project does not have"),
+        GroupKey::SidesUnknown => t("Rooms on its sides unknown"),
         GroupKey::NoRooms => t("No room on either side"),
         GroupKey::ThinExterior => t("Exterior wall thinner than the specification"),
         GroupKey::RatingMissing => t("No fire rating"),

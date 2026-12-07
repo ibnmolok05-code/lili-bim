@@ -269,3 +269,34 @@ fn a_snapshot_naming_a_room_it_does_not_hold_is_refused() {
     assert_eq!(e, SnapProblem::UnknownRoom { wall: 1, room: 99 });
     assert_eq!(e.code(), "unknown_room");
 }
+
+#[test]
+fn a_wall_whose_sides_could_not_be_worked_out_is_a_question_and_stays_in_the_plan() {
+    let s = snap(json!({
+        "wall_types": ["INT-120"],
+        "rooms": [room(11, "Office 1", "office")],
+        "walls": [{"id": 8, "type_name": "INT-120", "thickness_mm": 120.0, "level": "L1",
+                   "sides_known": false, "sides": [null, null]}]
+    }));
+    let p = plan(&spec(four_assemblies()), &s);
+    let Entry::Question(q) = entry_of(&p, 8) else { panic!("asked, not dropped") };
+    assert_eq!(q.reason, Reason::SidesUnknown);
+    assert_eq!(p.totals.walls, 1, "the wall is in the plan");
+    assert_eq!(p.totals.questions, 1);
+    assert_eq!(p.walls_asked(Reason::SidesUnknown), vec![8], "and it is named");
+}
+
+#[test]
+fn a_wall_of_unknown_sides_is_asked_about_before_one_of_no_rooms() {
+    let s = snap(json!({
+        "walls": [
+            {"id": 9, "type_name": "INT-120", "thickness_mm": 120.0, "sides_known": false, "sides": [null, null]},
+            {"id": 10, "type_name": "INT-120", "thickness_mm": 120.0, "sides": [null, null]}
+        ]
+    }));
+    let p = plan(&spec(four_assemblies()), &s);
+    let Entry::Question(unknown) = entry_of(&p, 9) else { panic!("asked") };
+    let Entry::Question(none) = entry_of(&p, 10) else { panic!("asked") };
+    assert_eq!(unknown.reason, Reason::SidesUnknown, "a wall we could not read is not a wall with no rooms");
+    assert_eq!(none.reason, Reason::NoRooms);
+}

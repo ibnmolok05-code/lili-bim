@@ -78,6 +78,9 @@ pub struct Assignment {
 pub enum Reason {
     /// The wall's type is not one the project has.
     UnknownType,
+    /// The app could not work out the rooms on the wall's sides, so nothing here says what the wall is. The wall is
+    /// asked about, never dropped: a person sees every wall the model has.
+    SidesUnknown,
     /// No room on either side, so nothing says what the wall is.
     NoRooms,
     /// An exterior wall thinner than the spec allows: the model may not be saying what it is.
@@ -95,6 +98,7 @@ impl Reason {
     pub fn code(self) -> &'static str {
         match self {
             Reason::UnknownType => "unknown_type",
+            Reason::SidesUnknown => "sides_unknown",
             Reason::NoRooms => "no_rooms",
             Reason::ThinExterior => "thin_exterior",
             Reason::RatingMissing => "rating_missing",

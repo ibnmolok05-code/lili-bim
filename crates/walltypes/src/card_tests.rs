@@ -122,3 +122,19 @@ fn rows_are_by_wall_id_within_a_group() {
     let ids: Vec<u64> = assigned.rows.iter().map(|r| r.wall).collect();
     assert_eq!(ids, vec![101, 102, 103, 104, 105]);
 }
+
+#[test]
+fn a_wall_of_unknown_sides_has_its_own_group_and_is_not_in_the_assignments() {
+    let s = snap(json!({
+        "wall_types": ["INT-120"],
+        "walls": [{"id": 5, "type_name": "INT-120", "thickness_mm": 120.0, "level": "L1",
+                   "sides_known": false, "sides": [null, null]}]
+    }));
+    let p = plan(&spec(two_assemblies()), &s);
+    let c = Card::of(&p);
+    let group = c.group(GroupKey::SidesUnknown).expect("the group is there");
+    assert_eq!(group.rows.len(), 1);
+    assert_eq!(group.rows[0].wall, 5);
+    assert!(c.group(GroupKey::Assigned).is_none(), "nothing is assigned for a wall nobody can read");
+    assert_eq!(c.summary.walls, 1, "and it is still counted");
+}

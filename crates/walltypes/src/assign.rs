@@ -37,6 +37,9 @@ fn one(spec: &Spec, snap: &Snapshot, w: &Wall) -> Entry {
     if snap.has_type(&w.type_name) == Some(false) {
         return ask(w, Reason::UnknownType, Vec::new(), &left, &right);
     }
+    if !w.sides_known {
+        return ask(w, Reason::SidesUnknown, Vec::new(), &left, &right);
+    }
     let exterior = match (&left, &right) {
         (Some(_), Some(_)) => false,
         (None, None) => return ask(w, Reason::NoRooms, Vec::new(), &left, &right),

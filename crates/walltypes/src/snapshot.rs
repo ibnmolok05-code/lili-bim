@@ -43,6 +43,10 @@ pub struct Wall {
     /// Its fire rating, read from the spec's parameter when the project keeps one.
     #[serde(default)]
     pub fire_rating: Option<String>,
+    /// Whether `sides` says what the app knows, or is empty because the app could not work the sides out. `false`, the
+    /// plan asks about the wall (`sides_unknown`) and never drops it.
+    #[serde(default = "yes")]
+    pub sides_known: bool,
     /// The room on each side, `[left, right]`. A wall's left is its exterior side, as the model's own walls have it.
     /// `None` is no room: the outside, or a space no room was placed in.
     #[serde(default)]

@@ -63,7 +63,8 @@ bounding. `geometry` works it out from the plan instead: a room is on a side of 
 along the wall, on that side, overlapping it for more than the tolerance. Left and right follow the wall's own direction,
 from its first point to its second, and do not depend on the order the rooms are given in or the direction their rings are
 written in. It refuses a wall of no length, a ring of fewer than three points or of no area, and a side that two rooms
-share, rather than choosing.
+share, rather than choosing. A wall whose sides the app could not work out is handed with `sides_known: false` and the plan
+asks about it (`sides_unknown`) instead of dropping it: every wall the model has appears in the plan.
 
 Not connected yet: nothing turns a project's walls and room boundaries into `Segment`s and `Ring`s, and no test here runs
 it against a real project's geometry, only against squares written by hand.

@@ -63,3 +63,13 @@ fn the_defaults_are_the_models_own() {
     assert_eq!(snap.walls[0].fire_rating, None);
     assert!(snap.wall_types.is_empty(), "unknown types mean no wall is questioned for its type");
 }
+
+#[test]
+fn a_walls_sides_are_known_unless_the_app_says_otherwise() {
+    let json = r#"{"walls": [{"id": 1, "thickness_mm": 100.0}]}"#;
+    let snap = Snapshot::read(json).expect("a snapshot of one bare wall");
+    assert!(snap.walls[0].sides_known, "a snapshot that says nothing knows its sides");
+    let json = r#"{"walls": [{"id": 1, "thickness_mm": 100.0, "sides_known": false}]}"#;
+    let snap = Snapshot::read(json).expect("a snapshot that says it could not work them out");
+    assert!(!snap.walls[0].sides_known);
+}
