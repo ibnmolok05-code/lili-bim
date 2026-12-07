@@ -21,9 +21,13 @@
 //!
 //! A specification arrives as a document, not as JSON. [`docx`] reads a Word document's text, its paragraphs and its table
 //! rows, and [`table`] reads an assembly table from that text into a [`Spec`]; both refuse rather than guess, naming the
-//! line and the cell they could not read. Still owed: a PDF, which this does not read (Bunyan extracts PDF text, with a
-//! reader that is tested, and a Gemini path that has never run against real Gemini), and the extraction of a
-//! specification whose table does not follow [`table`]'s grammar.
+//! line and the cell they could not read. [`text`] turns a document's plain text into the same lines, for text that comes
+//! from anywhere else.
+//!
+//! Still owed: a PDF. This reads none, and Bunyan's PDF reader rebuilds a line by joining its words with spaces, so a
+//! table's cell boundaries are gone before [`table`] could see them: reading a PDF's assembly table needs the word boxes
+//! clustered into columns, which is new work in neither repository. Also owed: the extraction of a specification whose table
+//! does not follow [`table`]'s grammar.
 //!
 //! The core's building codes carry a fire category with no architectural data behind it yet: `crates/core/src/codes.rs`
 //! names fire resistance by element, compartments and separation, and no section in
@@ -45,6 +49,7 @@ mod spec;
 pub mod docx;
 pub mod geometry;
 pub mod table;
+pub mod text;
 
 #[cfg(test)]
 mod card_tests;
@@ -58,6 +63,8 @@ mod plan_tests;
 mod snapshot_tests;
 #[cfg(test)]
 mod table_tests;
+#[cfg(test)]
+mod text_tests;
 
 pub use assign::plan;
 pub use card::{Card, Group, GroupKey, Row, Summary};

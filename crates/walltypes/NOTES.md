@@ -44,9 +44,12 @@ assembly; that is also what makes a question useful.
 
 ## What the app owes this crate
 
-- The PDF: `docx` reads a Word document and `table` reads its assembly table, but a specification that arrives as a PDF
-  has no reader here. Bunyan extracts PDF text (its TXT, DOCX and PDF-text readers are tested; its Gemini path has never run
-  against real Gemini), so the route is to reuse that extraction and hand the lines to `table::read`.
+- The PDF: `docx` reads a Word document, `text` reads plain text, and `table` reads the assembly table out of either. A PDF
+  has no reader here. Bunyan's PDF reader (`src/Core/Extraction/DocumentReader.cs`, `PageText`) rebuilds each line from the
+  words' bounding boxes with PdfPig and joins the words of a line with single spaces: right for prose, and it loses what a
+  table needs, because a row's cells come out as one line of words with no boundary between them. So handing Bunyan's text
+  to `table::read` cannot read a PDF's assembly table. To do it, the extractor has to keep the word boxes it already has and
+  cluster them into columns; that is new work, and it is in neither Bunyan nor this crate.
 - The specification whose table is not the one `table` reads: the columns by name, the layers written
   `<thickness> <material> <function>` separated by `;`. Anything else is refused with its line and its cell, which is the
   right answer for a machine and the wrong one for a person holding a real document. Reading those is the extraction work
