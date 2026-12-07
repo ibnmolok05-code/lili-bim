@@ -125,6 +125,7 @@ mod typeprops;
 mod underlay;
 mod updates;
 mod view_worker;
+mod walltypes;
 pub mod walltypes_card;
 pub mod window;
 mod workplane;
@@ -684,6 +685,8 @@ pub struct BimApp {
     pub system_title_bar: bool,
     /// Manage > Classification Manager, while it's open.
     classification: Option<classification::ClassificationManager>,
+    /// Manage > Wall Types, while it's open: the specification it read and the plan a person reviews.
+    walltypes: Option<walltypes::WallTypes>,
     /// The active view, which takes the tools: a tab of `views`, or one of `floating`.
     pub sheet: Sheet,
     pub tool: Tool,
@@ -1876,6 +1879,7 @@ impl BimApp {
             own_title_bar: false,
             system_title_bar: false,
             classification: None,
+            walltypes: None,
             sheet: first,
             tool: Tool::Modify,
             selection: Vec::new(),
@@ -6075,6 +6079,13 @@ impl BimApp {
             if big_button(ui, Icon::Classify, "Classification Manager", self.classification.is_some(), tip).clicked() {
                 self.open_classification();
             }
+            // A specification read into a type for every wall, reviewed before anything changes.
+            let tip = msg!(
+                "Wall Types (WT): read a project specification and plan a type for every wall from the rooms on its sides, a person reviewing every wall before it changes"
+            );
+            if big_button(ui, Icon::Wall, "Wall Types", self.walltypes.is_some(), tip).clicked() {
+                self.open_walltypes(ui.ctx());
+            }
         });
         // Revit's Project Location: where the project stands (a model is linked from Insert > Link).
         panel(ui, msg!("Project Location"), |ui| {
@@ -7839,6 +7850,7 @@ impl BimApp {
         self.snaps_window(ctx);
         self.parameters_window(ctx);
         self.classification_window(ctx);
+        self.walltypes_window(ctx);
         self.new_schedule_window(ctx);
         self.schedule_window(ctx);
         self.graphics_window(ctx);

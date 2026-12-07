@@ -114,8 +114,9 @@ A snapshot that is refused is not half used: the app shows the refusal and the p
 
 ## What this contract does not cover
 
-- **The apply step.** `Request::Apply` returns the walls a person ticked; the app runs the `type` command once per wall and
-  nothing else. This crate has no session and no writer.
+- **The apply step.** `Request::Apply` returns the walls a person ticked; the app runs the `modify` command once per wall,
+  with the assembly's code as the wall type's name, and nothing else. A wall whose assembly the project has no type for is
+  not touched: the app counts those before anything is ticked and says which codes are missing. This crate has no session and no writer.
 - **The fire rating parameter's existence.** A spec that names a parameter the project does not keep makes every wall's
   `fire_rating` `null`, and the plan asks. That is the intended answer, not a bug.
 - **Language.** Every value here is the model's own text. Nothing in this crate is translated; the app renders its codes in

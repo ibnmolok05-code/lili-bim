@@ -2,7 +2,7 @@
 //! question it raises instead of guessing.
 //!
 //! The card changes nothing. A person ticks the walls they agree with and the card hands back what they ticked; the app
-//! gives those walls the type, one `type` command each, and nothing else. There is no path from this file to a model.
+//! gives those walls the type, one `modify` command each, and nothing else. There is no path from this file to a model.
 //!
 //! **Compiled on its own, never inside the app.** `bimcraft-core` cannot be built on the machine this was written on: its
 //! `rustc` is killed with SIGKILL at about 1.8 GB. So this file is checked by a stand-alone harness that compiles it against

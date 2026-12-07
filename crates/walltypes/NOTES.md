@@ -60,7 +60,8 @@ assembly; that is also what makes a question useful.
 - The snapshot: for each wall, the room on each side, its type name, thickness, level, room bounding, and the fire rating
   read from the parameter the spec names; and the project's wall type names. `SNAPSHOT-CONTRACT.md` is the contract for it,
   field by field, with where each value comes from in the model, its unit, and what to do when it is missing.
-- The apply step: the `type` command, one wall at a time, for the walls a person approved, and nothing else.
+- The apply step: the `modify` command, one wall at a time, for the walls a person approved, and nothing else: `modify`
+  takes the wall's new type by name, which is the assembly's code. It is written now, in `crates/ui-egui/src/walltypes.rs`.
 
 ## The rooms on both sides
 
@@ -109,10 +110,28 @@ through `#[path]`, and stands in for the app's `lang` (`t` and `tf`, English in,
 that the card asks for nothing until a person presses something. That proves the file compiles and draws. It does not prove
 it compiles inside `bimcraft-ui-egui`, and no screen has shown it.
 
+## The app: Manage > Wall Types
+
+`crates/ui-egui/src/walltypes.rs` is the wiring: a ribbon button, a file dialog for the specification, the snapshot read
+from the open project, the card, and the `modify` command for each wall a person ticked. It is **written, never compiled**,
+like the card inside the app: nothing in `crates/ui-egui` builds on the machine this was written on. `BUILD-WINDOWS.md`
+says what to run on a Windows machine and what to look at, and `build.cmd` at the repository's root runs it.
+
+What the wiring decides, so it can be checked by reading it:
+
+- A wall's id in the snapshot is the model's own element id, so a ticked list names walls the project still has; a wall that
+  has left the project is counted and not touched, and the person is told.
+- The sides are worked out a level at a time, because `geometry::sides` compares one flat plan and a project is not flat.
+- A level whose rooms have no boundary, a curved wall, and a refusal from `geometry::sides` leave their walls with
+  `sides_known: false`: the plan asks about them and no wall is dropped.
+- An assembly the project has no wall type for is counted before anything is ticked and named in the dialog; those walls are
+  not applied, because a command would fail one wall at a time.
+
 ## Not run
 
 No workspace build and no workspace test: this crate is proven by its own tests on hand-built snapshots, and the card by the
-stand-alone check above. No app wiring, no window, no real project.
+stand-alone check above. The app wiring has not been compiled at all, no window has shown the card, and no real project has
+been read.
 
 The document reader has been through two Word documents written for its tests (`tests/fixtures/make.py` writes them), not
 through a real specification. It has not read a PDF at all.
