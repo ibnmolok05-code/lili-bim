@@ -1,6 +1,6 @@
 //! The geometry's tests: which room is on which side, and what it refuses to decide.
 
-use crate::geometry::{Problem, Ring, Segment, Sides, sides};
+use crate::geometry::{Problem, Ring, Segment, Sides, could_change, sides, unreadable_rings};
 
 const TOL: f64 = 1.0;
 
@@ -93,4 +93,45 @@ fn the_sides_come_out_for_every_wall_in_wall_id_order() {
     let walls = [Segment { wall: 2, a: [0.0, 0.0], b: [1000.0, 0.0] }, Segment { wall: 1, a: [0.0, 0.0], b: [0.0, 1000.0] }];
     let all = sides(&walls, &[left_room(11), right_room(12)], TOL).expect("a plan this reads");
     assert_eq!(all.keys().copied().collect::<Vec<u64>>(), vec![1, 2]);
+}
+
+#[test]
+fn a_wall_handed_as_two_chords_has_the_rooms_of_both() {
+    // The two halves of one wall, as an arc comes: one id, two segments.
+    let halves = [Segment { wall: 7, a: [0.0, 0.0], b: [0.0, 500.0] }, Segment { wall: 7, a: [0.0, 500.0], b: [0.0, 1000.0] }];
+    let all = sides(&halves, &[left_room(11), right_room(12)], TOL).expect("a plan this reads");
+    assert_eq!(all.get(&7), Some(&Sides { left: Some(11), right: Some(12) }), "both chords agree, so the wall has them");
+    assert_eq!(all.len(), 1, "one entry for the one wall");
+}
+
+#[test]
+fn chords_that_disagree_about_a_side_are_refused() {
+    // The second chord has a room of its own on the left: an arc through two rooms is not one wall's side.
+    let other = Ring { room: 13, points: vec![[-500.0, 500.0], [0.0, 500.0], [0.0, 1000.0], [-500.0, 1000.0]] };
+    let halves = [Segment { wall: 7, a: [0.0, 0.0], b: [0.0, 500.0] }, Segment { wall: 7, a: [0.0, 500.0], b: [0.0, 1000.0] }];
+    assert_eq!(
+        sides(&halves, &[left_room(11), other], TOL),
+        Err(Problem::TwoRooms { wall: 7, rooms: vec![11, 13] }),
+        "this does not choose between the rooms its chords name"
+    );
+}
+
+#[test]
+fn a_room_with_no_readable_ring_is_named_and_the_others_still_read() {
+    let short = Ring { room: 31, points: vec![[0.0, 0.0], [10.0, 0.0]] };
+    let flat = Ring { room: 32, points: vec![[0.0, 0.0], [10.0, 0.0], [20.0, 0.0]] };
+    let rings = [short, flat, left_room(11), right_room(12)];
+    let unreadable = unreadable_rings(&rings, TOL);
+    assert_eq!(unreadable, vec![31, 32], "named, not refused");
+    let readable: Vec<Ring> = rings.into_iter().filter(|r| !unreadable.contains(&r.room)).collect();
+    assert_eq!(sides(&[wall()], &readable, TOL).expect("a plan this reads").get(&7), Some(&Sides { left: Some(11), right: Some(12) }));
+}
+
+#[test]
+fn a_wall_with_a_room_on_both_sides_is_not_at_risk_from_a_missing_ring() {
+    let mut all = std::collections::BTreeMap::new();
+    all.insert(1, Sides { left: Some(11), right: Some(12) });
+    all.insert(2, Sides { left: None, right: Some(12) });
+    all.insert(3, Sides { left: None, right: None });
+    assert_eq!(could_change(&all), vec![2, 3], "only the walls with a side no room was found on");
 }

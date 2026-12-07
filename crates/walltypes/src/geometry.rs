@@ -8,6 +8,15 @@
 //! that two rooms share are problems, not answers. Which side is left and which is right follows the wall's own direction,
 //! from its first point to its second, and does not depend on the order the rings are given in or on the direction a ring
 //! is written in.
+//!
+//! A wall may be handed as several segments: its chords, when it is curved. They carry the wall's one id, and the rooms
+//! found along them are gathered per wall, so an arc's sides are the sides of its chords. Chords that disagree about a side
+//! are a [`Problem::TwoRooms`], the same as two rooms along a straight wall: this does not choose.
+//!
+//! A room whose ring cannot be read (too few points, or no area) stops nothing by itself: [`unreadable_rings`] names it, the
+//! app drops that ring, and [`could_change`] says which walls a missing ring could still change. A wall with a room on both
+//! sides is known whatever the missing rooms are; a wall with a side empty could have the missing room there, and the app
+//! hands it over with `sides_known: false` rather than calling that side the outside.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
@@ -92,7 +101,8 @@ impl fmt::Display for Problem {
 
 impl std::error::Error for Problem {}
 
-/// The room on each side of every wall, in wall id order.
+/// The room on each side of every wall, in wall id order. Several segments of one wall are its chords, and their rooms are
+/// gathered per wall; chords that disagree about a side are refused.
 pub fn sides(walls: &[Segment], rings: &[Ring], tolerance_mm: f64) -> Result<BTreeMap<WallId, Sides>, Problem> {
     let mut rings_of: Vec<(RoomId, Vec<Point>, bool)> = Vec::with_capacity(rings.len());
     for ring in rings {
@@ -105,7 +115,8 @@ pub fn sides(walls: &[Segment], rings: &[Ring], tolerance_mm: f64) -> Result<BTr
         }
         rings_of.push((ring.room, ring.points.clone(), area > 0.0));
     }
-    let mut out = BTreeMap::new();
+    let mut left: BTreeMap<WallId, BTreeSet<RoomId>> = BTreeMap::new();
+    let mut right: BTreeMap<WallId, BTreeSet<RoomId>> = BTreeMap::new();
     for wall in walls {
         let length = distance(wall.a, wall.b);
         if length <= tolerance_mm {
@@ -113,28 +124,51 @@ pub fn sides(walls: &[Segment], rings: &[Ring], tolerance_mm: f64) -> Result<BTr
         }
         let d = [(wall.b[0] - wall.a[0]) / length, (wall.b[1] - wall.a[1]) / length];
         let left_normal = [-d[1], d[0]];
-        let mut left: BTreeSet<RoomId> = BTreeSet::new();
-        let mut right: BTreeSet<RoomId> = BTreeSet::new();
+        let mut here_left: BTreeSet<RoomId> = BTreeSet::new();
+        let mut here_right: BTreeSet<RoomId> = BTreeSet::new();
         for (room, points, counter_clockwise) in &rings_of {
             match touches(wall, d, length, points, tolerance_mm, *counter_clockwise, left_normal) {
                 Some(true) => {
-                    left.insert(*room);
+                    here_left.insert(*room);
                 }
                 Some(false) => {
-                    right.insert(*room);
+                    here_right.insert(*room);
                 }
                 None => {}
             }
         }
-        if left.len() > 1 || right.len() > 1 {
-            let mut rooms: Vec<RoomId> = left.iter().chain(right.iter()).copied().collect();
+        left.entry(wall.wall).or_default().extend(here_left);
+        right.entry(wall.wall).or_default().extend(here_right);
+    }
+    let mut out = BTreeMap::new();
+    for (wall, rooms_left) in &left {
+        let empty: BTreeSet<RoomId> = BTreeSet::new();
+        let rooms_right = right.get(wall).unwrap_or(&empty);
+        if rooms_left.len() > 1 || rooms_right.len() > 1 {
+            let mut rooms: Vec<RoomId> = rooms_left.iter().chain(rooms_right.iter()).copied().collect();
             rooms.sort();
             rooms.dedup();
-            return Err(Problem::TwoRooms { wall: wall.wall, rooms });
+            return Err(Problem::TwoRooms { wall: *wall, rooms });
         }
-        out.insert(wall.wall, Sides { left: left.iter().next().copied(), right: right.iter().next().copied() });
+        out.insert(*wall, Sides { left: rooms_left.iter().next().copied(), right: rooms_right.iter().next().copied() });
     }
     Ok(out)
+}
+
+/// The rooms whose ring cannot be read: fewer than three points, or no area. Named, not refused, so the app can leave those
+/// rings out and still read every wall the rooms it does have decide.
+pub fn unreadable_rings(rings: &[Ring], tolerance_mm: f64) -> Vec<RoomId> {
+    rings
+        .iter()
+        .filter(|ring| ring.points.len() < 3 || area(&ring.points).abs() <= tolerance_mm * tolerance_mm)
+        .map(|ring| ring.room)
+        .collect()
+}
+
+/// The walls a room with no readable ring could still change: the ones with a side no room was found on. A wall with a
+/// room on both sides is known whatever the missing rooms are, so it is not here.
+pub fn could_change(sides: &BTreeMap<WallId, Sides>) -> Vec<WallId> {
+    sides.iter().filter(|(_, s)| s.left.is_none() || s.right.is_none()).map(|(wall, _)| *wall).collect()
 }
 
 /// Whether the ring lies along the wall on its left (`Some(true)`) or its right (`Some(false)`), or neither (`None`).
