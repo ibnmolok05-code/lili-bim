@@ -172,5 +172,6 @@ fn criterion(c: Criterion) -> &'static str {
         Criterion::Interior => t("Interior"),
         Criterion::FireRating => t("Fire rating"),
         Criterion::Space => t("Space"),
+        Criterion::Thickness => t("Thickness"),
     }
 }

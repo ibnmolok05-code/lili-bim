@@ -79,11 +79,18 @@ it against a real project's geometry, only against squares written by hand.
 
 `specs/site-supervision.txt` is a spec this crate reads, and `SPEC-SOURCES.md` says where every assembly in it comes from:
 the Site Supervision handbook's §12.4, Table 12.1, page 408, which reproduces ACI 216.1-97's minimum equivalent thickness
-for singular-layer concrete walls by aggregate type and fire rating. An assembly now carries a `source`, read from a
+for singular-layer concrete walls by aggregate type and fire rating: all four of its rows, twenty assemblies. An assembly now carries a `source`, read from a
 `Source` column, so the citation travels with it into the plan. Two rules the book gives are deliberately not encoded, and
 `SPEC-SOURCES.md` says why for each: §3.3.6's protection of a membrane names no criterion and would fit every wall, and
 §3.3.1's 4 to 5 mm membrane is a range, not a number a wall can be held to. Interior partitions are not in the book at all,
 so no interior assembly is invented.
+
+## Thickness as a criterion
+
+A spec can give several assemblies the same exterior, rating and spaces, which the table above does: four aggregates at
+every rating. The plan narrows those by the wall's own thickness, and assigns only when exactly one of them is that thick
+(`Criterion::Thickness` in the evidence); when none is, or several are, it asks. That keeps a table keyed by thickness
+useful without letting the nearest row stand in for the right one.
 
 ## The fire rating
 

@@ -9,3 +9,13 @@ CON-LGT-080	Concrete wall, lightweight aggregate, 80 mm	§12.4 Table 12.1 (p. 40
 CON-LGT-090	Concrete wall, lightweight aggregate, 90 mm	§12.4 Table 12.1 (p. 408)	2 hr	90 concrete lightweight structure
 CON-LGT-110	Concrete wall, lightweight aggregate, 110 mm	§12.4 Table 12.1 (p. 408)	3 hr	110 concrete lightweight structure
 CON-LGT-130	Concrete wall, lightweight aggregate, 130 mm	§12.4 Table 12.1 (p. 408)	4 hr	130 concrete lightweight structure
+CON-CAR-080	Concrete wall, carbonate aggregate, 80 mm	§12.4 Table 12.1 (p. 408)	1 hr	80 concrete carbonate structure
+CON-CAR-100	Concrete wall, carbonate aggregate, 100 mm	§12.4 Table 12.1 (p. 408)	1.5 hr	100 concrete carbonate structure
+CON-CAR-115	Concrete wall, carbonate aggregate, 115 mm	§12.4 Table 12.1 (p. 408)	2 hr	115 concrete carbonate structure
+CON-CAR-145	Concrete wall, carbonate aggregate, 145 mm	§12.4 Table 12.1 (p. 408)	3 hr	145 concrete carbonate structure
+CON-CAR-170	Concrete wall, carbonate aggregate, 170 mm	§12.4 Table 12.1 (p. 408)	4 hr	170 concrete carbonate structure
+CON-SLW-070	Concrete wall, semi-lightweight aggregate, 70 mm	§12.4 Table 12.1 (p. 408)	1 hr	70 concrete semi-lightweight structure
+CON-SLW-075	Concrete wall, semi-lightweight aggregate, 75 mm	§12.4 Table 12.1 (p. 408)	1.5 hr	75 concrete semi-lightweight structure
+CON-SLW-095	Concrete wall, semi-lightweight aggregate, 95 mm	§12.4 Table 12.1 (p. 408)	2 hr	95 concrete semi-lightweight structure
+CON-SLW-115	Concrete wall, semi-lightweight aggregate, 115 mm	§12.4 Table 12.1 (p. 408)	3 hr	115 concrete semi-lightweight structure
+CON-SLW-140	Concrete wall, semi-lightweight aggregate, 140 mm	§12.4 Table 12.1 (p. 408)	4 hr	140 concrete semi-lightweight structure

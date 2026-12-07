@@ -21,10 +21,9 @@ thickness in mm:
 | Semi-lightweight | 70 | 75 | 95 | 115 | 140 |
 | Lightweight | 65 | 80 | 90 | 110 | 130 |
 
-`specs/site-supervision.txt` encodes the siliceous and the lightweight rows: ten assemblies, one layer of structure, the
-material the row names, the thickness the cell gives, and the rating its column names (`CON-SIL-090` … `CON-LGT-130`).
-Siliceous and lightweight are the two ends of the table; the carbonate and semi-lightweight rows are in the book and are
-not encoded yet, so a wall of those aggregates is a question rather than an assignment.
+`specs/site-supervision.txt` encodes all four rows of the table: twenty assemblies, one layer of structure each, the
+material the row names, the thickness the cell gives, and the rating its column names (`CON-SIL-090` … `CON-SLW-140`).
+Every one of them carries the citation in its `source`, so the plan can show the rule an assignment rests on.
 
 **The book's own limit, kept as it wrote it:** the cells are *minimum equivalent thickness* for a **singular layer** of
 concrete. A wall with plaster, insulation or a cavity is not that wall, and the number does not carry over. The spec says
@@ -50,8 +49,12 @@ every interior wall in a model is a question until a project specification suppl
 
 ## 4. What this means for a plan made from this spec
 
-- A concrete wall whose thickness and aggregate match a row is assigned that assembly, with the rating the book gives.
-- A concrete wall of carbonate or semi-lightweight aggregate, a wall with finishes, and every interior wall are questions.
+- A concrete wall whose rating and thickness match a row is assigned that assembly, with the book's own citation. The
+  table gives four assemblies at each rating (one per aggregate), so the plan narrows by the wall's thickness and assigns
+  only when exactly one of them is that thick: a 125 mm wall at 2 hr is `CON-SIL-125`, the table's siliceous row.
+- A wall whose thickness is none of the four at its rating, a wall with finishes, and every interior wall are questions. A
+  130 mm wall at 2 hr is one: the table has five 2 hr assemblies and none of them is 130 mm thick, so the plan asks which
+  one it is rather than picking the nearest.
 - A wall whose fire rating parameter says `EI 60` will not match an assembly that says `1 hr`: the crate compares a rating
   by its letters and digits, and these two are different words for the same hour. The project's parameter has to use the
   words the spec uses, or the plan asks (`rating_missing`), which is the correct answer for a mismatch nobody has settled.

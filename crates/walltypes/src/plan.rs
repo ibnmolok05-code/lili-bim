@@ -19,6 +19,8 @@ pub enum Criterion {
     FireRating,
     /// A room around it is one of the spaces the assembly serves.
     Space,
+    /// Its thickness is the assembly's, and that is what decided between assemblies the other criteria left equal.
+    Thickness,
 }
 
 impl Criterion {
@@ -29,6 +31,7 @@ impl Criterion {
             Criterion::Interior => "interior",
             Criterion::FireRating => "fire_rating",
             Criterion::Space => "space",
+            Criterion::Thickness => "thickness",
         }
     }
 }

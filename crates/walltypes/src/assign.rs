@@ -7,7 +7,7 @@
 
 use crate::plan::{Assignment, Criterion, Entry, Evidence, Plan, Question, Reason, RoomRef, Totals};
 use crate::snapshot::{Room, Snapshot, Wall};
-use crate::spec::{Assembly, Spec, norm};
+use crate::spec::{Assembly, EPS, Spec, norm};
 
 /// The plan of a spec and a snapshot: one entry per wall, by wall id, and nothing changed.
 pub fn plan(spec: &Spec, snap: &Snapshot) -> Plan {
@@ -74,6 +74,17 @@ fn one(spec: &Spec, snap: &Snapshot, w: &Wall) -> Entry {
     if picked.iter().any(|a| a.fire_rating.is_some()) {
         picked.retain(|a| a.fire_rating.is_some());
     }
+    // A spec that gives several assemblies the same criteria is narrowed by the wall's own thickness when exactly one of
+    // them is that thick: the book's table is keyed by thickness, so a 125 mm wall is the 125 mm row and not any wall of
+    // the same rating. When none of them is that thick, or several are, the plan asks rather than choosing.
+    let mut by_thickness = false;
+    if picked.len() > 1 {
+        let same: Vec<&Assembly> = picked.iter().copied().filter(|a| (a.thickness() - w.thickness_mm).abs() <= EPS).collect();
+        if same.len() == 1 {
+            picked = same;
+            by_thickness = true;
+        }
+    }
     let Some(only) = picked.first() else {
         return ask(w, Reason::NoCandidate, Vec::new(), &left, &right);
     };
@@ -86,6 +97,9 @@ fn one(spec: &Spec, snap: &Snapshot, w: &Wall) -> Entry {
     }
     if !only.spaces.is_empty() {
         matched.push(Criterion::Space);
+    }
+    if by_thickness {
+        matched.push(Criterion::Thickness);
     }
     Entry::Assign(Assignment {
         wall: w.id,
