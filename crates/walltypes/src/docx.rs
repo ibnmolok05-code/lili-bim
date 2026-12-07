@@ -4,6 +4,12 @@
 //! comments, and no attempt to lay anything out. A table row comes out as its cells joined by a tab, so the table reader
 //! (`crate::table`) can see the shape a specification's assembly table has.
 //!
+//! A merged cell keeps the table's grid: a cell spanning columns (`w:gridSpan`) is followed by the columns it covers, so
+//! every row of one table has the same number of tabs whatever its cells span, and a row that starts short
+//! (`w:gridBefore`) or ends short (`w:gridAfter`) is padded to the same width. A cell merged down (`w:vMerge`) carries its
+//! text on the row it starts at, and the rows it spans get that text again: a rating written once over three assemblies is
+//! those three assemblies' rating, which is what the document means by one cell over three rows.
+//!
 //! It refuses rather than guesses: a file that is not a zip, a zip with no `word/document.xml`, an encrypted entry, a
 //! zip64 archive, a compression this does not read, and anything past the caps. Checksums are not verified: this reads a
 //! document, it does not vouch for it.
@@ -229,6 +235,14 @@ fn lines(xml: &str) -> Result<Vec<String>, Problem> {
     let mut in_cell = false;
     let mut cells: Vec<String> = Vec::new();
     let mut cell = String::new();
+    // The table being read: what each column held on the row before, which a cell merged down repeats, and which of this
+    // row's columns are such a cell.
+    let mut above: Vec<String> = Vec::new();
+    let mut down: Vec<bool> = Vec::new();
+    // The cell being read: the columns it spans, and whether it is merged down from the row above.
+    let (mut span, mut merged) = (1usize, false);
+    // Columns this row leaves empty before its first cell and after its last.
+    let mut after = 0usize;
     let mut rest = xml;
     while let Some(lt) = rest.find('<') {
         let before = &rest[..lt];
@@ -246,15 +260,42 @@ fn lines(xml: &str) -> Result<Vec<String>, Problem> {
         match (closing, name) {
             (false, "w:t") => in_text = !tag.ends_with('/'),
             (true, "w:t") => in_text = false,
+            (false, "w:tbl") => above.clear(),
+            (true, "w:tbl") => {
+                above.clear();
+                cells.clear();
+                down.clear();
+            }
             (false, "w:tc") => {
                 in_cell = true;
                 cell.clear();
+                span = 1;
+                merged = false;
             }
             (true, "w:tc") => {
                 in_cell = false;
-                cells.push(cell.trim().to_string());
+                let text = cell.trim().to_string();
                 cell.clear();
+                // A cell merged down holds nothing of its own: the row above has its text.
+                cells.push(if merged { String::new() } else { text });
+                down.push(merged);
+                for _ in 1..span {
+                    cells.push(String::new());
+                    down.push(false);
+                }
+                span = 1;
+                merged = false;
             }
+            (false, "w:gridSpan") => span = attr(tag, "w:val").and_then(|v| v.parse::<usize>().ok()).unwrap_or(1).clamp(1, 64),
+            (false, "w:vMerge") => merged = attr(tag, "w:val").is_none_or(|v| v != "restart"),
+            (false, "w:gridBefore") => {
+                let before = attr(tag, "w:val").and_then(|v| v.parse::<usize>().ok()).unwrap_or(0).min(64);
+                for _ in 0..before {
+                    cells.insert(0, String::new());
+                    down.insert(0, false);
+                }
+            }
+            (false, "w:gridAfter") => after = attr(tag, "w:val").and_then(|v| v.parse::<usize>().ok()).unwrap_or(0).min(64),
             (false, "w:tab") => {
                 let into = if in_cell { &mut cell } else { &mut line };
                 push_escaped(into, " ");
@@ -276,14 +317,45 @@ fn lines(xml: &str) -> Result<Vec<String>, Problem> {
                 }
             }
             (true, "w:tr") if !cells.is_empty() => {
+                for _ in 0..after {
+                    cells.push(String::new());
+                    down.push(false);
+                }
+                after = 0;
+                // The rows a merged cell spans get its text again, column by column.
+                for (index, continued) in down.iter().enumerate() {
+                    if *continued
+                        && cells.get(index).is_some_and(String::is_empty)
+                        && let Some(text) = above.get(index)
+                    {
+                        cells[index] = text.clone();
+                    }
+                }
                 out.push(cells.join("\t"));
+                above = cells.clone();
                 cells.clear();
+                down.clear();
             }
             _ => {}
         }
     }
     take(&mut out, &mut line)?;
     Ok(out)
+}
+
+/// A tag's attribute, as `<w:gridSpan w:val="2"/>` writes one: `w:val` there gives `2`.
+fn attr<'a>(tag: &'a str, name: &str) -> Option<&'a str> {
+    let at = tag.find(name)?;
+    let rest = &tag[at + name.len()..];
+    let rest = rest.trim_start();
+    let rest = rest.strip_prefix('=')?.trim_start();
+    let quote = rest.chars().next()?;
+    if quote != '"' && quote != '\'' {
+        return None;
+    }
+    let rest = &rest[1..];
+    let end = rest.find(quote)?;
+    Some(&rest[..end])
 }
 
 /// Two little-endian bytes of a zip.

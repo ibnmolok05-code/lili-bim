@@ -5,6 +5,8 @@ use crate::docx;
 
 const WORD: &[u8] = include_bytes!("../tests/fixtures/spec.docx");
 const TEXT: &[u8] = include_bytes!("../tests/fixtures/extracted.txt");
+/// A Word document whose table merges a cell down over two rows, as Word writes a real specification.
+const MERGED: &[u8] = include_bytes!("../tests/fixtures/merged.docx");
 
 #[test]
 fn a_word_document_is_read_into_the_spec_it_names() {
@@ -43,4 +45,13 @@ fn a_name_of_no_known_kind_is_refused() {
 #[test]
 fn a_file_named_word_that_is_not_one_is_refused_by_the_word_reader() {
     assert_eq!(document::spec(b"not a zip", "spec.docx"), Err(Problem::Docx(docx::Problem::NotAZip)));
+}
+
+#[test]
+fn a_word_document_with_merged_cells_is_read_into_the_spec_it_names() {
+    let spec = document::spec(MERGED, "merged.docx").expect("a document this reads");
+    assert_eq!(spec.assemblies.len(), 3, "the second table's row is not an assembly, and reading stops there");
+    assert_eq!(spec.assemblies[0].fire_rating.as_deref(), Some("EI 60"));
+    assert_eq!(spec.assemblies[1].fire_rating.as_deref(), Some("EI 60"), "the rating written once over two rows is both rows'");
+    assert_eq!(spec.assemblies[2].fire_rating.as_deref(), Some("EI 30"));
 }
