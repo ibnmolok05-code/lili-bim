@@ -14,7 +14,6 @@ getrandom = "0.3"
 tempfile = "3"
 rayon = "1.12"
 bimcraft-core = { path = "crates/core" }
-bimcraft-kernel-pin = { path = "crates/kernel-pin" }
 # The shared Lili kernel, at the same pinned revision LiliCad, Lili3D and LiliBuilding use.
 # Switching to a vendored copy or a submodule is this one line, not a code change:
 # see docs/kernel-link.md.
