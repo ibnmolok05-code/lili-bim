@@ -7,13 +7,8 @@ use sketcore_record::{Plane, Vec2};
 
 #[test]
 fn a_rectangle_extruded_through_the_pinned_kernel() {
-    let loop_ = loop_from_polyline(&[
-        Vec2::new(0.0, 0.0),
-        Vec2::new(100.0, 0.0),
-        Vec2::new(100.0, 60.0),
-        Vec2::new(0.0, 60.0),
-    ])
-    .expect("a rectangle");
+    let loop_ = loop_from_polyline(&[Vec2::new(0.0, 0.0), Vec2::new(100.0, 0.0), Vec2::new(100.0, 60.0), Vec2::new(0.0, 60.0)])
+        .expect("a rectangle");
     let region = region_from_loops(&[loop_]).expect("one region");
     let bodies = extrude(&Plane::XY, &[region], 0.0, 25.0).expect("extruded");
     assert_eq!(bodies.len(), 1, "one region, one body");
