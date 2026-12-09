@@ -578,6 +578,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "bimcraft-kernel-pin"
+version = "0.12.0"
+dependencies = [
+ "lili-geom",
+ "solidcore-record",
+]
+
+[[package]]
 name = "bimcraft-plugin"
 version = "0.12.0"
 dependencies = [
@@ -2506,6 +2514,67 @@ dependencies = [
 ]
 
 [[package]]
+name = "lili-geom"
+version = "0.1.0"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+dependencies = [
+ "lili-geom-core",
+ "lili-geom-profile",
+ "lili-geom-smlib",
+ "lili-geom-step",
+ "log",
+ "rayon",
+ "serde",
+ "serde_json",
+ "solidcore-record",
+ "spade",
+ "thiserror 2.0.21",
+ "web-time",
+]
+
+[[package]]
+name = "lili-geom-core"
+version = "0.1.0"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+dependencies = [
+ "serde",
+ "solidcore-record",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "lili-geom-profile"
+version = "0.1.0"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+dependencies = [
+ "serde_json",
+ "web-time",
+]
+
+[[package]]
+name = "lili-geom-smlib"
+version = "0.1.0"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+dependencies = [
+ "lili-geom-core",
+ "lili-geom-profile",
+ "log",
+ "serde_json",
+ "solidcore",
+ "solidcore-record",
+]
+
+[[package]]
+name = "lili-geom-step"
+version = "0.1.0"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+dependencies = [
+ "lili-geom-core",
+ "lili-geom-profile",
+ "solidcore-record",
+]
+
+[[package]]
 name = "linebender_resource_handle"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3642,6 +3711,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "robust"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4e27ee8bb91ca0adcf0ecb116293afa12d393f9c2b9b9cd54d33e8078fe19839"
+
+[[package]]
 name = "rustc-hash"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4012,6 +4087,36 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dd538fb6910ac1099850255cf94a94df6551fbdd602454387d0adb2d1ca6dead"
 dependencies = [
  "serde",
+]
+
+[[package]]
+name = "solidcore"
+version = "1.0.1"
+source = "git+https://github.com/tangency-labs/solidcore?rev=8ddce901671f1cebd9214a31d21895d725e886c8#8ddce901671f1cebd9214a31d21895d725e886c8"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "solidcore-record"
+version = "0.1.0"
+source = "git+https://github.com/tangency-labs/solidcore?rev=f5e8e9a29e0c9b7cf6c4040a5bc8878382b3c62f#f5e8e9a29e0c9b7cf6c4040a5bc8878382b3c62f"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "spade"
+version = "2.15.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9699399fd9349b00b184f5635b074f9ec93afffef30c853f8c875b32c0f8c7fa"
+dependencies = [
+ "hashbrown 0.16.1",
+ "num-traits",
+ "robust",
+ "smallvec",
 ]
 
 [[package]]

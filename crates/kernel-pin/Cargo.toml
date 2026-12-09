@@ -1,0 +1,13 @@
+[package]
+name = "bimcraft-kernel-pin"
+description = "The pinned shared kernel (lili-geom): one smoke test that the pin resolves here and sweeps a drawn profile into a solid"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lili-geom = { workspace = true }
+sketcore-record = { workspace = true }
