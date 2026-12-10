@@ -106,6 +106,12 @@ jobs:
         if: runner.os == 'Linux'
         run: cargo test -p bimcraft-core --lib wall_volume -- --nocapture
 
+      # A mullion's volume, the same way: the box it is cut from, by the app's product and by the shared
+      # kernel. Read the line that starts MEMBER VOLUME.
+      - name: Member volume, app and kernel
+        if: runner.os == 'Linux'
+        run: cargo test -p bimcraft-core --lib member_volume -- --nocapture
+
       # The IFC export's wall clock on one fixed project, so a change to the exporter has a number to compare against instead of
       # an opinion. It is a debug build, so it is not the release figure the docs quote: it is the same build every run, which is
       # what a comparison needs. Read the line that starts TOWER EXPORT.

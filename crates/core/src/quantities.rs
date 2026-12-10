@@ -134,7 +134,7 @@ pub(crate) static KERNEL_SOLIDS: std::sync::atomic::AtomicUsize = std::sync::ato
 
 /// `profile` swept up by `height` mm, as the shared kernel measures it (mm3), or `None` when the
 /// kernel declines it and the section's own area answers.
-fn kernel_swept(profile: &[[f64; 2]], height: f64) -> Option<f64> {
+pub(crate) fn kernel_swept(profile: &[[f64; 2]], height: f64) -> Option<f64> {
     let volume = bimcraft_kernel_pin::swept_volume(profile, height)?;
     #[cfg(test)]
     KERNEL_SOLIDS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);

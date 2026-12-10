@@ -477,7 +477,8 @@ fn curtain_wall(w: &mut Step, m: &Model, id: Id, wl: &crate::model::Wall, storey
                 // left out on purpose: which of its three sizes is the length depends on whether it runs up or along, and a file
                 // should not carry a length that may be the height.
                 let [along, up, across] = shape.size;
-                w.quantities(part, "Qto_MemberBaseQuantities", &[("GrossVolume", "VOLUME", along * up * across / 1e9)], key_of(&global));
+                let volume = member_volume(along, up, across);
+                w.quantities(part, "Qto_MemberBaseQuantities", &[("GrossVolume", "VOLUME", volume)], key_of(&global));
                 part
             }
         };
@@ -3388,6 +3389,14 @@ pub(crate) fn export_with(m: &Model, reference_rooms: bool, at: Origin, schema: 
     )
 }
 
+/// A member's gross volume, m³: the box it is cut from, measured by the shared kernel as that box's
+/// section swept its length, through the same call a column's concrete goes through. `along`, `up` and
+/// `across` are the member's three sizes in mm, as its shape has them.
+fn member_volume(along: f64, up: f64, across: f64) -> f64 {
+    let section = [[0.0, 0.0], [across, 0.0], [across, up], [0.0, up]];
+    crate::quantities::kernel_swept(&section, along).unwrap_or(along * up * across) / 1e9
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -3455,6 +3464,18 @@ mod tests {
             assert_eq!(Step::v2x3_quantity("Qto_CurtainWallQuantities", name), None, "a curtain wall's {name}");
         }
         assert_eq!(Step::v2x3_quantity("Qto_WallBaseQuantities", "Length"), Some("NominalLength"), "a wall's length is its NominalLength");
+    }
+
+    #[test]
+    fn a_members_volume_is_measured_by_the_shared_kernel() {
+        // A mullion 50 across, 100 up, 2900 along is 14_500_000 mm³, 0.0145 m³, and the kernel should measure
+        // exactly that: the section is a rectangle, so there is nothing for it to approximate. The line it prints is
+        // the before-and-after pair for this move, the way WALL VOLUME is for the wall.
+        let (along, up, across) = (2900.0, 100.0, 50.0);
+        let app = along * up * across / 1e9;
+        let measured = member_volume(along, up, across);
+        println!("MEMBER VOLUME: app {app:.6} m3, kernel {measured:.6} m3, expected 0.014500");
+        assert!((measured - 0.0145).abs() < 1e-12, "the kernel measures {measured}");
     }
 
     #[test]
