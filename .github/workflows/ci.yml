@@ -99,6 +99,23 @@ jobs:
       - name: Test
         run: cargo test --workspace ${{ matrix.test_flags }} ${{ matrix.test_args }}
 
+      # The IFC export's wall clock on one fixed project, so a change to the exporter has a number to compare against instead of
+      # an opinion. It is a debug build, so it is not the release figure the docs quote: it is the same build every run, which is
+      # what a comparison needs. Read the line that starts TOWER EXPORT.
+      - name: Tower export timing
+        if: runner.os == 'Linux'
+        env:
+          TOWER_STOREYS: 40
+        run: |
+          set -euo pipefail
+          cargo build -p bimcraft-cli
+          out="$RUNNER_TEMP/tower.ifc"
+          start=$(date +%s%3N)
+          ./target/debug/bimcraft-cli run --cmd "highrise {\"storeys\": $TOWER_STOREYS}" --save "$out" > /dev/null
+          end=$(date +%s%3N)
+          ms=$((end - start))
+          echo "TOWER EXPORT: $TOWER_STOREYS storeys to IFC4 took $((ms / 1000)).$((ms % 1000 / 100)) s, $(du -h "$out" | cut -f1)"
+
       - uses: actions/upload-artifact@v4
         if: runner.os != 'Linux' && always()
         with:
