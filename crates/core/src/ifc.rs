@@ -1061,7 +1061,7 @@ impl Step {
         if self.schema == Schema::Ifc2x3 {
             let mut older = Vec::new();
             for &(n, kind, v) in values {
-                if let Some(two) = v2x3_quantity(name, n) {
+                if let Some(two) = Self::v2x3_quantity(name, n) {
                     older.push((two, kind, v));
                 }
             }
@@ -3422,20 +3422,20 @@ mod tests {
     fn a_member_and_an_openings_quantities_keep_their_ifc2x3_names() {
         // Both pages list quantities and neither entity had a set before: IfcMember's eight and IfcOpeningElement's two. The names
         // are the pages' own, so they map the same way the beam's and the wall's do.
-        assert_eq!(v2x3_quantity("Qto_MemberBaseQuantities", "Length"), Some("NominalLength"));
-        assert_eq!(v2x3_quantity("Qto_MemberBaseQuantities", "GrossVolume"), Some("GrossVolume"));
-        assert_eq!(v2x3_quantity("Qto_OpeningElementBaseQuantities", "Area"), Some("NominalArea"));
-        assert_eq!(v2x3_quantity("Qto_OpeningElementBaseQuantities", "Volume"), Some("NominalVolume"));
-        assert_eq!(v2x3_quantity("Qto_OpeningElementBaseQuantities", "Width"), None, "a 2X3 opening has no Width");
+        assert_eq!(Step::v2x3_quantity("Qto_MemberBaseQuantities", "Length"), Some("NominalLength"));
+        assert_eq!(Step::v2x3_quantity("Qto_MemberBaseQuantities", "GrossVolume"), Some("GrossVolume"));
+        assert_eq!(Step::v2x3_quantity("Qto_OpeningElementBaseQuantities", "Area"), Some("NominalArea"));
+        assert_eq!(Step::v2x3_quantity("Qto_OpeningElementBaseQuantities", "Volume"), Some("NominalVolume"));
+        assert_eq!(Step::v2x3_quantity("Qto_OpeningElementBaseQuantities", "Width"), None, "a 2X3 opening has no Width");
     }
 
     #[test]
     fn a_space_keeps_its_volumes_in_an_ifc2x3_file() {
         // IfcSpace's IFC2X3 page lists GrossVolume and NetVolume among the quantities it foresees. They were dropped, because the
         // space's arm of the mapping did not name them, and the file then carried a space with no volume in it at all.
-        assert_eq!(v2x3_quantity("Qto_SpaceBaseQuantities", "GrossVolume"), Some("GrossVolume"));
-        assert_eq!(v2x3_quantity("Qto_SpaceBaseQuantities", "NetVolume"), Some("NetVolume"));
-        assert_eq!(v2x3_quantity("Qto_SpaceBaseQuantities", "Height"), Some("NominalHeight"));
+        assert_eq!(Step::v2x3_quantity("Qto_SpaceBaseQuantities", "GrossVolume"), Some("GrossVolume"));
+        assert_eq!(Step::v2x3_quantity("Qto_SpaceBaseQuantities", "NetVolume"), Some("NetVolume"));
+        assert_eq!(Step::v2x3_quantity("Qto_SpaceBaseQuantities", "Height"), Some("NominalHeight"));
     }
 
     #[test]
@@ -3444,9 +3444,9 @@ mod tests {
         // Quantity Use Definition: a 2X3 curtain wall gets no set, like a door, and the file names the set as left out. It is
         // not a wall there, so a wall's names are not its either.
         for name in ["Length", "Width", "Height", "GrossSideArea", "NetSideArea", "GrossVolume", "NetVolume"] {
-            assert_eq!(v2x3_quantity("Qto_CurtainWallQuantities", name), None, "a curtain wall's {name}");
+            assert_eq!(Step::v2x3_quantity("Qto_CurtainWallQuantities", name), None, "a curtain wall's {name}");
         }
-        assert_eq!(v2x3_quantity("Qto_WallBaseQuantities", "Length"), Some("NominalLength"), "a wall's length is its NominalLength");
+        assert_eq!(Step::v2x3_quantity("Qto_WallBaseQuantities", "Length"), Some("NominalLength"), "a wall's length is its NominalLength");
     }
 
     #[test]
