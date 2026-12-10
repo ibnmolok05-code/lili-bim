@@ -592,6 +592,9 @@ struct Step {
     systems: BTreeMap<String, u64>,
     /// The schema written.
     schema: Schema,
+    /// The quantity sets left out because the schema written has no such set: named in the file, so a reader learns why
+    /// the file it holds has none rather than finding them missing without a word.
+    omitted: std::collections::BTreeSet<String>,
     /// IFC2x3's owner history, which every rooted entity there has; 0 in the others, which do without.
     owner: u64,
     /// IFC2x3's map conversion and its CRS, said before there's a project to hold them: each set's name, GlobalId roles and
@@ -971,7 +974,15 @@ impl Step {
     }
 
     /// Quantity set `name` of `(name, kind, value)` for `ent`: kind `LENGTH` in mm, `AREA` in m², `VOLUME` in m³.
+    ///
+    /// Written only where the schema has the set. IFC2x3 has none of the `Qto_*` sets, which came with IFC4 (its own files
+    /// carry a plain `BaseQuantities` property set instead), so an IFC2x3 file here has no quantities, and says so in its
+    /// DATA section: a file that fails a schema check is worse than one that leaves a set out and names it.
     fn quantities(&mut self, ent: u64, name: &str, values: &[(&str, &str, f64)], key: u64) {
+        if self.schema == Schema::Ifc2x3 {
+            self.omitted.insert(name.to_string());
+            return;
+        }
         let qs: Vec<u64> = values.iter().map(|(n, kind, v)| self.add(format!("IFCQUANTITY{kind}({},$,$,{},$)", s(n), real(*v)))).collect();
         let set = self.add(format!("IFCELEMENTQUANTITY({},$,{},$,$,({}))", self.guid(QUANTITIES, key), s(name), refs(&qs)));
         self.add(format!("IFCRELDEFINESBYPROPERTIES({},$,$,$,(#{ent}),#{set})", self.guid(QUANTITY_DEFINES, key)));
@@ -1602,6 +1613,7 @@ pub(crate) fn export_with(m: &Model, reference_rooms: bool, at: Origin, schema: 
         classified: BTreeMap::new(),
         systems: BTreeMap::new(),
         schema,
+        omitted: std::collections::BTreeSet::new(),
         owner: 0,
         mapped: Vec::new(),
     };
@@ -3246,14 +3258,24 @@ pub(crate) fn export_with(m: &Model, reference_rooms: bool, at: Origin, schema: 
     }
 
     let app = s(&format!("BIMCraft {}", env!("CARGO_PKG_VERSION")));
+    let left = if w.omitted.is_empty() {
+        String::new()
+    } else {
+        format!(
+            "/* Left out, which {} does not define: {} */\n",
+            schema.name(),
+            w.omitted.iter().cloned().collect::<Vec<_>>().join(", ")
+        )
+    };
     format!(
         "ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('ViewDefinition [{}]'),'2;1');\n\
-         FILE_NAME({},'{}',(''),(''),{app},{app},'');\nFILE_SCHEMA(('{}'));\nENDSEC;\nDATA;\n{}ENDSEC;\nEND-ISO-10303-21;\n",
+         FILE_NAME({},'{}',(''),(''),{app},{app},'');\nFILE_SCHEMA(('{}'));\nENDSEC;\nDATA;\n{}{}ENDSEC;\nEND-ISO-10303-21;\n",
         schema.view(),
         s(&format!("{}.ifc", m.name)),
         utc(now),
         schema.name(),
-        w.out
+        w.out,
+        left
     )
 }
 
@@ -3263,6 +3285,22 @@ mod tests {
     use crate::engine::Session;
     use serde_json::json;
     use std::collections::BTreeSet;
+
+    #[test]
+    fn an_ifc2x3_file_leaves_the_quantity_sets_out_and_names_them() {
+        use crate::graphics::testing::house;
+        let mut s = Session::new();
+        house(&mut s);
+        // IFC4 has the sets, and writes them.
+        let newer = export_as(&s.model, Origin::Internal, Schema::Ifc4);
+        assert!(newer.contains("IFCELEMENTQUANTITY") && newer.contains("Qto_WallBaseQuantities"), "IFC4 carries the sets");
+        assert!(!newer.contains("Left out"), "nothing is left out of an IFC4 file");
+        // IFC2x3 has none of the Qto_* sets, so it gets none, and its DATA section says which it would have had.
+        let older = export_as(&s.model, Origin::Internal, Schema::Ifc2x3);
+        assert!(!older.contains("IFCELEMENTQUANTITY"), "an IFC2X3 file carries no quantity set");
+        assert!(older.contains("Qto_WallBaseQuantities"), "the file names the sets it left out");
+        assert!(older.contains("Left out"), "and says that is what it did");
+    }
 
     #[test]
     fn step_strings_escape_quotes_backslashes_and_other_scripts() {
