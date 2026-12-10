@@ -229,4 +229,23 @@ door {"type":"Tall door","wall":100003,"offset":1000}
         near(&q, "NetVolume", (gross - cut) * 0.2);
         assert!(!q.contains_key("Height"), "a varying height must not be reported as a single height");
     }
+
+    #[test]
+    fn a_ramp_flight_carries_its_base_quantities() {
+        let f = exported(
+            r#"
+ramp {"start":[0,0],"angle":0,"height":600}
+"#,
+        );
+        let q = quantities(&f, "IFCRAMPFLIGHT", "Qto_RampFlightBaseQuantities");
+        let (length, width) = (q["Length"], q["Width"]);
+        assert!(length > 0.0 && width > 0.0, "{q:?}");
+        // The length runs up the slope, so it is longer than the run it climbs: the flight rises 600 mm.
+        assert!(length > 600.0, "a sloped length must be longer than the rise: {length}");
+        near(&q, "GrossArea", width * length / 1e6);
+        near(&q, "NetArea", width * length / 1e6);
+        let gross = q["GrossVolume"];
+        assert!(gross > 0.0, "{q:?}");
+        near(&q, "NetVolume", gross);
+    }
 }

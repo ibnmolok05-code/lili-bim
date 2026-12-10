@@ -405,6 +405,21 @@ fn curtain_wall(w: &mut Step, m: &Model, id: Id, wl: &crate::model::Wall, storey
     let ent =
         w.add(format!("IFCCURTAINWALL({},$,{},$,{},#{at},$,'{id}',.NOTDEFINED.)", w.guid(ELEMENT, id), s(&wl.type_name), s(&wl.type_name)));
     w.typed("IFCCURTAINWALLTYPE", ".NOTDEFINED.", &wl.type_name, ent);
+    // What the wall measures, for its `Qto_CurtainWallQuantities`: its length along its centre line, its height (written
+    // only where it is the same all along, as the set asks), its thickness, and the elevation of its middle plane, gross
+    // and net. A curtain wall's modifications are its mullions and panels, which fill the grid rather than cut it, so the
+    // net area is the gross one.
+    {
+        let (length, width) = (Axis::of(wl).length(), m.thickness(wl));
+        let mut values = vec![("Length", "LENGTH", length), ("Width", "LENGTH", width)];
+        if wl.attach_top.is_none() && wl.attach_base.is_none() {
+            let height = m.top_z(wl) - m.base_z(wl);
+            values.push(("Height", "LENGTH", height));
+            values.push(("GrossSideArea", "AREA", length * height / 1e6));
+            values.push(("NetSideArea", "AREA", length * height / 1e6));
+        }
+        w.quantities(ent, "Qto_CurtainWallQuantities", &values, id);
+    }
     let l = curtain::layout(m, wl);
     let plane = curtain::grid_plane(m, wl);
     let mut shapes: Vec<Option<u64>> = vec![None; l.shapes.len()];
@@ -2527,9 +2542,30 @@ pub(crate) fn export_with(m: &Model, reference_rooms: bool, at: Origin, schema: 
                     let brep = w.prism(&run.ring(), &walls::Plane::flat(base), &top, base);
                     let shape = w.solid(&[brep], &[]);
                     let fat = w.place(Some(at), (0.0, 0.0, 0.0), None);
-                    parts.push(
-                        w.add(format!("IFCRAMPFLIGHT({},$,'Flight',$,$,#{fat},#{shape},$,.STRAIGHT.)", w.guid(FLIGHT, w.part(id, i)))),
+                    let flight = w.add(format!("IFCRAMPFLIGHT({},$,'Flight',$,$,#{fat},#{shape},$,.STRAIGHT.)", w.guid(FLIGHT, w.part(id, i))));
+                    // What the flight measures, for its `Qto_RampFlightBaseQuantities`: its length along the walking line
+                    // (the run's horizontal length up the slope), its width, its surface (the width by that length, which
+                    // is the total surface and not the area seen from above) and its volume. Its solid runs from the floor
+                    // up to its slope, and a plane's integral over a ring is the ring's area by its height at the centre, so
+                    // the volume is the ring's area by the height halfway along the run. Nothing cuts it, so net is gross.
+                    let dz = run.z.1 - run.z.0;
+                    let sloped = (run.length * run.length + dz * dz).sqrt();
+                    let surface = run.width * sloped / 1e6;
+                    let volume = geom::area(&run.ring()).abs() * ((run.z.0 + run.z.1) / 2.0 - base) / 1e9;
+                    w.quantities(
+                        flight,
+                        "Qto_RampFlightBaseQuantities",
+                        &[
+                            ("Length", "LENGTH", sloped),
+                            ("Width", "LENGTH", run.width),
+                            ("GrossArea", "AREA", surface),
+                            ("NetArea", "AREA", surface),
+                            ("GrossVolume", "VOLUME", volume),
+                            ("NetVolume", "VOLUME", volume),
+                        ],
+                        w.part(id, i),
                     );
+                    parts.push(flight);
                 }
                 parts.extend(w.landings(&l, at, base, id, "STRAIGHT"));
                 wholes.insert(id, (ent, at, base, parts));
