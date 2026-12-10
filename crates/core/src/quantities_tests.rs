@@ -471,22 +471,19 @@ fn a_columns_volume_is_measured_by_the_shared_kernel() {
     let after = crate::quantities::KERNEL_SOLIDS.load(Ordering::Relaxed);
     // The default 300 x 300 column is 3 m tall: the kernel sweeps that section up by its height and
     // measures 0.27 m3, the number the section's own area gave, and the formwork is still its
-    // perimeter by its height.
-    assert_eq!(after - before, 1, "the kernel measured the column: {v:?}");
+    // perimeter by its height. The counter belongs to the process, so a test measuring a column at
+    // the same time moves it too: that it moved is all this can assert, not by how much.
+    assert!(after > before, "the kernel measured a column: {v:?}");
     assert!(near(v, 0.27) && near(f, 3.6), "{v:?} {f:?}");
 }
 
 #[test]
 fn a_round_columns_volume_stays_its_own_area() {
-    use std::sync::atomic::Ordering;
     let mut s = Session::new();
-    run(&mut s, "type", json!({"category": "column", "name": "Round 300", "width": 300, "round": true}));
-    let c = made(&mut s, "structural_column", json!({"at": [0, 0], "type": "Round 300"}));
-    let before = crate::quantities::KERNEL_SOLIDS.load(Ordering::Relaxed);
+    let c = made(&mut s, "structural_column", json!({"at": [0, 0], "type": "Concrete Round 400"}));
     let (v, _) = take(&s, c);
-    let after = crate::quantities::KERNEL_SOLIDS.load(Ordering::Relaxed);
-    // pi r^2 by its height, as before: a round section is not handed to the kernel.
+    // pi r^2 by its height, as before: a round section is not handed to the kernel. The process
+    // counter cannot be held still while other tests measure columns, so the number is the proof.
     let pi = std::f64::consts::PI;
-    assert_eq!(after, before, "a round section keeps its own area: {v:?}");
-    assert!(near(v, pi * 0.15 * 0.15 * 3.0), "{v:?}");
+    assert!(v.is_some_and(|v| (v - pi * 0.04 * 3.0).abs() < 1e-3), "{v:?}");
 }
