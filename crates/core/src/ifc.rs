@@ -592,8 +592,8 @@ struct Step {
     systems: BTreeMap<String, u64>,
     /// The schema written.
     schema: Schema,
-    /// The quantity sets left out because the schema written has no such set: named in the file, so a reader learns why
-    /// the file it holds has none rather than finding them missing without a word.
+    /// The quantity sets left out because the schema written lists no quantity for that element: named in the file, so a
+    /// reader learns why the file it holds has none rather than finding them missing without a word.
     omitted: std::collections::BTreeSet<String>,
     /// IFC2x3's owner history, which every rooted entity there has; 0 in the others, which do without.
     owner: u64,
@@ -973,14 +973,84 @@ impl Step {
         written
     }
 
+/// The IFC2x3 name of a quantity that an IFC4 set calls `name`, where IFC2x3 has one for that element: read from each
+/// element's own IFC2x3 page, its "Quantity Use Definition", rather than guessed. `None` where IFC2x3 has no such
+/// quantity, and the whole set is `None` where its element's page lists none at all.
+///
+/// IfcWall (and a curtain wall, which IFC2x3 writes as a wall): NominalLength, NominalWidth, NominalHeight, GrossSideArea,
+/// NetSideArea, GrossVolume, NetVolume. IfcSlab: NominalWidth, Perimeter, GrossArea, NetArea, GrossVolume, NetVolume.
+/// IfcCovering: GrossArea, NetArea. IfcSpace: NominalHeight, GrossPerimeter, NetPerimeter, GrossFloorArea, NetFloorArea.
+/// IfcBeam and IfcColumn: NominalLength, CrossSectionArea, OuterSurfaceArea, GrossVolume, NetVolume.
+/// IfcDoor, IfcWindow, IfcStairFlight, IfcRoof, IfcFooting and IfcRampFlight list no quantities in IFC2x3.
+fn v2x3_quantity(set: &str, name: &str) -> Option<&'static str> {
+    let member = match name {
+        "Length" => Some("NominalLength"),
+        "Width" => Some("NominalWidth"),
+        "Height" => Some("NominalHeight"),
+        "Perimeter" => Some("Perimeter"),
+        "CrossSectionArea" => Some("CrossSectionArea"),
+        "OuterSurfaceArea" => Some("OuterSurfaceArea"),
+        "GrossArea" => Some("GrossArea"),
+        "NetArea" => Some("NetArea"),
+        "GrossSideArea" => Some("GrossSideArea"),
+        "NetSideArea" => Some("NetSideArea"),
+        "GrossVolume" => Some("GrossVolume"),
+        "NetVolume" => Some("NetVolume"),
+        _ => None,
+    };
+    match set {
+        // A wall's, and a curtain wall's, which IFC2x3 has no entity for: it goes out as a wall.
+        "Qto_WallBaseQuantities" | "Qto_CurtainWallQuantities" => match name {
+            "Length" | "Width" | "Height" | "GrossSideArea" | "NetSideArea" | "GrossVolume" | "NetVolume" => member,
+            _ => None,
+        },
+        "Qto_SlabBaseQuantities" => match name {
+            "Width" | "Perimeter" | "GrossArea" | "NetArea" | "GrossVolume" | "NetVolume" => member,
+            _ => None,
+        },
+        // A covering's page lists no thickness for it.
+        "Qto_CoveringBaseQuantities" => match name {
+            "GrossArea" | "NetArea" => member,
+            _ => None,
+        },
+        "Qto_SpaceBaseQuantities" => match name {
+            "Height" => Some("NominalHeight"),
+            "GrossPerimeter" | "NetPerimeter" | "GrossFloorArea" | "NetFloorArea" => member,
+            _ => None,
+        },
+        "Qto_BeamBaseQuantities" | "Qto_ColumnBaseQuantities" => {
+            match name {
+                "Length" | "CrossSectionArea" | "OuterSurfaceArea" | "GrossVolume" | "NetVolume" => member,
+                _ => None,
+            }
+        }
+        _ => None,
+    }
+}
+
     /// Quantity set `name` of `(name, kind, value)` for `ent`: kind `LENGTH` in mm, `AREA` in m², `VOLUME` in m³.
     ///
-    /// Written only where the schema has the set. IFC2x3 has none of the `Qto_*` sets, which came with IFC4 (its own files
-    /// carry a plain `BaseQuantities` property set instead), so an IFC2x3 file here has no quantities, and says so in its
-    /// DATA section: a file that fails a schema check is worse than one that leaves a set out and names it.
+    /// IFC2x3 has the quantities but not the `Qto_*` sets, whose names and templates came with IFC4: its own pages list the
+    /// quantities each element foresees, under their own names (a wall's `Length` is its `NominalLength`), inside an
+    /// `IfcElementQuantity` it leaves unnamed. So an IFC2x3 file gets one set named `BaseQuantities`, which is what a 2x3
+    /// consumer expects to find, and a set whose element IFC2x3 lists no quantity for (a door, a window, a stair flight, a
+    /// roof, a footing, a ramp flight) is left out and named in the file rather than written empty.
     fn quantities(&mut self, ent: u64, name: &str, values: &[(&str, &str, f64)], key: u64) {
         if self.schema == Schema::Ifc2x3 {
-            self.omitted.insert(name.to_string());
+            let mut older = Vec::new();
+            for &(n, kind, v) in values {
+                if let Some(two) = v2x3_quantity(name, n) {
+                    older.push((two, kind, v));
+                }
+            }
+            if older.is_empty() {
+                self.omitted.insert(name.to_string());
+                return;
+            }
+            let qs: Vec<u64> =
+                older.iter().map(|(n, kind, v)| self.add(format!("IFCQUANTITY{kind}({},$,$,{},$)", s(n), real(*v)))).collect();
+            let set = self.add(format!("IFCELEMENTQUANTITY({},$,'BaseQuantities',$,$,({}))", self.guid(QUANTITIES, key), refs(&qs)));
+            self.add(format!("IFCRELDEFINESBYPROPERTIES({},$,$,$,(#{ent}),#{set})", self.guid(QUANTITY_DEFINES, key)));
             return;
         }
         let qs: Vec<u64> = values.iter().map(|(n, kind, v)| self.add(format!("IFCQUANTITY{kind}({},$,$,{},$)", s(n), real(*v)))).collect();
@@ -3262,7 +3332,7 @@ pub(crate) fn export_with(m: &Model, reference_rooms: bool, at: Origin, schema: 
         String::new()
     } else {
         format!(
-            "/* Left out, which {} does not define: {} */\n",
+            "/* Left out, which {} has no quantity for: {} */\n",
             schema.name(),
             w.omitted.iter().cloned().collect::<Vec<_>>().join(", ")
         )
@@ -3287,19 +3357,26 @@ mod tests {
     use std::collections::BTreeSet;
 
     #[test]
-    fn an_ifc2x3_file_leaves_the_quantity_sets_out_and_names_them() {
+    fn an_ifc2x3_file_keeps_the_quantities_under_the_names_that_schema_lists() {
         use crate::graphics::testing::house;
         let mut s = Session::new();
         house(&mut s);
-        // IFC4 has the sets, and writes them.
+        // IFC4 writes its own sets and names, and leaves nothing out.
         let newer = export_as(&s.model, Origin::Internal, Schema::Ifc4);
-        assert!(newer.contains("IFCELEMENTQUANTITY") && newer.contains("Qto_WallBaseQuantities"), "IFC4 carries the sets");
+        assert!(newer.contains("'Qto_WallBaseQuantities'"), "IFC4 has the set");
+        assert!(newer.contains("IFCQUANTITYLENGTH('Length'"), "and calls a wall's length Length");
         assert!(!newer.contains("Left out"), "nothing is left out of an IFC4 file");
-        // IFC2x3 has none of the Qto_* sets, so it gets none, and its DATA section says which it would have had.
+        // IFC2x3 has the quantities under its own names, in one set it leaves unnamed: BaseQuantities.
         let older = export_as(&s.model, Origin::Internal, Schema::Ifc2x3);
-        assert!(!older.contains("IFCELEMENTQUANTITY"), "an IFC2X3 file carries no quantity set");
-        assert!(older.contains("Qto_WallBaseQuantities"), "the file names the sets it left out");
-        assert!(older.contains("Left out"), "and says that is what it did");
+        assert!(older.contains("'BaseQuantities'"), "an IFC2X3 element's quantities go in BaseQuantities");
+        assert!(older.contains("IFCQUANTITYLENGTH('NominalLength'"), "a wall's length is its NominalLength there");
+        assert!(older.contains("IFCQUANTITYVOLUME('GrossVolume'"), "and its volume keeps that name");
+        assert!(!older.contains("IFCQUANTITYLENGTH('Length'"), "IFC2X3 has no plain Length for the elements it covers");
+        // No element ends up with an empty set: an element IFC2X3 lists no quantity for has none, and the file says which
+        // sets those were.
+        assert!(!older.contains(",()),"), "no empty IfcElementQuantity is written");
+        assert!(older.contains("Qto_DoorBaseQuantities"), "the file names the sets IFC2X3 has no quantity for");
+        assert!(!older.contains("Qto_WallBaseQuantities,") && !older.contains(": Qto_WallBaseQuantities"), "a set IFC2X3 does have is not listed as left out");
     }
 
     #[test]
