@@ -473,6 +473,11 @@ fn curtain_wall(w: &mut Step, m: &Model, id: Id, wl: &crate::model::Wall, storey
             PartKind::Mullion => {
                 let part = w.add(format!("IFCMEMBER({global},$,{name},$,{name},#{place},#{body},$,.MULLION.)"));
                 w.typed("IFCMEMBERTYPE", ".MULLION.", &shape.type_name, part);
+                // Its gross volume: the box it is cut from, which a mitred end only takes a sliver off. Its length and section are
+                // left out on purpose: which of its three sizes is the length depends on whether it runs up or along, and a file
+                // should not carry a length that may be the height.
+                let [along, up, across] = shape.size;
+                w.quantities(part, "Qto_MemberBaseQuantities", &[("GrossVolume", "VOLUME", along * up * across / 1e9)], key_of(&global));
                 part
             }
         };
@@ -1029,6 +1034,16 @@ impl Step {
             },
             "Qto_BeamBaseQuantities" | "Qto_ColumnBaseQuantities" => match name {
                 "Length" | "CrossSectionArea" | "OuterSurfaceArea" | "GrossVolume" | "NetVolume" => member,
+                _ => None,
+            },
+            // A member and an opening: their pages list these, under these names.
+            "Qto_MemberBaseQuantities" => match name {
+                "Length" | "CrossSectionArea" | "GrossVolume" | "NetVolume" => member,
+                _ => None,
+            },
+            "Qto_OpeningElementBaseQuantities" => match name {
+                "Area" => Some("NominalArea"),
+                "Volume" => Some("NominalVolume"),
                 _ => None,
             },
             _ => None,
@@ -2782,6 +2797,10 @@ pub(crate) fn export_with(m: &Model, reference_rooms: bool, at: Origin, schema: 
                         ("NetArea", "AREA", q.areas.net / 1e6),
                         ("ProjectedArea", "AREA", projected / 1e6),
                     ];
+                    // In IFC2X3 this set is left out on purpose: IfcRoof's 2X3 page foresees one quantity, TotalSurfaceArea, and
+                    // the app does not compute a roof's total surface area. Its gross, net and projected plan areas are not that
+                    // number, and writing one of them under that name would be a wrong figure in the file. The set waits on a real
+                    // surface-area computation; do not fill it with the plan area.
                     w.quantities(ent, "Qto_RoofBaseQuantities", &values, id);
                 }
             }
@@ -2911,6 +2930,15 @@ pub(crate) fn export_with(m: &Model, reference_rooms: bool, at: Origin, schema: 
             (w.place(Some(at), (t.width / 2.0, across, 0.0), None), w.add(format!("IFCPRODUCTDEFINITIONSHAPE($,$,(#{rep}))")))
         };
         let opening = w.add(format!("IFCOPENINGELEMENT({},$,'Opening',$,$,#{opening_at},#{shape},$,.OPENING.)", w.guid(OPENING, id)));
+        // What the opening takes out of the wall: its face, and the volume of wall it cuts. IfcOpeningElement's IFC2X3 page
+        // names NominalArea and NominalVolume; IFC4's set calls the same two Area and Volume.
+        let face = t.width * t.height / 1e6;
+        w.quantities(
+            opening,
+            "Qto_OpeningElementBaseQuantities",
+            &[("Area", "AREA", face), ("Volume", "VOLUME", face * thick / 1000.0)],
+            id,
+        );
         w.add(format!("IFCRELVOIDSELEMENT({},$,$,$,#{wall},#{opening})", w.guid(VOIDS, id)));
         // The door or window itself: a 50 mm panel centred in the wall; of a family, its forms as a component's are,
         // closed face sets in their materials' colours, standing at the middle of the opening.
@@ -3388,6 +3416,17 @@ mod tests {
             !older.contains("Qto_WallBaseQuantities,") && !older.contains(": Qto_WallBaseQuantities"),
             "a set IFC2X3 does have is not listed as left out"
         );
+    }
+
+    #[test]
+    fn a_member_and_an_openings_quantities_keep_their_ifc2x3_names() {
+        // Both pages list quantities and neither entity had a set before: IfcMember's eight and IfcOpeningElement's two. The names
+        // are the pages' own, so they map the same way the beam's and the wall's do.
+        assert_eq!(v2x3_quantity("Qto_MemberBaseQuantities", "Length"), Some("NominalLength"));
+        assert_eq!(v2x3_quantity("Qto_MemberBaseQuantities", "GrossVolume"), Some("GrossVolume"));
+        assert_eq!(v2x3_quantity("Qto_OpeningElementBaseQuantities", "Area"), Some("NominalArea"));
+        assert_eq!(v2x3_quantity("Qto_OpeningElementBaseQuantities", "Volume"), Some("NominalVolume"));
+        assert_eq!(v2x3_quantity("Qto_OpeningElementBaseQuantities", "Width"), None, "a 2X3 opening has no Width");
     }
 
     #[test]
