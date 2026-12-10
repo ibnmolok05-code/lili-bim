@@ -9081,6 +9081,11 @@ impl Model {
 
     /// [`face_lines_in`](Self::face_lines_in), each face line with the wall it is a face of: what a space boundary
     /// needs, to say which element bounds the space along that edge.
+    ///
+    /// Nothing calls it yet: it is the first piece of the space boundaries, which come after the quantities. Kept with an
+    /// allow rather than deleted so the next piece has it, and so `cargo clippy --all-targets -- -D warnings` does not
+    /// fail on it in the meantime.
+    #[allow(dead_code)]
     pub(crate) fn face_lines_of(&self, level: impl Key, index: Option<&walls::Index>, rooms: bool) -> Vec<(P2, P2, Id)> {
         let keep = |w: &Wall| self.bounding(w, level) && (!rooms || w.room_bounding);
         self.bounding_walls(&level, rooms)

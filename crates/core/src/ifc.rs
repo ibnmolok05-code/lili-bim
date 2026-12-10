@@ -2931,13 +2931,16 @@ pub(crate) fn export_with(m: &Model, reference_rooms: bool, at: Origin, schema: 
         };
         let opening = w.add(format!("IFCOPENINGELEMENT({},$,'Opening',$,$,#{opening_at},#{shape},$,.OPENING.)", w.guid(OPENING, id)));
         // What the opening takes out of the wall: its face, and the volume of wall it cuts. IfcOpeningElement's IFC2X3 page
-        // names NominalArea and NominalVolume; IFC4's set calls the same two Area and Volume.
+        // names NominalArea and NominalVolume; IFC4's set calls the same two Area and Volume. The set's key is the opening's
+        // own, not the door's: both would otherwise carry one GlobalId, which the file's UR1 rule refuses and the validator
+        // found in house.ifc as "The attribute GlobalId should be unique".
         let face = t.width * t.height / 1e6;
+        let opening_key = w.part(id, 30_000);
         w.quantities(
             opening,
             "Qto_OpeningElementBaseQuantities",
             &[("Area", "AREA", face), ("Volume", "VOLUME", face * thick / 1000.0)],
-            id,
+            opening_key,
         );
         w.add(format!("IFCRELVOIDSELEMENT({},$,$,$,#{wall},#{opening})", w.guid(VOIDS, id)));
         // The door or window itself: a 50 mm panel centred in the wall; of a family, its forms as a component's are,
