@@ -973,60 +973,58 @@ impl Step {
         written
     }
 
-/// The IFC2x3 name of a quantity that an IFC4 set calls `name`, where IFC2x3 has one for that element: read from each
-/// element's own IFC2x3 page, its "Quantity Use Definition", rather than guessed. `None` where IFC2x3 has no such
-/// quantity, and the whole set is `None` where its element's page lists none at all.
-///
-/// IfcWall (and a curtain wall, which IFC2x3 writes as a wall): NominalLength, NominalWidth, NominalHeight, GrossSideArea,
-/// NetSideArea, GrossVolume, NetVolume. IfcSlab: NominalWidth, Perimeter, GrossArea, NetArea, GrossVolume, NetVolume.
-/// IfcCovering: GrossArea, NetArea. IfcSpace: NominalHeight, GrossPerimeter, NetPerimeter, GrossFloorArea, NetFloorArea.
-/// IfcBeam and IfcColumn: NominalLength, CrossSectionArea, OuterSurfaceArea, GrossVolume, NetVolume.
-/// IfcDoor, IfcWindow, IfcStairFlight, IfcRoof, IfcFooting and IfcRampFlight list no quantities in IFC2x3.
-fn v2x3_quantity(set: &str, name: &str) -> Option<&'static str> {
-    let member = match name {
-        "Length" => Some("NominalLength"),
-        "Width" => Some("NominalWidth"),
-        "Height" => Some("NominalHeight"),
-        "Perimeter" => Some("Perimeter"),
-        "CrossSectionArea" => Some("CrossSectionArea"),
-        "OuterSurfaceArea" => Some("OuterSurfaceArea"),
-        "GrossArea" => Some("GrossArea"),
-        "NetArea" => Some("NetArea"),
-        "GrossSideArea" => Some("GrossSideArea"),
-        "NetSideArea" => Some("NetSideArea"),
-        "GrossVolume" => Some("GrossVolume"),
-        "NetVolume" => Some("NetVolume"),
-        _ => None,
-    };
-    match set {
-        // A wall's, and a curtain wall's, which IFC2x3 has no entity for: it goes out as a wall.
-        "Qto_WallBaseQuantities" | "Qto_CurtainWallQuantities" => match name {
-            "Length" | "Width" | "Height" | "GrossSideArea" | "NetSideArea" | "GrossVolume" | "NetVolume" => member,
-            _ => None,
-        },
-        "Qto_SlabBaseQuantities" => match name {
-            "Width" | "Perimeter" | "GrossArea" | "NetArea" | "GrossVolume" | "NetVolume" => member,
-            _ => None,
-        },
-        // A covering's page lists no thickness for it.
-        "Qto_CoveringBaseQuantities" => match name {
-            "GrossArea" | "NetArea" => member,
-            _ => None,
-        },
-        "Qto_SpaceBaseQuantities" => match name {
+    /// The IFC2x3 name of a quantity that an IFC4 set calls `name`, where IFC2x3 has one for that element: read from each
+    /// element's own IFC2x3 page, its "Quantity Use Definition", rather than guessed. `None` where IFC2x3 has no such
+    /// quantity, and the whole set is `None` where its element's page lists none at all.
+    ///
+    /// IfcWall (and a curtain wall, which IFC2x3 writes as a wall): NominalLength, NominalWidth, NominalHeight, GrossSideArea,
+    /// NetSideArea, GrossVolume, NetVolume. IfcSlab: NominalWidth, Perimeter, GrossArea, NetArea, GrossVolume, NetVolume.
+    /// IfcCovering: GrossArea, NetArea. IfcSpace: NominalHeight, GrossPerimeter, NetPerimeter, GrossFloorArea, NetFloorArea.
+    /// IfcBeam and IfcColumn: NominalLength, CrossSectionArea, OuterSurfaceArea, GrossVolume, NetVolume.
+    /// IfcDoor, IfcWindow, IfcStairFlight, IfcRoof, IfcFooting and IfcRampFlight list no quantities in IFC2x3.
+    fn v2x3_quantity(set: &str, name: &str) -> Option<&'static str> {
+        let member = match name {
+            "Length" => Some("NominalLength"),
+            "Width" => Some("NominalWidth"),
             "Height" => Some("NominalHeight"),
-            "GrossPerimeter" | "NetPerimeter" | "GrossFloorArea" | "NetFloorArea" => member,
+            "Perimeter" => Some("Perimeter"),
+            "CrossSectionArea" => Some("CrossSectionArea"),
+            "OuterSurfaceArea" => Some("OuterSurfaceArea"),
+            "GrossArea" => Some("GrossArea"),
+            "NetArea" => Some("NetArea"),
+            "GrossSideArea" => Some("GrossSideArea"),
+            "NetSideArea" => Some("NetSideArea"),
+            "GrossVolume" => Some("GrossVolume"),
+            "NetVolume" => Some("NetVolume"),
             _ => None,
-        },
-        "Qto_BeamBaseQuantities" | "Qto_ColumnBaseQuantities" => {
-            match name {
+        };
+        match set {
+            // A wall's, and a curtain wall's, which IFC2x3 has no entity for: it goes out as a wall.
+            "Qto_WallBaseQuantities" | "Qto_CurtainWallQuantities" => match name {
+                "Length" | "Width" | "Height" | "GrossSideArea" | "NetSideArea" | "GrossVolume" | "NetVolume" => member,
+                _ => None,
+            },
+            "Qto_SlabBaseQuantities" => match name {
+                "Width" | "Perimeter" | "GrossArea" | "NetArea" | "GrossVolume" | "NetVolume" => member,
+                _ => None,
+            },
+            // A covering's page lists no thickness for it.
+            "Qto_CoveringBaseQuantities" => match name {
+                "GrossArea" | "NetArea" => member,
+                _ => None,
+            },
+            "Qto_SpaceBaseQuantities" => match name {
+                "Height" => Some("NominalHeight"),
+                "GrossPerimeter" | "NetPerimeter" | "GrossFloorArea" | "NetFloorArea" => member,
+                _ => None,
+            },
+            "Qto_BeamBaseQuantities" | "Qto_ColumnBaseQuantities" => match name {
                 "Length" | "CrossSectionArea" | "OuterSurfaceArea" | "GrossVolume" | "NetVolume" => member,
                 _ => None,
-            }
+            },
+            _ => None,
         }
-        _ => None,
     }
-}
 
     /// Quantity set `name` of `(name, kind, value)` for `ent`: kind `LENGTH` in mm, `AREA` in m², `VOLUME` in m³.
     ///
@@ -2624,7 +2622,8 @@ pub(crate) fn export_with(m: &Model, reference_rooms: bool, at: Origin, schema: 
                     let brep = w.prism(&run.ring(), &walls::Plane::flat(base), &top, base);
                     let shape = w.solid(&[brep], &[]);
                     let fat = w.place(Some(at), (0.0, 0.0, 0.0), None);
-                    let flight = w.add(format!("IFCRAMPFLIGHT({},$,'Flight',$,$,#{fat},#{shape},$,.STRAIGHT.)", w.guid(FLIGHT, w.part(id, i))));
+                    let flight =
+                        w.add(format!("IFCRAMPFLIGHT({},$,'Flight',$,$,#{fat},#{shape},$,.STRAIGHT.)", w.guid(FLIGHT, w.part(id, i))));
                     // What the flight measures, for its `Qto_RampFlightBaseQuantities`: its length along the walking line
                     // (the run's horizontal length up the slope), its width, its surface (the width by that length, which
                     // is the total surface and not the area seen from above) and its volume. Its solid runs from the floor
@@ -3376,7 +3375,10 @@ mod tests {
         // sets those were.
         assert!(!older.contains(",()),"), "no empty IfcElementQuantity is written");
         assert!(older.contains("Qto_DoorBaseQuantities"), "the file names the sets IFC2X3 has no quantity for");
-        assert!(!older.contains("Qto_WallBaseQuantities,") && !older.contains(": Qto_WallBaseQuantities"), "a set IFC2X3 does have is not listed as left out");
+        assert!(
+            !older.contains("Qto_WallBaseQuantities,") && !older.contains(": Qto_WallBaseQuantities"),
+            "a set IFC2X3 does have is not listed as left out"
+        );
     }
 
     #[test]
