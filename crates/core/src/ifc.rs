@@ -977,11 +977,15 @@ impl Step {
     /// element's own IFC2x3 page, its "Quantity Use Definition", rather than guessed. `None` where IFC2x3 has no such
     /// quantity, and the whole set is `None` where its element's page lists none at all.
     ///
-    /// IfcWall: NominalLength, NominalWidth, NominalHeight, GrossSideArea, NetSideArea, GrossVolume, NetVolume. IfcSlab:
-    /// NominalWidth, Perimeter, GrossArea, NetArea, GrossVolume, NetVolume. IfcCovering: GrossArea, NetArea. IfcSpace:
-    /// NominalHeight, GrossPerimeter, NetPerimeter, GrossFloorArea, NetFloorArea. IfcBeam and IfcColumn: NominalLength,
-    /// CrossSectionArea, OuterSurfaceArea, GrossVolume, NetVolume. IfcDoor, IfcWindow, IfcStairFlight, IfcRoof, IfcFooting,
-    /// IfcRampFlight and IfcCurtainWall list no quantities in IFC2x3.
+    /// IfcWall: NominalLength, NominalWidth, NominalHeight, GrossFootprintArea, NetFootprintArea, GrossSideArea, NetSideArea,
+    /// GrossSideAreaLeft, NetSideAreaLeft, GrossSideAreaRight, NetSideAreaRight, GrossVolume, NetVolume. IfcSlab: NominalWidth,
+    /// Perimeter, GrossArea, NetArea, GrossVolume, NetVolume, GrossWeight, NetWeight. IfcCovering: GrossArea, NetArea. IfcSpace:
+    /// NominalHeight, ClearHeight, GrossPerimeter, NetPerimeter, GrossFloorArea, NetFloorArea, GrossCeilingArea, NetCeilingArea,
+    /// GrossWallArea, NetWallArea, GrossVolume, NetVolume. IfcBeam and IfcColumn: NominalLength, CrossSectionArea,
+    /// OuterSurfaceArea, TotalSurfaceArea, GrossVolume, NetVolume, GrossWeight, NetWeight. IfcRoof: TotalSurfaceArea only.
+    /// IfcOpeningElement: NominalArea, NominalVolume. IfcDoor, IfcWindow, IfcStair, IfcStairFlight, IfcRamp, IfcRampFlight,
+    /// IfcFooting, IfcPlate, IfcRailing, IfcReinforcingBar, IfcVirtualElement, IfcBuildingElementProxy and IfcCurtainWall list
+    /// no quantities in IFC2x3.
     ///
     /// A curtain wall is the one that surprises: IFC2x3 has `IfcCurtainWall` of its own (new in Release 2.0, a subtype of
     /// `IfcBuildingElement`, written as `IFCCURTAINWALL` with eight attributes), and its page has no Quantity Use Definition at
@@ -1020,7 +1024,7 @@ impl Step {
             },
             "Qto_SpaceBaseQuantities" => match name {
                 "Height" => Some("NominalHeight"),
-                "GrossPerimeter" | "NetPerimeter" | "GrossFloorArea" | "NetFloorArea" => member,
+                "GrossPerimeter" | "NetPerimeter" | "GrossFloorArea" | "NetFloorArea" | "GrossVolume" | "NetVolume" => member,
                 _ => None,
             },
             "Qto_BeamBaseQuantities" | "Qto_ColumnBaseQuantities" => match name {
@@ -3384,6 +3388,15 @@ mod tests {
             !older.contains("Qto_WallBaseQuantities,") && !older.contains(": Qto_WallBaseQuantities"),
             "a set IFC2X3 does have is not listed as left out"
         );
+    }
+
+    #[test]
+    fn a_space_keeps_its_volumes_in_an_ifc2x3_file() {
+        // IfcSpace's IFC2X3 page lists GrossVolume and NetVolume among the quantities it foresees. They were dropped, because the
+        // space's arm of the mapping did not name them, and the file then carried a space with no volume in it at all.
+        assert_eq!(v2x3_quantity("Qto_SpaceBaseQuantities", "GrossVolume"), Some("GrossVolume"));
+        assert_eq!(v2x3_quantity("Qto_SpaceBaseQuantities", "NetVolume"), Some("NetVolume"));
+        assert_eq!(v2x3_quantity("Qto_SpaceBaseQuantities", "Height"), Some("NominalHeight"));
     }
 
     #[test]
