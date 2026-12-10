@@ -9079,6 +9079,17 @@ impl Model {
             .collect()
     }
 
+    /// [`face_lines_in`](Self::face_lines_in), each face line with the wall it is a face of: what a space boundary
+    /// needs, to say which element bounds the space along that edge.
+    pub(crate) fn face_lines_of(&self, level: impl Key, index: Option<&walls::Index>, rooms: bool) -> Vec<(P2, P2, Id)> {
+        let keep = |w: &Wall| self.bounding(w, level) && (!rooms || w.room_bounding);
+        self.bounding_walls(&level, rooms)
+            .flat_map(|id| {
+                geom::ring_edges(&walls::outline_filtered(self, id, index, &keep)).map(move |(a, b)| (a, b, id)).collect::<Vec<_>>()
+            })
+            .collect()
+    }
+
     /// The room separation lines on `level`.
     pub fn separators(&self, level: impl Key) -> Vec<(P2, P2)> {
         let level = self.guid(level);
