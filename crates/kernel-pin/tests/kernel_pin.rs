@@ -15,3 +15,18 @@ fn a_rectangle_extruded_through_the_pinned_kernel() {
     let volume = measure_mass(&bodies[0]).expect("measured").volume;
     assert!((volume - 150_000.0).abs() < 1e-6, "volume {volume}");
 }
+
+#[test]
+fn a_profile_swept_up_is_measured_by_the_kernel() {
+    // 100 x 60 mm swept 25 mm, the same body the smoke test builds, through the app's own entry.
+    let volume = bimcraft_kernel_pin::swept_volume(&[[0.0, 0.0], [100.0, 0.0], [100.0, 60.0], [0.0, 60.0]], 25.0)
+        .expect("the kernel sweeps a rectangle");
+    assert!((volume - 150_000.0).abs() < 1e-6, "volume {volume}");
+}
+
+#[test]
+fn a_profile_that_crosses_itself_is_declined() {
+    // No single region encloses a boundary that crosses itself, so the caller keeps its own answer.
+    let crossed = [[0.0, 0.0], [10.0, 10.0], [10.0, 0.0], [0.0, 10.0]];
+    assert!(bimcraft_kernel_pin::swept_volume(&crossed, 5.0).is_none());
+}

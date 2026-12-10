@@ -11,6 +11,8 @@ workspace = true
 
 [dependencies]
 bimcraft-i18n = { workspace = true }
+# The shared kernel: the one solid a quantity is measured by (a column's concrete).
+bimcraft-kernel-pin = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 tiny-skia = { workspace = true }

@@ -8,8 +8,6 @@ license.workspace = true
 [lints]
 workspace = true
 
-# Development dependencies only: the crate has no code of its own, so the kernel and its record types
-# are used by the smoke test alone (cargo warned about the unused dependency in run 48420375878).
-[dev-dependencies]
+[dependencies]
 lili-geom = { workspace = true }
 sketcore-record = { workspace = true }

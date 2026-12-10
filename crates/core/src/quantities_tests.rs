@@ -460,3 +460,33 @@ fn the_materials_summary_says_that_quantities_splits_by_a_parameter() {
     let e = s.execute("schedule", &json!({"template": "materials_summary", "by": "Stage"})).unwrap_err();
     assert!(e.contains("quantities"), "{e}");
 }
+
+#[test]
+fn a_columns_volume_is_measured_by_the_shared_kernel() {
+    use std::sync::atomic::Ordering;
+    let mut s = Session::new();
+    let c = made(&mut s, "structural_column", json!({"at": [0, 0]}));
+    let before = crate::quantities::KERNEL_SOLIDS.load(Ordering::Relaxed);
+    let (v, f) = take(&s, c);
+    let after = crate::quantities::KERNEL_SOLIDS.load(Ordering::Relaxed);
+    // The default 300 x 300 column is 3 m tall: the kernel sweeps that section up by its height and
+    // measures 0.27 m3, the number the section's own area gave, and the formwork is still its
+    // perimeter by its height.
+    assert_eq!(after - before, 1, "the kernel measured the column: {v:?}");
+    assert!(near(v, 0.27) && near(f, 3.6), "{v:?} {f:?}");
+}
+
+#[test]
+fn a_round_columns_volume_stays_its_own_area() {
+    use std::sync::atomic::Ordering;
+    let mut s = Session::new();
+    run(&mut s, "type", json!({"category": "column", "name": "Round 300", "width": 300, "round": true}));
+    let c = made(&mut s, "structural_column", json!({"at": [0, 0], "type": "Round 300"}));
+    let before = crate::quantities::KERNEL_SOLIDS.load(Ordering::Relaxed);
+    let (v, _) = take(&s, c);
+    let after = crate::quantities::KERNEL_SOLIDS.load(Ordering::Relaxed);
+    // pi r^2 by its height, as before: a round section is not handed to the kernel.
+    let pi = std::f64::consts::PI;
+    assert_eq!(after, before, "a round section keeps its own area: {v:?}");
+    assert!(near(v, pi * 0.15 * 0.15 * 3.0), "{v:?}");
+}

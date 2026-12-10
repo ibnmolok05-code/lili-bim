@@ -526,6 +526,7 @@ name = "bimcraft-core"
 version = "0.12.0"
 dependencies = [
  "bimcraft-i18n",
+ "bimcraft-kernel-pin",
  "cap",
  "crs-definitions",
  "encoding_rs",

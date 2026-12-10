@@ -123,6 +123,20 @@ fn section(width: f64, depth: f64, round: bool, profile: Option<&Profile>) -> (f
     }
 }
 
+/// How many quantities the shared kernel measured the solid for, so a test can prove the app's own
+/// path reaches it rather than the section's area answering.
+#[cfg(test)]
+pub(crate) static KERNEL_SOLIDS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+/// `profile` swept up by `height` mm, as the shared kernel measures it (mm3), or `None` when the
+/// kernel declines it and the section's own area answers.
+fn kernel_swept(profile: &[[f64; 2]], height: f64) -> Option<f64> {
+    let volume = bimcraft_kernel_pin::swept_volume(profile, height)?;
+    #[cfg(test)]
+    KERNEL_SOLIDS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    Some(volume)
+}
+
 /// What member `e` (element `id`) takes off, or none for what is not one (or has no type, or is a steel section, which `Weight`
 /// covers). Its rebar weight is that of the bars that name it as their host.
 pub fn take(m: &Model, ix: &Index, bars: &Bars, id: Id, e: &Element) -> Option<Take> {
@@ -244,7 +258,13 @@ fn column_take(m: &Model, ix: &Index, e: &Element) -> Option<Take> {
     };
     let height = (top - bottom - held).max(0.0);
     let (area, perimeter) = section(t.width, t.depth, t.round, None);
-    Some(Take { volume_m3: area * height / 1e9, formwork_m2: perimeter * height / 1e6, ..Take::default() })
+    // Its concrete is its section swept up by its height, and the shared kernel measures that solid.
+    // A round section keeps its own area: a tessellated circle would not be the pi r^2 the formwork
+    // beside it is counted from.
+    let section_ring = [[0.0, 0.0], [t.width, 0.0], [t.width, t.depth], [0.0, t.depth]];
+    let swept = if t.round { None } else { kernel_swept(&section_ring, height) };
+    let volume = swept.unwrap_or(area * height);
+    Some(Take { volume_m3: volume / 1e9, formwork_m2: perimeter * height / 1e6, ..Take::default() })
 }
 
 /// A floor's concrete as it is (`Model::floor_volume`: the slab whole and continuous, less its openings and the shafts through
