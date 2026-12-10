@@ -2517,7 +2517,7 @@ dependencies = [
 [[package]]
 name = "lili-geom"
 version = "0.1.0"
-source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.2.0#deb90cd0ee0197a73a3259bf84dc5063ef5d4973"
 dependencies = [
  "lili-geom-core",
  "lili-geom-profile",
@@ -2536,7 +2536,7 @@ dependencies = [
 [[package]]
 name = "lili-geom-core"
 version = "0.1.0"
-source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.2.0#deb90cd0ee0197a73a3259bf84dc5063ef5d4973"
 dependencies = [
  "serde",
  "solidcore-record",
@@ -2546,7 +2546,7 @@ dependencies = [
 [[package]]
 name = "lili-geom-profile"
 version = "0.1.0"
-source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.2.0#deb90cd0ee0197a73a3259bf84dc5063ef5d4973"
 dependencies = [
  "serde_json",
  "web-time",
@@ -2555,7 +2555,7 @@ dependencies = [
 [[package]]
 name = "lili-geom-smlib"
 version = "0.1.0"
-source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.2.0#deb90cd0ee0197a73a3259bf84dc5063ef5d4973"
 dependencies = [
  "lili-geom-core",
  "lili-geom-profile",
@@ -2568,7 +2568,7 @@ dependencies = [
 [[package]]
 name = "lili-geom-step"
 version = "0.1.0"
-source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.2.0#deb90cd0ee0197a73a3259bf84dc5063ef5d4973"
 dependencies = [
  "lili-geom-core",
  "lili-geom-profile",

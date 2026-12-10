@@ -11,8 +11,8 @@
 use lili_geom::{extrude, loop_from_polyline, measure_mass, region_from_loops};
 use sketcore_record::{Plane, Vec2};
 
-/// The kernel revision this workspace is pinned to, as the root `Cargo.toml` records it.
-pub const KERNEL_REV: &str = "fde1459ab7703a85c67d237f392a9407dcc66a75";
+/// The kernel commit this workspace is pinned to: the `v0.2.0` tag the root `Cargo.toml` asks for.
+pub const KERNEL_REV: &str = "deb90cd";
 
 /// `profile`, a closed loop of points in mm, swept straight up by `height` mm: the volume the kernel
 /// measures for the solid, in mm3. `None` when the kernel declines the profile (one that crosses
