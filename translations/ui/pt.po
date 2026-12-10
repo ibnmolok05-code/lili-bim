@@ -10631,7 +10631,7 @@ msgstr "Materiais"
 msgid "Materials (QT): what the beams, columns, footings and floors come to in concrete, formwork and steel, by level"
 msgstr "Materiais (QT): o que as vigas, pilares, sapatas e lajes somam em concreto, forma e aço, por nível"
 
-#: crates/core/src/quantities.rs:375
+#: crates/core/src/quantities.rs:379
 msgid "Materials Summary"
 msgstr "Resumo de materiais"
 
@@ -13117,7 +13117,7 @@ msgstr "Fase de demolição"
 msgid "Phase Filter"
 msgstr "Filtro de fase"
 
-#: crates/core/src/ifc.rs:3298
+#: crates/core/src/ifc.rs:3303
 msgid "Phase Filters"
 msgstr "Filtros de fase"
 

@@ -10631,7 +10631,7 @@ msgstr "材质"
 msgid "Materials (QT): what the beams, columns, footings and floors come to in concrete, formwork and steel, by level"
 msgstr ""
 
-#: crates/core/src/quantities.rs:375
+#: crates/core/src/quantities.rs:379
 msgid "Materials Summary"
 msgstr ""
 
@@ -13117,7 +13117,7 @@ msgstr "拆除的阶段"
 msgid "Phase Filter"
 msgstr "阶段过滤器"
 
-#: crates/core/src/ifc.rs:3298
+#: crates/core/src/ifc.rs:3303
 msgid "Phase Filters"
 msgstr "阶段过滤器列表"
 

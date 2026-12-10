@@ -977,11 +977,15 @@ impl Step {
     /// element's own IFC2x3 page, its "Quantity Use Definition", rather than guessed. `None` where IFC2x3 has no such
     /// quantity, and the whole set is `None` where its element's page lists none at all.
     ///
-    /// IfcWall (and a curtain wall, which IFC2x3 writes as a wall): NominalLength, NominalWidth, NominalHeight, GrossSideArea,
-    /// NetSideArea, GrossVolume, NetVolume. IfcSlab: NominalWidth, Perimeter, GrossArea, NetArea, GrossVolume, NetVolume.
-    /// IfcCovering: GrossArea, NetArea. IfcSpace: NominalHeight, GrossPerimeter, NetPerimeter, GrossFloorArea, NetFloorArea.
-    /// IfcBeam and IfcColumn: NominalLength, CrossSectionArea, OuterSurfaceArea, GrossVolume, NetVolume.
-    /// IfcDoor, IfcWindow, IfcStairFlight, IfcRoof, IfcFooting and IfcRampFlight list no quantities in IFC2x3.
+    /// IfcWall: NominalLength, NominalWidth, NominalHeight, GrossSideArea, NetSideArea, GrossVolume, NetVolume. IfcSlab:
+    /// NominalWidth, Perimeter, GrossArea, NetArea, GrossVolume, NetVolume. IfcCovering: GrossArea, NetArea. IfcSpace:
+    /// NominalHeight, GrossPerimeter, NetPerimeter, GrossFloorArea, NetFloorArea. IfcBeam and IfcColumn: NominalLength,
+    /// CrossSectionArea, OuterSurfaceArea, GrossVolume, NetVolume. IfcDoor, IfcWindow, IfcStairFlight, IfcRoof, IfcFooting,
+    /// IfcRampFlight and IfcCurtainWall list no quantities in IFC2x3.
+    ///
+    /// A curtain wall is the one that surprises: IFC2x3 has `IfcCurtainWall` of its own (new in Release 2.0, a subtype of
+    /// `IfcBuildingElement`, written as `IFCCURTAINWALL` with eight attributes), and its page has no Quantity Use Definition at
+    /// all, so a 2X3 curtain wall gets no quantity set, the way a door does. It is not a wall there.
     fn v2x3_quantity(set: &str, name: &str) -> Option<&'static str> {
         let member = match name {
             "Length" => Some("NominalLength"),
@@ -999,8 +1003,9 @@ impl Step {
             _ => None,
         };
         match set {
-            // A wall's, and a curtain wall's, which IFC2x3 has no entity for: it goes out as a wall.
-            "Qto_WallBaseQuantities" | "Qto_CurtainWallQuantities" => match name {
+            // A wall's, and only a wall's: IFC2x3 has `IfcCurtainWall` as an entity of its own and foresees no quantities for
+            // it, so its set falls to `None` below and the file names it as left out.
+            "Qto_WallBaseQuantities" => match name {
                 "Length" | "Width" | "Height" | "GrossSideArea" | "NetSideArea" | "GrossVolume" | "NetVolume" => member,
                 _ => None,
             },
@@ -3379,6 +3384,17 @@ mod tests {
             !older.contains("Qto_WallBaseQuantities,") && !older.contains(": Qto_WallBaseQuantities"),
             "a set IFC2X3 does have is not listed as left out"
         );
+    }
+
+    #[test]
+    fn a_curtain_walls_quantities_stay_out_of_an_ifc2x3_file() {
+        // IFC2x3 has IfcCurtainWall of its own (new in Release 2.0, `IFCCURTAINWALL`, eight attributes), and its page has no
+        // Quantity Use Definition: a 2X3 curtain wall gets no set, like a door, and the file names the set as left out. It is
+        // not a wall there, so a wall's names are not its either.
+        for name in ["Length", "Width", "Height", "GrossSideArea", "NetSideArea", "GrossVolume", "NetVolume"] {
+            assert_eq!(v2x3_quantity("Qto_CurtainWallQuantities", name), None, "a curtain wall's {name}");
+        }
+        assert_eq!(v2x3_quantity("Qto_WallBaseQuantities", "Length"), Some("NominalLength"), "a wall's length is its NominalLength");
     }
 
     #[test]

@@ -10630,7 +10630,7 @@ msgstr "Materiály"
 msgid "Materials (QT): what the beams, columns, footings and floors come to in concrete, formwork and steel, by level"
 msgstr ""
 
-#: crates/core/src/quantities.rs:375
+#: crates/core/src/quantities.rs:379
 msgid "Materials Summary"
 msgstr ""
 
@@ -13116,7 +13116,7 @@ msgstr "Fáze demolice"
 msgid "Phase Filter"
 msgstr "Filtr fází"
 
-#: crates/core/src/ifc.rs:3298
+#: crates/core/src/ifc.rs:3303
 msgid "Phase Filters"
 msgstr "Filtry fází"
 
