@@ -41,7 +41,11 @@ jobs:
           # They also leave out the three tests that run longest, which only Linux runs: the hostile sweep and the two random-edit
           # oracles of the 3D scene. They check the model's logic, not the platform, and were two thirds of the core's test time on
           # Windows (the three alone: 1,470 of 2,220 seconds).
-          - { name: Windows, runner: windows-latest, timeout: 100, test_flags: '--config ci/fast-build.toml --timings', test_args: '-- --skip hostile_params_never_panic_or_break_the_model --skip view3d::update::tests::random_edits' }
+          # Windows measured 10 December (run 48431542889, commit 47a2db2): the Test step alone ran 86m01s
+          # and the job 96m35s of its 100-minute budget, leaving 3m25s. A cold cache is what that run was,
+          # so the next one had no room at all: 150 gives a slow run half again the measured time instead of
+          # a timeout that fails on nothing. Linux has room (99m56s of 120) and keeps 120.
+          - { name: Windows, runner: windows-latest, timeout: 150, test_flags: '--config ci/fast-build.toml --timings', test_args: '-- --skip hostile_params_never_panic_or_break_the_model --skip view3d::update::tests::random_edits' }
           - { name: macOS, runner: macos-15, timeout: 120, test_flags: '--config ci/fast-build.toml --timings', test_args: '-- --skip hostile_params_never_panic_or_break_the_model --skip view3d::update::tests::random_edits' }
     steps:
       - uses: actions/checkout@v4
