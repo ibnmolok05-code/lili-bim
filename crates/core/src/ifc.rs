@@ -3397,9 +3397,14 @@ mod tests {
 
     #[test]
     fn an_ifc2x3_file_keeps_the_quantities_under_the_names_that_schema_lists() {
-        use crate::graphics::testing::house;
+        use crate::graphics::testing::{house, run};
         let mut s = Session::new();
         house(&mut s);
+        // A door, because the sample house is four walls and a wall's quantities do map to 2X3 names: without an element
+        // whose set 2X3 has no quantity for, nothing is left out, and the assertion at the end of this test would be
+        // looking for a name the file cannot carry. Found by the Test step of run 48495836952, which is the first run to
+        // reach it: the assertion had been in the tree since f058e0a and had never executed.
+        run(&mut s, "door", json!({"at": [2000, 0]}));
         // IFC4 writes its own sets and names, and leaves nothing out.
         let newer = export_as(&s.model, Origin::Internal, Schema::Ifc4);
         assert!(newer.contains("'Qto_WallBaseQuantities'"), "IFC4 has the set");

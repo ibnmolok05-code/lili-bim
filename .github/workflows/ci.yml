@@ -174,6 +174,11 @@ jobs:
       - name: Validate
         run: python ci/validate_ifc.py house.ifc coverage.ifc family-window.ifc grid-single.ifc grid-parallel.ifc coverage-4x3.ifc house-2x3.ifc coverage-2x3.ifc
 
+      # What each file came to, in bytes. The job uploads no artifacts, so without this line the cost of a property or a set
+      # added to the exporter is nowhere in the record: the validator prints product counts, not sizes.
+      - name: Sizes
+        run: wc -c *.ifc
+
   # What CLAUDE.md asks after touching packaging/: shellcheck on the scripts and actionlint on the workflows (which runs shellcheck
   # on their `run:` steps too). The runner image has shellcheck; actionlint is a pinned release, checked against its sum.
   scripts:
