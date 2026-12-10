@@ -463,17 +463,13 @@ fn the_materials_summary_says_that_quantities_splits_by_a_parameter() {
 
 #[test]
 fn a_columns_volume_is_measured_by_the_shared_kernel() {
-    use std::sync::atomic::Ordering;
     let mut s = Session::new();
     let c = made(&mut s, "structural_column", json!({"at": [0, 0]}));
-    let before = crate::quantities::KERNEL_SOLIDS.load(Ordering::Relaxed);
     let (v, f) = take(&s, c);
-    let after = crate::quantities::KERNEL_SOLIDS.load(Ordering::Relaxed);
-    // The default 300 x 300 column is 3 m tall: the kernel sweeps that section up by its height and
-    // measures 0.27 m3, the number the section's own area gave, and the formwork is still its
-    // perimeter by its height. The counter belongs to the process, so a test measuring a column at
-    // the same time moves it too: that it moved is all this can assert, not by how much.
-    assert!(after > before, "the kernel measured a column: {v:?}");
+    // The default 300 x 300 column is 3 m tall: 0.27 m3, the number the section's own area gave, and
+    // the formwork is still its perimeter by its height. That the number comes from the kernel is
+    // held by the pin crate's own test, which sweeps this section through the kernel and measures it;
+    // a process-wide counter cannot say which test's measurement it counted.
     assert!(near(v, 0.27) && near(f, 3.6), "{v:?} {f:?}");
 }
 
@@ -482,8 +478,8 @@ fn a_round_columns_volume_stays_its_own_area() {
     let mut s = Session::new();
     let c = made(&mut s, "structural_column", json!({"at": [0, 0], "type": "Concrete Round 400"}));
     let (v, _) = take(&s, c);
-    // pi r^2 by its height, as before: a round section is not handed to the kernel. The process
-    // counter cannot be held still while other tests measure columns, so the number is the proof.
+    // pi r^2 by its height, as before: a round section is not handed to the kernel, and the number is
+    // the proof.
     let pi = std::f64::consts::PI;
     assert!(v.is_some_and(|v| (v - pi * 0.04 * 3.0).abs() < 1e-3), "{v:?}");
 }

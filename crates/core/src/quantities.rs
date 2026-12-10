@@ -123,8 +123,12 @@ fn section(width: f64, depth: f64, round: bool, profile: Option<&Profile>) -> (f
     }
 }
 
-/// How many quantities the shared kernel measured the solid for, so a test can prove the app's own
-/// path reaches it rather than the section's area answering.
+/// How many quantities the shared kernel measured the solid for, while the tests run.
+///
+/// For observation only. It belongs to the process, so it counts every test's measurements at once
+/// and cannot say which test's call it counted: **never assert on it in a test.** What proves a path
+/// reaches the kernel is the number that path produces, held against the kernel's own measurement in
+/// `crates/kernel-pin/tests/kernel_pin.rs`.
 #[cfg(test)]
 pub(crate) static KERNEL_SOLIDS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 

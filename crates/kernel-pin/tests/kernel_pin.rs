@@ -17,6 +17,16 @@ fn a_rectangle_extruded_through_the_pinned_kernel() {
 }
 
 #[test]
+fn a_columns_section_swept_up_is_measured_by_the_kernel() {
+    // The section the app's default column uses, 300 x 300 mm, swept its 3 m height: 0.27 m3. This is
+    // the measurement `quantities::column_take` asks the kernel for, held here where it can be read
+    // without a model, a session or a counter.
+    let volume = bimcraft_kernel_pin::swept_volume(&[[0.0, 0.0], [300.0, 0.0], [300.0, 300.0], [0.0, 300.0]], 3000.0)
+        .expect("the kernel sweeps a column's section");
+    assert!((volume - 270_000_000.0).abs() < 1e-3, "volume {volume} mm3, 0.27 m3 expected");
+}
+
+#[test]
 fn a_profile_swept_up_is_measured_by_the_kernel() {
     // 100 x 60 mm swept 25 mm, the same body the smoke test builds, through the app's own entry.
     let volume = bimcraft_kernel_pin::swept_volume(&[[0.0, 0.0], [100.0, 0.0], [100.0, 60.0], [0.0, 60.0]], 25.0)
