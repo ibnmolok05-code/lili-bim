@@ -1,6 +1,7 @@
 //! `bimcraft-cli`: BIMCraft from the command line. Scripts, conversion, and an MCP server for
 //! agents, all through the same commands.
 
+mod lilim;
 mod mcp;
 mod pyaddins;
 mod revit;
@@ -97,6 +98,8 @@ fn cli(args: &[String], out: &mut impl Write) -> Result<(), String> {
                     "--save" => vec![s.execute("save", &json!({ "path": value()? }))?],
                     flag if flag.starts_with("--") => return Err(format!("unknown option `{flag}`\n\n{USAGE}")),
                     file if revit::is_revit(file) => vec![revit::open(&mut s, file)?],
+                    // The shared model file: its drawing comes in as a CAD underlay, as Import CAD does.
+                    file if lilim::is_lilim(file) => vec![lilim::open(&mut s, file)?],
                     file => vec![s.execute("open", &json!({ "path": file }))?],
                 };
                 for r in results.iter().filter(|r| !r.is_null()) {
@@ -110,12 +113,18 @@ fn cli(args: &[String], out: &mut impl Write) -> Result<(), String> {
         [cmd, file, flag] if cmd == "info" && revit::is_revit(file) && (flag == "--elements-detail" || flag == "--json") => {
             print_pretty(out, &revit::info_with_options(file, true)?)
         }
+        [cmd, file] if cmd == "info" && lilim::is_lilim(file) => {
+            lilim::open(&mut s, file)?;
+            print_pretty(out, &s.execute("inspect", &json!({}))?)
+        }
         [cmd, file] if cmd == "info" => {
             s.execute("open", &json!({ "path": file }))?;
             print_pretty(out, &s.execute("inspect", &json!({}))?)
         }
         [cmd, from, to] if cmd == "convert" => {
-            if revit::is_revit(from) {
+            if lilim::is_lilim(from) {
+                lilim::open(&mut s, from)?;
+            } else if revit::is_revit(from) {
                 revit::open(&mut s, from)?;
             } else {
                 s.execute("open", &json!({ "path": from }))?;
