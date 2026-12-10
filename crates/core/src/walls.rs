@@ -1304,8 +1304,32 @@ pub struct Prism {
     pub curve: Option<(P2, f64)>,
 }
 
-/// A prism's volume, mm³: signed triangles of its plan ring times their mean height between the planes.
+/// A prism's volume, mm³: the shared kernel measures it when its top runs parallel to its bottom,
+/// and [`prismatoid`] does when the top tilts over the ring (a wall under a pitched roof, an edited
+/// profile), which is a solid whose height changes across its plan and which the kernel has no
+/// operation for.
 pub fn prism_volume(p: &Prism) -> f64 {
+    kernel_prism_volume(p).unwrap_or_else(|| prismatoid(p))
+}
+
+/// The kernel's measurement of `p`, mm³: the same plan ring swept the same height. `None` when the
+/// top tilts over the ring, when the ring encloses nothing or crosses itself, or when the kernel
+/// declines it, which leaves the caller [`prismatoid`].
+fn kernel_prism_volume(p: &Prism) -> Option<f64> {
+    let &o = p.ring.first()?;
+    let rise = |q: P2| p.top.at(q) - p.bottom.at(q);
+    let flat = rise(o);
+    if !flat.is_finite() || flat <= 0.0 || p.ring.iter().any(|q| (rise(*q) - flat).abs() > 1e-9) {
+        return None;
+    }
+    let ring: Vec<[f64; 2]> = p.ring.iter().map(|q| [q.0, q.1]).collect();
+    bimcraft_kernel_pin::swept_volume(&ring, flat)
+}
+
+/// A prism's volume by the app's own prismatoid sum, mm³: signed triangles of its plan ring times
+/// their mean height between the planes. Exact when the top is parallel to the bottom, which is the
+/// number the kernel's measurement is compared against, and the answer for a top that tilts.
+fn prismatoid(p: &Prism) -> f64 {
     let Some(&o) = p.ring.first() else { return 0.0 };
     let rise = |q| p.top.at(q) - p.bottom.at(q);
     p.ring.windows(2).skip(1).map(|w| (w[0] - o).cross(w[1] - o) / 2.0 * (rise(o) + rise(w[0]) + rise(w[1])) / 3.0).sum::<f64>().abs()
@@ -1808,5 +1832,30 @@ mod tests {
         };
         assert_eq!(at(100003), Hole { s0: 1550.0, s1: 2450.0, bottom: 500.0, top: 2600.0 });
         assert_eq!(at(100004), Hole { s0: 3900.0, s1: 5100.0, bottom: 1400.0, top: 2900.0 });
+    }
+
+    /// One wall's volume by the app's own sum and by the shared kernel, on two walls whose answer is
+    /// exact: a straight 3000 x 200 x 3000 wall is 1.8e9 mm³, and the L of two 3000 arms at 200 thick,
+    /// mitred where it turns, 3.6e9. The line it prints is what the log compares run to run.
+    #[test]
+    fn wall_volume_through_the_app_and_the_shared_kernel() {
+        let straight = Prism {
+            ring: vec![P2(0.0, 0.0), P2(3000.0, 0.0), P2(3000.0, 200.0), P2(0.0, 200.0)],
+            bottom: Plane::flat(0.0),
+            top: Plane::flat(3000.0),
+            curve: None,
+        };
+        let l = Prism {
+            ring: vec![P2(0.0, 100.0), P2(2900.0, 100.0), P2(2900.0, 3000.0), P2(3100.0, 3000.0), P2(3100.0, -100.0), P2(0.0, -100.0)],
+            bottom: Plane::flat(0.0),
+            top: Plane::flat(3000.0),
+            curve: None,
+        };
+        for (what, p, want) in [("straight", &straight, 1.8e9), ("L", &l, 3.6e9)] {
+            let (app, kernel) = (prismatoid(p), prism_volume(p));
+            println!("WALL VOLUME: {what}, app {app:.3} mm3, kernel {kernel:.3} mm3, expected {want:.0}");
+            assert!((app - want).abs() < 1.0, "{what}: the app's sum is {app}");
+            assert!((kernel - want).abs() < 1.0, "{what}: the kernel measures {kernel}");
+        }
     }
 }

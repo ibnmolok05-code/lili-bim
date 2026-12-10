@@ -99,6 +99,13 @@ jobs:
       - name: Test
         run: cargo test --workspace ${{ matrix.test_flags }} ${{ matrix.test_args }}
 
+      # One wall's volume by the app's own sum and by the shared kernel, on two walls with an exact
+      # answer. Read the line that starts WALL VOLUME: it carries both numbers, so a move onto the
+      # kernel shows what it changed rather than only that the tests stayed green.
+      - name: Wall volume, app and kernel
+        if: runner.os == 'Linux'
+        run: cargo test -p bimcraft-core --lib wall_volume -- --nocapture
+
       # The IFC export's wall clock on one fixed project, so a change to the exporter has a number to compare against instead of
       # an opinion. It is a debug build, so it is not the release figure the docs quote: it is the same build every run, which is
       # what a comparison needs. Read the line that starts TOWER EXPORT.
