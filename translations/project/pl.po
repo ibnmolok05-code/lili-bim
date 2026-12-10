@@ -546,7 +546,7 @@ msgstr "Bryła"
 msgid "Material"
 msgstr "Materiał"
 
-#: crates/core/src/quantities.rs:355
+#: crates/core/src/quantities.rs:375
 msgid "Materials Summary"
 msgstr ""
 

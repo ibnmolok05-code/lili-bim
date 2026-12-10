@@ -545,7 +545,7 @@ msgstr "Volumenkörper"
 msgid "Material"
 msgstr ""
 
-#: crates/core/src/quantities.rs:355
+#: crates/core/src/quantities.rs:375
 msgid "Materials Summary"
 msgstr ""
 
