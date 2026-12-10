@@ -27,9 +27,14 @@ profile the kernel declines (one that crosses itself, or encloses nothing) still
 column and a column with a steel profile keep their own measurement: a tessellated circle is not the
 pi r^2 the formwork beside it is counted from, and a profiled column is a `Weight`, not concrete.
 
-Everything else in the app is still its own geometry: every other element's volume, every 3D solid
-and every view, the family forms swept by `family::sweep`, walls, floors, roofs, stairs, and the IFC
-it writes. The next operation to move is the beam's, which is the same section by its length.
+Everything else in the app is still its own geometry: every other element's volume, every 3D solid and
+every view, walls, floors, roofs, stairs, and the IFC it writes. The next kind to move is the beam's,
+which is the same section by its length.
+
+Family forms are not going to move. A family's solid (`family::sweep`, `family::revolve`, cut by
+voids) has no swept-solid parameter form, so IFC written from a kernel body would be a triangulated
+shell where the app writes a solid today, and LiliBIM is sold to people who open their models in
+another BIM tool. It stays on the app's own geometry: not replaced, and the reason is here.
 
 `crates/kernel-pin/tests/kernel_pin.rs` also holds the pin's smoke test, which builds a 100 x 60 mm
 rectangle through the kernel, extrudes it 25 mm and asserts the 150,000 mm3 the analytic volume says.
