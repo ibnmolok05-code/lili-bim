@@ -16,10 +16,13 @@ rayon = "1.12"
 bimcraft-core = { path = "crates/core" }
 # The shared kernel, in the app: a section profile swept into a solid (a column's concrete).
 bimcraft-kernel-pin = { path = "crates/kernel-pin" }
-# The shared Lili kernel, at the release LiliCad, Lili3D and LiliBuilding pin too: the v0.2.0 tag,
-# which is commit deb90cd. Switching to a vendored copy or a submodule is this one line, not a code
-# change: see docs/kernel-link.md.
-lili-geom = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.2.0" }
+# The shared Lili kernel, at the tag LiliCad, Lili3D and LiliBuilding pin too: v0.3.0 (commit 2670e75209f43ca91805858372e2316ca967c282), the commit the
+# kernel went green at (the four fillet tests fixed), which is the first that carries the .lilim
+# crate. Switching to a vendored copy or a submodule is this one line, not a code change: see
+# docs/kernel-link.md.
+lili-geom = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.3.0" }
+# The shared model file: the zip, the manifest, the semantics and the open report.
+lili-doc = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.3.0" }
 # The kernel's record types (Vec2, Plane, Region2), at the revision lili-geom pins.
 sketcore-record = { git = "https://github.com/tangency-labs/solidcore", rev = "f5e8e9a29e0c9b7cf6c4040a5bc8878382b3c62f", package = "solidcore-record" }
 bimcraft-plugin = { path = "crates/plugin" }
