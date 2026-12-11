@@ -575,6 +575,76 @@ def main(length: bc.Length = 4000, n: int = 2):
         panic!("MEASURED: {}", lines.join(" | "));
     }
 
+    /// Where the 520-wall query's time goes: each part of one element's JSON, over 520 walls, timed apart.
+    #[test]
+    fn measure_the_520_wall_query_parts() {
+        let mut s = Session::new();
+        let built: Vec<String> =
+            (0..520).map(|i| format!("wall {{\"points\": [[0, {y}], [1000, {y}]]}}", y = i * 1000)).collect();
+        s.script_atomic(&built.join("\n")).unwrap();
+        let m = &s.model;
+        let rooms = bimcraft_core::rooms::Rooms::new(m);
+        let ids: Vec<u64> = m
+            .elements
+            .iter()
+            .filter(|(_, e)| matches!(e, bimcraft_core::model::Element::Wall(_)))
+            .map(|(id, _)| *id)
+            .collect();
+        let n = ids.len();
+        let mut parts: Vec<String> = Vec::new();
+        let mut t = Instant::now();
+        for id in &ids {
+            std::hint::black_box(m.guid(*id));
+        }
+        parts.push(format!("guid={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            if let Some(e) = m.elements.get(*id) {
+                std::hint::black_box(m.level_of(e));
+            }
+        }
+        parts.push(format!("level_of={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            if let Some(w) = m.wall(*id) {
+                std::hint::black_box(m.top_z(w) - m.base_z(w));
+            }
+        }
+        parts.push(format!("heights={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            if let Some(w) = m.wall(*id) {
+                std::hint::black_box(m.thickness(w));
+            }
+        }
+        parts.push(format!("thickness={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            std::hint::black_box(m.quantities(*id));
+        }
+        parts.push(format!("quantities={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            if let Some(e) = m.elements.get(*id) {
+                std::hint::black_box(bimcraft_core::quantities::fields(m, &rooms, *id, e));
+            }
+        }
+        parts.push(format!("q_fields={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            if let Some(e) = m.elements.get(*id) {
+                std::hint::black_box(serde_json::to_value(e).unwrap_or_default());
+            }
+        }
+        parts.push(format!("to_value={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            std::hint::black_box(bimcraft_core::element_json_with(m, *id, &rooms));
+        }
+        parts.push(format!("element_json={:?}", t.elapsed()));
+        panic!("MEASURED PARTS (n={n}): {}", parts.join(" "));
+    }
+
     #[test]
     fn stop_kills_a_run_at_once() {
         let Some(py) = python() else { return };
