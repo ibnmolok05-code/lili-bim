@@ -1523,8 +1523,10 @@ mod tests {
     use super::*;
     use crate::engine::Session;
 
-    /// Where the 520-wall quantities spend their time: each call of `wall_quantities`, timed apart.
+    /// Where the 520-wall quantities spend their time: each call of `wall_quantities`, timed apart. Run by name:
+    /// `cargo test -p bimcraft-core --lib measure_the_520_wall_quantities -- --ignored --nocapture`.
     #[test]
+    #[ignore = "a measurement, not a check: it panics to print its numbers"]
     fn measure_the_520_wall_quantities() {
         use std::time::Instant;
         let mut s = Session::new();

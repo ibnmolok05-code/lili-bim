@@ -544,6 +544,7 @@ def main(length: bc.Length = 4000, n: int = 2):
     /// walls, and how much of it is the full query against the one with a limit. It panics with the numbers
     /// so they reach the log of a run that does not pass `--nocapture`.
     #[test]
+    #[ignore = "a measurement, not a check: it panics to print its numbers"]
     fn measure_the_520_wall_query() {
         let Some(py) = python() else { return };
         let full = "import bimcraft as bc\ndef main():\n    return '%d' % len(bc.query(category='wall'))\n";
@@ -577,6 +578,7 @@ def main(length: bc.Length = 4000, n: int = 2):
 
     /// Where the 520-wall query's time goes: each part of one element's JSON, over 520 walls, timed apart.
     #[test]
+    #[ignore = "a measurement, not a check: it panics to print its numbers"]
     fn measure_the_520_wall_query_parts() {
         let mut s = Session::new();
         let built: Vec<String> = (0..520).map(|i| format!("wall {{\"points\": [[0, {y}], [1000, {y}]]}}", y = i * 1000)).collect();

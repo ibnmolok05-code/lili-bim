@@ -25,11 +25,11 @@ jobs:
         run: |
           set -o pipefail
           python3 --version
-          cargo test -p bimcraft-core --lib measure_the_520_wall_quantities -- --nocapture --test-threads=1 2>&1 | tee measure.log || true
-          cargo test -p bimcraft-kernel-pin --lib measure_the_520_wall_mass_accuracy -- --nocapture 2>&1 | tee -a measure.log || true
+          cargo test -p bimcraft-core --lib measure_the_520_wall_quantities -- --ignored --nocapture --test-threads=1 2>&1 | tee measure.log || true
+          cargo test -p bimcraft-kernel-pin --lib measure_the_520_wall_mass_accuracy -- --ignored --nocapture 2>&1 | tee -a measure.log || true
           # The same two, in the build a user runs: the numbers that matter are these.
-          cargo test --release -p bimcraft-core --lib measure_the_520_wall_quantities -- --nocapture --test-threads=1 2>&1 | tee -a measure.log || true
-          cargo test --release -p bimcraft-pyaddins --lib measure_the_520_wall_query -- --nocapture --test-threads=1 2>&1 | tee -a measure.log || true
+          cargo test --release -p bimcraft-core --lib measure_the_520_wall_quantities -- --ignored --nocapture --test-threads=1 2>&1 | tee -a measure.log || true
+          cargo test --release -p bimcraft-pyaddins --lib measure_the_520_wall_query -- --ignored --nocapture --test-threads=1 2>&1 | tee -a measure.log || true
       - name: Keep the log
         if: always()
         uses: actions/upload-artifact@v4

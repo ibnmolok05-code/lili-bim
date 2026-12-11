@@ -23,6 +23,11 @@ pub fn swept_volume(profile: &[[f64; 2]], height: f64) -> Option<f64> {
     }
     let points: Vec<Vec2> = profile.iter().map(|&[x, y]| Vec2::new(x, y)).collect();
     let region = region_from_loops(&[loop_from_polyline(&points).ok()?]).ok()?;
+    // The kernel measures the prism from its profile, without building the solid. The solid it builds is what
+    // the kernel's own tests hold that answer to, and the answer here for a profile the fast path declines.
+    if let Some(volume) = lili_geom::swept_volume(&region, height) {
+        return volume.is_finite().then_some(volume);
+    }
     let bodies = extrude(&Plane::XY, &[region], 0.0, height).ok()?;
     let volume = measure_mass(bodies.first()?).ok()?.volume;
     volume.is_finite().then_some(volume)
@@ -35,6 +40,7 @@ mod tests {
 
     /// What one wall's mass measurement costs, and whether a coarser accuracy moves the number: 520 walls, 520 distinct sections.
     #[test]
+    #[ignore = "a measurement, not a check: it panics to print its numbers"]
     fn measure_the_520_wall_mass_accuracy() {
         let mut bodies = Vec::new();
         for i in 0..520u32 {
