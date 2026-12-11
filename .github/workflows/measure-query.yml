@@ -1,0 +1,35 @@
+name: Measure the 520-wall query
+
+# One job, one test, no other work: how long the query of `query_reads_every_page` takes when the
+# harness is not stopped at 60 seconds. A scratch branch, deleted once the number is read.
+on:
+  push:
+    branches: ['IPedrax-Test/measure-query']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Linux libraries and Python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev python3
+      - name: Measure
+        run: |
+          set -o pipefail
+          python3 --version
+          cargo test -p bimcraft-pyaddins --lib measure_the_520_wall_query -- --nocapture --test-threads=1 2>&1 | tee measure.log
+      - name: Keep the log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          retention-days: 3
+          name: measure-log
+          path: measure.log
