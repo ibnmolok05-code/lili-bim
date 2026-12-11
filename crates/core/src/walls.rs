@@ -1523,6 +1523,98 @@ mod tests {
     use super::*;
     use crate::engine::Session;
 
+    /// Where the 520-wall quantities spend their time: each call of `wall_quantities`, timed apart.
+    #[test]
+    fn measure_the_520_wall_quantities() {
+        use std::time::Instant;
+        let mut s = Session::new();
+        let built: Vec<String> =
+            (0..520).map(|i| format!("wall {{\"points\": [[0, {y}], [1000, {y}]]}}", y = i * 1000)).collect();
+        s.script_atomic(&built.join("\n")).unwrap();
+        let m = &s.model;
+        let ids: Vec<Id> = m
+            .elements
+            .iter()
+            .filter(|(_, e)| matches!(e, crate::model::Element::Wall(_)))
+            .map(|(id, _)| *id)
+            .collect();
+        let n = ids.len();
+        let index = m.wall_index();
+        let mut parts: Vec<String> = Vec::new();
+        let mut t = Instant::now();
+        for id in &ids {
+            std::hint::black_box(m.quantities(*id));
+        }
+        parts.push(format!("quantities={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            std::hint::black_box(prisms(m, *id, false));
+        }
+        parts.push(format!("prisms_gross={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            std::hint::black_box(prisms(m, *id, true));
+        }
+        parts.push(format!("prisms_net={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            if let Some(w) = m.wall(*id) {
+                std::hint::black_box(faces(m, w));
+            }
+        }
+        parts.push(format!("faces={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            std::hint::black_box(cap_in(m, *id, false, None));
+            std::hint::black_box(cap_in(m, *id, true, None));
+        }
+        parts.push(format!("cap_in_none={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            std::hint::black_box(cap_in(m, *id, false, Some(&index)));
+            std::hint::black_box(cap_in(m, *id, true, Some(&index)));
+        }
+        parts.push(format!("cap_in_index={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            std::hint::black_box(cap_heights(m, *id, None));
+        }
+        parts.push(format!("cap_heights_none={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            std::hint::black_box(cap_heights(m, *id, Some(&index)));
+        }
+        parts.push(format!("cap_heights_index={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            std::hint::black_box(arms(m, *id, false, None, &|_: &Wall| true, true, None));
+        }
+        parts.push(format!("arms_none={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            std::hint::black_box(arms(m, *id, false, Some(&index), &|_: &Wall| true, true, None));
+        }
+        parts.push(format!("arms_index={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            if let Some(w) = m.wall(*id) {
+                std::hint::black_box(bounds(m, w));
+            }
+        }
+        parts.push(format!("bounds={:?}", t.elapsed()));
+        t = Instant::now();
+        for id in &ids {
+            std::hint::black_box(openings_of(m, *id, None).count());
+        }
+        parts.push(format!("openings_scan={:?}", t.elapsed()));
+        t = Instant::now();
+        for _ in &ids {
+            std::hint::black_box(m.lookup());
+        }
+        parts.push(format!("lookup={:?}", t.elapsed()));
+        panic!("MEASURED WALL PARTS (n={n}): {}", parts.join(" "));
+    }
+
     fn session(script: &str) -> Session {
         let mut s = Session::new();
         s.script(script).unwrap();
