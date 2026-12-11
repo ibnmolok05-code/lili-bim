@@ -58,11 +58,7 @@ mod tests {
                 out.push(b.smlib().unwrap().mass_properties(a).unwrap().volume);
             }
             let took = t.elapsed();
-            let moved = if truth.is_empty() {
-                0.0
-            } else {
-                out.iter().zip(&truth).map(|(x, y)| (x - y).abs()).fold(0.0, f64::max)
-            };
+            let moved = if truth.is_empty() { 0.0 } else { out.iter().zip(&truth).map(|(x, y)| (x - y).abs()).fold(0.0, f64::max) };
             if truth.is_empty() {
                 truth = out;
             }

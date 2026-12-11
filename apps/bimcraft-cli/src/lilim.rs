@@ -11,10 +11,7 @@ use serde_json::{Value, json};
 
 /// Whether a file name is a `.lilim`, whatever the case of its extension.
 pub fn is_lilim(path: &str) -> bool {
-    std::path::Path::new(path)
-        .extension()
-        .and_then(|e| e.to_str())
-        .is_some_and(|e| e.eq_ignore_ascii_case("lilim"))
+    std::path::Path::new(path).extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("lilim"))
 }
 
 /// Opens a `.lilim` into `s`, and returns what came in and what the open report says.

@@ -579,17 +579,12 @@ def main(length: bc.Length = 4000, n: int = 2):
     #[test]
     fn measure_the_520_wall_query_parts() {
         let mut s = Session::new();
-        let built: Vec<String> =
-            (0..520).map(|i| format!("wall {{\"points\": [[0, {y}], [1000, {y}]]}}", y = i * 1000)).collect();
+        let built: Vec<String> = (0..520).map(|i| format!("wall {{\"points\": [[0, {y}], [1000, {y}]]}}", y = i * 1000)).collect();
         s.script_atomic(&built.join("\n")).unwrap();
         let m = &s.model;
         let rooms = bimcraft_core::rooms::Rooms::new(m);
-        let ids: Vec<u64> = m
-            .elements
-            .iter()
-            .filter(|(_, e)| matches!(e, bimcraft_core::model::Element::Wall(_)))
-            .map(|(id, _)| *id)
-            .collect();
+        let ids: Vec<u64> =
+            m.elements.iter().filter(|(_, e)| matches!(e, bimcraft_core::model::Element::Wall(_))).map(|(id, _)| *id).collect();
         let n = ids.len();
         let mut parts: Vec<String> = Vec::new();
         let mut t = Instant::now();

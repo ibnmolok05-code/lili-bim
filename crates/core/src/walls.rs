@@ -1528,16 +1528,10 @@ mod tests {
     fn measure_the_520_wall_quantities() {
         use std::time::Instant;
         let mut s = Session::new();
-        let built: Vec<String> =
-            (0..520).map(|i| format!("wall {{\"points\": [[0, {y}], [1000, {y}]]}}", y = i * 1000)).collect();
+        let built: Vec<String> = (0..520).map(|i| format!("wall {{\"points\": [[0, {y}], [1000, {y}]]}}", y = i * 1000)).collect();
         s.script_atomic(&built.join("\n")).unwrap();
         let m = &s.model;
-        let ids: Vec<Id> = m
-            .elements
-            .iter()
-            .filter(|(_, e)| matches!(e, crate::model::Element::Wall(_)))
-            .map(|(id, _)| *id)
-            .collect();
+        let ids: Vec<Id> = m.elements.iter().filter(|(_, e)| matches!(e, crate::model::Element::Wall(_))).map(|(id, _)| *id).collect();
         let n = ids.len();
         let index = m.wall_index();
         let mut parts: Vec<String> = Vec::new();
