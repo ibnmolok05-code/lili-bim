@@ -36,7 +36,9 @@ pub fn open(s: &mut Session, path: &str) -> Result<Value, String> {
                 if let Err(e) = std::fs::write(&tmp, entry) {
                     return Err(format!("{}: {e}", tmp.display()));
                 }
-                let imported = s.execute("import_cad", &json!({ "path": tmp.to_string_lossy() }));
+                // `position: origin`, so the drawing lands where its own coordinates put it, as in CAD
+                // and 3D: the default is `center`, which would move it to the model origin instead.
+                let imported = s.execute("import_cad", &json!({ "path": tmp.to_string_lossy(), "position": "origin" }));
                 let _ = std::fs::remove_file(&tmp);
                 match imported {
                     Ok(v) => imports.push(json!({ "item": item.id, "import": v })),
