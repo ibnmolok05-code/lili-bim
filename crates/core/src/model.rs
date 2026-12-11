@@ -7466,8 +7466,11 @@ impl Model {
         if thickness <= 0.0 {
             return None;
         }
-        let volume = |openings| walls::prisms(self, id, openings).iter().map(walls::prism_volume).sum::<f64>();
-        let (gross, net) = (volume(false), volume(true));
+        // A wall that no door or window cuts makes the same prisms with them and without: the kernel measures that solid once.
+        let holed = walls::prisms(self, id, true);
+        let net: f64 = holed.iter().map(walls::prism_volume).sum();
+        let plain = walls::prisms(self, id, false);
+        let gross = if plain == holed { net } else { plain.iter().map(walls::prism_volume).sum::<f64>() };
         Some(Quantities { areas: Areas { net: net / thickness, openings: ((gross - net) / thickness).max(0.0) }, plan: None, volume: net })
     }
 
