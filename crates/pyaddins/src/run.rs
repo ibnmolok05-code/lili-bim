@@ -540,6 +540,35 @@ def main(length: bc.Length = 4000, n: int = 2):
         assert_eq!(out.message.as_deref(), Some("520 10"), "{out:?}");
     }
 
+    /// A measurement, not a check: how long the 520-wall query of `query_reads_every_page` takes when the
+    /// harness is not stopped at 60 seconds. It panics with the numbers so they reach the log of a run that
+    /// does not pass `--nocapture`.
+    #[test]
+    fn measure_the_520_wall_query() {
+        let Some(py) = python() else { return };
+        let mut s = Session::new();
+        let lines: Vec<String> = (0..520).map(|i| format!("wall {{\"points\": [[0, {y}], [1000, {y}]]}}", y = i * 1000)).collect();
+        let built = Instant::now();
+        s.script_atomic(&lines.join("\n")).unwrap();
+        let built = built.elapsed();
+        let code = "import bimcraft as bc\ndef main():\n    return '%d %d' % (len(bc.query(category='wall')), len(bc.query(category='wall', limit=10)))\n";
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path());
+        let path = store.save("measure", code).unwrap();
+        let started = Instant::now();
+        let out = run_to_end(
+            &py,
+            &store.client().unwrap(),
+            &path,
+            &Map::new(),
+            &[100001],
+            &mut |r| bridge::run(&mut s, r, bridge::Access::Edit),
+            Duration::from_secs(900),
+        );
+        let query = started.elapsed();
+        panic!("MEASURED: 520 walls built in {built:?}; the query script ran in {query:?}; answer {out:?}");
+    }
+
     #[test]
     fn stop_kills_a_run_at_once() {
         let Some(py) = python() else { return };
