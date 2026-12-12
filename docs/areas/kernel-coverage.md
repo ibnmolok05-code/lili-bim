@@ -102,18 +102,30 @@ schedule's area, a mass floor, a stair's treads and a filled drawing region are 
 
 ## Kernel gaps, in the order they cost the app
 
+Six of them are calls `lili-geom` does not have. The seventh is not a gap in the kernel at all, and is listed with the
+rest because the work is still the app's.
+
 1. **A loop's centroid.** `geom::centroid` (`geom.rs:122`) has 22 call sites, and a floor's or a roof's volume needs an
-   area *and* a centroid for each piece. The kernel has `Region2Geom::centroid`, but only through a normalised region,
-   and nothing for a raw loop of points.
-2. **A loop's length.** No call for the length round a closed loop; four modules sum segment distances by hand.
+   area *and* a centroid for each piece. The kernel's 2D traits already have a centroid — `Loop2Geom::centroid`, in
+   `lili-geom-core` — but `lili-geom` re-exports nothing of `lili-geom-core`, so the app cannot reach it, and it is
+   area-weighted on the sampled polyline rather than exact for a loop's arcs. Either way the app needs a call it can make.
+2. **A loop's length.** No call for the length round a closed loop, and `Seg2` carries no length of its own; four modules
+   sum segment distances by hand.
 3. **A closed polyhedron given as corners and faces.** `model::volume` is the divergence theorem over `(corners, faces)`;
    the kernel measures a `Body`, which means `mesh_body` per query, and its mesh measure normalises the sign of a closed
    inside-out mesh, which changes what an inverted solid reports.
 4. **A prism whose top is not parallel to its bottom.** `walls::prismatoid` answers it today; `swept_volume` takes one
-   height.
+   height. Its exact volume is the section's area times the top's height at the section's centroid, so this one waits on
+   the centroid above.
 5. **A steel section's properties from its plates** (`profiles.rs`): area and perimeter for six shapes, with fillets.
-6. **A constrained triangulation with interior points**, for shape editing.
-7. **A 2D boolean of regions**, for room boundaries and family outlines.
+   Nothing parametric belongs in a B-rep kernel, so what this really needs is the section's drawn outline carrying its
+   fillets as arcs, and the kernel's area and length measuring that.
+6. **A constrained triangulation with interior points**, for shape editing. The kernel's `Region2Geom::triangulate` slabs
+   by height; it is not a CDT with interior points.
+7. **Not a gap: a 2D boolean of regions.** `lili_geom::planar_regions_boolean` is public and does it
+   (`crates/lili-geom/src/prism.rs`). The work here is the app's: rooms and family outlines compute their own booleans,
+   and moving one of them is a change to what a schedule and an IFC space report, so it wants one caller proved against
+   the current result before rooms are touched.
 
 ## The numbers, and how to read a move
 
@@ -134,7 +146,10 @@ fallback's case has a test of its own (a two-point ring, a circle, a profile tha
 ## What is not 100%, said plainly
 
 This branch makes every plan area and a beam's concrete the kernel's. The measurement layer is now the kernel's wherever
-the kernel has a call for it. What is left is what the gaps above list: centroids, lengths, a polyhedron, a tilted prism,
-a steel section, a triangulation, a 2D boolean. Until those exist in `lili-geom`, "every number in the app is the
-kernel's" is not true, and no workaround in the app would make it true — which is why they are listed here rather than
-worked around.
+the kernel has a call for it. What is left is what the gaps above list: a centroid, a length, a polyhedron's volume, a
+tilted prism, a steel section, a triangulation — and the app-side booleans. Until those exist in `lili-geom`, "every
+number in the app is the kernel's" is not true, and no workaround in the app would make it true — which is why they are
+listed here rather than worked around.
+
+One cost is not in any of the above: `lili-geom` is pinned by LiliCad and Lili3D as well. A gap closed in the kernel
+needs a tag, and all three applications re-pinned to it, or BIM's pin and its siblings' drift apart.
