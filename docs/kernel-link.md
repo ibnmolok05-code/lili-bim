@@ -8,11 +8,11 @@ kernel. This repository takes it through one pinned revision and checks it with 
 `Cargo.toml`, `[workspace.dependencies]`:
 
 ```toml
-lili-geom = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.2.0" }
+lili-geom = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.3.1" }
 ```
 
-Pinned to a release tag, never a branch, so the kernel cannot move under a build: `v0.2.0`, which is
-commit deb90cd, and `Cargo.lock` holds that commit. LiliCad, Lili3D and LiliBuilding pin the same
+Pinned to a release tag, never a branch, so the kernel cannot move under a build: `v0.3.1`, which is
+commit 2264afd, and `Cargo.lock` holds that commit. LiliCad, Lili3D and LiliBuilding pin the same
 tag. `sketcore-record` is pinned the same way, at the revision lili-geom itself pins.
 
 ## What the app asks it for
