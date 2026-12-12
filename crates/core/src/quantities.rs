@@ -175,7 +175,16 @@ fn run_take(m: &Model, ix: &Index, e: &Element) -> Option<Take> {
         (Element::StripFooting(_), true) => 2.0 * g.depth,
         _ => perimeter,
     };
-    let (volume, forms) = (area * length, formed * length);
+    // A beam's plain rectangular section swept along its length is a solid the shared kernel measures, as
+    // a column's is: the concrete the schedule lists comes from the kernel, not from the app's product.
+    // A round or profiled beam keeps the app's own area, and a strip footing is not a swept section.
+    let swept = if matches!(e, Element::Beam(_)) && rect {
+        let ring = [[0.0, 0.0], [g.width, 0.0], [g.width, g.depth], [0.0, g.depth]];
+        kernel_swept(&ring, length)
+    } else {
+        None
+    };
+    let (volume, forms) = (swept.unwrap_or(area * length), formed * length);
     // shortcut: a round or profiled beam loses nothing to a floor over it, and two beams crossing are counted twice at the crossing.
     let (less_volume, less_forms) = if counted && rect { covered(&g, &parts, slope, ix) } else { (0.0, 0.0) };
     Some(Take { volume_m3: (volume - less_volume).max(0.0) / 1e9, formwork_m2: (forms - less_forms).max(0.0) / 1e6, ..Take::default() })
@@ -384,3 +393,31 @@ pub fn template(m: &Model, level: Option<&str>) -> Template {
     }
     Template { name, fields, filters, sort }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::engine::Session;
+
+    /// The same beam's concrete three ways: the app's own product, the kernel's measurement of the solid,
+    /// and the number the schedule carries. One line in the log, so a disagreement reads as two numbers
+    /// rather than a bare failure.
+    #[test]
+    fn beam_volume_through_the_app_and_the_shared_kernel() {
+        let mut s = Session::new();
+        s.script(r#"beam {"points": [[0, 0], [6000, 0]], "offset": -500, "justify": "bottom"}"#).unwrap();
+        let m = &s.model;
+        let ix = crate::walls::Index::new(m);
+        let (_, e) = m.elements.iter().find(|(_, e)| matches!(e, Element::Beam(_))).expect("one beam");
+        let g = m.run_geom(e).expect("a beam has a geometry");
+        let length = g.length();
+        let app = g.width * g.depth * length;
+        let ring = [[0.0, 0.0], [g.width, 0.0], [g.width, g.depth], [0.0, g.depth]];
+        let kernel = kernel_swept(&ring, length).expect("the kernel measures a rectangle swept along a line");
+        let take = run_take(m, &ix, e).expect("a beam is taken off").volume_m3 * 1e9;
+        println!("BEAM VOLUME: app {app:.3} mm3, kernel {kernel:.3} mm3, schedule {take:.3} mm3");
+        assert!((app - kernel).abs() < 1e-9 * app.abs(), "the app's product {app} and the kernel's {kernel} differ");
+        assert!((take - kernel).abs() < 1e-9 * app.abs(), "the schedule carries {take}, the kernel measures {kernel}");
+    }
+}
+
