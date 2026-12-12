@@ -175,10 +175,28 @@ fn run_take(m: &Model, ix: &Index, e: &Element) -> Option<Take> {
         (Element::StripFooting(_), true) => 2.0 * g.depth,
         _ => perimeter,
     };
-    let (volume, forms) = (area * length, formed * length);
+    let (volume, forms) = (section_swept(&g, t, area, length), formed * length);
     // shortcut: a round or profiled beam loses nothing to a floor over it, and two beams crossing are counted twice at the crossing.
     let (less_volume, less_forms) = if counted && rect { covered(&g, &parts, slope, ix) } else { (0.0, 0.0) };
     Some(Take { volume_m3: (volume - less_volume).max(0.0) / 1e9, formwork_m2: (forms - less_forms).max(0.0) / 1e6, ..Take::default() })
+}
+
+/// A run's concrete, mm³: its section swept along its length, which the shared kernel measures, and the
+/// section's own area by that length for a section the kernel cannot measure: a round one, whose circle a
+/// ring of straight segments would only approximate, and a profiled one, which is not the rectangle handed
+/// to it. The sweep is the section by the length, so a beam running up a slope measures the same as a level
+/// one of that true length.
+fn section_swept(g: &Geom, t: &RunType, area: f64, length: f64) -> f64 {
+    section_ring(g, t).and_then(|ring| kernel_swept(&ring, length)).unwrap_or(area * length)
+}
+
+/// The ring a rectangular section draws, mm: its width by its depth. `None` for a round or a profiled
+/// section, which the kernel would measure as the polygon it is handed rather than the shape it is.
+fn section_ring(g: &Geom, t: &RunType) -> Option<Vec<[f64; 2]>> {
+    if g.round || t.profile.is_some() || !(g.width > 0.0 && g.depth > 0.0) {
+        return None;
+    }
+    Some(vec![[0.0, 0.0], [g.width, 0.0], [g.width, g.depth], [0.0, g.depth]])
 }
 
 /// The stretches of a beam's axis, in plan, that lie between the concrete columns whose height meets its own.
