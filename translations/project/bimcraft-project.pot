@@ -546,7 +546,7 @@ msgstr ""
 msgid "Material"
 msgstr ""
 
-#: crates/core/src/quantities.rs:379
+#: crates/core/src/quantities.rs:397
 msgid "Materials Summary"
 msgstr ""
 

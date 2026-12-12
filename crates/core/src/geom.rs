@@ -94,8 +94,27 @@ pub fn ray_hit(p: P2, dir: P2, edges: impl Iterator<Item = (P2, P2)>) -> Option<
         .map(|t| p + dir * t)
 }
 
-/// Signed area of a ring (counter-clockwise positive).
+/// Signed area of a ring (counter-clockwise positive): the shared kernel's sum over its segments, and
+/// the app's own sum for a ring the kernel declines (fewer than three points, or a number that is not
+/// finite). Both are the same formula, so a ring of straight segments measures the same either way;
+/// what changes is whose the measurement is.
 pub fn area(ring: &[P2]) -> f64 {
+    kernel_area(ring).unwrap_or_else(|| app_area(ring))
+}
+
+/// [`area`] as the shared kernel measures it, mm²: `None` when it declines the ring, which leaves the
+/// caller [`app_area`].
+fn kernel_area(ring: &[P2]) -> Option<f64> {
+    if ring.len() < 3 {
+        return None;
+    }
+    let points: Vec<[f64; 2]> = ring.iter().map(|p| [p.0, p.1]).collect();
+    bimcraft_kernel_pin::ring_area(&points)
+}
+
+/// The app's own signed area: each edge's cross product, halved. The number [`area`] answered with
+/// before the kernel measured a ring, and the answer for a ring the kernel declines.
+fn app_area(ring: &[P2]) -> f64 {
     ring_edges(ring).map(|(a, b)| a.cross(b)).sum::<f64>() / 2.0
 }
 
@@ -905,5 +924,27 @@ mod tests {
         ];
         let r = region_at(&segs, P2(2000.0, 1500.0), 1.0).unwrap();
         assert!((r.area() - 12e6).abs() < 3000.0, "{}", r.area());
+    }
+
+    /// A ring's area by the app's own sum and by the shared kernel, on rings whose answer is exact, and a
+    /// ring the kernel declines. Read the line that starts RING AREA, which CI prints: it carries both
+    /// numbers, so a move onto the kernel shows what it changed rather than only that the tests stayed green.
+    #[test]
+    fn ring_area_through_the_app_and_the_shared_kernel() {
+        let rectangle = [P2(0.0, 0.0), P2(100.0, 0.0), P2(100.0, 60.0), P2(0.0, 60.0)];
+        let clockwise = [P2(0.0, 60.0), P2(100.0, 60.0), P2(100.0, 0.0), P2(0.0, 0.0)];
+        let l_shape = [P2(0.0, 0.0), P2(200.0, 0.0), P2(200.0, 100.0), P2(100.0, 100.0), P2(100.0, 300.0), P2(0.0, 300.0)];
+        let cases: [(&str, &[P2], f64); 3] =
+            [("rectangle", &rectangle, 6_000.0), ("rectangle the other way round", &clockwise, -6_000.0), ("L shape", &l_shape, 40_000.0)];
+        for (what, ring, want) in cases {
+            let (app, kernel) = (app_area(ring), area(ring));
+            println!("RING AREA: {what}, app {app:.3} mm2, kernel {kernel:.3} mm2, expected {want:.0}");
+            assert!((kernel - want).abs() < 1e-9, "{what}: the kernel measures {kernel}, {want} expected");
+            assert!((kernel - app).abs() < 1e-9, "{what}: the kernel says {kernel} and the app's own sum {app}");
+        }
+        // A ring of two points encloses nothing, and the kernel declines it: the app's own sum answers, 0.
+        let line = [P2(0.0, 0.0), P2(100.0, 0.0)];
+        assert!(kernel_area(&line).is_none(), "two points are no region");
+        assert!(area(&line).abs() < 1e-12, "{}", area(&line));
     }
 }

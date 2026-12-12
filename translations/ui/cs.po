@@ -10630,7 +10630,7 @@ msgstr "Materiály"
 msgid "Materials (QT): what the beams, columns, footings and floors come to in concrete, formwork and steel, by level"
 msgstr ""
 
-#: crates/core/src/quantities.rs:379
+#: crates/core/src/quantities.rs:397
 msgid "Materials Summary"
 msgstr ""
 

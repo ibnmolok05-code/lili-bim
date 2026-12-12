@@ -483,3 +483,31 @@ fn a_round_columns_volume_stays_its_own_area() {
     let pi = std::f64::consts::PI;
     assert!(v.is_some_and(|v| (v - pi * 0.04 * 3.0).abs() < 1e-3), "{v:?}");
 }
+
+/// One beam's concrete by the app's own product and by the shared kernel, on a beam whose answer is
+/// exact: 300 x 600 mm over 5 m is 0.9 m3. Read the line that starts BEAM VOLUME, which CI prints.
+#[test]
+fn beam_volume_through_the_app_and_the_shared_kernel() {
+    let mut s = Session::new();
+    beam_type(&mut s, "B 300 x 600", 300, 600);
+    let b = made(&mut s, "beam", json!({"points": [[0, 0], [5000, 0]], "type": "B 300 x 600"}));
+    let app = 300.0 * 600.0 * 5000.0;
+    let kernel = crate::quantities::kernel_swept(&[[0.0, 0.0], [300.0, 0.0], [300.0, 600.0], [0.0, 600.0]], 5000.0)
+        .expect("the kernel sweeps a beam's section");
+    println!("BEAM VOLUME: 300 x 600 mm over 5000 mm, app {app:.3} mm3, kernel {kernel:.3} mm3, expected 900000000.000");
+    assert!((kernel - app).abs() < 1e-6, "kernel {kernel}, app {app}");
+    // And the path the command takes gives the same number: the section swept its length, 0.9 m3.
+    let (v, f) = take(&s, b);
+    assert!(near(v, 0.9) && near(f, 7.5), "{v:?} {f:?}");
+}
+
+/// A strip footing's concrete, the same way: 600 x 300 mm along 5 m is 0.9 m3, and it is formed on its
+/// two sides only.
+#[test]
+fn strip_footing_volume_is_the_shared_kernels() {
+    let mut s = Session::new();
+    run(&mut s, "type", json!({"category": "stripfooting", "name": "S 600 x 300", "width": 600, "depth": 300, "material": "Concrete"}));
+    let f = made(&mut s, "strip_footing", json!({"points": [[0, 0], [5000, 0]], "type": "S 600 x 300"}));
+    let (v, forms) = take(&s, f);
+    assert!(near(v, 0.9) && near(forms, 3.0), "{v:?} {forms:?}");
+}

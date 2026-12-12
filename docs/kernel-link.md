@@ -17,19 +17,28 @@ tag. `sketcore-record` is pinned the same way, at the revision lili-geom itself 
 
 ## What the app asks it for
 
-`crates/kernel-pin` carries the pin and the one call the app makes: `swept_volume`, a closed section
-profile swept straight up by a height, extruded by the kernel and measured by it.
+`crates/kernel-pin` carries the pin and the two calls the app makes: `ring_area`, the area a closed
+ring of points encloses, by the kernel's own sum over its segments; and `swept_volume`, a closed
+section profile swept straight up by a height, extruded by the kernel and measured by it.
 
-A column's concrete is that solid. `quantities` (`crates/core/src/quantities.rs`, `column_take`) hands
-the kernel the column's section rectangle and its height and takes the volume back, instead of
-working the section's area out itself. The fallback is the section's own area by the height, so a
-profile the kernel declines (one that crosses itself, or encloses nothing) still answers. A round
-column and a column with a steel profile keep their own measurement: a tessellated circle is not the
-pi r^2 the formwork beside it is counted from, and a profiled column is a `Weight`, not concrete.
+`ring_area` is the one that reaches furthest. `geom::area` (`crates/core/src/geom.rs`) is the ring
+area every plan area in the app is made of — a wall's prisms, a floor's pieces, a roof's faces, a
+ceiling's slabs, a room's outline, a schedule's areas, a family's outlines, a drawing's filled
+regions — so the kernel measures all of them. The app's own shoelace sum survives as `app_area`, the
+answer for a ring the kernel declines (fewer than three points, or a number that is not finite).
 
-Everything else in the app is still its own geometry: every other element's volume, every 3D solid and
-every view, walls, floors, roofs, stairs, and the IFC it writes. The next kind to move is the beam's,
-which is the same section by its length.
+`swept_volume` measures concrete. A column's or a footing's (`quantities::column_take`), a beam's and
+a strip footing's (`quantities::run_take` through `section_swept`), a wall's (`walls::prism_volume`)
+and a mullion's `GrossVolume` in the IFC export all take it. Each keeps the section's own area as the
+fallback for a section the kernel cannot measure: a round one, whose circle handed over as a ring of
+straight segments would be measured as that polygon and not as the pi r^2 the formwork beside it is
+counted from; a profiled one, which is not the rectangle it would be handed; and a wall whose top
+tilts across its plan, which `walls::prismatoid` answers because the kernel has no prism with a
+sloped top.
+
+The rest of the app is still its own geometry, and [kernel-coverage](areas/kernel-coverage.md) is the
+count of it: what each remaining number is, where it is worked out, and whether the kernel has a call
+that should own it or the gap belongs in `lili-geom`.
 
 Family forms are not going to move. A family's solid (`family::sweep`, `family::revolve`, cut by
 voids) has no swept-solid parameter form, so IFC written from a kernel body would be a triangulated
