@@ -518,6 +518,51 @@ mod tests {
         rings.iter().map(|r| crate::geom::area(r)).sum()
     }
 
+    /// A section's counted area beside the area of the outline the app draws for it. The formula is
+    /// exact; the drawing samples what it does not draw exactly — a fillet's quarter circle as four
+    /// chords, a circular hollow section as a 24-gon — so where nothing is sampled the two are one
+    /// number, and where something is, the difference is the sampling's and is printed rather than
+    /// hidden. CI prints the line that starts SECTION AREA.
+    #[test]
+    fn a_sections_drawn_outline_measures_what_its_formula_says() {
+        let drawn = |p: &Profile, w: f64, d: f64| p.pieces(w, d).iter().map(|piece| crate::geom::area(&piece.ring()).abs()).sum::<f64>();
+        let sharp =
+            |shape, web, flange, thickness| Profile { shape, name: String::new(), web, flange, thickness, radius: 0.0, turned: false };
+        // Nothing sampled: a sharp section of each shape and a rectangular hollow one, where the pieces
+        // are rectangles and their sum is the formula to the bit.
+        for (what, p, w, d) in [
+            ("I, sharp", sharp(Shape::I, 10.0, 16.0, 0.0), 200.0, 300.0),
+            ("U, sharp", sharp(Shape::U, 8.0, 10.0, 0.0), 100.0, 200.0),
+            ("L, sharp", sharp(Shape::L, 0.0, 0.0, 10.0), 100.0, 100.0),
+            ("T, sharp", sharp(Shape::T, 10.0, 12.0, 0.0), 200.0, 200.0),
+            ("RHS", sharp(Shape::Rhs, 0.0, 0.0, 8.0), 200.0, 100.0),
+        ] {
+            let (formula, drawing) = (p.area(w, d), drawn(&p, w, d));
+            assert!(
+                (formula - drawing).abs() <= 1e-9 * formula.max(1.0),
+                "{what}: the formula says {formula} and the drawing measures {drawing}"
+            );
+        }
+        // Sampled: a fillet is four chords and a tube is a 24-gon, so the drawing and the formula differ
+        // by the sampling and by nothing else. The bound is that sampling's, not a tolerance picked to
+        // pass: a filleted section draws over its fillets by under 0.2 %, and a tube draws under its
+        // circle by under 2 %.
+        for (what, p, w, d, bound) in [
+            ("I, filleted", Profile { radius: 12.0, ..sharp(Shape::I, 10.0, 16.0, 0.0) }, 200.0, 300.0, 0.002),
+            ("U, filleted", Profile { radius: 8.0, ..sharp(Shape::U, 8.0, 10.0, 0.0) }, 100.0, 200.0, 0.002),
+            ("L, filleted", Profile { radius: 8.0, ..sharp(Shape::L, 0.0, 0.0, 10.0) }, 100.0, 100.0, 0.002),
+            ("T, filleted", Profile { radius: 8.0, ..sharp(Shape::T, 10.0, 12.0, 0.0) }, 200.0, 200.0, 0.002),
+            ("CHS", sharp(Shape::Chs, 0.0, 0.0, 8.0), 200.0, 200.0, 0.02),
+        ] {
+            let (formula, drawing) = (p.area(w, d), drawn(&p, w, d));
+            println!(
+                "SECTION AREA: {what} {w} x {d}, formula {formula:.4} mm2, drawn {drawing:.4} mm2, difference {:+.5}%",
+                100.0 * (drawing - formula) / formula
+            );
+            assert!(((drawing - formula) / formula).abs() < bound, "{what}: the formula says {formula} and the drawing measures {drawing}");
+        }
+    }
+
     #[test]
     fn the_catalogue_reads_its_names_in_any_spelling_and_has_the_standards_weights() {
         for name in ["IPE 300", "ipe300", " IPE  300 "] {
