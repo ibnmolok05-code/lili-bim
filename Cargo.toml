@@ -16,10 +16,10 @@ rayon = "1.12"
 bimcraft-core = { path = "crates/core" }
 # The shared kernel, in the app: a section profile swept into a solid (a column's concrete).
 bimcraft-kernel-pin = { path = "crates/kernel-pin" }
-# The shared Lili kernel, at the release LiliCad, Lili3D and LiliBuilding pin too: the v0.2.0 tag,
-# which is commit deb90cd. Switching to a vendored copy or a submodule is this one line, not a code
-# change: see docs/kernel-link.md.
-lili-geom = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.2.0" }
+# The shared Lili kernel, at the release LiliCad, Lili3D and LiliBuilding pin too: the v0.3.2 tag, the
+# first that carries `mesh_volume`, the one call below that was not in v0.3.1. Switching to a vendored copy
+# or a submodule is this one line, not a code change: see docs/kernel-link.md.
+lili-geom = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.3.2" }
 # The kernel's record types (Vec2, Plane, Region2), at the revision lili-geom pins.
 sketcore-record = { git = "https://github.com/tangency-labs/solidcore", rev = "f5e8e9a29e0c9b7cf6c4040a5bc8878382b3c62f", package = "solidcore-record" }
 bimcraft-plugin = { path = "crates/plugin" }
