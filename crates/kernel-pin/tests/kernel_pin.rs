@@ -40,3 +40,22 @@ fn a_profile_that_crosses_itself_is_declined() {
     let crossed = [[0.0, 0.0], [10.0, 10.0], [10.0, 0.0], [0.0, 10.0]];
     assert!(bimcraft_kernel_pin::swept_volume(&crossed, 5.0).is_none());
 }
+
+#[test]
+fn a_rings_area_is_the_kernels() {
+    // A rectangle, a ring wound the other way (the sign is the winding's), and an L: each measured by the
+    // kernel, against the number the shape's own arithmetic gives.
+    let rectangle = [[0.0, 0.0], [100.0, 0.0], [100.0, 60.0], [0.0, 60.0]];
+    let clockwise = [[0.0, 60.0], [100.0, 60.0], [100.0, 0.0], [0.0, 0.0]];
+    let l_shape = [[0.0, 0.0], [200.0, 0.0], [200.0, 100.0], [100.0, 100.0], [100.0, 300.0], [0.0, 300.0]];
+    for (what, ring, want) in
+        [("rectangle", &rectangle, 6_000.0), ("rectangle the other way round", &clockwise, -6_000.0), ("L", &l_shape, 40_000.0)]
+    {
+        let got = bimcraft_kernel_pin::ring_area(ring).unwrap_or_else(|| panic!("{what}: the kernel declined a ring"));
+        println!("KERNEL RING AREA: {what}, kernel {got:.3} mm2, expected {want:.0}");
+        assert!((got - want).abs() < 1e-9, "{what}: {got} against {want}");
+    }
+    // No region, and nothing finite: the kernel declines both, and the caller keeps its own answer.
+    assert!(bimcraft_kernel_pin::ring_area(&[[0.0, 0.0], [100.0, 0.0]]).is_none());
+    assert!(bimcraft_kernel_pin::ring_area(&[[0.0, 0.0], [f64::NAN, 0.0], [100.0, 60.0]]).is_none());
+}
