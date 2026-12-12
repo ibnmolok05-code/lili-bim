@@ -923,9 +923,29 @@ pub struct SplitLine {
 /// counter-clockwise seen from outside.
 pub type Polyhedron = (Vec<[f64; 3]>, Vec<Vec<Vec<usize>>>);
 
-/// How much a closed solid holds, mm³: by the divergence theorem, each face's loops fanned into triangles, each with the
-/// origin a tetrahedron, signed by the way it turns.
+/// How much a closed solid holds, mm³: the shared kernel measures it, and the app's own sum answers a solid the
+/// kernel declines.
 pub fn volume((corners, faces): &Polyhedron) -> f64 {
+    kernel_volume(corners, faces).unwrap_or_else(|| app_volume(corners, faces))
+}
+
+/// [`volume`] as the shared kernel measures it: each face's loops fanned into triangles, which is the same fan the
+/// app's own sum makes. `None` when an index does not fit a `u32` or the kernel declines the mesh, which leaves
+/// [`app_volume`] the answer.
+fn kernel_volume(corners: &[[f64; 3]], faces: &[Vec<Vec<usize>>]) -> Option<f64> {
+    let mut triangles: Vec<[u32; 3]> = Vec::new();
+    for loop_ in faces.iter().flatten() {
+        let first = u32::try_from(*loop_.first()?).ok()?;
+        for w in loop_.windows(2).skip(1) {
+            triangles.push([first, u32::try_from(w[0]).ok()?, u32::try_from(w[1]).ok()?]);
+        }
+    }
+    bimcraft_kernel_pin::mesh_volume(corners, &triangles)
+}
+
+/// The app's own volume, mm³: by the divergence theorem, each face's loops fanned into triangles, each with the
+/// origin a tetrahedron, signed by the way it turns. The answer for a solid the kernel declines.
+fn app_volume((corners, faces): &Polyhedron) -> f64 {
     let at = |i: &usize| corners.get(*i).copied().unwrap_or_default();
     let det = |a: [f64; 3], b: [f64; 3], c: [f64; 3]| {
         a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])
@@ -12521,5 +12541,36 @@ mod tests {
         m.next_id = 1;
         let id = m.insert(wall(m.guid(100000), P2(0.0, 0.0), P2(5000.0, 0.0)));
         assert_eq!(id, 100_002, "past the levels, and never under six digits");
+    }
+
+    /// A closed solid's volume by the app's own sum and by the shared kernel, on a box whose answer is exact:
+    /// 1000 x 600 x 30 mm is 18,000,000 mm3. Read the line that starts SOLID VOLUME.
+    #[test]
+    fn solid_volume_through_the_app_and_the_shared_kernel() {
+        let (s, h) = (1000.0, 600.0);
+        let corners = vec![
+            [0.0, 0.0, 0.0],
+            [s, 0.0, 0.0],
+            [s, h, 0.0],
+            [0.0, h, 0.0],
+            [0.0, 0.0, 30.0],
+            [s, 0.0, 30.0],
+            [s, h, 30.0],
+            [0.0, h, 30.0],
+        ];
+        // Six faces, each counter-clockwise seen from outside.
+        let faces: Vec<Vec<Vec<usize>>> = vec![
+            vec![vec![0, 2, 1], vec![0, 3, 2]],
+            vec![vec![4, 5, 6], vec![4, 6, 7]],
+            vec![vec![0, 1, 5], vec![0, 5, 4]],
+            vec![vec![1, 2, 6], vec![1, 6, 5]],
+            vec![vec![2, 3, 7], vec![2, 7, 6]],
+            vec![vec![3, 0, 4], vec![3, 4, 7]],
+        ];
+        let app = app_volume(&(corners.clone(), faces.clone()));
+        let kernel = volume(&(corners, faces));
+        println!("SOLID VOLUME: 1000 x 600 x 30 mm, app {app:.3} mm3, kernel {kernel:.3} mm3, expected 18000000.000");
+        assert!((kernel - 18_000_000.0).abs() < 1e-6, "{kernel}");
+        assert!((kernel - app).abs() < 1e-6, "the app's sum {app} and the kernel's {kernel}");
     }
 }

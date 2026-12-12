@@ -9,10 +9,19 @@
 //! is the 150,000 mm3 the analytic volume says.
 
 use lili_geom::{extrude, loop_from_polyline, measure_mass, region_from_loops};
-use sketcore_record::{Plane, Vec2};
+use sketcore_record::{Plane, Vec2, Vec3};
 
-/// The kernel commit this workspace is pinned to: the `v0.2.0` tag the root `Cargo.toml` asks for.
-pub const KERNEL_REV: &str = "deb90cd";
+/// The kernel commit this workspace is pinned to: the `v0.3.2` tag the root `Cargo.toml` asks for.
+pub const KERNEL_REV: &str = "99912ad";
+
+/// The volume `triangles` enclose, mm³, from `corners` in mm, signed by their winding: the kernel's own
+/// divergence theorem over them. `None` when the kernel refuses the mesh — a triangle naming a point that
+/// is not there, a coordinate that is not a number, or more triangles than it takes — which leaves the
+/// caller its own sum.
+pub fn mesh_volume(corners: &[[f64; 3]], triangles: &[[u32; 3]]) -> Option<f64> {
+    let positions: Vec<Vec3> = corners.iter().map(|&[x, y, z]| Vec3::new(x, y, z)).collect();
+    lili_geom::mesh_volume(&positions, triangles).ok()
+}
 
 /// `profile`, a closed loop of points in mm, swept straight up by `height` mm: the volume the kernel
 /// measures for the solid, in mm3. `None` when the kernel declines the profile (one that crosses
