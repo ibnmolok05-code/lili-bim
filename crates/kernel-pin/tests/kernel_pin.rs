@@ -49,7 +49,7 @@ fn a_rings_area_is_the_kernels() {
     let clockwise = [[0.0, 60.0], [100.0, 60.0], [100.0, 0.0], [0.0, 0.0]];
     let l_shape = [[0.0, 0.0], [200.0, 0.0], [200.0, 100.0], [100.0, 100.0], [100.0, 300.0], [0.0, 300.0]];
     for (what, ring, want) in
-        [("rectangle", &rectangle, 6_000.0), ("rectangle the other way round", &clockwise, -6_000.0), ("L", &l_shape, 40_000.0)]
+        [("rectangle", &rectangle[..], 6_000.0), ("rectangle the other way round", &clockwise[..], -6_000.0), ("L", &l_shape[..], 40_000.0)]
     {
         let got = bimcraft_kernel_pin::ring_area(ring).unwrap_or_else(|| panic!("{what}: the kernel declined a ring"));
         println!("KERNEL RING AREA: {what}, kernel {got:.3} mm2, expected {want:.0}");

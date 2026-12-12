@@ -399,15 +399,7 @@ mod tests {
         let store = Store::new(dir.path());
         let path = store.save("test", code).unwrap();
         let inputs = inputs.as_object().cloned().unwrap_or_default();
-        run_to_end(
-            py,
-            &store.client().unwrap(),
-            &path,
-            &inputs,
-            &[100001],
-            &mut |r| bridge::run(s, r, bridge::Access::Edit),
-            limit,
-        )
+        run_to_end(py, &store.client().unwrap(), &path, &inputs, &[100001], &mut |r| bridge::run(s, r, bridge::Access::Edit), limit)
     }
 
     #[test]
