@@ -388,6 +388,13 @@ mod tests {
     }
 
     fn run(py: &Python, code: &str, inputs: Value, s: &mut Session) -> Outcome {
+        run_within(py, code, inputs, s, Duration::from_secs(60))
+    }
+
+    /// As `run`, with the harness budget stated by the caller. A script that is slower than a user's run (520
+    /// walls through the bridge, in a debug build on a shared runner) says how long it is allowed, instead of
+    /// inheriting the minute every other test is held to.
+    fn run_within(py: &Python, code: &str, inputs: Value, s: &mut Session, limit: Duration) -> Outcome {
         let dir = tempfile::tempdir().unwrap();
         let store = Store::new(dir.path());
         let path = store.save("test", code).unwrap();
@@ -399,7 +406,7 @@ mod tests {
             &inputs,
             &[100001],
             &mut |r| bridge::run(s, r, bridge::Access::Edit),
-            Duration::from_secs(60),
+            limit,
         )
     }
 
@@ -536,7 +543,9 @@ def main(length: bc.Length = 4000, n: int = 2):
         let lines: Vec<String> = (0..520).map(|i| format!("wall {{\"points\": [[0, {y}], [1000, {y}]]}}", y = i * 1000)).collect();
         s.script_atomic(&lines.join("\n")).unwrap();
         let code = "import bimcraft as bc\ndef main():\n    return '%d %d' % (len(bc.query(category='wall')), len(bc.query(category='wall', limit=10)))\n";
-        let out = run(&py, code, json!({}), &mut s);
+        // The answer is what this checks; the clock is the harness's, and 60 seconds is the debug build's
+        // budget on a shared runner, not a promise about the query. Five minutes leaves the check a margin.
+        let out = run_within(&py, code, json!({}), &mut s, Duration::from_secs(300));
         assert_eq!(out.message.as_deref(), Some("520 10"), "{out:?}");
     }
 
