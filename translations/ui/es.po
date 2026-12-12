@@ -10631,7 +10631,7 @@ msgstr "Materiales"
 msgid "Materials (QT): what the beams, columns, footings and floors come to in concrete, formwork and steel, by level"
 msgstr "Materiales (QT): lo que suman las vigas, pilares, zapatas y losas en hormigón, encofrado y acero, por nivel"
 
-#: crates/core/src/quantities.rs:379
+#: crates/core/src/quantities.rs:397
 msgid "Materials Summary"
 msgstr "Resumen de materiales"
 
